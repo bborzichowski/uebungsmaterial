@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wiederholung: Lineare Funktionen (Klasse 9) – Übungsmaterial</title>
+<style>
+:root{--blau:#1f4e8c;--blau-hell:#eaf1fb;--gelb:#fff8e1;--gelb-rand:#f2d98a;--gruen:#2e8b57;--rot:#c0392b;--orange:#e0a100;--grau:#5b6573;--rand:#d8dee8;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#1d2330;line-height:1.5;font-size:16px}
+main{max-width:920px;margin:0 auto;padding:16px}
+a{color:var(--blau)}
+.crumb{font-size:.85rem;color:var(--grau)}
+h1{color:var(--blau);margin:.2em 0 .1em;font-size:1.9rem}
+.sub{color:var(--grau);margin:0 0 1em}
+.card{background:#fff;border:1px solid var(--rand);border-radius:10px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{margin:0 0 .6em;font-size:1.3rem}
+.hinweis{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.intro ol{padding-left:1.3em}.intro li{margin:.35em 0}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:.2em}
+.dot.l{background:var(--gruen)}.dot.m{background:var(--orange)}.dot.s{background:var(--rot)}
+/* Checkliste */
+.ck{border-top:1px solid var(--rand);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:start}
+.ck:first-of-type{border-top:none}
+.ck .txt{font-weight:500}
+.ck .meta{font-size:.85rem;color:var(--grau);margin-top:4px}
+.ck .meta a{font-weight:500}
+.rate{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--grau)}
+.rate div{display:flex;align-items:center;gap:3px}
+.rate span.l{width:52px;text-align:right;margin-right:4px}
+.rate button{border:1px solid var(--rand);background:#fff;border-radius:6px;font-size:1.15rem;padding:1px 5px;cursor:pointer;filter:grayscale(1);opacity:.55}
+.rate button.on{filter:none;opacity:1;border-color:var(--blau);background:var(--blau-hell)}
+@media (max-width:640px){.ck{grid-template-columns:1fr}.rate span.l{text-align:left}}
+/* Übungsblöcke */
+.block h3{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:1.05rem}
+.num{flex:none;background:var(--blau);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+details.kurz{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+details.kurz summary{cursor:pointer;font-weight:600}
+details.kurz .inner{padding-top:6px}
+.ex{border:1px solid var(--rand);border-radius:8px}
+.ex>.head{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;font-weight:600}
+.badge{background:var(--blau);color:#fff;font-size:.7rem;border-radius:4px;padding:2px 6px;letter-spacing:.05em}
+.ex .count{margin-left:auto;font-size:.8rem;color:var(--gruen);font-weight:500}
+.ex .body{border-top:1px solid var(--rand);padding:12px}
+.levels{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--grau);margin-bottom:10px}
+.levels button{border:1px solid var(--rand);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.levels button.on{background:#e8f5ee;border-color:var(--gruen)}
+.levels button.on.m{background:#fff6dc;border-color:var(--orange)}
+.levels button.on.s{background:#fdecea;border-color:var(--rot)}
+.q{margin:6px 0 10px}
+.formel{text-align:center;font-size:1.2rem;margin:10px 0;font-family:"Times New Roman",Georgia,serif}
+span.m,.formel{font-family:"Times New Roman",Georgia,serif}
+span.m i,.formel i{font-style:italic}
+.field{margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.field .lab{font-size:1rem}
+input.in{font-size:1rem;padding:6px 8px;border:1px solid #b9c2d0;border-radius:6px;width:90px}
+input.in.wide{width:min(340px,100%)}
+input.in.ok,select.ok{border-color:var(--gruen);background:#eef9f2}
+input.in.bad,select.bad{border-color:var(--rot);background:#fdf0ee}
+select{font-size:1rem;padding:5px;border:1px solid #b9c2d0;border-radius:6px}
+.radios{display:flex;flex-direction:column;gap:4px;width:100%}
+.radios label{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:1px solid transparent;border-radius:6px;cursor:pointer}
+.radios label.ok{border-color:var(--gruen);background:#eef9f2}
+.radios label.bad{border-color:var(--rot);background:#fdf0ee}
+.keys{display:flex;gap:4px;flex-wrap:wrap;width:100%}
+.keys button{min-width:36px;padding:4px 8px;border:1px solid var(--rand);background:#f7f8fb;border-radius:6px;cursor:pointer;font-size:.95rem}
+.hint{font-size:.8rem;color:var(--grau);width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--rand);background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:.95rem}
+.btn.pri{background:var(--blau);color:#fff;border-color:var(--blau)}
+.fb{margin-top:10px;padding:8px 12px;border-radius:6px;display:none}
+.fb.ok{display:block;background:#eef9f2;border:1px solid #9fd8b6}
+.fb.bad{display:block;background:#fdf0ee;border:1px solid #efb3ab}
+.tip,.sol{margin-top:10px;padding:8px 12px;border-radius:6px;background:var(--blau-hell);border:1px solid #c5d6ef;display:none}
+.tip.show,.sol.show{display:block}
+svg.plot{display:block;margin:8px auto;max-width:100%;height:auto;background:#fff}
+table.wt{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+table.wt td,table.wt th{border:1px solid #b9c2d0;padding:4px 9px;text-align:center}
+table.wt th{background:#f1f4f9;font-weight:600;text-align:left}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+.tscroll{overflow-x:auto;max-width:100%}
+table.fill td{min-width:46px}
+input.in.cell{width:64px;padding:4px 5px;text-align:center}
+.radios.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.radios.grid label{flex-direction:column;align-items:center;border-color:var(--rand)}
+.radios.grid svg.plot{margin:2px auto}
+h3.sh{font-size:1.02rem;margin:14px 0 2px}
+label.sheet{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-top:1px solid var(--rand);cursor:pointer}
+label.sheet input{margin-top:4px;transform:scale(1.25)}
+/* Test & Lernstand */
+.testitem{border:1px solid var(--rand);border-radius:8px;padding:12px;margin:12px 0}
+.testitem h4{margin:0 0 6px;font-size:1rem}
+.testres{font-weight:600;margin-top:8px}
+table.ls{width:100%;border-collapse:collapse;font-size:.92rem}
+table.ls td,table.ls th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.ls td.c{text-align:center;font-size:1.15rem}
+.printhead{display:none}
+footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
+@media print{
+  body{background:#fff}
+  main>*:not(#lernstand){display:none!important}
+  #lernstand{border:none;box-shadow:none}
+  #lernstand .btns{display:none}
+  .printhead{display:block}
+}
+/* Parabel-Labor & GeoGebra */
+.labgrid{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:start}
+@media (max-width:700px){.labgrid{grid-template-columns:1fr}}
+.labctrl label{display:block;margin:6px 0 10px;font-size:.95rem}
+.labctrl input[type=range]{width:100%;max-width:320px;display:block}
+table.gg{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+table.gg td,table.gg th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.gg code{background:#f1f4f9;padding:1px 5px;border-radius:4px;white-space:nowrap}
+code{font-size:.92em}
+/* Unterrichtsstand */
+.stand{margin:18px 0;padding:10px 14px;border:2px dashed var(--orange);border-radius:10px;background:#fff6dc;font-weight:600;color:#7a5a00}
+.stand span{font-weight:400;display:block;font-size:.88rem;color:#6b5a2a}
+.spaeter{opacity:.6;transition:opacity .2s}.spaeter:hover,.spaeter:focus-within{opacity:1}
+.spaeter-tag{display:inline-block;font-size:.72rem;font-weight:600;background:#eef1f6;color:var(--grau);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.backlink{font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../../../">Übersicht</a> › Mathematik › <a href="../">Klasse 9</a></div>
+  <h1>Wiederholung: Lineare Funktionen</h1>
+  <p class="sub">Wiederholung aus Klasse 8 zum Start in Kapitel II Quadratische Funktionen (Checkliste Punkt 1: mit linearen Funktionen Anwendungen modellieren)</p>
+  <noscript><div class="hinweis">Für die Übungen muss JavaScript eingeschaltet sein.</div></noscript>
+  <section class="card intro">
+    <h2>So übst du mit dieser Seite</h2>
+    <div class="hinweis">🔒 Diese Seite ist nur für dich zum Üben. <b>Nichts von dem, was du hier eingibst, löst oder einschätzt, wird übertragen</b> – weder an deine Lehrkraft noch an jemand anderen. Es wird nichts benotet. Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert.</div>
+    <ol>
+      <li><b>Vorher einschätzen:</b> Geh die Checkliste durch und schätze dich bei jeder Zeile ehrlich ein (Zeile „vorher“). Dort steht auch, wo du im Buch nachlesen kannst.</li>
+      <li><b>Üben:</b> Übe vor allem die Punkte, bei denen du unsicher bist. Die Aufgaben werden jedes Mal neu erzeugt, du kannst also beliebig oft üben.</li>
+      <li><b>Testen:</b> Mach den Abschlusstest. Er zeigt dir, was du noch einmal üben solltest.</li>
+      <li><b>Nachher einschätzen und sichern:</b> Schätze dich noch einmal ein (Zeile „nachher“). Unter „Mein Lernstand“ siehst du alles auf einen Blick und kannst es als PDF speichern.</li>
+    </ol>
+    <p>Jede Übung gibt es in drei Stufen: <span class="dot l"></span>leicht, <span class="dot m"></span>mittel, <span class="dot s"></span>schwierig. Fang mit Grün an und steigere dich.</p>
+    <p>✏️ Schreib Nebenrechnungen ins Heft oder aufs iPad, so wie in der Klassenarbeit.</p>
+    <p class="hint">Eingabe-Tipps: Dezimalzahlen mit Komma (<code>0,5</code>), Brüche mit <b>/</b> (<code>3/4</code>), Funktionsterme wie <code>2/3x - 1</code> oder <code>-0,5x + 4</code>, Potenzen mit <b>^</b> (<code>x^2</code>), mehrere Zahlen mit Semikolon trennen (<code>2; 7</code>).</p>
+  </section>
+  <section class="card">
+    <p class="backlink">➡️ Wenn du hier sicher bist, geht es weiter mit <a href="../quadratische-funktionen/"><b>Quadratische Funktionen</b></a>.</p>
+  </section>
+
+  <section class="card" id="checkliste">
+    <h2>Checkliste: Das muss ich können</h2>
+    <div class="hinweis">🔒 Deine Einschätzung ist nur für dich. Sie wird nicht übertragen, deine Lehrkraft sieht sie nicht. Sei also ruhig ehrlich zu dir selbst.</div>
+    <div id="cklist"></div>
+  </section>
+
+  <section class="card" id="arbeitsblaetter">
+    <h2>Meine Arbeitsblätter</h2>
+    <div id="sheets"></div>
+  </section>
+
+  <div id="bloecke"></div>
+
+  <section class="card" id="test">
+    <h2>Abschlusstest</h2>
+    <p>Sechs Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
+    <div class="btns"><button class="btn pri" id="testStart">Test starten</button></div>
+    <div id="testBox"></div>
+    <div id="testSum" class="testres"></div>
+  </section>
+
+  <section class="card" id="lernstand">
+    <div class="printhead"><b>Mein Lernstand</b> – Wiederholung Lineare Funktionen (Klasse 9), Stand: <span id="lsDate"></span></div>
+    <h2>Mein Lernstand</h2>
+    <div id="lsTable"></div>
+    <div class="btns">
+      <button class="btn pri" onclick="window.print()">Als PDF speichern / drucken</button>
+      <button class="btn" id="resetAll">Alles zurücksetzen</button>
+    </div>
+    <p class="hint">Tipp: Im Druckdialog „Als PDF speichern“ wählen und die Datei in deinem Notizbuch ablegen.</p>
+  </section>
+
+  <footer>Übungsmaterial für den eigenen Unterricht · Aufgaben werden zufällig erzeugt · Buchseiten beziehen sich auf Lambacher Schweizer 9 (NRW, G9)</footer>
+</main>
+
+<script>
+"use strict";
+const PREFIX="k9-wdh-linfkt-";
+/* ================= Speicher ================= */
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}},
+  clear(){try{Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+
+/* ================= Zufall & Zahlen ================= */
+const R={int:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+  pick:a=>a[Math.floor(Math.random()*a.length)],
+  nz(a,b){let v;do{v=R.int(a,b)}while(v===0);return v},
+  sign:()=>Math.random()<.5?-1:1,
+  shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+  distinct(n,a,b,ex=[]){const s=new Set(ex),r=[];let g=0;while(r.length<n&&g++<500){const v=R.int(a,b);if(!s.has(v)){s.add(v);r.push(v)}}return r}};
+const MINUS="−";
+function rnd(x,d=6){const f=10**d;return Math.round(x*f)/f}
+function fmt(x,d=4){x=rnd(x,d);if(Object.is(x,-0))x=0;let s=String(Math.abs(x));if(s.includes("e"))s=Math.abs(x).toFixed(d);return (x<0?MINUS:"")+s.replace(".",",")}
+function toFrac(x){for(let den=1;den<=40;den++){const n=x*den;if(Math.abs(n-Math.round(n))<1e-9)return [Math.round(n),den]}return null}
+function fracHTML(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);const [n,d]=fr;return (n<0?MINUS:"")+`<span class="frac"><span>${Math.abs(n)}</span><span>${d}</span></span>`}
+function fracText(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);return (fr[0]<0?MINUS:"")+Math.abs(fr[0])+"/"+fr[1]}
+function numBoth(x){const fr=toFrac(x);if(fr&&fr[1]!==1&&fr[1]<=12){const dec=fmt(x,3);return fracHTML(x)+(String(dec).length<8?" = "+dec:" ≈ "+fmt(x,2))}return Math.abs(x-rnd(x,2))<1e-9?fmt(x):"≈ "+fmt(x,2)}
+const X="<i>x</i>";
+function f_(name="f",arg=X){return `<i>${name}</i>(${arg})`}
+function pt(name,x,y){return `${name}(${fmt(x)}&nbsp;|&nbsp;${fmt(y)})`}
+
+/* ================= Polynome ================= */
+const P={
+  trim(c){c=c.map(v=>Math.abs(v)<1e-12?0:v);while(c.length>1&&c[c.length-1]===0)c.pop();return c},
+  add(a,b){const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r[i]=(a[i]||0)+(b[i]||0);return P.trim(r)},
+  scale(a,k){return P.trim(a.map(v=>v*k))},
+  mul(a,b){const r=new Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return P.trim(r)},
+  pow(a,n){let r=[1];for(let i=0;i<n;i++)r=P.mul(r,a);return r},
+  eval(c,x){let s=0;for(let i=c.length-1;i>=0;i--)s=s*x+c[i];return s},
+  deriv(c){return P.trim(c.slice(1).map((v,i)=>v*(i+1)))},
+  mono(k,n){const c=new Array(n+1).fill(0);c[n]=k;return c},
+  neg(c){return P.scale(c,-1)},
+  compNeg(c){return P.trim(c.map((v,i)=>i%2?-v:v))},
+  shift(c,h){/* c(x-h) */let r=[0];c.forEach((v,i)=>{r=P.add(r,P.scale(P.pow([-h,1],i),v))});return r},
+  deg(c){c=P.trim(c);return c.length-1},
+  parity(c){c=P.trim(c);let ev=true,od=true;c.forEach((v,i)=>{if(v!==0){if(i%2)ev=false;else od=false}});if(ev)return "gerade";if(od)return "ungerade";return "keine"},
+  /* HTML eines Polynoms; order: Array von Exponenten (für ungeordnete Darstellung) */
+  html(c,order,v=X){c=P.trim(c);let ex=order||[...c.keys()].reverse();ex=ex.filter(i=>(c[i]||0)!==0);if(!ex.length)return "0";
+    return ex.map((i,j)=>termHTML(c[i],i,j===0,v)).join("")}
+};
+function termHTML(k,n,first,v=X){const s=k<0?(first?MINUS:" "+MINUS+" "):(first?"":" + ");const a=Math.abs(k);
+  let co=(a===1&&n>0)?"":fmt(a);let xs=n===0?"":(n===1?v:`${v}<sup>${n}</sup>`);return s+co+xs}
+/* Faktor-Darstellung */
+function linHTML(r,v=X){/* (x - r) */if(r===0)return v;return `(${v} ${r>0?MINUS:"+"} ${fmt(Math.abs(r))})`}
+
+/* ================= Term-Parser ================= */
+function parseTerm(src){
+  let s=String(src).trim().replace(/[−–]/g,"-").replace(/[·⋅×]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4").replace(/⁵/g,"^5").replace(/,/g,".").replace(/\s+/g,"").replace(/X/g,"x").replace(/:/g,"/");
+  if(!s)throw new Error("leer");
+  const toks=[];let i=0;
+  while(i<s.length){const ch=s[i];
+    if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);if((t.match(/\./g)||[]).length>1||t===".")throw new Error("Zahl");toks.push({t:"n",v:parseFloat(t)});i=j;continue}
+    if(ch==="x"){toks.push({t:"x"});i++;continue}
+    if("+-*/^()".includes(ch)){toks.push({t:ch});i++;continue}
+    throw new Error("Zeichen "+ch)}
+  let p=0;let usesX=false;
+  const peek=()=>toks[p],eat=t=>{if(!toks[p]||toks[p].t!==t)throw new Error("erwartet "+t);p++};
+  function expr(){let n=term();while(peek()&&(peek().t==="+"||peek().t==="-")){const op=toks[p++].t;const m=term();const a=n;n=op==="+"?x=>a(x)+m(x):x=>a(x)-m(x)}return n}
+  function term(){let n=unary();while(peek()){const t=peek().t;if(t==="*"||t==="/"){p++;const m=unary();const a=n;n=t==="*"?x=>a(x)*m(x):x=>a(x)/m(x)}else if(t==="n"||t==="x"||t==="("){const m=power();const a=n;n=x=>a(x)*m(x)}else break}return n}
+  function unary(){const t=peek();if(t&&t.t==="-"){p++;const m=unary();return x=>-m(x)}if(t&&t.t==="+"){p++;return unary()}return power()}
+  function power(){const b=atom();if(peek()&&peek().t==="^"){p++;const e=unary();return x=>Math.pow(b(x),e(x))}return b}
+  function atom(){const t=peek();if(!t)throw new Error("Ende");p++;
+    if(t.t==="n"){const v=t.v;return ()=>v}
+    if(t.t==="x"){usesX=true;return x=>x}
+    if(t.t==="("){const n=expr();eat(")");return n}
+    throw new Error("unerwartet "+t.t)}
+  const f=expr();if(p<toks.length)throw new Error("Rest");
+  return {f,usesX}}
+function parseNum(s){const r=parseTerm(s);if(r.usesX)throw new Error("x");const v=r.f(0);if(!isFinite(v))throw new Error("nan");return v}
+function sameFn(f,g){const xs=[-2.3,-1.1,-0.4,0,0.7,1.3,2.9,3.7];for(const x of xs){const a=f(x),b=g(x);if(!isFinite(a)||!isFinite(b))return false;if(Math.abs(a-b)>1e-6*Math.max(1,Math.abs(b)))return false}return true}
+function parseList(s){s=String(s).trim();if(/^(keine|-|—)$/i.test(s))return [];return s.split(/;|\bund\b|\|/).map(t=>t.trim()).filter(t=>t).map(parseNum)}
+
+/* ================= Graph (SVG) ================= */
+function plot(o){
+  const {xmin,xmax,ymin,ymax}=o;const W=o.w||420;const xs=o.xstep||1,ys=o.ystep||1;
+  const ux=W/(xmax-xmin);const H=Math.round(o.h||Math.min(420,Math.max(220,ux*(ymax-ymin)*(o.yscale||1))));const uy=H/(ymax-ymin);
+  const X_=x=>(x-xmin)*ux,Y_=y=>H-(y-ymin)*uy;const _ly=o.ylabEvery||o.ystep||1;const PL=Math.max(14,8+6.5*Math.max(...[ymin,ymax].map(v=>fmt(Math.round(v/_ly)*_ly).length)));const PT=o.ylab&&o.ylab.length>2?20:12;let s=`<svg class="plot" viewBox="${-PL} ${-PT} ${W+PL+16} ${H+PT+12}" width="${W+PL+16}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">`;
+  for(let x=Math.ceil(xmin/xs)*xs;x<=xmax+1e-9;x+=xs)s+=`<line x1="${X_(x)}" y1="0" x2="${X_(x)}" y2="${H}" stroke="#e3e8f0"/>`;
+  for(let y=Math.ceil(ymin/ys)*ys;y<=ymax+1e-9;y+=ys)s+=`<line x1="0" y1="${Y_(y)}" x2="${W}" y2="${Y_(y)}" stroke="#e3e8f0"/>`;
+  const x0=X_(0),y0=Y_(0);
+  s+=`<line x1="0" y1="${y0}" x2="${W+8}" y2="${y0}" stroke="#333"/><polygon points="${W+10},${y0} ${W+2},${y0-4} ${W+2},${y0+4}" fill="#333"/><text x="${(o.xlab||"x").length>2?W:W+6}" y="${y0-7}" text-anchor="${(o.xlab||"x").length>2?"end":"start"}" font-style="italic">${o.xlab||"x"}</text>`;
+  s+=`<line x1="${x0}" y1="${H}" x2="${x0}" y2="-8" stroke="#333"/><polygon points="${x0},-10 ${x0-4},-2 ${x0+4},-2" fill="#333"/><text x="${x0+6}" y="-2" font-style="italic">${o.ylab||"y"}</text>`;
+  const lx=o.xlabEvery||xs,ly=o.ylabEvery||ys;
+  for(let x=Math.ceil(xmin/lx)*lx;x<=xmax+1e-9;x+=lx){if(Math.abs(x)<1e-9)continue;s+=`<line x1="${X_(x)}" y1="${y0-3}" x2="${X_(x)}" y2="${y0+3}" stroke="#333"/><text x="${X_(x)}" y="${y0+14}" text-anchor="middle">${fmt(x)}</text>`}
+  for(let y=Math.ceil(ymin/ly)*ly;y<=ymax+1e-9;y+=ly){if(Math.abs(y)<1e-9)continue;s+=`<line x1="${x0-3}" y1="${Y_(y)}" x2="${x0+3}" y2="${Y_(y)}" stroke="#333"/><text x="${x0-5}" y="${Y_(y)+4}" text-anchor="end">${fmt(y)}</text>`}
+  s+=`<text x="${x0-5}" y="${y0+14}" text-anchor="end">0</text>`;
+  s+=`<defs><clipPath id="cp${o.id||""}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+  (o.fns||[]).forEach(fn=>{let d="";let pen=false;const N=400;for(let i=0;i<=N;i++){const x=xmin+(xmax-xmin)*i/N;const y=fn.f(x);if(!isFinite(y)||y>ymax+50||y<ymin-50){pen=false;continue}d+=(pen?"L":"M")+X_(x).toFixed(1)+","+Y_(y).toFixed(1);pen=true}
+    s+=`<path d="${d}" fill="none" stroke="${fn.color||"#1f6fd1"}" stroke-width="2.2" clip-path="url(#cp${o.id||""})"/>`;
+    if(fn.label){const lxp=fn.lx??xmax-0.4;s+=`<text x="${X_(lxp)}" y="${Y_(fn.ly??fn.f(lxp))-6}" fill="${fn.color||"#1f6fd1"}" font-style="italic" font-size="13">${fn.label}</text>`}});
+  (o.lines||[]).forEach(l=>{s+=`<line x1="${X_(l[0])}" y1="${Y_(l[1])}" x2="${X_(l[2])}" y2="${Y_(l[3])}" stroke="${l[4]||"#e07b00"}" stroke-width="1.8" clip-path="url(#cp${o.id||""})"/>`});
+  (o.points||[]).forEach(q=>{s+=`<circle cx="${X_(q.x)}" cy="${Y_(q.y)}" r="3.5" fill="${q.color||"#c0392b"}"/>`;if(q.label)s+=`<text x="${X_(q.x)+(q.dx??6)}" y="${Y_(q.y)+(q.dy??-6)}" fill="${q.color||"#c0392b"}" font-size="12">${q.label}</text>`});
+  return s+"</svg>"}
+let plotId=0;
+
+/* ================= Hilfen für lineare Funktionen (Klasse 8) ================= */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}
+/* Koeffizient vor x als HTML: 1 -> "", -1 -> "−", 1/2 -> Bruch */
+function coefHTML(m){if(m===1)return "";if(m===-1)return MINUS;return fracHTML(m)}
+/* m·x + b schön darstellen */
+function linTerm(m,b,v=X){let s="";
+  if(m!==0)s=coefHTML(m)+v;
+  if(m===0)return fracHTML(b);
+  if(b>0)s+=" + "+fracHTML(b);else if(b<0)s+=" "+MINUS+" "+fracHTML(-b);
+  return s}
+function linEq(m,b,name="f"){return `${f_(name)} = ${linTerm(m,b)}`}
+/* zufällige Steigung */
+function randM(kind){if(kind==="int")return R.nz(-3,3);
+  if(kind==="half")return R.pick([-1.5,-0.5,0.5,1.5,-2,2,-1,1]);
+  const d=R.pick([2,3,4]);let n;do{n=R.nz(-5,5)}while(gcd(n,d)!==1||Math.abs(n/d)>2.5);return n/d}
+function denOf(m){const fr=toFrac(m);return fr?fr[1]:1}
+/* Geraden-Plot mit Standardfenster */
+function linePlot(lines,opt={}){const w=opt.win||{xmin:-5,xmax:5,ymin:-5,ymax:5};
+  return plot({...w,w:opt.w||330,h:opt.h||330,fns:lines.map((l,i)=>({f:x=>l.m*x+l.b,color:l.color||["#1f6fd1","#c0392b","#2e8b57"][i],label:l.label,lx:l.lx,ly:l.ly})),points:opt.points||[],lines:opt.segs||[],id:++plotId})}
+/* Steigungsdreieck als Segmente: von (x0|y0) dx nach rechts, dann m·dx hoch/runter */
+function triSegs(m,b,x0,dx){const y0=m*x0+b,y1=m*(x0+dx)+b;return [[x0,y0,x0+dx,y0,"#e07b00"],[x0+dx,y0,x0+dx,y1,"#e07b00"]]}
+/* Prüft, ob die Gerade im Fenster gut sichtbar ist */
+function visible(m,b,lim=5){let n=0;for(let x=-lim;x<=lim;x+=0.5){const y=m*x+b;if(Math.abs(y)<=lim)n++}return n>=6}
+/* Geld/Einheit-Formatierung */
+function eur(x){return fmt(x,2).includes(",")?(fmt(x,2).split(",")[1].length===1?fmt(x,2)+"0":fmt(x,2)):fmt(x,2)}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+/* Stückweise lineare Kontextgraphen (für „Informationen aus Graphen entnehmen“) */
+function pwl(xs,ys){return x=>{if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i]){const t=(x-xs[i-1])/(xs[i]-xs[i-1]);return ys[i-1]+t*(ys[i]-ys[i-1])}return ys[ys.length-1]}}
+function crossings(xs,ys,v){const r=[];for(let i=0;i<xs.length;i++){if(ys[i]===v&&!r.some(q=>Math.abs(q-xs[i])<1e-9))r.push(xs[i]);if(i>0&&(ys[i-1]-v)*(ys[i]-v)<0)r.push(xs[i-1]+(v-ys[i-1])*(xs[i]-xs[i-1])/(ys[i]-ys[i-1]))}return r.sort((a,b)=>a-b)}
+function makeInfoGen(CTXS){return function(lv){
+  let C,xs,ys,v,cr,g=0,ok;
+  do{C=R.pick(CTXS);xs=[];for(let i=0;i<=C.n;i++)xs.push(i*C.sx);
+    ys=[R.int(C.y0[0],C.y0[1])];for(let i=1;i<=C.n;i++){let y;let gg=0;do{y=ys[i-1]+R.int(C.dy[0],C.dy[1])}while((y<0||y>C.ymax||y===ys[i-1]&&Math.random()<.7)&&gg++<50);ys.push(Math.max(0,Math.min(C.ymax,y)))}
+    ys=ys.map(y=>y*C.ys);
+    const mx=Math.max(...ys);ok=ys.filter(y=>y===mx).length===1;
+    v=R.pick(ys.filter(y=>y!==mx&&y!==Math.min(...ys)).concat([ys[1]+C.ys/2*0]));cr=crossings(xs,ys,v);
+    ok=ok&&cr.length>=2&&cr.length<=3&&cr.every(c=>Math.abs(c/(C.sx/2)-Math.round(c/(C.sx/2)))<1e-9);
+  }while(!ok&&g++<400);
+  const f=pwl(xs,ys);const ymaxW=Math.ceil(Math.max(...ys)/C.ys/2)*C.ys*2+C.ys;
+  const svg=plot({xmin:0,xmax:xs[xs.length-1]+C.sx/2,ymin:0,ymax:ymaxW,w:420,h:260,xstep:C.sx/2,ystep:C.ys,xlabEvery:C.sx,ylabEvery:C.ys*2,xlab:C.xl,ylab:C.yl,fns:[{f,color:"#c0392b"}],id:++plotId});
+  const q0=`${C.pre}`+svg;
+  const mxI=ys.indexOf(Math.max(...ys));
+  if(lv==="l"){const i=R.int(1,C.n-1);
+    return{q:q0+`Lies am Graphen ab.`,fields:[{type:"num",label:`${cap(C.Y)} nach ${fmt(xs[i])} ${C.xu}:`,ans:ys[i],tol:C.ys/4,unit:C.yu},{type:"num",label:`Zu welchem Zeitpunkt ist ${C.Y} am größten? Nach`,ans:xs[mxI],tol:C.sx/4,unit:C.xu}],
+      tip:"Suche den Wert auf der waagerechten Achse (Zeit), gehe senkrecht hoch bis zum Graphen und dann waagerecht zur senkrechten Achse.",
+      sol:`Nach ${fmt(xs[i])} ${C.xu} beträgt ${C.Y} ${fmt(ys[i])} ${C.yu}. Am größten ist ${C.Y} nach ${fmt(xs[mxI])} ${C.xu} (${fmt(ys[mxI])} ${C.yu}).`}}
+  if(lv==="m"){let i,gi=0;do{i=R.int(1,C.n)}while(xs[i]===ys[i]&&gi++<50);if(xs[i]===ys[i])return makeInfoGen(CTXS)(lv);const a=xs[i],b=ys[i];
+    const corr=`Nach ${fmt(a)} ${C.xu} beträgt ${C.Y} ${fmt(b)} ${C.yu}.`;
+    const opts=R.shuffle([corr,`Nach ${fmt(b)} ${C.xu} beträgt ${C.Y} ${fmt(a)} ${C.yu}.`,`In den ersten ${fmt(a)} ${C.xu} ändert sich ${C.Y} um ${fmt(b)} ${C.yu}.`,`${cap(C.Y)} ändert sich pro ${C.xuL} um ${fmt(b)} ${C.yu}.`]);
+    return{q:q0+`Die Funktion <i>${C.fn}</i> ordnet jedem Zeitpunkt ${C.Y} zu.`,
+      fields:[{type:"choice",label:`Was bedeutet <i>${C.fn}</i>(${fmt(a)}) = ${fmt(b)} im Sachzusammenhang?`,options:opts,ansText:corr},
+        {type:"list",label:`Zu welchen Zeitpunkten beträgt ${C.Y} genau ${fmt(v)} ${C.yu}? (in ${C.xu})`,ans:cr,tol:C.sx/4}],
+      tip:`<i>${C.fn}</i>(a) = b heißt: Zum x-Wert a (Zeit) gehört der y-Wert b. Für die zweite Frage: Zeichne in Gedanken eine waagerechte Linie in Höhe ${fmt(v)} und schau, wo sie den Graphen trifft.`,
+      sol:`${corr} ${cap(C.Y)} beträgt ${fmt(v)} ${C.yu} nach ${cr.map(c=>fmt(c)).join(" und nach ")} ${C.xu}.`}}
+  /* schwierig: stärkste Zunahme / Abnahme */
+  const diffs=ys.slice(1).map((y,i)=>y-ys[i]);const up=Math.random()<.5;const best=up?Math.max(...diffs):Math.min(...diffs);
+  if(diffs.filter(d=>d===best).length>1||(up?best<=0:best>=0))return makeInfoGen(CTXS)(lv);
+  const opts=xs.slice(1).map((x,i)=>`${fmt(xs[i])} bis ${fmt(x)} ${C.xu}`);const ai=diffs.indexOf(best);
+  return{q:q0+`In welchem Abschnitt ${up?"nimmt "+C.Y+" am stärksten zu":"nimmt "+C.Y+" am stärksten ab"}? Um wie viel ${C.yu} ändert sich ${C.Y} in diesem Abschnitt?`,
+    fields:[{type:"select",label:"Abschnitt:",options:opts,ans:ai},{type:"num",label:`${up?"Zunahme":"Abnahme"}:`,ans:Math.abs(best),tol:C.ys/4,unit:C.yu}],
+    tip:"Je steiler der Graph in einem Abschnitt ist, desto stärker ändert sich der Wert. Lies Anfangs- und Endwert des Abschnitts ab und bilde die Differenz.",
+    sol:`Am steilsten ${up?"steigt":"fällt"} der Graph von ${opts[ai]}: von ${fmt(ys[ai])} auf ${fmt(ys[ai+1])} ${C.yu}, also um ${fmt(Math.abs(best))} ${C.yu}.`}}}
+
+/* ================= Aufgaben: Lineare Funktionen (Klasse 8) ================= */
+const EX={};
+
+/* 1 Informationen aus Funktionsgraphen */
+const CTX_INFO=[
+  {pre:"Der Graph zeigt die Füllhöhe eines Wasserbeckens im Laufe eines Tages.",xl:"Zeit (in h)",yl:"Füllhöhe (in cm)",sx:2,n:8,ys:10,y0:[2,6],dy:[-3,3],ymax:10,Y:"die Füllhöhe",xu:"h",xuL:"Stunde",yu:"cm",fn:"h"},
+  {pre:"Lena fährt mit dem Fahrrad zu ihrer Freundin und wieder zurück. Der Graph zeigt ihre Entfernung von zu Hause.",xl:"Zeit (in min)",yl:"Entfernung (in km)",sx:10,n:7,ys:1,y0:[0,0],dy:[-2,3],ymax:9,Y:"die Entfernung von zu Hause",xu:"min",xuL:"Minute",yu:"km",fn:"e"},
+  {pre:"Der Graph zeigt die Höhe eines Heißluftballons während einer Fahrt.",xl:"Zeit (in min)",yl:"Höhe (in m)",sx:10,n:8,ys:100,y0:[0,0],dy:[-3,4],ymax:9,Y:"die Höhe des Ballons",xu:"min",xuL:"Minute",yu:"m",fn:"h"},
+  {pre:"Der Graph zeigt den Inhalt eines Heizöltanks im Verlauf eines Jahres.",xl:"Zeit (in Monaten)",yl:"Tankinhalt (in l)",sx:2,n:6,ys:500,y0:[5,8],dy:[-3,4],ymax:8,Y:"der Tankinhalt",xu:"Monaten",xuL:"Monat",yu:"l",fn:"T"}
+];
+EX.info={title:"Informationen aus Funktionsgraphen entnehmen",gen:makeInfoGen(CTX_INFO)};
+
+/* 2 Wertetabelle und Graph */
+EX.wt={title:"Wertetabelle erstellen und Graph zuordnen",gen(lv){
+  const xsT=[-2,-1,0,1,2];
+  if(lv==="l"){const m=R.nz(-3,3),b=R.int(-3,3);
+    return{q:`Gegeben ist die lineare Funktion <i>f</i> mit <div class="formel">${linEq(m,b)}.</div>Fülle die Wertetabelle aus.`,
+      fields:[{type:"table",rows:[{h:"<i>x</i>",cells:xsT.map(x=>({v:x}))},{h:"<i>f</i>(<i>x</i>)",cells:xsT.map(x=>({ans:m*x+b}))}]}],
+      tip:`Setze jeden x-Wert für <i>x</i> ein. Beispiel für <i>x</i> = −2: ${fmt(m)} · (−2) ${b<0?MINUS:"+"} ${Math.abs(b)}. Achte auf Minus mal Minus!`,
+      sol:xsT.map(x=>`${f_("f",fmt(x))} = ${fmt(m*x+b)}`).join(", ")+"."}}
+  if(lv==="m"){let m,b;do{m=randM("half");b=R.int(-3,3)}while(Number.isInteger(m)||!visible(m,b));
+    const dists=[{m:-m,b},{m,b:-b||b+2},{m:2*m,b},{m:-m,b:-b||1}].filter(o=>!(o.m===m&&o.b===b));
+    const opts=R.shuffle([{m,b,ok:1},...dists.slice(0,3)]);
+    return{q:`Gegeben ist <i>f</i> mit <div class="formel">${linEq(m,b)}.</div>a) Fülle die Wertetabelle aus. b) Welcher Graph gehört zu <i>f</i>?`,
+      fields:[{type:"table",rows:[{h:"<i>x</i>",cells:xsT.map(x=>({v:x}))},{h:"<i>f</i>(<i>x</i>)",cells:xsT.map(x=>({ans:m*x+b}))}]},
+        {type:"choice",grid:true,label:"Welcher Graph gehört zu <i>f</i>?",options:opts.map(o=>linePlot([{m:o.m,b:o.b}],{w:190,h:190})),ans:opts.findIndex(o=>o.ok)}],
+      tip:"Brüche: ½ · 2 = 1, ½ · (−1) = −0,5. Zum Graphen: Trage zwei Punkte aus deiner Tabelle ein und vergleiche.",
+      sol:xsT.map(x=>`${f_("f",fmt(x))} = ${fmt(m*x+b)}`).join(", ")+`. Der richtige Graph geht durch (0 | ${fmt(b)}) und (2 | ${fmt(2*m+b)}).`}}
+  /* schwierig: Funktion aus unvollständiger Tabelle */
+  let m,b;do{m=R.pick([-1.5,-1,-0.5,0.5,1.5,2,-2]);b=R.int(-3,4)}while(!visible(m,b,8));
+  const xs=[-2,0,1,2,4,5];const known=new Set([1,R.pick([3,4])]);/* Index 1 = x=0 */
+  const yGiven=R.int(-4,6)*0+m*7+b;/* letzte Spalte: x gesucht */
+  const xAns=7;const cells1=xs.map(x=>({v:x})).concat([{ans:xAns}]);
+  const cells2=xs.map((x,i)=>known.has(i)?{v:m*x+b}:{ans:m*x+b}).concat([{v:yGiven}]);
+  return{q:`Die Wertetabelle gehört zu einer linearen Funktion <i>f</i>. Ergänze die fehlenden Werte.`,
+    fields:[{type:"table",rows:[{h:"<i>x</i>",cells:cells1},{h:"<i>f</i>(<i>x</i>)",cells:cells2}]}],
+    tip:"Bestimme zuerst, um wie viel sich der y-Wert ändert, wenn x um 1 größer wird (Steigung m). Der y-Wert bei x = 0 ist der y-Achsenabschnitt. Für die letzte Spalte: Wie oft musst du m addieren, um zum gegebenen y-Wert zu kommen?",
+    sol:`Aus den gegebenen Werten: <i>m</i> = ${fmt(m)}, <i>b</i> = ${fmt(b)}, also ${linEq(m,b)}. Fehlende Werte: ${xs.map((x,i)=>known.has(i)?"":`${f_("f",fmt(x))} = ${fmt(m*x+b)}`).filter(Boolean).join(", ")}. Der y-Wert ${fmt(yGiven)} gehört zu <i>x</i> = ${xAns}.`}}};
+
+/* 3 Steigungsdreieck */
+EX.sd={title:"Graphen mit dem Steigungsdreieck",gen(lv){
+  if(lv==="l"){const m=R.pick([-3,-2,-1,1,2,3,0.5,-0.5]);const dx=Number.isInteger(m)?1:2;
+    return{q:`Die Abbildung zeigt eine Ursprungsgerade mit einem Steigungsdreieck. Lies die Steigung <i>m</i> ab und gib die Funktionsgleichung an.`+linePlot([{m,b:0,label:"f",lx:m>0?3.2:-4,ly:undefined}],{segs:triSegs(m,0,1,dx)}),
+      fields:[{type:"num",label:"<i>m</i> =",ans:m,tol:1e-6},{type:"term",label:`${f_()} =`,f:x=>m*x}],
+      tip:`Steigung = (Weg nach oben bzw. unten) : (Weg nach rechts). Geht es nach unten, ist m negativ.`,
+      sol:`Das Dreieck geht ${dx} nach rechts und ${fmt(Math.abs(m*dx))} nach ${m>0?"oben":"unten"}: <i>m</i> = ${m*dx<0?MINUS:""}${fmt(Math.abs(m*dx))} : ${dx} = ${fmt(m)}. Also ${linEq(m,0)}.`}}
+  if(lv==="m"){let m,b;do{m=randM("frac");b=R.int(-3,3)}while(Number.isInteger(m)||!visible(m,b));const q=denOf(m),p=m*q;
+    return{q:`Gegeben ist ${linEq(m,b)}. Du willst den Graphen mit einem Steigungsdreieck zeichnen. Du beginnst im Punkt P(0 | ${fmt(b)}) und gehst ${q} Kästchen-Einheiten nach rechts.`,
+      fields:[{type:"num",label:"Wie viele Einheiten musst du dann nach oben gehen? (nach unten: negative Zahl)",ans:p,tol:1e-6},{type:"point",label:"Dann landest du im Punkt Q",ans:[q,b+p],tol:1e-6}],
+      tip:`Bei <i>m</i> = ${fracHTML(m)} gilt: ${q} nach rechts und ${fmt(Math.abs(p))} nach ${p>0?"oben":"unten"}. Der Nenner sagt „nach rechts“, der Zähler „nach oben/unten“.`,
+      sol:`<i>m</i> = ${fracHTML(m)}: ${q} nach rechts, ${fmt(Math.abs(p))} nach ${p>0?"oben":"unten"}. Von P(0 | ${fmt(b)}) kommst du zu Q(${q} | ${fmt(b+p)}). Die Gerade durch P und Q ist der Graph.`+linePlot([{m,b}],{segs:triSegs(m,b,0,q),points:[{x:0,y:b,label:"P"},{x:q,y:b+p,label:"Q"}]})}}
+  let m,b;do{m=randM("frac");b=R.nz(-3,3)}while(!visible(m,b));
+  const cand=[{m,b,ok:1},{m:-m,b},{m:1/m,b},{m,b:-b}].filter((o,i,a)=>a.findIndex(z=>Math.abs(z.m-o.m)<1e-9&&z.b===o.b)===i);
+  while(cand.length<4)cand.push({m:m+1,b});const opts=R.shuffle(cand.slice(0,4));
+  return{q:`Welcher Graph gehört zur Funktion mit <span class="formel">${linEq(m,b)}</span>? Achte auf das Steigungsdreieck.`,
+    fields:[{type:"choice",grid:true,label:"Wähle den passenden Graphen:",options:opts.map(o=>linePlot([{m:o.m,b:o.b}],{w:190,h:190,segs:triSegs(o.m,o.b,0,denOf(o.m))})),ans:opts.findIndex(o=>o.ok)}],
+    tip:"Prüfe zuerst den Schnittpunkt mit der y-Achse (b), dann das Steigungsdreieck: Nenner = nach rechts, Zähler = nach oben (negativ: nach unten).",
+    sol:`Der Graph schneidet die y-Achse bei ${fmt(b)}. Steigung ${fracHTML(m)}: ${denOf(m)} nach rechts, ${fmt(Math.abs(m*denOf(m)))} nach ${m>0?"oben":"unten"}.`}}};
+
+/* 4 Funktionsgleichung aus dem Graphen */
+EX.ga={title:"Funktionsgleichung am Graphen ablesen",gen(lv){
+  if(lv==="l"){const m=R.pick([-3,-2,-1,1,2,3,0.5,-0.5]);const b=R.int(-2,2);
+    return{q:`Bestimme die Funktionsgleichung der abgebildeten Geraden.`+linePlot([{m,b,label:"f",lx:m>0?3:-4.5}]),
+      fields:[{type:"num",label:"y-Achsenabschnitt <i>b</i> =",ans:b,tol:1e-6},{type:"num",label:"Steigung <i>m</i> =",ans:m,tol:1e-6},{type:"term",label:`${f_()} =`,f:x=>m*x+b}],
+      tip:"b: Wo schneidet die Gerade die y-Achse? m: Zeichne ein Steigungsdreieck (1 oder 2 nach rechts, dann hoch oder runter bis zur Geraden).",
+      sol:`<i>b</i> = ${fmt(b)}, <i>m</i> = ${fmt(m)}, also ${linEq(m,b)}.`}}
+  if(lv==="m"){let m,b;do{m=randM("frac");b=R.nz(-3,3)}while(!visible(m,b));
+    return{q:`Bestimme die Funktionsgleichung der abgebildeten Geraden.`+linePlot([{m,b,label:"f",lx:-4.6,ly:Math.max(-4.5,Math.min(4.5,m*-4.6+b))}]),
+      fields:[{type:"term",label:`${f_()} =`,f:x=>m*x+b}],
+      tip:"Lies b an der y-Achse ab. Suche dann einen zweiten Punkt, der genau auf einer Gitterecke liegt, und zeichne das Steigungsdreieck dorthin. Brüche gibst du z. B. als 2/3x ein.",
+      sol:`y-Achsenabschnitt ${fmt(b)}; Steigungsdreieck: ${denOf(m)} nach rechts, ${fmt(Math.abs(m*denOf(m)))} nach ${m>0?"oben":"unten"}, also <i>m</i> = ${fracHTML(m)}. ${linEq(m,b)}.`+linePlot([{m,b}],{segs:triSegs(m,b,0,denOf(m))})}}
+  let L;do{const m1=randM("frac"),m2=randM("half");L=[{m:m1,b:R.int(-3,3),label:"f"},{m:m2,b:R.int(-3,3),label:"g"}]}while(!L.every(l=>visible(l.m,l.b))||Math.abs(L[0].m-L[1].m)<1e-9);
+  const fitLx=(l,xs)=>{for(const x of xs){const y=l.m*x+l.b;if(Math.abs(y)<4.2)return x}return 0};L[0].lx=fitLx(L[0],[4.3,3.8,3.3,2.8,2.3,1.8,1.3]);L[1].lx=fitLx(L[1],[-4.5,-4,-3.5,-3,-2.5,-2,-1.5]);L.forEach(l=>{l.ly=l.m*l.lx+l.b+(l.m>0?0.6:0.2)});
+  return{q:`Bestimme die Funktionsgleichungen der Geraden <i>f</i> (blau) und <i>g</i> (rot).`+linePlot(L),
+    fields:[{type:"term",label:`${f_()} =`,f:x=>L[0].m*x+L[0].b},{type:"term",label:`${f_("g")} =`,f:x=>L[1].m*x+L[1].b}],
+    tip:"Für jede Gerade getrennt: y-Achsenabschnitt b ablesen, dann mit einem Steigungsdreieck die Steigung m bestimmen.",
+    sol:`${linEq(L[0].m,L[0].b)} und ${linEq(L[1].m,L[1].b,"g")}.`}}};
+
+/* 5 Sachzusammenhang */
+const CTX_SK=[
+  {pre:(m,b)=>`Ein Taxiunternehmen verlangt eine Grundgebühr von ${eur(b)} € und ${eur(m)} € pro gefahrenem Kilometer.`,m:[1.5,1.8,2,2.2,2.5],b:[3,3.5,4,4.5],x:"Strecke",xu:"km",y:"Preis",yu:"€",money:1,X:[4,12],mean:["den Preis pro gefahrenem Kilometer","die Grundgebühr"]},
+  {pre:(m,b)=>`Ein Klavierstimmer berechnet eine Fahrtkostenpauschale von ${eur(b)} € und einen Stundenlohn von ${eur(m)} €.`,m:[28,31,35,40],b:[45,50,60,66],x:"Arbeitszeit",xu:"h",y:"Rechnungsbetrag",yu:"€",money:1,X:[1,5],half:1,mean:["den Stundenlohn","die Fahrtkostenpauschale"]},
+  {pre:(m,b)=>`Eine ${fmt(b)} cm hohe Kerze wird angezündet. Sie brennt pro Stunde ${fmt(-m)} cm herunter.`,m:[-1.5,-2,-2.5,-1.2],b:[15,18,20,24],x:"Brenndauer",xu:"h",y:"Höhe der Kerze",yu:"cm",X:[1,5],mean:["wie viel cm die Kerze pro Stunde kürzer wird (negativ, weil sie abnimmt)","die Höhe der Kerze beim Anzünden"]},
+  {pre:(m,b)=>`Ein Schwimmbecken enthält ${fmt(b)} m³ Wasser. Es wird mit ${fmt(m)} m³ pro Stunde weiter gefüllt.`,m:[12,15,20,25],b:[40,60,80,100],x:"Zeit",xu:"h",y:"Wassermenge",yu:"m³",X:[2,8],mean:["wie viel m³ Wasser pro Stunde dazukommen","die Wassermenge zu Beginn"]}
+];
+function skFmt(C,v){return C.money?eur(v):fmt(v,2)}
+EX.sk={title:"Funktionsgleichungen im Sachzusammenhang",gen(lv){
+  const C=R.pick(CTX_SK),m=R.pick(C.m),b=R.pick(C.b);const f=x=>m*x+b;
+  const intro=`${C.pre(m,b)} Die Funktion <i>f</i> ordnet der ${C.x} <i>x</i> (in ${C.xu}) ${C.y==="Höhe der Kerze"?"die":"den"} ${C.y} (in ${C.yu}) zu.`;
+  const x0=C.half?R.int(2*C.X[0],2*C.X[1])/2:R.int(...C.X);
+  if(lv==="l")return{q:intro+` Gib die Funktionsgleichung an und berechne <i>f</i>(${fmt(x0)}).`,
+    fields:[{type:"term",label:`${f_()} =`,f},{type:"num",label:`<i>f</i>(${fmt(x0)}) =`,ans:f(x0),tol:.006,unit:C.yu}],
+    tip:"Der feste Startwert (Grundgebühr, Anfangshöhe …) ist b. Was pro Einheit dazukommt (oder wegfällt), ist m. Nimmt etwas ab, ist m negativ.",
+    sol:`${linEq(m,b)}. <i>f</i>(${fmt(x0)}) = ${fmt(m)} · ${fmt(x0)} + ${fmt(b)} = ${skFmt(C,f(x0))} ${C.yu}.`};
+  if(lv==="m"){const xT=C.half?R.int(2*C.X[0],2*C.X[1])/2:R.int(...C.X)+1;const yT=f(xT);const isOn=Math.random()<.5;const px=R.int(...C.X),py=isOn?f(px):f(px)+R.pick([-2,-1,1,2])*(C.money?1:1);
+    return{q:intro+` Die Funktionsgleichung lautet ${linEq(m,b)}.`,
+      fields:[{type:"num",label:`Bei welcher ${C.x} beträgt ${C.y==="Höhe der Kerze"?"die":"der"} ${C.y} ${skFmt(C,yT)} ${C.yu}? <i>x</i> =`,ans:xT,tol:.006,unit:C.xu},
+        {type:"select",label:`Punktprobe: Gehört der Punkt P(${fmt(px)} | ${skFmt(C,py)}) zum Graphen von <i>f</i>?`,options:["ja","nein"],ans:isOn?0:1}],
+      tip:`Für die erste Frage: Setze <i>f</i>(<i>x</i>) = ${skFmt(C,yT)} und löse nach <i>x</i> auf. Für den Punkt: Berechne <i>f</i>(${fmt(px)}) und vergleiche mit dem y-Wert.`,
+      sol:`${fmt(m)}<i>x</i> + ${fmt(b)} = ${skFmt(C,yT)} ⇒ ${fmt(m)}<i>x</i> = ${fmt(yT-b,2)} ⇒ <i>x</i> = ${fmt(xT)}. <i>f</i>(${fmt(px)}) = ${skFmt(C,f(px))}, ${isOn?"also liegt P auf dem Graphen":"also liegt P nicht auf dem Graphen"}.`}}
+  const corr=`<i>m</i> = ${fmt(m)} beschreibt ${C.mean[0]}, <i>b</i> = ${fmt(b)} beschreibt ${C.mean[1]}.`;
+  const wrong=`<i>m</i> = ${fmt(m)} beschreibt ${C.mean[1]}, <i>b</i> = ${fmt(b)} beschreibt ${C.mean[0]}.`;
+  const wrong2=`<i>m</i> = ${fmt(m)} ist ${C.y==="Höhe der Kerze"?"die":"der"} ${C.y} nach einer ${C.xu==="km"?"Strecke von 1 km":"Stunde"}.`;
+  const x1=C.half?R.int(2*C.X[0],2*C.X[1])/2:R.int(...C.X);const tr=Math.random()<.5;const claim=tr?f(x1):f(x1)+(C.money?R.pick([-5,5,10]):R.pick([-1,1,2]));
+  return{q:intro+` Bestimme die Funktionsgleichung und beantworte die Fragen.`,
+    fields:[{type:"term",label:`${f_()} =`,f},{type:"choice",label:"Was bedeuten m und b im Sachzusammenhang?",options:R.shuffle([corr,wrong,wrong2]),ansText:corr},
+      {type:"select",label:`Aussage: „Bei ${fmt(x1)} ${C.xu} beträgt ${C.y==="Höhe der Kerze"?"die":"der"} ${C.y} ${skFmt(C,claim)} ${C.yu}.“`,options:["wahr","falsch"],ans:tr?0:1}],
+    tip:"Rechne die Aussage nach, indem du den x-Wert in die Funktionsgleichung einsetzt.",
+    sol:`${linEq(m,b)}. ${corr} <i>f</i>(${fmt(x1)}) = ${skFmt(C,f(x1))}, die Aussage ist also ${tr?"wahr":"falsch"}.`}}};
+
+/* 6 Gleichung aus zwei Punkten */
+function twoPts(kind){let m,b,x1,x2,g=0;do{m=kind==="int"?R.nz(-3,3):randM("frac");b=R.int(-6,6)/(Math.random()<.2?2:1);const d=denOf(m);x1=d*R.int(-3,1);x2=x1+d*R.int(1,3)}while(g++<100&&(Math.abs(m*x1+b)>12||Math.abs(m*x2+b)>12));return{m,b,P:[x1,m*x1+b],Q:[x2,m*x2+b]}}
+EX.zp={title:"Funktionsgleichung aus zwei Punkten",gen(lv){
+  if(lv==="l"){const {m,P,Q}=twoPts(Math.random()<.5?"int":"frac");
+    return{q:`Die Punkte ${pt("P",...P)} und ${pt("Q",...Q)} liegen auf einer Geraden. Berechne ihre Steigung.`,
+      fields:[{type:"num",label:"<i>m</i> =",ans:m,tol:denOf(m)===3?.006:1e-6}],
+      tip:"m = (y<sub>Q</sub> − y<sub>P</sub>) : (x<sub>Q</sub> − x<sub>P</sub>). Brüche darfst du als 2/3 eingeben.",
+      sol:`<i>m</i> = (${fmt(Q[1])} ${MINUS} ${P[1]<0?"("+fmt(P[1])+")":fmt(P[1])}) : (${fmt(Q[0])} ${MINUS} ${P[0]<0?"("+fmt(P[0])+")":fmt(P[0])}) = ${fmt(Q[1]-P[1])} : ${fmt(Q[0]-P[0])} = ${fracHTML(m)}.`}}
+  if(lv==="m"){const {m,b,P,Q}=twoPts("frac");
+    return{q:`Die Gerade <i>g</i> verläuft durch ${pt("A",...P)} und ${pt("B",...Q)}. Bestimme ihre Funktionsgleichung.`,
+      fields:[{type:"num",label:"<i>m</i> =",ans:m,tol:denOf(m)===3?.006:1e-6},{type:"num",label:"<i>b</i> =",ans:b,tol:denOf(b)===3?.006:1e-6},{type:"term",label:`${f_("g")} =`,f:x=>m*x+b}],
+      tip:"1. Steigung mit der Formel berechnen. 2. Einen Punkt in <i>y</i> = <i>m</i> · <i>x</i> + <i>b</i> einsetzen und nach b auflösen.",
+      sol:`<i>m</i> = ${fmt(Q[1]-P[1])} : ${fmt(Q[0]-P[0])} = ${fracHTML(m)}. A einsetzen: ${fmt(P[1])} = ${fracHTML(m)} · ${P[0]<0?"("+fmt(P[0])+")":fmt(P[0])} + <i>b</i> ⇒ <i>b</i> = ${fmt(b)}. Also ${linEq(m,b,"g")}.`}}
+  /* schwierig: Sachkontext mit zwei Messwerten */
+  const T=R.pick([
+    {pre:"Aus einem Öltank wird gleichmäßig Öl abgepumpt.",x:"Minuten",y:"Liter",yn:"Füllmenge",m:-R.pick([20,25,30,40]),b:R.pick([600,800,960,1000]),xs:[3,6,8,10],q0:"Wie viel Liter waren zu Beginn im Tank?",qN:"Nach wie vielen Minuten ist der Tank leer?"},
+    {pre:"Eine Kerze brennt gleichmäßig ab.",x:"Stunden",y:"cm",yn:"Höhe",m:-R.pick([1.5,2,2.5]),b:R.pick([20,24,30]),xs:[2,3,4,6],q0:"Wie hoch war die Kerze beim Anzünden?",qN:"Nach wie vielen Stunden ist die Kerze abgebrannt?"}]);
+  const [x1,x2]=R.shuffle(T.xs).slice(0,2).sort((a,b)=>a-b);const f=x=>T.m*x+T.b;
+  return{q:`${T.pre} Nach ${x1} ${T.x} beträgt die ${T.yn} noch ${fmt(f(x1))} ${T.y}, nach ${x2} ${T.x} nur noch ${fmt(f(x2))} ${T.y}. Die Funktion <i>f</i> ordnet der Zeit <i>x</i> (in ${T.x}) die ${T.yn} (in ${T.y}) zu.`,
+    fields:[{type:"term",label:`${f_()} =`,f},{type:"num",label:T.q0,ans:T.b,tol:1e-6,unit:T.y},{type:"num",label:T.qN,ans:-T.b/T.m,tol:.006,unit:T.x}],
+    tip:"Die beiden Angaben sind zwei Punkte P(x | y). Daraus berechnest du m und b. Der Anfangswert ist f(0) = b. „Leer“ bedeutet f(x) = 0.",
+    sol:`P(${x1} | ${fmt(f(x1))}), Q(${x2} | ${fmt(f(x2))}). <i>m</i> = ${fmt(f(x2)-f(x1))} : ${x2-x1} = ${fmt(T.m)}. Einsetzen ergibt <i>b</i> = ${fmt(T.b)}: ${linEq(T.m,T.b)}. Zu Beginn: ${fmt(T.b)} ${T.y}. ${fmt(T.m)}<i>x</i> + ${fmt(T.b)} = 0 ⇒ <i>x</i> = ${fmt(-T.b/T.m,2)} ${T.x}.`}}};
+
+/* 7 Nullstellen und x-Werte rechnerisch */
+EX.ns={title:"Nullstellen und x-Werte berechnen",gen(lv){
+  if(lv==="l"){const m=R.nz(-5,5),x0=R.int(-5,5);const b=-m*x0;
+    return{q:`Berechne die Nullstelle der Funktion <i>f</i> mit <span class="formel">${linEq(m,b)}</span>.`,
+      fields:[{type:"num",label:"<i>x</i><sub>0</sub> =",ans:x0,tol:1e-6}],
+      tip:"Nullstelle: Setze f(x) = 0 und löse die Gleichung nach x auf.",
+      sol:`${linTerm(m,b)} = 0 ⇒ ${fmt(m)}<i>x</i> = ${fmt(-b)} ⇒ <i>x</i> = ${fmt(x0)}.`}}
+  if(lv==="m"){let m,b;do{m=randM("frac");b=R.int(-6,6)}while(b===0);const x0=-b/m;const v=R.nz(-6,8);const xv=(v-b)/m;
+    return{q:`Gegeben ist <span class="formel">${linEq(m,b)}</span>. Bestimme die Nullstelle und die Stelle <i>x</i>, für die <i>f</i>(<i>x</i>) = ${fmt(v)} gilt.`,
+      fields:[{type:"num",label:"Nullstelle <i>x</i><sub>0</sub> =",ans:x0,tol:.006},{type:"num",label:`<i>f</i>(<i>x</i>) = ${fmt(v)} für <i>x</i> =`,ans:xv,tol:.006}],
+      tip:"Erst b auf die andere Seite bringen, dann durch m teilen. Durch einen Bruch teilen heißt: mit dem Kehrbruch malnehmen. Ergebnisse darfst du als Bruch (z. B. 9/2) oder Dezimalzahl eingeben.",
+      sol:`${linTerm(m,b)} = 0 ⇒ ${fracHTML(m)}<i>x</i> = ${fmt(-b)} ⇒ <i>x</i> = ${numBoth(x0)}. ${linTerm(m,b)} = ${fmt(v)} ⇒ ${fracHTML(m)}<i>x</i> = ${fmt(v-b)} ⇒ <i>x</i> = ${numBoth(xv)}.`}}
+  if(Math.random()<.5){let m1,m2,b1,b2,xs;do{m1=R.nz(-3,3);m2=R.nz(-3,3);xs=R.int(-3,3);b1=R.int(-5,5);b2=b1+(m1-m2)*xs}while(m1===m2||Math.abs(b2)>8);const ys=m1*xs+b1;
+    return{q:`Berechne den Schnittpunkt der Geraden <span class="formel">${linEq(m1,b1)}</span> und <span class="formel">${linEq(m2,b2,"g")}</span>.`,
+      fields:[{type:"point",label:"Schnittpunkt S",ans:[xs,ys],tol:1e-6}],
+      tip:"Setze die Terme gleich: f(x) = g(x). Löse nach x auf und setze x in eine der beiden Gleichungen ein, um y zu erhalten.",
+      sol:`${linTerm(m1,b1)} = ${linTerm(m2,b2)} ⇒ ${fmt(m1-m2)}<i>x</i> = ${fmt(b2-b1)} ⇒ <i>x</i> = ${fmt(xs)}. <i>f</i>(${fmt(xs)}) = ${fmt(ys)}. S(${fmt(xs)} | ${fmt(ys)}).`}}
+  const m=R.nz(-4,4),x0=R.nz(-4,4);const b=-m*x0;
+  return{q:`Der Graph der linearen Funktion mit <i>y</i> = ${coefHTML(m)}${X} + <i>b</i> hat die Nullstelle <i>x</i><sub>0</sub> = ${fmt(x0)}. Bestimme den y-Achsenabschnitt <i>b</i>.`,
+    fields:[{type:"num",label:"<i>b</i> =",ans:b,tol:1e-6}],
+    tip:"An der Nullstelle ist y = 0. Setze x = x₀ und y = 0 ein und löse nach b auf.",
+    sol:`0 = ${fmt(m)} · ${x0<0?"("+fmt(x0)+")":fmt(x0)} + <i>b</i> ⇒ <i>b</i> = ${fmt(b)}.`}}};
+
+/* 8 Nullstellen und Schnittpunkte im Sachkontext */
+EX.sp={title:"Nullstellen und Schnittpunkte im Sachkontext",gen(lv){
+  if(lv==="l"){const T=R.pick([
+      {pre:(m,b)=>`In einem Auto sind ${b} l Benzin. Bei gleichmäßiger Fahrt werden pro Kilometer ${fmt(-m)} l verbraucht.`,m:[-0.05,-0.06,-0.08],b:[36,42,45,48],x:"km",q:"Nach wie vielen Kilometern ist der Tank leer?",ok:"wann (nach wie vielen km) der Tank leer ist",y:"Benzinmenge"},
+      {pre:(m,b)=>`Eine ${b} cm hohe Kerze brennt pro Stunde ${fmt(-m)} cm herunter.`,m:[-1.5,-2,-2.5,-3],b:[15,18,24,30],x:"h",q:"Nach wie vielen Stunden ist die Kerze abgebrannt?",ok:"wann die Kerze ganz abgebrannt ist",y:"Kerzenhöhe"}]);
+    const m=R.pick(T.m),b=R.pick(T.b);const x0=-b/m;
+    return{q:`${T.pre(m,b)} Die Funktion <i>f</i> mit ${linEq(m,b)} beschreibt die ${T.y} in Abhängigkeit von <i>x</i> (in ${T.x}).`,
+      fields:[{type:"num",label:T.q,ans:x0,tol:.06,unit:T.x},{type:"choice",label:"Was beschreibt die Nullstelle hier?",options:R.shuffle([cap(T.ok)+".","Den Anfangswert zu Beginn.","Wie viel pro "+T.x+" verbraucht wird."]),ansText:cap(T.ok)+"."}],
+      tip:"Leer bzw. abgebrannt heißt: f(x) = 0. Berechne die Nullstelle.",
+      sol:`${linTerm(m,b)} = 0 ⇒ <i>x</i> = ${fmt(b)} : ${fmt(-m)} = ${fmt(x0,2)}. Die Nullstelle gibt an, ${T.ok}.`}}
+  /* Tarifvergleich */
+  let a1,a2,r1,r2,xs,g=0;do{a1=R.pick([0,5,10]);a2=a1+R.pick([10,15,20,25,30]);r1=R.pick([0.25,0.3,0.4,0.5]);r2=r1-R.pick([0.1,0.15,0.2]);xs=rnd((a2-a1)/(r1-r2),6)}while((r2<=0||Math.abs(xs-Math.round(xs))>1e-9||xs>400)&&g++<300);
+  const ys=a1+r1*xs;
+  const intro=`Eine Autovermietung bietet zwei Tarife an: <b>Tarif A</b>: ${eur(a1)} € Grundpreis und ${eur(r1)} € pro km. <b>Tarif B</b>: ${eur(a2)} € Grundpreis und ${eur(r2)} € pro km. <i>x</i> ist die gefahrene Strecke in km.`;
+  const fields=[{type:"term",label:"Tarif A: <i>a</i>(<i>x</i>) =",f:x=>a1+r1*x},{type:"term",label:"Tarif B: <i>b</i>(<i>x</i>) =",f:x=>a2+r2*x},{type:"num",label:"Ab wie vielen km sind beide Tarife gleich teuer? <i>x</i> =",ans:xs,tol:.06,unit:"km"}];
+  if(lv==="s"){fields.push({type:"select",label:"Du fährst "+fmt(Math.round(xs)+R.pick([20,50,80]))+" km. Welcher Tarif ist günstiger?",options:["Tarif A","Tarif B","beide gleich"],ans:1},{type:"num",label:"Preis am Schnittpunkt:",ans:ys,tol:.006,unit:"€"})}
+  return{q:intro+" Stelle für beide Tarife die Funktionsgleichung auf und bestimme den Schnittpunkt.",fields,
+    tip:"Grundpreis = b, Preis pro km = m. Gleich teuer heißt: a(x) = b(x). Setze die Terme gleich und löse nach x auf.",
+    sol:`<i>a</i>(<i>x</i>) = ${linTerm(r1,a1)}, <i>b</i>(<i>x</i>) = ${linTerm(r2,a2)}. ${linTerm(r1,a1)} = ${linTerm(r2,a2)} ⇒ ${fmt(rnd(r1-r2))}<i>x</i> = ${fmt(a2-a1)} ⇒ <i>x</i> = ${fmt(xs)}. Bei ${fmt(xs)} km kosten beide ${eur(ys)} €. Darüber ist Tarif B günstiger (kleinerer Preis pro km).`}}};
+
+/* ================= Checkliste ================= */
+const ITEMS=[
+ {id:"wt",txt:"Ich kann für lineare Funktionen eine Wertetabelle erstellen und den Graphen zeichnen.",buch:"Merkkasten „Lineare Funktionen“ S. 36",ueb:"S. 38 Nr. 2 und 3 · Teste dich: S. 38 Nr. 6",blatt:"Einstieg II.1 Aufgabe 1 (Pflicht) · Trainingsblatt S. 19 Nr. 1a (freiwillig)",
+  kurz:`<p>Eine <b>lineare Funktion</b> hat die Gleichung <span class="m"><i>f</i>(<i>x</i>) = <i>m</i> · <i>x</i> + <i>b</i></span>. Ihr Graph ist eine <b>Gerade</b>.</p><p>Wertetabelle: x-Werte nacheinander einsetzen. Beispiel <i>f</i>(<i>x</i>) = 2<i>x</i> − 1:</p><table class="wt"><tr><th><i>x</i></th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th><i>f</i>(<i>x</i>)</th><td>−5</td><td>−3</td><td>−1</td><td>1</td><td>3</td></tr></table><p>Erhöht sich x um 1, ändert sich y immer um <i>m</i>.</p>`},
+ {id:"ga",txt:"Ich kann Steigung und y-Achsenabschnitt am Graphen ablesen und die Funktionsgleichung angeben.",buch:"Merkkasten S. 36",ueb:"S. 37 Nr. 1, S. 38 Nr. 4 · Teste dich: S. 38 Nr. 7",blatt:"Trainingsblatt S. 19 Nr. 1b, S. 20 Nr. 4 (freiwillig)",
+  kurz:`<ul><li><b><i>b</i></b> = <b>y-Achsenabschnitt</b>: Dort schneidet der Graph die y-Achse, im Punkt (0 | <i>b</i>).</li><li><b><i>m</i></b> = <b>Steigung</b>: Sie gibt an, wie sich der y-Wert verändert, wenn <i>x</i> um eine Einheit zunimmt: 1 nach rechts, <i>m</i> nach oben (<i>m</i> &gt; 0) bzw. unten (<i>m</i> &lt; 0).</li></ul><p>Bei Brüchen: Nenner = nach rechts, Zähler = nach oben/unten. Parallele Geraden haben dieselbe Steigung.</p><p>💻 <b>GeoGebra:</b> Gleichung eingeben, z. B. <code>f(x)=2/3x+1</code>, und mit der Abbildung vergleichen.</p>`},
+ {id:"zp",txt:"Ich kann die Funktionsgleichung aus zwei Punkten bzw. aus einem Punkt und der Steigung bestimmen.",buch:"Beispiel 2 S. 37",ueb:"S. 38 Nr. 5",blatt:"Einstieg II.1 Aufgabe 2 (Pflicht) · Trainingsblatt S. 19 Nr. 2 und 3 (freiwillig)",
+  kurz:`<p>Gerade durch P(2 | 9) und Q(5 | 18):</p><ol><li>Steigung: <span class="m"><i>m</i> = <span class="frac"><span>18 − 9</span><span>5 − 2</span></span> = 3</span></li><li>Einen Punkt in <i>f</i>(<i>x</i>) = 3<i>x</i> + <i>b</i> einsetzen: 9 = 3 · 2 + <i>b</i> ⇒ <i>b</i> = 3</li><li><i>f</i>(<i>x</i>) = 3<i>x</i> + 3</li></ol><p>Ist die Steigung schon gegeben, startest du direkt bei Schritt 2.</p>`},
+ {id:"sk",txt:"Ich kann mithilfe von linearen Funktionen Anwendungen modellieren.",buch:"Beispiel 1 S. 37",ueb:"S. 38 Nr. 8 und 9, S. 39 Nr. 10 bis 12 · Teste dich: S. 39 Nr. 13",blatt:"Einstieg II.1 Aufgabe 1 (Pflicht)",
+  kurz:`<ul><li><b><i>b</i></b> ist der <b>Startwert</b> bei <i>x</i> = 0: Grundgebühr, Anfangshöhe, Gewicht des leeren Anhängers …</li><li><b><i>m</i></b> ist die <b>Änderung pro Einheit</b>: Preis pro km, Liter pro Minute … Nimmt etwas ab, ist <i>m</i> negativ.</li></ul><p>Beispiel Check-out: Nach 200 km sind 32 t Treibstoff im Tank, nach 300 km noch 31,5 t. <i>m</i> = (31,5 − 32) : (300 − 200) = −0,005; 32 = −0,005 · 200 + <i>b</i> ⇒ <i>b</i> = 33. <i>M</i>(<i>x</i>) = −0,005<i>x</i> + 33.</p>`},
+ {id:"ns",txt:"Ich kann Nullstellen und Schnittpunkte von Geraden berechnen.",buch:"Beispiel 1 S. 37 (Badewanne leer)",ueb:"S. 39 Nr. 12b",blatt:"Trainingsblatt S. 20 Nr. 1b (freiwillig)",
+  kurz:`<p><b>Nullstelle:</b> <i>f</i>(<i>x</i>) = 0 setzen und nach <i>x</i> auflösen. Beispiel −0,1<i>x</i> + 3 = 0 ⇒ <i>x</i> = 30.</p><p><b>Schnittpunkt:</b> <i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>) lösen, dann <i>x</i> in eine Gleichung einsetzen, um <i>y</i> zu erhalten.</p><p>💻 <b>GeoGebra:</b> <code>Nullstelle(f)</code>, <code>Schnittpunkt(f,g)</code></p>`},
+ {id:"sp",txt:"Ich kann Nullstellen und Schnittpunkte im Sachzusammenhang deuten.",buch:"Beispiel 1 S. 37",ueb:"S. 39 Nr. 14 und 15",blatt:"",
+  kurz:`<p><b>Nullstelle</b> im Sachkontext: Wann ist etwas leer, abgebrannt, aufgebraucht? (<i>f</i>(<i>x</i>) = 0)</p><p><b>Schnittpunkt</b> zweier Tarife: Bei welcher Menge kosten beide gleich viel? Rechts vom Schnittpunkt ist der Tarif mit der <b>kleineren Steigung</b> günstiger.</p><p>Immer mit Antwortsatz und Einheit.</p>`}
+];
+
+/* ================= Arbeitsblätter ================= */
+const SHEETS=[
+ {title:"Pflicht",hint:"Hake ab, was du erledigt hast.",items:[
+  {id:"e1",name:"II.1 Einstieg: Lineare Funktionen (Wiederholung)",info:"Kies-Anhänger, Funktionsgleichung aus zwei Punkten"}]},
+ {title:"Freiwillig",hint:"Zum Weiterüben.",items:[
+  {id:"t1",name:"II.1 Trainingsblatt (S. 19)"},{id:"t2",name:"II.1 Trainingsblatt (S. 20)",info:"parallele Geraden, Spiegeln, Punkte auf einer Geraden, senkrechte Geraden"}]}
+];
+
+
+const EMO=["😰","🙁","🙂","😄"];
+
+/* ================= Rendering ================= */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function standIdx(){if(typeof STAND==="undefined"||!STAND.bis)return -1;return ITEMS.findIndex(it=>it.id===STAND.bis)}
+function standHTML(t){return `<div class="stand">📍 Bis hier sind wir im Unterricht${STAND.datum?` (Stand: ${STAND.datum})`:""}<span>${t||"Die Themen darunter kommen noch. Du darfst aber gern schon hineinschauen."}</span></div>`}
+function later(i){const k=standIdx();return k>=0&&i>k}
+function renderChecklist(){const box=document.getElementById("cklist");const st=store.get("ck",{});
+  box.innerHTML=ITEMS.map((it,i)=>`${later(i)&&!later(i-1)?standHTML():""}<div class="ck${later(i)?" spaeter":""}"><div><div class="txt">${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</div><div class="meta">📘 Buch: ${it.buch} · Üben im Buch: ${it.ueb}${it.blatt?`<br>📄 ${it.blatt}`:""}<br>Übung auf dieser Seite: <a href="#blk-${it.id}">${EX[it.id].title}</a></div></div>
+   <div class="rate">${["vorher","nachher"].map(w=>`<div><span class="l">${w}</span>${EMO.map((e,k)=>`<button data-id="${it.id}" data-w="${w}" data-k="${k}" class="${(st[it.id]||{})[w]===k?"on":""}" title="${["unsicher","eher unsicher","eher sicher","sicher"][k]}">${e}</button>`).join("")}</div>`).join("")}</div></div>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=store.get("ck",{});s[b.dataset.id]=s[b.dataset.id]||{};const k=+b.dataset.k;s[b.dataset.id][b.dataset.w]=s[b.dataset.id][b.dataset.w]===k?null:k;store.set("ck",s);renderChecklist();renderLS()})}
+
+function fieldHTML(f,i,pre){const id=pre+"-"+i;
+  if(f.type==="num")return `<div class="field"><span class="lab">${f.label}</span><input class="in" id="${id}" inputmode="decimal" autocomplete="off">${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="point")return `<div class="field"><span class="lab">${f.label} (</span><input class="in" id="${id}-x" inputmode="decimal" autocomplete="off"><span class="lab">|</span><input class="in" id="${id}-y" inputmode="decimal" autocomplete="off"><span class="lab">)</span></div>`;
+  if(f.type==="term")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. 2/3x - 1"><div class="keys">${["x","^2","(",")","/"].map(k=>`<button type="button" data-ins="${k}" data-for="${id}">${k==="^2"?"□<sup>2</sup>":k}</button>`).join("")}</div></div>`;
+  if(f.type==="list")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" placeholder="z. B. -2; 0; 3"><span class="hint">Mehrere Zahlen mit Semikolon ; trennen. Gibt es keine, schreibe „keine“.</span></div>`;
+  if(f.type==="select")return `<div class="field"><span class="lab">${f.label}</span><select id="${id}"><option value="">– wählen –</option>${f.options.map((o,k)=>`<option value="${k}">${o}</option>`).join("")}</select>${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="table")return `<div class="field">${f.label?`<span class="lab" style="width:100%">${f.label}</span>`:""}<div class="tscroll"><table class="wt fill">${f.rows.map((r,ri)=>`<tr><th>${r.h}</th>${r.cells.map((c,ci)=>c.ans===undefined?`<td>${typeof c.v==="number"?fmt(c.v):c.v}</td>`:`<td><input class="in cell" id="${id}-${ri}-${ci}" inputmode="decimal" autocomplete="off"></td>`).join("")}</tr>`).join("")}</table></div></div>`;
+  if(f.type==="choice")return `<div class="field"><span class="lab" style="width:100%">${f.label}</span><div class="radios${f.grid?" grid":""}">${f.options.map((o,k)=>`<label id="${id}-l${k}"><input type="radio" name="${id}" value="${k}"> <span>${o}</span></label>`).join("")}</div></div>`}
+function ansIndex(f){return f.ansText!==undefined?f.options.indexOf(f.ansText):f.ans}
+function mark(el,ok){if(!el)return;el.classList.remove("ok","bad");el.classList.add(ok?"ok":"bad")}
+function checkField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementById(s);
+  try{
+  if(f.type==="num"){const el=$(id);let ok=false;try{ok=Math.abs(parseNum(el.value)-f.ans)<=f.tol+1e-9}catch(e){}mark(el,ok);return ok}
+  if(f.type==="point"){const ex=$(id+"-x"),ey=$(id+"-y");let ox=false,oy=false;try{ox=Math.abs(parseNum(ex.value)-f.ans[0])<=f.tol+1e-9}catch(e){}try{oy=Math.abs(parseNum(ey.value)-f.ans[1])<=f.tol+1e-9}catch(e){}mark(ex,ox);mark(ey,oy);return ox&&oy}
+  if(f.type==="term"){const el=$(id);let ok=false;try{const r=parseTerm(el.value);ok=sameFn(r.f,f.f)}catch(e){}if(ok&&f.needParen)ok=/\)\s*(\^\s*2|²)/.test(el.value);mark(el,ok);if(!ok&&f.needParen&&el.value&&!/\)\s*(\^\s*2|²)/.test(el.value))el._needParen=true;return ok}
+  if(f.type==="list"){const el=$(id);let ok=false;try{const v=parseList(el.value).sort((a,b)=>a-b);const u=v.filter((x,k)=>k===0||Math.abs(x-v[k-1])>f.tol);ok=u.length===f.ans.length&&u.every((x,k)=>Math.abs(x-f.ans[k])<=f.tol+1e-9)}catch(e){}mark(el,ok);return ok}
+  if(f.type==="table"){let all=true;f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans===undefined)return;const el=$(id+"-"+ri+"-"+ci);let ok=false;try{ok=Math.abs(parseNum(el.value)-c.ans)<=(c.tol??1e-6)+1e-9}catch(e){}mark(el,ok);if(!ok)all=false}));return all}
+  if(f.type==="select"){const el=$(id);const ok=el.value!==""&&+el.value===ansIndex(f);mark(el,ok);return ok}
+  if(f.type==="choice"){const sel=document.querySelector(`input[name="${id}"]:checked`);f.options.forEach((o,k)=>$(id+"-l"+k).classList.remove("ok","bad"));if(!sel)return false;const ok=+sel.value===ansIndex(f);$(id+"-l"+sel.value).classList.add(ok?"ok":"bad");return ok}
+  }catch(e){return false}return false}
+function bindKeys(root){root.querySelectorAll("button[data-ins]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.for);const k=b.dataset.ins;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;el.value=el.value.slice(0,s)+k+el.value.slice(e);el.focus();el.setSelectionRange(s+k.length,s+k.length)})}
+function inputHint(f,i,pre){/* prüft, ob Eingabe lesbar ist */const id=pre+"-"+i;const el=document.getElementById(id);if(!el||!el.value)return "";try{if(f.type==="term")parseTerm(el.value);else if(f.type==="num")parseNum(el.value);else if(f.type==="list")parseList(el.value)}catch(e){return "Eine Eingabe konnte nicht gelesen werden. Prüfe Klammern und Zeichen. "}return ""}
+
+let uid=0;
+function renderTaskInto(box,exId,lv,opts={}){
+  const t=EX[exId].gen(lv);const pre="t"+(++uid);box._task=t;box._pre=pre;
+  box.innerHTML=`<div class="q">${t.q}</div>${t.fields.map((f,i)=>fieldHTML(f,i,pre)).join("")}
+   <div class="btns"><button class="btn pri" data-a="check">Prüfen</button>${opts.test?"":`<button class="btn" data-a="tip">Tipp</button><button class="btn" data-a="sol">Lösung zeigen</button><button class="btn" data-a="new">Neue Aufgabe</button>`}</div>
+   <div class="fb"></div><div class="tip">💡 ${t.tip}</div><div class="sol"><b>Lösung:</b> ${t.sol}</div>`;
+  bindKeys(box);
+  const fb=box.querySelector(".fb");
+  t.fields.forEach((f,i)=>{if(f.type==="table")f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans!==undefined)c.id=pre+"-"+i+"-"+ri+"-"+ci}))});
+  box.querySelector('[data-a="check"]').onclick=e=>{
+    if(opts.test&&box._done)return;
+    let hint="";t.fields.forEach((f,i)=>hint+=inputHint(f,i,pre));
+    const res=t.fields.map((f,i)=>checkField(f,i,pre));const all=res.every(Boolean);const n=res.filter(Boolean).length;
+    fb.className="fb "+(all?"ok":"bad");
+    fb.innerHTML=all?"✔ Richtig, sehr gut!":(hint||"")+(n?`Teilweise richtig (${n} von ${res.length}). Die rot markierten Eingaben stimmen noch nicht.`:"Das stimmt leider noch nicht. Schau dir den Tipp an oder versuche es noch einmal.");
+    if(opts.onResult)opts.onResult(all,box);
+    if(all&&!opts.test&&!box._counted){box._counted=true;const s=store.get("solved",{});s[exId]=s[exId]||{l:0,m:0,s:0};s[exId][lv]++;store.set("solved",s);updateCounts();renderLS()}
+    if(opts.test){box._done=true;e.target.disabled=true;box.querySelector(".sol").classList.add("show")}
+  };
+  if(!opts.test){box.querySelector('[data-a="tip"]').onclick=()=>box.querySelector(".tip").classList.toggle("show");
+    box.querySelector('[data-a="sol"]').onclick=()=>box.querySelector(".sol").classList.toggle("show");
+    box.querySelector('[data-a="new"]').onclick=()=>renderTaskInto(box,exId,lv,opts)}
+}
+function renderBlocks(){const wrap=document.getElementById("bloecke");
+  wrap.innerHTML=ITEMS.map((it,i)=>`${later(i)&&!later(i-1)?standHTML():""}<section class="card block${later(i)?" spaeter":""}" id="blk-${it.id}"><h3><span class="num">${it.n??i+1}</span><span>${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</span></h3>
+   <details class="kurz"><summary>📖 Kurz erklärt</summary><div class="inner">${it.kurz}</div></details>
+   <div class="ex" data-ex="${it.id}"><div class="head"><span class="badge">ÜBUNG</span><span>${EX[it.id].title}</span><span class="count"></span></div><div class="body" hidden>
+     <div class="levels">Schwierigkeit: <button data-lv="l" class="on"><span class="dot l"></span>leicht</button><button data-lv="m" class="m"><span class="dot m"></span>mittel</button><button data-lv="s" class="s"><span class="dot s"></span>schwierig</button></div>
+     <div class="task"></div></div></div></section>`).join("");
+  wrap.querySelectorAll(".ex").forEach(ex=>{const id=ex.dataset.ex,body=ex.querySelector(".body"),task=ex.querySelector(".task");let lv="l";
+    const open=()=>{if(body.hidden){body.hidden=false;if(!task._task)renderTaskInto(task,id,lv)}else body.hidden=true};
+    ex.querySelector(".head").onclick=open;
+    ex.querySelectorAll(".levels button").forEach(b=>b.onclick=()=>{lv=b.dataset.lv;ex.querySelectorAll(".levels button").forEach(x=>x.classList.toggle("on",x===b));renderTaskInto(task,id,lv)})});
+  updateCounts()}
+function updateCounts(){const s=store.get("solved",{});document.querySelectorAll(".ex").forEach(ex=>{const c=s[ex.dataset.ex];const n=c?c.l+c.m+c.s:0;ex.querySelector(".count").textContent=n?`✔ ${n}× richtig`:""})}
+
+/* Arbeitsblätter */
+function renderSheets(){const box=document.getElementById("sheets");if(!box||typeof SHEETS==="undefined")return;const st=store.get("sheets",{});
+  box.innerHTML=SHEETS.map(g=>`<h3 class="sh">${g.title}</h3><p class="hint" style="margin:.2em 0 .5em">${g.hint}</p>${g.items.map(s=>`<label class="sheet"><input type="checkbox" data-s="${s.id}" ${st[s.id]?"checked":""}><span><b>${s.name}</b>${s.info?`<br><span class="hint">${s.info}</span>`:""}</span></label>`).join("")}`).join("");
+  box.querySelectorAll("input[data-s]").forEach(c=>c.onchange=()=>{const s=store.get("sheets",{});s[c.dataset.s]=c.checked;store.set("sheets",s)})}
+/* Abschlusstest */
+function startTest(){const box=document.getElementById("testBox");box.innerHTML="";const res={};store.set("test",{});
+  ITEMS.forEach((it,i)=>{if(later(i)&&!later(i-1)){const m=document.createElement("div");m.innerHTML=standHTML("Die Aufgaben darunter kannst du überspringen oder schon ausprobieren.");box.appendChild(m.firstChild)}const d=document.createElement("div");d.className="testitem"+(later(i)?" spaeter":"");d.innerHTML=`<h4>Aufgabe ${it.n??i+1} <span style="font-weight:400;color:var(--grau)">(${EX[it.id].title})</span></h4><div></div>`;box.appendChild(d);
+    renderTaskInto(d.lastChild,it.id,"m",{test:true,onResult:(ok)=>{const t=store.get("test",{});t[it.id]=ok;store.set("test",t);showTestSum();renderLS()}})});
+  showTestSum()}
+function showTestSum(){const t=store.get("test",{});const done=Object.keys(t).length;const ok=Object.values(t).filter(Boolean).length;const el=document.getElementById("testSum");
+  if(!done){el.textContent="";return}
+  const wrong=ITEMS.filter(it=>t[it.id]===false);
+  el.innerHTML=`Bisher: ${ok} von ${done} bearbeiteten Aufgaben richtig${done===ITEMS.length?" (Test vollständig)":""}.`+(wrong.length?`<br><span style="font-weight:400">Übe noch einmal: ${wrong.map(it=>`<a href="#blk-${it.id}">${EX[it.id].title}</a>`).join(", ")}</span>`:"")}
+
+/* Lernstand */
+function renderLS(){const ck=store.get("ck",{}),s=store.get("solved",{}),t=store.get("test",{});
+  document.getElementById("lsDate").textContent=new Date().toLocaleDateString("de-DE");
+  document.getElementById("lsTable").innerHTML=`<table class="ls"><tr><th>Das muss ich können</th><th>vorher</th><th>nachher</th><th>Übungen richtig</th><th>Test</th></tr>${ITEMS.map(it=>{const c=ck[it.id]||{};const so=s[it.id];const n=so?`${so.l+so.m+so.s} <span class="hint">(${so.l}/${so.m}/${so.s})</span>`:"–";
+    return `<tr><td>${it.txt}</td><td class="c">${c.vorher!=null?EMO[c.vorher]:"–"}</td><td class="c">${c.nachher!=null?EMO[c.nachher]:"–"}</td><td>${n}</td><td class="c">${t[it.id]===true?"✔":t[it.id]===false?"✘":"–"}</td></tr>`}).join("")}</table><p class="hint">Übungen richtig: gesamt (leicht/mittel/schwierig)</p>`}
+
+document.getElementById("testStart").onclick=()=>{document.getElementById("testStart").textContent="Neuen Test starten";startTest()};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Wirklich alle Einschätzungen, Zähler und Testergebnisse auf diesem Gerät löschen?")){store.clear();renderChecklist();renderSheets();updateCounts();renderLS();document.getElementById("testBox").innerHTML="";showTestSum()}};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#blk-"]');if(!a)return;const ex=document.querySelector(a.getAttribute("href")+" .ex");if(ex&&ex.querySelector(".body").hidden)ex.querySelector(".head").click()});
+renderChecklist();renderSheets();renderBlocks();renderLS();showTestSum();
+
+</script>
+</body>
+</html>
