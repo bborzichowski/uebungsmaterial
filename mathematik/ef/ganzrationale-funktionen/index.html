@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ganzrationale Funktionen &amp; Änderungsrate (EF) – Übungsmaterial</title>
+<style>
+:root{--blau:#1f4e8c;--blau-hell:#eaf1fb;--gelb:#fff8e1;--gelb-rand:#f2d98a;--gruen:#2e8b57;--rot:#c0392b;--orange:#e0a100;--grau:#5b6573;--rand:#d8dee8;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#1d2330;line-height:1.5;font-size:16px}
+main{max-width:920px;margin:0 auto;padding:16px}
+a{color:var(--blau)}
+.crumb{font-size:.85rem;color:var(--grau)}
+h1{color:var(--blau);margin:.2em 0 .1em;font-size:1.9rem}
+.sub{color:var(--grau);margin:0 0 1em}
+.card{background:#fff;border:1px solid var(--rand);border-radius:10px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{margin:0 0 .6em;font-size:1.3rem}
+.hinweis{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.intro ol{padding-left:1.3em}.intro li{margin:.35em 0}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:.2em}
+.dot.l{background:var(--gruen)}.dot.m{background:var(--orange)}.dot.s{background:var(--rot)}
+/* Checkliste */
+.ck{border-top:1px solid var(--rand);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:start}
+.ck:first-of-type{border-top:none}
+.ck .txt{font-weight:500}
+.ck .meta{font-size:.85rem;color:var(--grau);margin-top:4px}
+.ck .meta a{font-weight:500}
+.rate{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--grau)}
+.rate div{display:flex;align-items:center;gap:3px}
+.rate span.l{width:52px;text-align:right;margin-right:4px}
+.rate button{border:1px solid var(--rand);background:#fff;border-radius:6px;font-size:1.15rem;padding:1px 5px;cursor:pointer;filter:grayscale(1);opacity:.55}
+.rate button.on{filter:none;opacity:1;border-color:var(--blau);background:var(--blau-hell)}
+@media (max-width:640px){.ck{grid-template-columns:1fr}.rate span.l{text-align:left}}
+/* Übungsblöcke */
+.block h3{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:1.05rem}
+.num{flex:none;background:var(--blau);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+details.kurz{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+details.kurz summary{cursor:pointer;font-weight:600}
+details.kurz .inner{padding-top:6px}
+.ex{border:1px solid var(--rand);border-radius:8px}
+.ex>.head{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;font-weight:600}
+.badge{background:var(--blau);color:#fff;font-size:.7rem;border-radius:4px;padding:2px 6px;letter-spacing:.05em}
+.ex .count{margin-left:auto;font-size:.8rem;color:var(--gruen);font-weight:500}
+.ex .body{border-top:1px solid var(--rand);padding:12px}
+.levels{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--grau);margin-bottom:10px}
+.levels button{border:1px solid var(--rand);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.levels button.on{background:#e8f5ee;border-color:var(--gruen)}
+.levels button.on.m{background:#fff6dc;border-color:var(--orange)}
+.levels button.on.s{background:#fdecea;border-color:var(--rot)}
+.q{margin:6px 0 10px}
+.formel{text-align:center;font-size:1.2rem;margin:10px 0;font-family:"Times New Roman",Georgia,serif}
+span.m,.formel{font-family:"Times New Roman",Georgia,serif}
+span.m i,.formel i{font-style:italic}
+.field{margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.field .lab{font-size:1rem}
+input.in{font-size:1rem;padding:6px 8px;border:1px solid #b9c2d0;border-radius:6px;width:90px}
+input.in.wide{width:min(340px,100%)}
+input.in.ok,select.ok{border-color:var(--gruen);background:#eef9f2}
+input.in.bad,select.bad{border-color:var(--rot);background:#fdf0ee}
+select{font-size:1rem;padding:5px;border:1px solid #b9c2d0;border-radius:6px}
+.radios{display:flex;flex-direction:column;gap:4px;width:100%}
+.radios label{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:1px solid transparent;border-radius:6px;cursor:pointer}
+.radios label.ok{border-color:var(--gruen);background:#eef9f2}
+.radios label.bad{border-color:var(--rot);background:#fdf0ee}
+.keys{display:flex;gap:4px;flex-wrap:wrap;width:100%}
+.keys button{min-width:36px;padding:4px 8px;border:1px solid var(--rand);background:#f7f8fb;border-radius:6px;cursor:pointer;font-size:.95rem}
+.hint{font-size:.8rem;color:var(--grau);width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--rand);background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:.95rem}
+.btn.pri{background:var(--blau);color:#fff;border-color:var(--blau)}
+.fb{margin-top:10px;padding:8px 12px;border-radius:6px;display:none}
+.fb.ok{display:block;background:#eef9f2;border:1px solid #9fd8b6}
+.fb.bad{display:block;background:#fdf0ee;border:1px solid #efb3ab}
+.tip,.sol{margin-top:10px;padding:8px 12px;border-radius:6px;background:var(--blau-hell);border:1px solid #c5d6ef;display:none}
+.tip.show,.sol.show{display:block}
+svg.plot{display:block;margin:8px auto;max-width:100%;height:auto;background:#fff}
+table.wt{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+table.wt td,table.wt th{border:1px solid #b9c2d0;padding:4px 9px;text-align:center}
+table.wt th{background:#f1f4f9;font-weight:600;text-align:left}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+/* Test & Lernstand */
+.testitem{border:1px solid var(--rand);border-radius:8px;padding:12px;margin:12px 0}
+.testitem h4{margin:0 0 6px;font-size:1rem}
+.testres{font-weight:600;margin-top:8px}
+table.ls{width:100%;border-collapse:collapse;font-size:.92rem}
+table.ls td,table.ls th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.ls td.c{text-align:center;font-size:1.15rem}
+.printhead{display:none}
+footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
+@media print{
+  body{background:#fff}
+  main>*:not(#lernstand){display:none!important}
+  #lernstand{border:none;box-shadow:none}
+  #lernstand .btns{display:none}
+  .printhead{display:block}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../../../">Übersicht</a> › Mathematik › <a href="../">EF</a></div>
+  <h1>Ganzrationale Funktionen &amp; mittlere Änderungsrate</h1>
+  <p class="sub">Klausurvorbereitung EF: Kapitel II (charakteristische Punkte, Grenzverhalten, Symmetrie, Nullstellen) und Kapitel III.1 (Differenzenquotient)</p>
+  <noscript><div class="hinweis">Für die Übungen muss JavaScript eingeschaltet sein.</div></noscript>
+
+  <section class="card intro">
+    <h2>So übst du mit dieser Seite</h2>
+    <div class="hinweis">🔒 Diese Seite ist nur für dich zum Üben. <b>Nichts von dem, was du hier eingibst, löst oder einschätzt, wird übertragen</b> – weder an deine Lehrkraft noch an jemand anderen. Es wird nichts benotet. Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert.</div>
+    <ol>
+      <li><b>Vorher einschätzen:</b> Geh die Checkliste durch und schätze dich bei jeder Zeile ehrlich ein (Zeile „vorher“). Dort steht auch, wo du im Buch nachlesen kannst.</li>
+      <li><b>Üben:</b> Übe vor allem die Punkte, bei denen du unsicher bist. Die Aufgaben werden jedes Mal neu erzeugt, du kannst also beliebig oft üben.</li>
+      <li><b>Testen:</b> Mach den Abschlusstest. Er zeigt dir, was du noch einmal üben solltest.</li>
+      <li><b>Nachher einschätzen und sichern:</b> Schätze dich noch einmal ein (Zeile „nachher“). Unter „Mein Lernstand“ siehst du alles auf einen Blick und kannst es als PDF speichern.</li>
+    </ol>
+    <p>Jede Übung gibt es in drei Stufen: <span class="dot l"></span>leicht, <span class="dot m"></span>mittel, <span class="dot s"></span>schwierig. Fang mit Grün an und steigere dich.</p>
+    <p>✏️ Schreib Nebenrechnungen ins Heft oder aufs iPad, so wie in der Klausur. Bei den Übungen mit 💻 brauchst du GeoGebra.</p>
+    <p class="hint">Eingabe-Tipps: Potenzen mit <b>^</b> (z. B. <code>2x^3 - 4x + 1</code>), Dezimalzahlen mit Komma (<code>0,5</code>), Brüche mit <b>/</b> (<code>3/4</code>), mehrere Zahlen mit Semikolon trennen (<code>-2; 0; 3</code>).</p>
+  </section>
+
+  <section class="card" id="checkliste">
+    <h2>Checkliste: Das muss ich können</h2>
+    <div class="hinweis">🔒 Deine Einschätzung ist nur für dich. Sie wird nicht übertragen, deine Lehrkraft sieht sie nicht. Sei also ruhig ehrlich zu dir selbst.</div>
+    <div id="cklist"></div>
+  </section>
+
+  <div id="bloecke"></div>
+
+  <section class="card" id="test">
+    <h2>Abschlusstest</h2>
+    <p>Neun Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
+    <div class="btns"><button class="btn pri" id="testStart">Test starten</button></div>
+    <div id="testBox"></div>
+    <div id="testSum" class="testres"></div>
+  </section>
+
+  <section class="card" id="lernstand">
+    <div class="printhead"><b>Mein Lernstand</b> – Ganzrationale Funktionen &amp; mittlere Änderungsrate (EF), Stand: <span id="lsDate"></span></div>
+    <h2>Mein Lernstand</h2>
+    <div id="lsTable"></div>
+    <div class="btns">
+      <button class="btn pri" onclick="window.print()">Als PDF speichern / drucken</button>
+      <button class="btn" id="resetAll">Alles zurücksetzen</button>
+    </div>
+    <p class="hint">Tipp: Im Druckdialog „Als PDF speichern“ wählen und die Datei in deinem Notizbuch ablegen.</p>
+  </section>
+
+  <footer>Übungsmaterial für den eigenen Unterricht · Aufgaben werden zufällig erzeugt · Buchseiten beziehen sich auf Lambacher Schweizer EF (NRW)</footer>
+</main>
+
+<script>
+"use strict";
+/* ================= Speicher ================= */
+const PREFIX="ef-ganzrat-";
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}},
+  clear(){try{Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+
+/* ================= Zufall & Zahlen ================= */
+const R={int:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+  pick:a=>a[Math.floor(Math.random()*a.length)],
+  nz(a,b){let v;do{v=R.int(a,b)}while(v===0);return v},
+  sign:()=>Math.random()<.5?-1:1,
+  shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+  distinct(n,a,b,ex=[]){const s=new Set(ex),r=[];let g=0;while(r.length<n&&g++<500){const v=R.int(a,b);if(!s.has(v)){s.add(v);r.push(v)}}return r}};
+const MINUS="−";
+function rnd(x,d=6){const f=10**d;return Math.round(x*f)/f}
+function fmt(x,d=4){x=rnd(x,d);if(Object.is(x,-0))x=0;let s=String(Math.abs(x));if(s.includes("e"))s=Math.abs(x).toFixed(d);return (x<0?MINUS:"")+s.replace(".",",")}
+function toFrac(x){for(let den=1;den<=40;den++){const n=x*den;if(Math.abs(n-Math.round(n))<1e-9)return [Math.round(n),den]}return null}
+function fracHTML(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);const [n,d]=fr;return (n<0?MINUS:"")+`<span class="frac"><span>${Math.abs(n)}</span><span>${d}</span></span>`}
+function fracText(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);return (fr[0]<0?MINUS:"")+Math.abs(fr[0])+"/"+fr[1]}
+function numBoth(x){const fr=toFrac(x);if(fr&&fr[1]!==1&&fr[1]<=12){const dec=fmt(x,3);return fracHTML(x)+(String(dec).length<8?" = "+dec:" ≈ "+fmt(x,2))}return Math.abs(x-rnd(x,2))<1e-9?fmt(x):"≈ "+fmt(x,2)}
+const X="<i>x</i>";
+function f_(name="f",arg=X){return `<i>${name}</i>(${arg})`}
+function pt(name,x,y){return `${name}(${fmt(x)}&nbsp;|&nbsp;${fmt(y)})`}
+
+/* ================= Polynome ================= */
+const P={
+  trim(c){c=c.map(v=>Math.abs(v)<1e-12?0:v);while(c.length>1&&c[c.length-1]===0)c.pop();return c},
+  add(a,b){const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r[i]=(a[i]||0)+(b[i]||0);return P.trim(r)},
+  scale(a,k){return P.trim(a.map(v=>v*k))},
+  mul(a,b){const r=new Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return P.trim(r)},
+  pow(a,n){let r=[1];for(let i=0;i<n;i++)r=P.mul(r,a);return r},
+  eval(c,x){let s=0;for(let i=c.length-1;i>=0;i--)s=s*x+c[i];return s},
+  deriv(c){return P.trim(c.slice(1).map((v,i)=>v*(i+1)))},
+  mono(k,n){const c=new Array(n+1).fill(0);c[n]=k;return c},
+  neg(c){return P.scale(c,-1)},
+  compNeg(c){return P.trim(c.map((v,i)=>i%2?-v:v))},
+  shift(c,h){/* c(x-h) */let r=[0];c.forEach((v,i)=>{r=P.add(r,P.scale(P.pow([-h,1],i),v))});return r},
+  deg(c){c=P.trim(c);return c.length-1},
+  parity(c){c=P.trim(c);let ev=true,od=true;c.forEach((v,i)=>{if(v!==0){if(i%2)ev=false;else od=false}});if(ev)return "gerade";if(od)return "ungerade";return "keine"},
+  /* HTML eines Polynoms; order: Array von Exponenten (für ungeordnete Darstellung) */
+  html(c,order,v=X){c=P.trim(c);let ex=order||[...c.keys()].reverse();ex=ex.filter(i=>(c[i]||0)!==0);if(!ex.length)return "0";
+    return ex.map((i,j)=>termHTML(c[i],i,j===0,v)).join("")}
+};
+function termHTML(k,n,first,v=X){const s=k<0?(first?MINUS:" "+MINUS+" "):(first?"":" + ");const a=Math.abs(k);
+  let co=(a===1&&n>0)?"":fmt(a);let xs=n===0?"":(n===1?v:`${v}<sup>${n}</sup>`);return s+co+xs}
+/* Faktor-Darstellung */
+function linHTML(r,v=X){/* (x - r) */if(r===0)return v;return `(${v} ${r>0?MINUS:"+"} ${fmt(Math.abs(r))})`}
+
+/* ================= Term-Parser ================= */
+function parseTerm(src){
+  let s=String(src).trim().replace(/[−–]/g,"-").replace(/[·⋅×]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4").replace(/⁵/g,"^5").replace(/,/g,".").replace(/\s+/g,"").replace(/X/g,"x").replace(/:/g,"/");
+  if(!s)throw new Error("leer");
+  const toks=[];let i=0;
+  while(i<s.length){const ch=s[i];
+    if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);if((t.match(/\./g)||[]).length>1||t===".")throw new Error("Zahl");toks.push({t:"n",v:parseFloat(t)});i=j;continue}
+    if(ch==="x"){toks.push({t:"x"});i++;continue}
+    if("+-*/^()".includes(ch)){toks.push({t:ch});i++;continue}
+    throw new Error("Zeichen "+ch)}
+  let p=0;let usesX=false;
+  const peek=()=>toks[p],eat=t=>{if(!toks[p]||toks[p].t!==t)throw new Error("erwartet "+t);p++};
+  function expr(){let n=term();while(peek()&&(peek().t==="+"||peek().t==="-")){const op=toks[p++].t;const m=term();const a=n;n=op==="+"?x=>a(x)+m(x):x=>a(x)-m(x)}return n}
+  function term(){let n=unary();while(peek()){const t=peek().t;if(t==="*"||t==="/"){p++;const m=unary();const a=n;n=t==="*"?x=>a(x)*m(x):x=>a(x)/m(x)}else if(t==="n"||t==="x"||t==="("){const m=power();const a=n;n=x=>a(x)*m(x)}else break}return n}
+  function unary(){const t=peek();if(t&&t.t==="-"){p++;const m=unary();return x=>-m(x)}if(t&&t.t==="+"){p++;return unary()}return power()}
+  function power(){const b=atom();if(peek()&&peek().t==="^"){p++;const e=unary();return x=>Math.pow(b(x),e(x))}return b}
+  function atom(){const t=peek();if(!t)throw new Error("Ende");p++;
+    if(t.t==="n"){const v=t.v;return ()=>v}
+    if(t.t==="x"){usesX=true;return x=>x}
+    if(t.t==="("){const n=expr();eat(")");return n}
+    throw new Error("unerwartet "+t.t)}
+  const f=expr();if(p<toks.length)throw new Error("Rest");
+  return {f,usesX}}
+function parseNum(s){const r=parseTerm(s);if(r.usesX)throw new Error("x");const v=r.f(0);if(!isFinite(v))throw new Error("nan");return v}
+function sameFn(f,g){const xs=[-2.3,-1.1,-0.4,0,0.7,1.3,2.9,3.7];for(const x of xs){const a=f(x),b=g(x);if(!isFinite(a)||!isFinite(b))return false;if(Math.abs(a-b)>1e-6*Math.max(1,Math.abs(b)))return false}return true}
+function parseList(s){s=String(s).trim();if(/^(keine|-|—)$/i.test(s))return [];return s.split(/;|\bund\b|\|/).map(t=>t.trim()).filter(t=>t).map(parseNum)}
+
+/* ================= Graph (SVG) ================= */
+function plot(o){
+  const {xmin,xmax,ymin,ymax}=o;const W=o.w||420;const xs=o.xstep||1,ys=o.ystep||1;
+  const ux=W/(xmax-xmin);const H=Math.round(o.h||Math.min(420,Math.max(220,ux*(ymax-ymin)*(o.yscale||1))));const uy=H/(ymax-ymin);
+  const X_=x=>(x-xmin)*ux,Y_=y=>H-(y-ymin)*uy;let s=`<svg class="plot" viewBox="-14 -12 ${W+28} ${H+24}" width="${W+28}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">`;
+  for(let x=Math.ceil(xmin/xs)*xs;x<=xmax+1e-9;x+=xs)s+=`<line x1="${X_(x)}" y1="0" x2="${X_(x)}" y2="${H}" stroke="#e3e8f0"/>`;
+  for(let y=Math.ceil(ymin/ys)*ys;y<=ymax+1e-9;y+=ys)s+=`<line x1="0" y1="${Y_(y)}" x2="${W}" y2="${Y_(y)}" stroke="#e3e8f0"/>`;
+  const x0=X_(0),y0=Y_(0);
+  s+=`<line x1="0" y1="${y0}" x2="${W+8}" y2="${y0}" stroke="#333"/><polygon points="${W+10},${y0} ${W+2},${y0-4} ${W+2},${y0+4}" fill="#333"/><text x="${W+6}" y="${y0-7}" font-style="italic">${o.xlab||"x"}</text>`;
+  s+=`<line x1="${x0}" y1="${H}" x2="${x0}" y2="-8" stroke="#333"/><polygon points="${x0},-10 ${x0-4},-2 ${x0+4},-2" fill="#333"/><text x="${x0+6}" y="-2" font-style="italic">${o.ylab||"y"}</text>`;
+  const lx=o.xlabEvery||xs,ly=o.ylabEvery||ys;
+  for(let x=Math.ceil(xmin/lx)*lx;x<=xmax+1e-9;x+=lx){if(Math.abs(x)<1e-9)continue;s+=`<line x1="${X_(x)}" y1="${y0-3}" x2="${X_(x)}" y2="${y0+3}" stroke="#333"/><text x="${X_(x)}" y="${y0+14}" text-anchor="middle">${fmt(x)}</text>`}
+  for(let y=Math.ceil(ymin/ly)*ly;y<=ymax+1e-9;y+=ly){if(Math.abs(y)<1e-9)continue;s+=`<line x1="${x0-3}" y1="${Y_(y)}" x2="${x0+3}" y2="${Y_(y)}" stroke="#333"/><text x="${x0-5}" y="${Y_(y)+4}" text-anchor="end">${fmt(y)}</text>`}
+  s+=`<text x="${x0-5}" y="${y0+14}" text-anchor="end">0</text>`;
+  s+=`<defs><clipPath id="cp${o.id||""}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+  (o.fns||[]).forEach(fn=>{let d="";let pen=false;const N=400;for(let i=0;i<=N;i++){const x=xmin+(xmax-xmin)*i/N;const y=fn.f(x);if(!isFinite(y)||y>ymax+50||y<ymin-50){pen=false;continue}d+=(pen?"L":"M")+X_(x).toFixed(1)+","+Y_(y).toFixed(1);pen=true}
+    s+=`<path d="${d}" fill="none" stroke="${fn.color||"#1f6fd1"}" stroke-width="2.2" clip-path="url(#cp${o.id||""})"/>`;
+    if(fn.label){const lxp=fn.lx??xmax-0.4;s+=`<text x="${X_(lxp)}" y="${Y_(fn.ly??fn.f(lxp))-6}" fill="${fn.color||"#1f6fd1"}" font-style="italic" font-size="13">${fn.label}</text>`}});
+  (o.lines||[]).forEach(l=>{s+=`<line x1="${X_(l[0])}" y1="${Y_(l[1])}" x2="${X_(l[2])}" y2="${Y_(l[3])}" stroke="${l[4]||"#e07b00"}" stroke-width="1.8" clip-path="url(#cp${o.id||""})"/>`});
+  (o.points||[]).forEach(q=>{s+=`<circle cx="${X_(q.x)}" cy="${Y_(q.y)}" r="3.5" fill="${q.color||"#c0392b"}"/>`;if(q.label)s+=`<text x="${X_(q.x)+(q.dx??6)}" y="${Y_(q.y)+(q.dy??-6)}" fill="${q.color||"#c0392b"}" font-size="12">${q.label}</text>`});
+  return s+"</svg>"}
+let plotId=0;
+
+/* ================= Hilfsfunktionen für Aufgaben ================= */
+function cubicExt(p,q,yp,d,sgn){const a=sgn*6*d/((q-p)**3);const c=P.trim([yp-a*(p**3/3-(p+q)*p*p/2+p*q*p),a*p*q,-a*(p+q)/2,a/3]);return c}
+function windowFor(pts,padx=2,pady=2){let xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);let xmin=Math.floor(Math.min(...xs,0)-padx),xmax=Math.ceil(Math.max(...xs,0)+padx),ymin=Math.floor(Math.min(...ys,0)-pady),ymax=Math.ceil(Math.max(...ys,0)+pady);return {xmin,xmax,ymin,ymax}}
+function realRoots(f,a,b){const r=[];const N=4000;let px=a,pv=f(a);if(Math.abs(pv)<1e-12)r.push(a);for(let i=1;i<=N;i++){const x=a+(b-a)*i/N,v=f(x);if(Math.abs(v)<1e-12){r.push(x)}else if(pv*v<0){let lo=px,hi=x;for(let k=0;k<80;k++){const m=(lo+hi)/2;if(f(lo)*f(m)<=0)hi=m;else lo=m}r.push((lo+hi)/2)}px=x;pv=v}
+  return r.filter((v,i)=>i===0||Math.abs(v-r[i-1])>1e-6)}
+const LIM=["+∞",MINUS+"∞"];
+function ggStr(c){c=P.trim(c);let s="";for(let i=c.length-1;i>=0;i--){const v=c[i];if(!v)continue;const a=Math.abs(v);s+=(v<0?"-":(s?"+":""))+((a===1&&i>0)?"":String(rnd(a)))+(i===0?"":i===1?"x":"x^"+i)}return s||"0"}
+
+/* ================= Aufgaben-Generatoren ================= */
+const EX={};
+
+/* 1 Charakteristische Punkte ablesen */
+EX.cp={title:"Charakteristische Punkte ablesen",gen(lv){
+  if(lv==="l"||lv==="s"){
+    const p=R.int(-3,0),q=p+R.pick([2,3,4]),d=R.int(2,4),sgn=R.sign();const yp=sgn>0?R.int(1,4):R.int(-3,0);
+    const c=cubicExt(p,q,yp,d,sgn);const yq=rnd(P.eval(c,q));
+    const H=sgn>0?[p,yp]:[q,yq],T=sgn>0?[q,yq]:[p,yp];
+    const w=windowFor([H,T],2,2.5);const svg=plot({...w,fns:[{f:x=>P.eval(c,x),label:"<tspan>f</tspan>",lx:w.xmax-0.6}],id:++plotId});
+    if(lv==="l")return{q:`Die Abbildung zeigt den Graphen der ganzrationalen Funktion <i>f</i>. Lies die Koordinaten des Hochpunkts und des Tiefpunkts ab.`+svg,
+      fields:[{type:"point",label:"Hochpunkt H",ans:H,tol:.15},{type:"point",label:"Tiefpunkt T",ans:T,tol:.15}],
+      tip:"Ein Hochpunkt ist ein „Berg“ im Graphen, ein Tiefpunkt ein „Tal“. Lies zuerst den x-Wert auf der x-Achse ab, dann den y-Wert. Schreibweise: H(x | y).",
+      sol:`${pt("H",...H)} und ${pt("T",...T)}. Lokales Maximum: ${fmt(H[1])}, lokales Minimum: ${fmt(T[1])}.`};
+    /* schwierig: Transformation */
+    const typ=R.pick(["v","v","k"]);let desc,nH,nT;
+    if(typ==="v"){const u=R.nz(-3,3),v=R.nz(-2,2);desc=`um ${Math.abs(u)} Einheit${Math.abs(u)>1?"en":""} nach ${u>0?"oben":"unten"} und um ${Math.abs(v)} Einheit${Math.abs(v)>1?"en":""} nach ${v>0?"rechts":"links"} verschoben`;nH=[H[0]+v,H[1]+u];nT=[T[0]+v,T[1]+u]}
+    else{const k=R.pick([2,3,0.5]);desc=`mit dem Faktor ${fmt(k)} in y-Richtung gestreckt`;nH=[H[0],H[1]*k];nT=[T[0],T[1]*k]}
+    return{q:`Die Abbildung zeigt den Graphen von <i>f</i>. Der Graph wird ${desc}. Gib die Koordinaten des Hoch- und Tiefpunkts des neuen Graphen an.`+svg,
+      fields:[{type:"point",label:"neuer Hochpunkt H*",ans:nH,tol:.15},{type:"point",label:"neuer Tiefpunkt T*",ans:nT,tol:.15}],
+      tip:"Lies zuerst H und T am abgebildeten Graphen ab. Verschiebung nach oben/unten ändert nur den y-Wert, nach rechts/links nur den x-Wert. Bei einer Streckung in y-Richtung wird nur der y-Wert mit dem Faktor multipliziert.",
+      sol:`Abgelesen: ${pt("H",...H)}, ${pt("T",...T)}. Der Graph wird ${desc}: ${pt("H*",...nH)} und ${pt("T*",...nT)}.`}}
+  /* mittel: W- oder M-förmig */
+  const b=R.pick([1,2]);const a0=b===1?R.pick([1,2,3]):R.pick([0.25,0.5]);const W=Math.random()<.5;const h=R.int(-1,1);
+  const cc=W?R.int(-3,-1):R.int(1,3);const a=W?a0:-a0;const mid=cc+a*b**4;
+  const base=P.add(P.pow(P.add(P.pow([-h,1],2),[-b*b]),2).map(v=>v*a),[cc]);
+  const L=[h-b,cc],Rr=[h+b,cc],M=[h,mid];const w=windowFor([L,Rr,M],1.5,2);
+  const svg=plot({...w,fns:[{f:x=>P.eval(base,x),label:"f",lx:h+b+0.9}],id:++plotId});
+  const opts=["<i>f</i> hat ein globales Minimum, aber kein globales Maximum.","<i>f</i> hat ein globales Maximum, aber kein globales Minimum.","<i>f</i> hat ein globales Maximum und ein globales Minimum.","<i>f</i> hat weder ein globales Maximum noch ein globales Minimum."];
+  return{q:`Die Abbildung zeigt sämtliche charakteristischen Punkte des Graphen der ganzrationalen Funktion <i>f</i> vierten Grades. Lies die Extrempunkte ab und entscheide über globale Extrema.`+svg,
+    fields:[{type:"point",label:(W?"Tiefpunkt T₁ (links)":"Hochpunkt H₁ (links)"),ans:L,tol:.15},{type:"point",label:(W?"Tiefpunkt T₂ (rechts)":"Hochpunkt H₂ (rechts)"),ans:Rr,tol:.15},{type:"point",label:(W?"Hochpunkt H":"Tiefpunkt T"),ans:M,tol:.15},
+      {type:"choice",label:"Welche Aussage stimmt?",options:opts,ans:W?0:1}],
+    tip:`Ein <b>globales</b> Maximum ist der größte Funktionswert überhaupt. Überlege, wohin der Graph für sehr große und sehr kleine x-Werte läuft.`,
+    sol:`${W?pt("T₁",...L)+", "+pt("T₂",...Rr)+", "+pt("H",...M):pt("H₁",...L)+", "+pt("H₂",...Rr)+", "+pt("T",...M)}. ${W?`Der Graph geht für <i>x</i> → ±∞ nach +∞, es gibt also kein globales Maximum. Das globale Minimum ist ${fmt(cc)}.`:`Der Graph geht für <i>x</i> → ±∞ nach −∞, es gibt also kein globales Minimum. Das globale Maximum ist ${fmt(cc)}.`}`}}};
+
+/* 2 GeoGebra */
+EX.gg={title:"💻 Charakteristische Punkte mit GeoGebra",gen(lv){
+  if(lv==="s"){let G,xm,ym,z;for(let g=0;g<200;g++){const a=R.pick([0.5,1]),b=R.pick([3,3.5,4,4.5,5]),c=R.int(2,8),d=R.int(8,30);G=[-d,c,b,-a];const f=x=>P.eval(G,x);
+      const r=realRoots(f,0,12);const cr=P.deriv(G);const disc=cr[1]**2-4*cr[2]*cr[0];if(r.length!==2||disc<=0)continue;const xs=[(-cr[1]+Math.sqrt(disc))/(2*cr[2]),(-cr[1]-Math.sqrt(disc))/(2*cr[2])];xm=Math.max(...xs);ym=f(xm);if(ym>1&&xm>0&&xm<12){z=r;break}}
+    const unit=R.pick([["Stückzahl","ME (Mengeneinheiten)","Tsd. €"]]);
+    return{q:`Ein Unternehmen beschreibt seinen Gewinn mit der Funktion <i>G</i> mit<div class="formel">${f_("G")} = ${P.html(G)}, &nbsp; <i>x</i> ∈ [0; 12].</div><i>x</i> gibt die Produktionsmenge in Mengeneinheiten (ME) an, <i>G</i>(<i>x</i>) den Gewinn in Tausend Euro. Runde auf zwei Nachkommastellen.`,
+      fields:[{type:"num",label:"Bei welcher Menge ist der Gewinn maximal? x =",ans:xm,tol:.02,unit:"ME"},{type:"num",label:"maximaler Gewinn G =",ans:ym,tol:.02,unit:"Tsd. €"},
+        {type:"num",label:"Gewinn macht das Unternehmen ab x =",ans:z[0],tol:.02,unit:"ME"},{type:"num",label:"bis x =",ans:z[1],tol:.02,unit:"ME"}],
+      tip:`Gib die Funktion in GeoGebra ein, z. B. <code>G(x)=Funktion(${ggStr(G)}, 0, 12)</code>, und nutze <code>Extremum(G, 0, 12)</code> und <code>Nullstelle(G, 0, 12)</code>. Gewinn bedeutet <i>G</i>(<i>x</i>) &gt; 0.`,
+      sol:`Hochpunkt bei etwa (${fmt(xm,2)} | ${fmt(ym,2)}): Bei etwa ${fmt(xm,2)} ME ist der Gewinn mit etwa ${fmt(ym,2)} Tsd. € am größten. Nullstellen bei etwa ${fmt(z[0],2)} und ${fmt(z[1],2)}: Zwischen diesen Mengen ist <i>G</i>(<i>x</i>) &gt; 0.`}}
+  let c,ex;for(let g=0;g<500;g++){const a=R.pick([0.5,-0.5,1,-1,0.25,-0.25,2]);const b=R.pick([-2,-1.5,-1,-0.5,0.5,1,1.5,2]);const cc=R.int(-6,6),d=R.int(-3,3);c=[d,cc,b,a];
+    const dv=P.deriv(c),disc=dv[1]**2-4*dv[2]*dv[0];if(disc<=0.5)continue;const s1=(-dv[1]-Math.sqrt(disc))/(2*dv[2]),s2=(-dv[1]+Math.sqrt(disc))/(2*dv[2]);if(Math.abs(s1)>5||Math.abs(s2)>5)continue;
+    const xs=[s1,s2].sort((u,v)=>u-v);const ys=xs.map(x=>P.eval(c,x));if(Math.abs(ys[0]-ys[1])<0.5)continue;ex=xs.map((x,i)=>[x,ys[i]]);break}
+  const f=x=>P.eval(c,x);const Hp=ex[0][1]>ex[1][1]?ex[0]:ex[1],Tp=ex[0][1]>ex[1][1]?ex[1]:ex[0];
+  const fields=[{type:"point",label:"Hochpunkt H",ans:Hp,tol:.02},{type:"point",label:"Tiefpunkt T",ans:Tp,tol:.02}];
+  let sol=`Hochpunkt H(${fmt(Hp[0],2)} | ${fmt(Hp[1],2)}), Tiefpunkt T(${fmt(Tp[0],2)} | ${fmt(Tp[1],2)}) (gerundet).`;
+  if(lv==="m"){const z=realRoots(f,-15,15);fields.push({type:"list",label:"Nullstellen:",ans:z,tol:.02},{type:"num",label:"Schnittpunkt mit der y-Achse: S<sub>y</sub>(0 | ",ans:P.eval(c,0),tol:.02,unit:")"});
+    sol+=` Nullstellen: ${z.map(v=>fmt(v,2)).join("; ")}. S<sub>y</sub>(0 | ${fmt(P.eval(c,0))}).`}
+  return{q:`Gegeben ist die Funktion <i>f</i> mit<div class="formel">${f_()} = ${P.html(c)}.</div>Bestimme mit GeoGebra ${lv==="m"?"die Extrempunkte, die Nullstellen und den Schnittpunkt mit der y-Achse":"die Koordinaten des Hoch- und des Tiefpunkts"}. Runde auf zwei Nachkommastellen.`,
+    fields,tip:`In GeoGebra: Funktion eingeben, hier <code>f(x)=${ggStr(c)}</code> (Dezimalpunkt!). Dann <code>Extremum(f)</code>, <code>Nullstelle(f)</code> und <code>Schneide(f, yAchse)</code>. Oder im Grafikfenster auf den Graphen klicken und die Punkte anzeigen lassen.`,sol}}};
+
+/* 3 Transformationen */
+const BASEF=[{c:[0,-3,0,1],H:[-1,2],T:[1,-2]},{c:[0,0,-3,1],H:[0,0],T:[2,-4]},{c:[0,3,0,-1],H:[1,2],T:[-1,-2]},{c:[0,0,3,-1],H:[2,4],T:[0,0]}];
+EX.tr={title:"Graphen verschieben und strecken",gen(lv){
+  const B=R.pick(BASEF);const fH=P.html(B.c);const fx=x=>P.eval(B.c,x);
+  if(lv==="l"){const t=R.pick(["y","k"]);let desc,g,sol;
+    if(t==="y"){const u=R.nz(-4,4);desc=`um ${Math.abs(u)} Einheit${Math.abs(u)>1?"en":""} nach ${u>0?"oben":"unten"} verschoben`;g=x=>fx(x)+u;sol=`${f_("g")} = ${f_()} ${u>0?"+":MINUS} ${Math.abs(u)} = ${P.html(P.add(B.c,[u]))}`}
+    else{const k=R.pick([2,3,0.5,-1,-2]);desc=k<0?`mit dem Faktor ${fmt(k)} in y-Richtung gestreckt (also auch an der x-Achse gespiegelt)`:`mit dem Faktor ${fmt(k)} in y-Richtung gestreckt`;g=x=>k*fx(x);sol=`${f_("g")} = ${fmt(k)} · ${f_()} = ${fmt(k)} · (${fH}) = ${P.html(P.scale(B.c,k))}`}
+    return{q:`Gegeben ist <i>f</i> mit ${f_()} = ${fH}. Der Graph von <i>g</i> entsteht aus dem Graphen von <i>f</i>, indem er ${desc} wird. Gib eine Funktionsgleichung von <i>g</i> an.`,
+      fields:[{type:"term",label:`${f_("g")} =`,f:g}],tip:"Verschiebung in y-Richtung: <i>g</i>(<i>x</i>) = <i>f</i>(<i>x</i>) + <i>c</i>. Streckung in y-Richtung: <i>g</i>(<i>x</i>) = <i>k</i> · <i>f</i>(<i>x</i>). Du darfst Klammern stehen lassen.",sol}}
+  const v=R.nz(-3,3),u=lv==="m"?R.int(-4,4):R.int(-3,3);const k=lv==="s"?R.pick([2,3,0.5]):1;
+  const g=x=>k*fx(x-v)+u;const inner=v>0?`${X} ${MINUS} ${v}`:`${X} + ${-v}`;
+  const ktxt=k!==1?`mit dem Faktor ${fmt(k)} in y-Richtung gestreckt, dann `:"";
+  const desc=`${ktxt}um ${Math.abs(v)} Einheit${Math.abs(v)>1?"en":""} nach ${v>0?"rechts":"links"}${u!==0?` und um ${Math.abs(u)} Einheit${Math.abs(u)>1?"en":""} nach ${u>0?"oben":"unten"}`:""} verschoben`;
+  const gH=P.html(B.c,null,`(${inner})`);
+  const solTerm=`${f_("g")} = ${k!==1?fmt(k)+" · ":""}${f_("f",inner)}${u?(u>0?" + "+u:" "+MINUS+" "+(-u)):""} = ${k!==1?fmt(k)+" · (":""}${gH}${k!==1?")":""}${u?(u>0?" + "+u:" "+MINUS+" "+(-u)):""}`;
+  const fields=[{type:"term",label:`${f_("g")} =`,f:g}];let sol=solTerm+".";
+  if(lv==="s"){const nH=[B.H[0]+v,k*B.H[1]+u];fields.push({type:"point",label:"Hochpunkt von g:",ans:nH,tol:1e-6});sol+=` Der Hochpunkt ${pt("H",...B.H)} von <i>f</i> wird zu ${pt("H<sub>g</sub>",...nH)}: x-Wert ${v>0?"+":MINUS} ${Math.abs(v)}, y-Wert ${k!==1?"· "+fmt(k)+", dann ":""}${u>=0?"+":MINUS} ${Math.abs(u)}.`}
+  return{q:`Gegeben ist <i>f</i> mit ${f_()} = ${fH}${lv==="s"?` und dem Hochpunkt ${pt("H",...B.H)}`:""}. Der Graph von <i>g</i> entsteht aus dem Graphen von <i>f</i>, indem er ${desc} wird. Gib eine Funktionsgleichung von <i>g</i> an${lv==="s"?" sowie den Hochpunkt des Graphen von <i>g</i>":""}.`,
+    fields,tip:`Verschiebung um <i>c</i> nach rechts: Ersetze <i>x</i> durch (<i>x</i> − <i>c</i>), also <i>f</i>(<i>x</i> − <i>c</i>). Vorsicht: Das Minuszeichen bedeutet „nach rechts“! Du musst nicht ausmultiplizieren, z. B. <code>(x-2)^3-3(x-2)+1</code>.`,sol}}};
+
+/* 4 Grenzverhalten */
+function limitAns(lead,deg){const pl=lead>0?0:1;const mi=(lead*(deg%2?-1:1))>0?0:1;return[pl,mi]}
+function randFactor(){const t=R.pick(["mono","lin","lin2","quad","neglin"]);
+  if(t==="mono"){const k=R.pick([-3,-2,-0.5,2,3,-1]),n=R.int(1,3);return{c:P.mono(k,n),h:termHTML(k,n,true),lead:k,deg:n,mono:true}}
+  if(t==="lin"){const a=R.nz(-5,5),m=R.int(1,3);return{c:P.pow([-a,1],m),h:linHTML(a)+(m>1?`<sup>${m}</sup>`:""),lead:1,deg:m}}
+  if(t==="lin2"){const a=R.nz(-4,4),k=R.pick([2,3]);return{c:[a,k],h:`(${k}${X} ${a>0?"+":MINUS} ${Math.abs(a)})`,lead:k,deg:1}}
+  if(t==="neglin"){const a=R.int(1,5),m=R.int(1,2);return{c:P.pow([a,-1],m),h:`(${a} ${MINUS} ${X})`+(m>1?`<sup>${m}</sup>`:""),lead:(-1)**m,deg:m}}
+  const a=R.int(1,5),s=R.sign();return{c:s>0?[a,0,1]:[a,0,-1],h:s>0?`(${X}<sup>2</sup> + ${a})`:`(${a} ${MINUS} ${X}<sup>2</sup>)`,lead:s,deg:2}}
+EX.gv={title:"Grenzverhalten für x → ±∞",gen(lv){
+  let c,html,lead,deg,sol;
+  if(lv==="s"){let fs;do{fs=[randFactor(),randFactor()];if(Math.random()<.4)fs.push(randFactor())}while(fs.filter(f=>f.mono).length>1);fs.sort((a,b)=>(b.mono?1:0)-(a.mono?1:0));
+    c=fs.reduce((a,f)=>P.mul(a,f.c),[1]);html=fs.map(f=>f.h).join(" · ");lead=c[c.length-1];deg=P.deg(c);
+    sol=`Multipliziere die höchsten Potenzen der Faktoren: Der ausschlaggebende Summand ist ${termHTML(lead,deg,true)}.`}
+  else{deg=R.int(2,6);c=new Array(deg+1).fill(0);c[deg]=R.pick([-4,-3,-2,-1,-0.5,0.5,1,2,3,5]);const others=R.shuffle([...Array(deg).keys()]).slice(0,R.int(1,3));others.forEach(i=>c[i]=R.nz(-9,9)*(Math.random()<.2?10:1));
+    lead=c[deg];let order=[...c.keys()].reverse();if(lv==="m"){do{order=R.shuffle(order)}while(order.filter(i=>c[i]).indexOf(deg)===0)}html=P.html(c,order);
+    sol=`Ausschlaggebend ist der Summand mit der höchsten Potenz: ${termHTML(lead,deg,true)}.`}
+  const [a1,a2]=limitAns(lead,deg);
+  sol+=` Grad ${deg} (${deg%2?"ungerade":"gerade"}), Koeffizient ${lead>0?"positiv":"negativ"}: Für <i>x</i> → +∞ strebt <i>f</i>(<i>x</i>) → ${LIM[a1]}, für <i>x</i> → −∞ strebt <i>f</i>(<i>x</i>) → ${LIM[a2]}.`;
+  return{q:`Bestimme das Verhalten der Funktion <i>f</i> für <i>x</i> → +∞ und <i>x</i> → −∞.<div class="formel">${f_()} = ${html}</div>`,
+    fields:[{type:"select",label:"Für <i>x</i> → +∞ strebt <i>f</i>(<i>x</i>) →",options:LIM,ans:a1},{type:"select",label:"Für <i>x</i> → −∞ strebt <i>f</i>(<i>x</i>) →",options:LIM,ans:a2}],
+    tip:lv==="s"?"Du musst nicht alles ausmultiplizieren. Multipliziere nur die höchsten Potenzen von x aus jedem Faktor, z. B. (3 − x)·x² → −x·x² = −x³.":"Suche den Summanden mit der höchsten Potenz von x. Nur sein Vorzeichen und ob der Exponent gerade oder ungerade ist, entscheiden.",sol}}};
+
+/* 5 Symmetrie ablesen */
+const SYM=["achsensymmetrisch zur y-Achse","punktsymmetrisch zum Ursprung","weder achsensymmetrisch zur y-Achse noch punktsymmetrisch zum Ursprung"];
+const PAR={gerade:0,ungerade:1,keine:2};
+function randPolyParity(kind,nterms){const ev=[0,2,4,6],od=[1,3,5,7];let ex;
+  if(kind==="gerade")ex=R.shuffle(ev).slice(0,nterms);else if(kind==="ungerade")ex=R.shuffle(od).slice(0,nterms);else{ex=[R.pick(ev),R.pick(od)];const rest=R.shuffle([...ev,...od].filter(e=>!ex.includes(e))).slice(0,nterms-2);ex=ex.concat(rest)}
+  const c=new Array(Math.max(...ex)+1).fill(0);ex.forEach(e=>c[e]=R.nz(-9,9)*(Math.random()<.15?0.5:1));return P.trim(c)}
+function symFactor(){const t=R.pick(["x","xn","ev","od","mix"]);const a=R.int(1,5);
+  if(t==="x")return{c:[0,1],h:X};if(t==="xn"){const n=R.int(2,3);return{c:P.mono(1,n),h:`${X}<sup>${n}</sup>`}}
+  if(t==="ev"){const s=R.sign();return R.pick([{c:[s*a,0,1],h:`(${X}<sup>2</sup> ${s>0?"+":MINUS} ${a})`},{c:[s*a,0,0,0,1],h:`(${X}<sup>4</sup> ${s>0?"+":MINUS} ${a})`}])}
+  if(t==="od"){const s=R.sign();return{c:[0,s*a,0,1],h:`(${X}<sup>3</sup> ${s>0?"+":MINUS} ${a}${X})`}}
+  const s=R.sign();return{c:[s*a,1],h:`(${X} ${s>0?"+":MINUS} ${a})`}}
+EX.sa={title:"Symmetrie am Funktionsterm ablesen",gen(lv){
+  let c,html;
+  if(lv==="l"){const k=R.pick(["gerade","ungerade","keine"]);c=randPolyParity(k,R.int(2,3));html=P.html(c)}
+  else if(lv==="m"){const t=R.pick(["evc","odx","odc","evx"]);
+    if(t==="evc"){c=randPolyParity("gerade",2);c[0]=R.nz(-9,9)}else if(t==="odx"){c=randPolyParity("ungerade",2);c[1]=R.nz(-9,9)}
+    else if(t==="odc"){c=randPolyParity("ungerade",2);c[0]=R.nz(-9,9)}else{c=randPolyParity("gerade",2);c[1]=R.nz(-9,9)}
+    c=P.trim(c.map(v=>v||0));html=P.html(c,R.shuffle([...c.keys()]))}
+  else{let fs,g=0;do{fs=[symFactor(),symFactor()];c=fs.reduce((a,f)=>P.mul(a,f.c),[1])}while(P.parity(c)==="keine"&&Math.random()<.5&&g++<20);html=fs.map(f=>f.h).join(" · ")}
+  const par=P.parity(c);const ans=PAR[par];
+  const exps=[...c.keys()].filter(i=>c[i]!==0);
+  let sol=`${lv==="s"?`Ausmultipliziert: ${f_()} = ${P.html(c)}. `:""}Exponenten von <i>x</i>: ${exps.reverse().map(e=>e===0?"0 (Konstante)":e).join(", ")}. `;
+  sol+=par==="gerade"?"Nur gerade Exponenten → achsensymmetrisch zur y-Achse.":par==="ungerade"?"Nur ungerade Exponenten → punktsymmetrisch zum Ursprung.":"Gerade und ungerade Exponenten kommen vor → keine dieser Symmetrien.";
+  return{q:`Entscheide ohne Rechnung, ob der Graph von <i>f</i> symmetrisch ist.<div class="formel">${f_()} = ${html}</div>`,
+    fields:[{type:"choice",label:"Der Graph von <i>f</i> ist …",options:SYM,ans}],
+    tip:"Achte auf die Exponenten: Eine Zahl ohne x zählt als x⁰ (gerade), ein einzelnes x als x¹ (ungerade)."+(lv==="s"?" Bei Produkten: zuerst ausmultiplizieren oder überlegen: ungerade · ungerade = gerade, gerade · ungerade = ungerade.":""),sol}}};
+
+/* 6 Symmetrie rechnerisch */
+EX.sr={title:"Symmetrie rechnerisch mit f(−x) nachweisen",gen(lv){
+  let c,html;
+  if(lv==="l"){c=randPolyParity(R.pick(["gerade","ungerade","keine"]),R.int(2,3));html=P.html(c)}
+  else if(lv==="m"){const fs=[symFactor(),symFactor()];c=fs.reduce((a,f)=>P.mul(a,f.c),[1]);html=fs.map(f=>f.h).join(" · ")}
+  else{const a=R.int(1,4);const t=R.int(0,4);
+    if(t===0){c=P.add(P.pow([-a,1],2),P.pow([a,1],2));html=`(${X} ${MINUS} ${a})<sup>2</sup> + (${X} + ${a})<sup>2</sup>`}
+    else if(t===1){c=P.add(P.pow([a,1],3),P.pow([-a,1],3));html=`(${X} + ${a})<sup>3</sup> + (${X} ${MINUS} ${a})<sup>3</sup>`}
+    else if(t===2){c=P.mul(P.mul([-a,1],[a,1]),[0,1]);html=`${X} · (${X} ${MINUS} ${a}) · (${X} + ${a})`}
+    else if(t===3){c=P.mul(P.pow([-a,1],2),[0,1]);html=`${X} · (${X} ${MINUS} ${a})<sup>2</sup>`}
+    else{c=P.add(P.mul([a,-1],[a,1]),[0,0,0,1]);html=`(${a} ${MINUS} ${X}) · (${a} + ${X}) + ${X}<sup>3</sup>`}}
+  const par=P.parity(c);const fneg=P.compNeg(c);
+  const opts=["<i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>) → achsensymmetrisch zur y-Achse","<i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>) → punktsymmetrisch zum Ursprung","weder <i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>) noch <i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>) → keine dieser Symmetrien"];
+  const htmlNeg=html.replace(/<i>x<\/i>/g,"(−<i>x</i>)");
+  const sol=`${f_("f","−"+X)} = ${htmlNeg} = ${P.html(fneg)}. Vergleich mit ${f_()} = ${P.html(c)}${par==="ungerade"?` und −${f_()} = ${P.html(P.neg(c))}`:""}: ${par==="gerade"?"Es gilt <i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>), der Graph ist achsensymmetrisch zur y-Achse.":par==="ungerade"?"Es gilt <i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>), der Graph ist punktsymmetrisch zum Ursprung.":"Weder <i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>) noch <i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>): keine dieser Symmetrien."}`;
+  return{q:`Berechne <i>f</i>(−<i>x</i>) und untersuche damit, ob der Graph von <i>f</i> symmetrisch zur y-Achse oder zum Ursprung ist.<div class="formel">${f_()} = ${html}</div>`,
+    fields:[{type:"term",label:`${f_("f","−"+X)} =`,f:x=>P.eval(c,-x)},{type:"choice",label:"Ergebnis:",options:opts,ans:PAR[par]}],
+    tip:"Ersetze jedes x durch (−x). Denke an (−x)² = x², (−x)³ = −x³. Vergleiche dann mit f(x) und mit −f(x) (alle Vorzeichen umgedreht).",sol}}};
+
+/* 7 Nullstellen */
+EX.ns={title:"Nullstellen berechnen",gen(lv){
+  let c,html,roots,way;
+  if(lv==="l"){const t=R.int(0,2);const k=R.pick([1,-1,2,-2,0.5,3]);const kH=k===1?"":k===-1?MINUS:fmt(k)+" · ";
+    if(t===0){roots=R.distinct(3,-5,5);html=kH+roots.map(r=>linHTML(r)).join(" · ");c=P.scale(roots.reduce((a,r)=>P.mul(a,[-r,1]),[1]),k)}
+    else if(t===1){const r=R.nz(-5,5);roots=[0,r];html=kH+`${X}<sup>2</sup> · ${linHTML(r)}`;c=P.scale(P.mul([0,0,1],[-r,1]),k)}
+    else{const r=R.nz(-4,4),s=R.int(1,5);roots=[r,s,-s];html=kH+`${linHTML(r)} · (${X}<sup>2</sup> ${MINUS} ${s*s})`;c=P.scale(P.mul([-r,1],[-s*s,0,1]),k);roots=[...new Set(roots)]}
+    way="Ein Produkt ist null, wenn ein Faktor null ist (Satz vom Nullprodukt). Setze jeden Faktor gleich null."}
+  else if(lv==="m"){const t=R.int(0,2);const k=R.pick([1,1,-1,2,-2]);
+    if(t===0){const [r1,r2]=R.distinct(2,-6,6,[0]);roots=[0,r1,r2];c=P.scale(P.mul([0,1],P.mul([-r1,1],[-r2,1])),k);way=`<i>x</i> ausklammern: ${f_()} = ${k===1?"":k===-1?MINUS:fmt(k)}${X} · (${P.html(P.scale(P.mul([-r1,1],[-r2,1]),1))}). Dann <i>x</i> = 0 oder ${P.html(P.mul([-r1,1],[-r2,1]))} = 0 mit der pq-Formel lösen.`}
+    else if(t===1){const r=R.nz(-6,6);roots=[0,r];c=P.scale(P.mul([0,0,1],[-r,1]),k);way=`<i>x</i><sup>2</sup> ausklammern: ${f_()} = ${k===1?"":k===-1?MINUS:fmt(k)}${X}<sup>2</sup> · ${linHTML(r)}.`}
+    else{const s=R.int(1,6);roots=[0,s,-s];c=P.scale(P.mul([0,1],[-s*s,0,1]),k);way=`<i>x</i> ausklammern: ${f_()} = ${k===1?"":k===-1?MINUS:fmt(k)}${X} · (${X}<sup>2</sup> ${MINUS} ${s*s}). Dann <i>x</i><sup>2</sup> = ${s*s}, also <i>x</i> = ±${s}.`}
+    html=P.html(c)}
+  else{const t=R.int(0,1);
+    if(t===0){const r1=R.pick([0.5,-0.5,1.5,-1.5,2.5]),r2=R.nz(-5,5);roots=[0,r1,r2];c=P.scale(P.mul([0,1],P.mul([-r1,1],[-r2,1])),2*R.pick([1,-1,2]));way=`<i>x</i> ausklammern und die quadratische Gleichung im Rest mit der pq-Formel lösen (vorher durch den Vorfaktor von <i>x</i><sup>2</sup> teilen).`}
+    else{const [r1,r2]=R.distinct(2,-5,5,[0]);roots=[0,r1,r2];c=P.scale(P.mul([0,0,1],P.mul([-r1,1],[-r2,1])),R.pick([1,-1,2,0.5]));way=`<i>x</i><sup>2</sup> ausklammern: ${f_()} = ${X}<sup>2</sup> · (…). Dann <i>x</i> = 0 oder den Rest (quadratisch) mit der pq-Formel lösen.`}
+    html=P.html(c)}
+  roots=[...new Set(roots)].sort((a,b)=>a-b);
+  return{q:`Bestimme alle Nullstellen der Funktion <i>f</i>${lv==="l"?"":" ohne digitale Hilfsmittel"}.<div class="formel">${f_()} = ${html}</div>`,
+    fields:[{type:"list",label:"Nullstellen:",ans:roots,tol:1e-6}],
+    tip:lv==="l"?"Satz vom Nullprodukt: Ein Produkt ist genau dann null, wenn einer der Faktoren null ist.":"Alle Summanden enthalten x → x (oder x²) ausklammern. Für den quadratischen Rest: pq-Formel <i>x</i> = −<i>p</i>/2 ± √((<i>p</i>/2)² − <i>q</i>).",
+    sol:`${way} Nullstellen: <b>${roots.map(r=>fmt(r)).join("; ")}</b>.`}}};
+
+/* 8 Differenzenquotient */
+EX.dq={title:"Differenzenquotient berechnen",gen(lv){
+  if(lv==="m"){let a,h,k,x1,x2,f,y1,y2,g=0;do{a=R.pick([1,-1,0.5,-0.5]);h=R.int(-2,2);k=R.int(-2,3);f=x=>a*(x-h)**2+k;x1=R.int(-3,2);x2=x1+R.int(2,4);y1=f(x1);y2=f(x2)}while((Math.abs(y1%1)>1e-9||Math.abs(y2%1)>1e-9||Math.abs(y1)>7||Math.abs(y2)>7)&&g++<300);
+    const m=(y2-y1)/(x2-x1);const w=windowFor([[x1,y1],[x2,y2],[h,k]],1.5,1.5);
+    const svg=plot({...w,fns:[{f,label:"f",lx:w.xmax-0.5}],points:[{x:x1,y:y1,label:"P"},{x:x2,y:y2,label:"Q"}],lines:[[x1-20,y1-20*m,x2+20,y2+20*m,"#e07b00"]],id:++plotId});
+    return{q:`Bestimme mithilfe der Sekante durch P und Q den Differenzenquotienten (die mittlere Änderungsrate) der Funktion <i>f</i> im Intervall [${fmt(x1)}; ${fmt(x2)}].`+svg,
+      fields:[{type:"num",label:"Differenzenquotient m =",ans:m,tol:1e-6}],
+      tip:"Lies P und Q ab. Die Sekantensteigung ist m = Δy / Δx = (y<sub>Q</sub> − y<sub>P</sub>) / (x<sub>Q</sub> − x<sub>P</sub>). Du kannst auch ein Steigungsdreieck zeichnen.",
+      sol:`${pt("P",x1,y1)}, ${pt("Q",x2,y2)}. m = (${fmt(y2)} ${MINUS} ${y1<0?"("+fmt(y1)+")":fmt(y1)}) / (${fmt(x2)} ${MINUS} ${x1<0?"("+fmt(x1)+")":fmt(x1)}) = ${fmt(y2-y1)} / ${fmt(x2-x1)} = ${numBoth(m)}.`}}
+  let c,x1,x2;
+  if(lv==="l"){c=P.trim([R.int(-5,5),0,R.nz(-3,3)]);x1=R.int(-3,2);x2=x1+R.int(1,4)}
+  else{c=P.trim([R.int(-3,3),R.nz(-4,4),0,R.pick([1,-1,2,0.5])]);x1=R.pick([-2,-1,0,1]);x2=x1+R.pick([0.5,1.5,1,2,2.5])}
+  const y1=P.eval(c,x1),y2=P.eval(c,x2),m=(y2-y1)/(x2-x1);
+  const I=`[${fracHTML(x1)}; ${fracHTML(x2)}]`;
+  return{q:`Berechne den Differenzenquotienten der Funktion <i>f</i> im Intervall ${I}.<div class="formel">${f_()} = ${P.html(c)}</div>`,
+    fields:[{type:"num",label:"Differenzenquotient =",ans:m,tol:1e-4}],
+    tip:"Differenzenquotient = (f(x₂) − f(x₁)) / (x₂ − x₁). Berechne zuerst die beiden Funktionswerte. Brüche darfst du als 3/4 eingeben.",
+    sol:`${f_("f",fracHTML(x2))} = ${fracHTML(y2)}, ${f_("f",fracHTML(x1))} = ${fracHTML(y1)}. Differenzenquotient = (${fracHTML(y2)} ${MINUS} ${y1<0?"("+fracHTML(y1)+")":fracHTML(y1)}) / (${fracHTML(x2)} ${MINUS} ${x1<0?"("+fracHTML(x1)+")":fracHTML(x1)}) = ${numBoth(m)}.`}}};
+
+/* 9 Mittlere Änderungsrate im Sachzusammenhang */
+const CTX=[
+  {g:"die Temperatur der Flüssigkeit",G:"Temperatur",xn:"Zeit",xu:"min",xuL:"Minute",yu:"°C",xs:[0,10,20,30,40,50,60],y0:[5,15],step:[-4,9],up:"steigt",down:"sinkt",zu:"Zeitraum",pre:"Bei einem Experiment wurde die Temperatur einer Flüssigkeit gemessen."},
+  {g:"der Wasserstand",G:"Wasserstand",xn:"Zeit",xu:"h",xuL:"Stunde",yu:"cm",xs:[0,2,4,6,8,10,12],y0:[120,180],step:[-18,25],up:"steigt",down:"sinkt",zu:"Zeitraum",pre:"Nach starkem Regen wurde der Wasserstand eines Flusses alle zwei Stunden gemessen."},
+  {g:"die Höhe der Pflanze",G:"Höhe",xn:"Zeit",xu:"Tage",xuL:"Tag",yu:"mm",xs:[0,1,2,3,4,5,6,7],y0:[0,3],step:[0,5],up:"wächst",down:"schrumpft",zu:"Zeitraum",pre:"Die Höhe einer Kressepflanze wurde täglich gemessen.",hx:"Zeit (in Tagen)",zt:(a,b)=>`Von Tag ${a} bis Tag ${b}`,zp:b=>`Am Tag ${b}`},
+  {g:"die Anzahl der Besucher im Freibad",G:"Besucherzahl",xn:"Uhrzeit",xu:"Uhr",xuL:"Stunde",yu:"Personen",xs:[9,10,11,12,13,14,15,16],y0:[40,120],step:[-60,180],up:"steigt",down:"sinkt",zu:"Zeitraum",pre:"In einem Freibad wurde stündlich gezählt, wie viele Personen sich im Bad aufhalten.",per:"Personen pro Stunde"}
+];
+function ctxData(C){let ys,g=0;do{ys=[R.int(...C.y0)];for(let i=1;i<C.xs.length;i++)ys.push(ys[i-1]+R.int(...C.step))}while(ys.some(y=>y<0)&&g++<100);return ys}
+function rateUnit(C){return C.per||`${C.yu} pro ${C.xuL}`}
+EX.kx={title:"Mittlere Änderungsrate im Sachzusammenhang",gen(lv){
+  const C=R.pick(CTX);let ys=ctxData(C);const xs=C.xs;
+  const table=`<table class="wt"><tr><th>${C.hx||C.xn+" (in "+C.xu+")"}</th>${xs.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>${C.G} (in ${C.yu})</th>${ys.map(y=>`<td>${fmt(y)}</td>`).join("")}</tr></table>`;
+  if(lv==="s"){let rates,mx,g=0;do{ys=ctxData(C);rates=xs.slice(1).map((x,i)=>(ys[i+1]-ys[i])/(x-xs[i]));mx=Math.max(...rates)}while((rates.filter(r=>Math.abs(r-mx)<1e-9).length>1||mx<=0)&&g++<200);
+    const tb=`<table class="wt"><tr><th>${C.hx||C.xn+" (in "+C.xu+")"}</th>${xs.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>${C.G} (in ${C.yu})</th>${ys.map(y=>`<td>${fmt(y)}</td>`).join("")}</tr></table>`;
+    const opts=xs.slice(1).map((x,i)=>`[${xs[i]}; ${x}]`);const ai=rates.indexOf(mx);
+    return{q:`${C.pre}${tb}Bestimme das Intervall zwischen zwei benachbarten Messungen, in dem ${C.g} am stärksten zunimmt, und gib die mittlere Änderungsrate in diesem Intervall an.`,
+      fields:[{type:"select",label:"Intervall:",options:opts,ans:ai},{type:"num",label:"mittlere Änderungsrate =",ans:mx,tol:1e-6,unit:rateUnit(C)}],
+      tip:"Berechne für jedes Intervall die mittlere Änderungsrate (Differenz der Werte geteilt durch Differenz der Zeiten). Gesucht ist die größte positive Rate.",
+      sol:`Änderungsraten: ${rates.map((r,i)=>`${opts[i]}: ${fmt(r,2)}`).join(" · ")}. Am stärksten nimmt ${C.g} im Intervall ${opts[ai]} zu, durchschnittlich um ${fmt(mx,2)} ${rateUnit(C)}.`}}
+  let i,j,r,g=0;do{i=R.int(0,xs.length-3);j=R.int(i+2,xs.length-1);r=(ys[j]-ys[i])/(xs[j]-xs[i])}while((Math.abs(r)<1e-9||Math.abs(r*100-Math.round(r*100))>1e-9)&&g++<200);
+  if(Math.abs(r)<1e-9){ys[j]+=xs[j]-xs[i];r=(ys[j]-ys[i])/(xs[j]-xs[i])}
+  const table2=`<table class="wt"><tr><th>${C.hx||C.xn+" (in "+C.xu+")"}</th>${xs.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>${C.G} (in ${C.yu})</th>${ys.map(y=>`<td>${fmt(y)}</td>`).join("")}</tr></table>`;
+  const I=`[${xs[i]}; ${xs[j]}]`;const ru=rateUnit(C);
+  const fields=[{type:"num",label:`mittlere Änderungsrate im Intervall ${I}:`,ans:r,tol:0.006}];
+  if(lv==="l")fields.push({type:"select",label:"Einheit:",options:R.shuffle([ru,`${C.xu} pro ${C.yu}`,C.yu,`${C.yu} · ${C.xu}`]),ansText:ru});
+  else{const vb=r>0?C.up:C.down,vw=r>0?C.down:C.up;const ab=Math.abs(r);const zr=C.zt?C.zt(xs[i],xs[j]):`Im Zeitraum von ${xs[i]} bis ${xs[j]} ${C.xu}`;
+    const corr=`${zr} ${vb} ${C.g} durchschnittlich um ${fmt(ab,2)} ${ru}.`;
+    const o=[corr,`${zr} ${vw} ${C.g} durchschnittlich um ${fmt(ab,2)} ${ru}.`,(C.zp?C.zp(xs[j]):`Zum Zeitpunkt ${xs[j]} ${C.xu}`)+` beträgt ${C.g} ${fmt(r,2)} ${C.yu}.`,`${zr} ${vb} ${C.g} in jedem einzelnen Abschnitt um genau ${fmt(ab,2)} ${ru}.`];
+    fields.push({type:"choice",label:"Welche Deutung ist richtig?",options:R.shuffle(o),ansText:corr})}
+  return{q:`${C.pre}${table2}Bestimme die mittlere Änderungsrate im Intervall ${I}${lv==="m"?" und deute sie im Sachzusammenhang":" und gib die passende Einheit an"}. Runde auf zwei Nachkommastellen.`,
+    fields,tip:`Mittlere Änderungsrate = (Wert am Ende − Wert am Anfang) / (Ende − Anfang). Einheit: Einheit der Größe pro Einheit der Zeit, hier ${ru}.`,
+    sol:`(${fmt(ys[j])} ${MINUS} ${fmt(ys[i])}) / (${xs[j]} ${MINUS} ${xs[i]}) = ${fmt(ys[j]-ys[i])} / ${xs[j]-xs[i]} ${Math.abs(r-rnd(r,2))<1e-9?"=":"≈"} ${fmt(r,2)} ${ru}. Im Durchschnitt ${r>0?C.up:C.down} ${C.g} in diesem Zeitraum um ${fmt(Math.abs(r),2)} ${ru}. Das heißt nicht, dass die Änderung in jedem Abschnitt gleich groß ist.`}}};
+
+/* ================= Checkliste & Kurz erklärt ================= */
+const ITEMS=[
+ {id:"cp",txt:"Ich kann am Graphen charakteristische Punkte ablesen (Hoch- und Tiefpunkte, Schnittpunkte mit den Achsen) und entscheiden, ob es globale Extrema gibt.",buch:"Lehrtext S. 44, Beispiel 1 S. 45",ueb:"S. 46 Nr. 2, S. 47 Nr. 7",
+  kurz:`<p><b>Hochpunkt</b> H: In seiner Umgebung gibt es keinen größeren Funktionswert („Berg“). Sein y-Wert heißt <b>lokales Maximum</b>. <b>Tiefpunkt</b> T entsprechend („Tal“, <b>lokales Minimum</b>).</p><p><b>Globales Maximum</b>: der größte Funktionswert überhaupt. Läuft der Graph für <i>x</i> → ±∞ nach +∞, gibt es kein globales Maximum. Läuft er nach −∞, gibt es kein globales Minimum.</p><p>Schnittpunkte mit der x-Achse: N(<i>x</i><sub>0</sub> | 0), mit der y-Achse: S<sub>y</sub>(0 | <i>f</i>(0)). Schreibweise immer (x-Wert | y-Wert).</p>`},
+ {id:"gg",txt:"Ich kann mit GeoGebra Extrempunkte, Nullstellen und Schnittpunkte bestimmen, auch in Sachaufgaben.",buch:"Beispiel 3 S. 46",ueb:"S. 47 Nr. 4 und 8, S. 49 Nr. 14 und 15",
+  kurz:`<p>Funktion eingeben (Dezimal<b>punkt</b>!): <code>f(x)=0.5x^3-2x+1</code></p><ul><li><code>Extremum(f)</code> → Hoch- und Tiefpunkte</li><li><code>Nullstelle(f)</code> → Schnittpunkte mit der x-Achse</li><li><code>Schneide(f, yAchse)</code> → Schnittpunkt mit der y-Achse</li><li>Mit Intervall: <code>Extremum(f, 0, 12)</code>, <code>Nullstelle(f, 0, 12)</code></li></ul><p>Bei Sachaufgaben: Fenster passend einstellen und das Ergebnis mit Einheit als Antwortsatz notieren.</p>`},
+ {id:"tr",txt:"Ich kann beschreiben, wie ein Graph durch Verschieben und Strecken aus einem anderen entsteht, und die neue Funktionsgleichung und die neuen Extrempunkte angeben.",buch:"Beispiel 2 S. 45",ueb:"S. 48 Nr. 10, 11, 12",
+  kurz:`<ul><li><i>g</i>(<i>x</i>) = <i>f</i>(<i>x</i>) + <i>c</i>: Verschiebung um <i>c</i> in y-Richtung (nach oben, wenn <i>c</i> &gt; 0).</li><li><i>g</i>(<i>x</i>) = <i>f</i>(<i>x</i> − <i>c</i>): Verschiebung um <i>c</i> in x-Richtung. <b>Achtung:</b> <i>f</i>(<i>x</i> − 2) verschiebt um 2 nach <b>rechts</b>, <i>f</i>(<i>x</i> + 2) nach <b>links</b>.</li><li><i>g</i>(<i>x</i>) = <i>k</i> · <i>f</i>(<i>x</i>): Streckung in y-Richtung mit dem Faktor <i>k</i> (bei <i>k</i> &lt; 0 zusätzlich Spiegelung an der x-Achse).</li></ul><p>Punkte wandern mit: Aus H(1 | 2) wird bei <i>g</i>(<i>x</i>) = 3 · <i>f</i>(<i>x</i> − 1) + 4 der Punkt H(2 | 10).</p>`},
+ {id:"gv",txt:"Ich kann das Verhalten einer ganzrationalen Funktion für x → +∞ und x → −∞ bestimmen.",buch:"Merkkasten und Beispiel S. 51",ueb:"S. 52 Nr. 5, S. 53 Nr. 12",
+  kurz:`<p>Für <i>x</i> → ±∞ entscheidet nur der Summand mit der <b>höchsten Potenz</b> <i>a<sub>n</sub>x<sup>n</sup></i>.</p><table class="wt"><tr><th></th><th><i>n</i> gerade</th><th><i>n</i> ungerade</th></tr><tr><th><i>a<sub>n</sub></i> &gt; 0</th><td>↖ ↗ (−∞: +∞, +∞: +∞)</td><td>↙ ↗ (−∞: −∞, +∞: +∞)</td></tr><tr><th><i>a<sub>n</sub></i> &lt; 0</th><td>↙ ↘ (−∞: −∞, +∞: −∞)</td><td>↖ ↘ (−∞: +∞, +∞: −∞)</td></tr></table><p>Bei Produkten nur die höchsten Potenzen der Faktoren multiplizieren: (2 − <i>x</i>) · <i>x</i><sup>2</sup> → −<i>x</i><sup>3</sup>.</p>`},
+ {id:"sa",txt:"Ich kann an der Funktionsgleichung ablesen, ob der Graph achsensymmetrisch zur y-Achse oder punktsymmetrisch zum Ursprung ist.",buch:"Merkkasten S. 54, Beispiel 1 S. 55",ueb:"S. 55 Nr. 2, S. 56 Nr. 4",
+  kurz:`<ul><li>Nur <b>gerade</b> Exponenten → <b>achsensymmetrisch zur y-Achse</b> (gerade Funktion).</li><li>Nur <b>ungerade</b> Exponenten → <b>punktsymmetrisch zum Ursprung</b> (ungerade Funktion).</li><li>Beides kommt vor → keine dieser Symmetrien.</li></ul><p>Fallen: Eine Zahl ohne x ist <i>a</i>·<i>x</i><sup>0</sup> → gerade. Ein einzelnes <i>x</i> ist <i>x</i><sup>1</sup> → ungerade. Bei Produkten erst ausmultiplizieren.</p>`},
+ {id:"sr",txt:"Ich kann mit f(−x) rechnerisch untersuchen, ob der Graph achsensymmetrisch zur y-Achse oder punktsymmetrisch zum Ursprung ist.",buch:"Lehrtext S. 54, Beispiel 2 S. 55",ueb:"S. 56 Nr. 7 und 8",
+  kurz:`<p>Ersetze jedes <i>x</i> durch (−<i>x</i>) und vereinfache. Dabei gilt (−<i>x</i>)<sup>2</sup> = <i>x</i><sup>2</sup> und (−<i>x</i>)<sup>3</sup> = −<i>x</i><sup>3</sup>.</p><ul><li><i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>) für alle <i>x</i> → achsensymmetrisch zur y-Achse</li><li><i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>) für alle <i>x</i> → punktsymmetrisch zum Ursprung</li></ul><p>Beispiel: <i>f</i>(<i>x</i>) = <i>x</i> · (<i>x</i><sup>2</sup> + 2), <i>f</i>(−<i>x</i>) = −<i>x</i> · ((−<i>x</i>)<sup>2</sup> + 2) = −<i>x</i> · (<i>x</i><sup>2</sup> + 2) = −<i>f</i>(<i>x</i>).</p>`},
+ {id:"ns",txt:"Ich kann die Nullstellen ganzrationaler Funktionen bestimmen (Ablesen aus Linearfaktoren, Ausklammern, pq-Formel).",buch:"Lehrtext S. 58, Beispiel S. 59",ueb:"S. 60 Nr. 5 und 6",
+  kurz:`<p><b>Satz vom Nullprodukt:</b> Ein Produkt ist null, wenn ein Faktor null ist. Aus <i>f</i>(<i>x</i>) = 2(<i>x</i> − 3)(<i>x</i> + 1) liest man ab: <i>x</i> = 3, <i>x</i> = −1.</p><p><b>Ausklammern</b>, wenn jeder Summand <i>x</i> enthält: <i>x</i><sup>3</sup> − 3<i>x</i><sup>2</sup> − 4<i>x</i> = <i>x</i>(<i>x</i><sup>2</sup> − 3<i>x</i> − 4) → <i>x</i> = 0 oder <i>x</i><sup>2</sup> − 3<i>x</i> − 4 = 0.</p><p><b>pq-Formel</b> für <i>x</i><sup>2</sup> + <i>px</i> + <i>q</i> = 0: <i>x</i> = −<i>p</i>/2 ± √((<i>p</i>/2)<sup>2</sup> − <i>q</i>). Hier: <i>x</i> = 4 oder <i>x</i> = −1.</p><p>Eine Funktion vom Grad <i>n</i> hat höchstens <i>n</i> Nullstellen.</p>`},
+ {id:"dq",txt:"Ich kann den Differenzenquotienten (die mittlere Änderungsrate) einer Funktion in einem Intervall berechnen und als Sekantensteigung deuten.",buch:"Merkkasten und Beispiel 1 S. 75",ueb:"S. 75 Nr. 2, S. 76 Nr. 3 und 5",
+  kurz:`<p>Der <b>Differenzenquotient</b> <span class="m"><span class="frac"><span><i>f</i>(<i>x</i><sub>2</sub>) − <i>f</i>(<i>x</i><sub>1</sub>)</span><span><i>x</i><sub>2</sub> − <i>x</i><sub>1</sub></span></span></span> ist die <b>mittlere Änderungsrate</b> von <i>f</i> im Intervall [<i>x</i><sub>1</sub>; <i>x</i><sub>2</sub>].</p><p>Geometrisch ist er die <b>Steigung der Sekante</b> durch P(<i>x</i><sub>1</sub> | <i>f</i>(<i>x</i><sub>1</sub>)) und Q(<i>x</i><sub>2</sub> | <i>f</i>(<i>x</i><sub>2</sub>)).</p><p>Beispiel: <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup>, [1; 3]: (9 − 1)/(3 − 1) = 4.</p>`},
+ {id:"kx",txt:"Ich kann mittlere Änderungsraten aus Tabellen bestimmen und im Sachzusammenhang mit Einheit deuten.",buch:"Beispiel 2 S. 75",ueb:"S. 76 Nr. 4 und 6, S. 77 Nr. 9 und 10",
+  kurz:`<p>Mittlere Änderungsrate = (Endwert − Anfangswert) / (Endzeit − Anfangszeit).</p><p><b>Einheit:</b> Einheit der Größe <b>pro</b> Einheit der Zeit, z. B. °C pro Minute.</p><p><b>Deutung:</b> „Im Zeitraum von … bis … steigt (sinkt) die Temperatur <b>durchschnittlich</b> um … °C pro Minute.“ Bei negativer Rate nimmt die Größe ab. Die mittlere Änderungsrate sagt nichts über einen einzelnen Zeitpunkt und nicht, dass die Änderung gleichmäßig war.</p>`}
+];
+const EMO=["😰","🙁","🙂","😄"];
+
+/* ================= Rendering ================= */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function renderChecklist(){const box=document.getElementById("cklist");const st=store.get("ck",{});
+  box.innerHTML=ITEMS.map((it,i)=>`<div class="ck"><div><div class="txt">${it.txt}</div><div class="meta">📘 Buch: ${it.buch} · Üben im Buch: ${it.ueb}<br>Übung auf dieser Seite: <a href="#blk-${it.id}">${EX[it.id].title}</a></div></div>
+   <div class="rate">${["vorher","nachher"].map(w=>`<div><span class="l">${w}</span>${EMO.map((e,k)=>`<button data-id="${it.id}" data-w="${w}" data-k="${k}" class="${(st[it.id]||{})[w]===k?"on":""}" title="${["unsicher","eher unsicher","eher sicher","sicher"][k]}">${e}</button>`).join("")}</div>`).join("")}</div></div>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=store.get("ck",{});s[b.dataset.id]=s[b.dataset.id]||{};const k=+b.dataset.k;s[b.dataset.id][b.dataset.w]=s[b.dataset.id][b.dataset.w]===k?null:k;store.set("ck",s);renderChecklist();renderLS()})}
+
+function fieldHTML(f,i,pre){const id=pre+"-"+i;
+  if(f.type==="num")return `<div class="field"><span class="lab">${f.label}</span><input class="in" id="${id}" inputmode="decimal" autocomplete="off">${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="point")return `<div class="field"><span class="lab">${f.label} (</span><input class="in" id="${id}-x" inputmode="decimal" autocomplete="off"><span class="lab">|</span><input class="in" id="${id}-y" inputmode="decimal" autocomplete="off"><span class="lab">)</span></div>`;
+  if(f.type==="term")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. 2x^3 - 4x + 1"><div class="keys">${["x","^","(",")","/"].map(k=>`<button type="button" data-ins="${k}" data-for="${id}">${k==="^"?"x<sup>n</sup>":k}</button>`).join("")}</div></div>`;
+  if(f.type==="list")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" placeholder="z. B. -2; 0; 3"><span class="hint">Mehrere Zahlen mit Semikolon ; trennen. Gibt es keine, schreibe „keine“.</span></div>`;
+  if(f.type==="select")return `<div class="field"><span class="lab">${f.label}</span><select id="${id}"><option value="">– wählen –</option>${f.options.map((o,k)=>`<option value="${k}">${o}</option>`).join("")}</select>${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="choice")return `<div class="field"><span class="lab" style="width:100%">${f.label}</span><div class="radios">${f.options.map((o,k)=>`<label id="${id}-l${k}"><input type="radio" name="${id}" value="${k}"> <span>${o}</span></label>`).join("")}</div></div>`}
+function ansIndex(f){return f.ansText!==undefined?f.options.indexOf(f.ansText):f.ans}
+function mark(el,ok){if(!el)return;el.classList.remove("ok","bad");el.classList.add(ok?"ok":"bad")}
+function checkField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementById(s);
+  try{
+  if(f.type==="num"){const el=$(id);let ok=false;try{ok=Math.abs(parseNum(el.value)-f.ans)<=f.tol+1e-9}catch(e){}mark(el,ok);return ok}
+  if(f.type==="point"){const ex=$(id+"-x"),ey=$(id+"-y");let ox=false,oy=false;try{ox=Math.abs(parseNum(ex.value)-f.ans[0])<=f.tol+1e-9}catch(e){}try{oy=Math.abs(parseNum(ey.value)-f.ans[1])<=f.tol+1e-9}catch(e){}mark(ex,ox);mark(ey,oy);return ox&&oy}
+  if(f.type==="term"){const el=$(id);let ok=false;try{const r=parseTerm(el.value);ok=sameFn(r.f,f.f)}catch(e){}mark(el,ok);return ok}
+  if(f.type==="list"){const el=$(id);let ok=false;try{const v=parseList(el.value).sort((a,b)=>a-b);const u=v.filter((x,k)=>k===0||Math.abs(x-v[k-1])>f.tol);ok=u.length===f.ans.length&&u.every((x,k)=>Math.abs(x-f.ans[k])<=f.tol+1e-9)}catch(e){}mark(el,ok);return ok}
+  if(f.type==="select"){const el=$(id);const ok=el.value!==""&&+el.value===ansIndex(f);mark(el,ok);return ok}
+  if(f.type==="choice"){const sel=document.querySelector(`input[name="${id}"]:checked`);f.options.forEach((o,k)=>$(id+"-l"+k).classList.remove("ok","bad"));if(!sel)return false;const ok=+sel.value===ansIndex(f);$(id+"-l"+sel.value).classList.add(ok?"ok":"bad");return ok}
+  }catch(e){return false}return false}
+function bindKeys(root){root.querySelectorAll("button[data-ins]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.for);const k=b.dataset.ins;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;el.value=el.value.slice(0,s)+k+el.value.slice(e);el.focus();el.setSelectionRange(s+k.length,s+k.length)})}
+function inputHint(f,i,pre){/* prüft, ob Eingabe lesbar ist */const id=pre+"-"+i;const el=document.getElementById(id);if(!el||!el.value)return "";try{if(f.type==="term")parseTerm(el.value);else if(f.type==="num")parseNum(el.value);else if(f.type==="list")parseList(el.value)}catch(e){return "Eine Eingabe konnte nicht gelesen werden. Prüfe Klammern und Zeichen. "}return ""}
+
+let uid=0;
+function renderTaskInto(box,exId,lv,opts={}){
+  const t=EX[exId].gen(lv);const pre="t"+(++uid);box._task=t;box._pre=pre;
+  box.innerHTML=`<div class="q">${t.q}</div>${t.fields.map((f,i)=>fieldHTML(f,i,pre)).join("")}
+   <div class="btns"><button class="btn pri" data-a="check">Prüfen</button>${opts.test?"":`<button class="btn" data-a="tip">Tipp</button><button class="btn" data-a="sol">Lösung zeigen</button><button class="btn" data-a="new">Neue Aufgabe</button>`}</div>
+   <div class="fb"></div><div class="tip">💡 ${t.tip}</div><div class="sol"><b>Lösung:</b> ${t.sol}</div>`;
+  bindKeys(box);
+  const fb=box.querySelector(".fb");
+  box.querySelector('[data-a="check"]').onclick=e=>{
+    if(opts.test&&box._done)return;
+    let hint="";t.fields.forEach((f,i)=>hint+=inputHint(f,i,pre));
+    const res=t.fields.map((f,i)=>checkField(f,i,pre));const all=res.every(Boolean);const n=res.filter(Boolean).length;
+    fb.className="fb "+(all?"ok":"bad");
+    fb.innerHTML=all?"✔ Richtig, sehr gut!":(hint||"")+(n?`Teilweise richtig (${n} von ${res.length}). Die rot markierten Eingaben stimmen noch nicht.`:"Das stimmt leider noch nicht. Schau dir den Tipp an oder versuche es noch einmal.");
+    if(opts.onResult)opts.onResult(all,box);
+    if(all&&!opts.test&&!box._counted){box._counted=true;const s=store.get("solved",{});s[exId]=s[exId]||{l:0,m:0,s:0};s[exId][lv]++;store.set("solved",s);updateCounts();renderLS()}
+    if(opts.test){box._done=true;e.target.disabled=true;box.querySelector(".sol").classList.add("show")}
+  };
+  if(!opts.test){box.querySelector('[data-a="tip"]').onclick=()=>box.querySelector(".tip").classList.toggle("show");
+    box.querySelector('[data-a="sol"]').onclick=()=>box.querySelector(".sol").classList.toggle("show");
+    box.querySelector('[data-a="new"]').onclick=()=>renderTaskInto(box,exId,lv,opts)}
+}
+function renderBlocks(){const wrap=document.getElementById("bloecke");
+  wrap.innerHTML=ITEMS.map((it,i)=>`<section class="card block" id="blk-${it.id}"><h3><span class="num">${i+1}</span><span>${it.txt}</span></h3>
+   <details class="kurz"><summary>📖 Kurz erklärt</summary><div class="inner">${it.kurz}</div></details>
+   <div class="ex" data-ex="${it.id}"><div class="head"><span class="badge">ÜBUNG</span><span>${EX[it.id].title}</span><span class="count"></span></div><div class="body" hidden>
+     <div class="levels">Schwierigkeit: <button data-lv="l" class="on"><span class="dot l"></span>leicht</button><button data-lv="m" class="m"><span class="dot m"></span>mittel</button><button data-lv="s" class="s"><span class="dot s"></span>schwierig</button></div>
+     <div class="task"></div></div></div></section>`).join("");
+  wrap.querySelectorAll(".ex").forEach(ex=>{const id=ex.dataset.ex,body=ex.querySelector(".body"),task=ex.querySelector(".task");let lv="l";
+    const open=()=>{if(body.hidden){body.hidden=false;if(!task._task)renderTaskInto(task,id,lv)}else body.hidden=true};
+    ex.querySelector(".head").onclick=open;
+    ex.querySelectorAll(".levels button").forEach(b=>b.onclick=()=>{lv=b.dataset.lv;ex.querySelectorAll(".levels button").forEach(x=>x.classList.toggle("on",x===b));renderTaskInto(task,id,lv)})});
+  updateCounts()}
+function updateCounts(){const s=store.get("solved",{});document.querySelectorAll(".ex").forEach(ex=>{const c=s[ex.dataset.ex];const n=c?c.l+c.m+c.s:0;ex.querySelector(".count").textContent=n?`✔ ${n}× richtig`:""})}
+
+/* Abschlusstest */
+function startTest(){const box=document.getElementById("testBox");box.innerHTML="";const res={};store.set("test",{});
+  ITEMS.forEach((it,i)=>{const d=document.createElement("div");d.className="testitem";d.innerHTML=`<h4>Aufgabe ${i+1} <span style="font-weight:400;color:var(--grau)">(${EX[it.id].title})</span></h4><div></div>`;box.appendChild(d);
+    renderTaskInto(d.lastChild,it.id,"m",{test:true,onResult:(ok)=>{const t=store.get("test",{});t[it.id]=ok;store.set("test",t);showTestSum();renderLS()}})});
+  showTestSum()}
+function showTestSum(){const t=store.get("test",{});const done=Object.keys(t).length;const ok=Object.values(t).filter(Boolean).length;const el=document.getElementById("testSum");
+  if(!done){el.textContent="";return}
+  const wrong=ITEMS.filter(it=>t[it.id]===false);
+  el.innerHTML=`Bisher: ${ok} von ${done} bearbeiteten Aufgaben richtig${done===ITEMS.length?" (Test vollständig)":""}.`+(wrong.length?`<br><span style="font-weight:400">Übe noch einmal: ${wrong.map(it=>`<a href="#blk-${it.id}">${EX[it.id].title}</a>`).join(", ")}</span>`:"")}
+
+/* Lernstand */
+function renderLS(){const ck=store.get("ck",{}),s=store.get("solved",{}),t=store.get("test",{});
+  document.getElementById("lsDate").textContent=new Date().toLocaleDateString("de-DE");
+  document.getElementById("lsTable").innerHTML=`<table class="ls"><tr><th>Das muss ich können</th><th>vorher</th><th>nachher</th><th>Übungen richtig</th><th>Test</th></tr>${ITEMS.map(it=>{const c=ck[it.id]||{};const so=s[it.id];const n=so?`${so.l+so.m+so.s} <span class="hint">(${so.l}/${so.m}/${so.s})</span>`:"–";
+    return `<tr><td>${it.txt}</td><td class="c">${c.vorher!=null?EMO[c.vorher]:"–"}</td><td class="c">${c.nachher!=null?EMO[c.nachher]:"–"}</td><td>${n}</td><td class="c">${t[it.id]===true?"✔":t[it.id]===false?"✘":"–"}</td></tr>`}).join("")}</table><p class="hint">Übungen richtig: gesamt (leicht/mittel/schwierig)</p>`}
+
+document.getElementById("testStart").onclick=()=>{document.getElementById("testStart").textContent="Neuen Test starten";startTest()};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Wirklich alle Einschätzungen, Zähler und Testergebnisse auf diesem Gerät löschen?")){store.clear();renderChecklist();updateCounts();renderLS();document.getElementById("testBox").innerHTML="";showTestSum()}};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#blk-"]');if(!a)return;const ex=document.querySelector(a.getAttribute("href")+" .ex");if(ex&&ex.querySelector(".body").hidden)ex.querySelector(".head").click()});
+renderChecklist();renderBlocks();renderLS();showTestSum();
+</script>
+</body>
+</html>
