@@ -89,6 +89,12 @@ input.in.cell{width:64px;padding:4px 5px;text-align:center}
 h3.sh{font-size:1.02rem;margin:14px 0 2px}
 label.sheet{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-top:1px solid var(--rand);cursor:pointer}
 label.sheet input{margin-top:4px;transform:scale(1.25)}
+.stand{margin:18px 0;padding:12px 16px;border:2px dashed var(--orange);border-radius:10px;background:#fff6dc;text-align:center;font-weight:700;color:#7a5a00}
+.ck .stand{grid-column:1/-1}
+.spaeter{opacity:.72}
+.spaeter:hover{opacity:1}
+.kn{display:inline-block;font-size:.72rem;font-weight:600;background:#eef0f4;color:var(--grau);border:1px solid var(--rand);border-radius:4px;padding:1px 6px;vertical-align:1px}
+@media print{.stand{display:none}}
 /* Test & Lernstand */
 .testitem{border:1px solid var(--rand);border-radius:8px;padding:12px;margin:12px 0}
 .testitem h4{margin:0 0 6px;font-size:1rem}
@@ -146,7 +152,7 @@ footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
 
   <section class="card" id="test">
     <h2>Abschlusstest</h2>
-    <p>Neun Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
+    <p><span id="testN">Neun Aufgaben</span> auf mittlerem Niveau, zu jedem Punkt der Checkliste eine.<span id="testScope"></span> Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
     <div class="btns"><button class="btn pri" id="testStart">Test starten</button></div>
     <div id="testBox"></div>
     <div id="testSum" class="testres"></div>
@@ -169,6 +175,12 @@ footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
 <script>
 "use strict";
 const PREFIX="k8-linfkt-";
+/* >>> UNTERRICHTSSTAND – nur diese Zeile ändern <<<
+   nach:  Kürzel des letzten Checklistenpunkts, den wir im Unterricht schon hatten
+          (info, wt, sd, gg, ga, sk, zp, ns, sp)
+          nach:"" blendet die Markierung aus
+   datum: wird neben der Markierung angezeigt */
+const STAND={nach:"gg",datum:"28.11.2026"};
 /* ================= Speicher ================= */
 const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}},
@@ -379,7 +391,7 @@ EX.gg={title:"💻 Geraden mit GeoGebra und Schieberegler",gen(lv){
       tip:`Achte darauf, dass der Schieberegler in kleinen Schritten geht (Einstellungen: Schrittweite 0,5 oder 0,1). Kontrolle ohne GeoGebra: <i>m</i> = y-Wert : x-Wert = ${fmt(P[1])} : ${fmt(P[0])}.`,
       sol:`<i>m</i> = ${fmt(P[1])} : ${fmt(P[0])} = ${fmt(m)}, also ${linEq(m,0)}. Wertetabelle: ${xs.map(x=>`${f_("f",fmt(x))} = ${fmt(m*x)}`).join(", ")}.`}}
   if(lv==="m"){let m,b;do{m=R.pick([-2,-1.5,-1,-0.5,0.5,1,1.5,2]);b=R.nz(-4,4)}while(!visible(m,b));const x1=R.pick([-2,-1,1]),x2=x1+R.pick([2,3,4]);const A=[x1,m*x1+b],B=[x2,m*x2+b];
-    return{q:`Gib in GeoGebra <code>f(x)=m*x+b</code> ein und erstelle Schieberegler für <i>m</i> und <i>b</i>. Gib die Punkte <code>A=(${ggNum(A[0])},${ggNum(A[1])})</code> und <code>B=(${ggNum(B[0])},${ggNum(B[1])})</code> ein.<br>Stelle die Schieberegler so ein, dass die Gerade durch A und B verläuft.`,
+    return{q:`<span class="kn">mit b · ab f(x) = m·x + b</span> Gib in GeoGebra <code>f(x)=m*x+b</code> ein und erstelle Schieberegler für <i>m</i> und <i>b</i>. Gib die Punkte <code>A=(${ggNum(A[0])},${ggNum(A[1])})</code> und <code>B=(${ggNum(B[0])},${ggNum(B[1])})</code> ein.<br>Stelle die Schieberegler so ein, dass die Gerade durch A und B verläuft.`,
       fields:[{type:"num",label:"<i>m</i> =",ans:m,tol:1e-6},{type:"num",label:"<i>b</i> =",ans:b,tol:1e-6},
         {type:"choice",label:"Was passiert mit der Geraden, wenn du nur den Schieberegler <i>b</i> bewegst?",options:["Sie wird parallel nach oben oder unten verschoben.","Sie dreht sich um den Ursprung.","Sie wird steiler oder flacher.","Sie wird nach links oder rechts gekippt."],ans:0}],
       tip:"Stelle zuerst b so ein, dass die Gerade die y-Achse an der richtigen Stelle schneidet. Dann drehst du mit m, bis beide Punkte getroffen werden. b verschiebt, m verändert die Steigung.",
@@ -387,7 +399,7 @@ EX.gg={title:"💻 Geraden mit GeoGebra und Schieberegler",gen(lv){
   /* schwierig: Schnittpunkt / Nullstelle mit GeoGebra */
   let m1,b1,m2,b2,xs;do{m1=R.pick([0.4,0.5,0.6,1.2,1.5,-0.8]);b1=R.int(-3,3);m2=R.pick([-1.5,-1,-0.6,2,2.5,-2]);b2=R.int(-4,5);xs=(b2-b1)/(m1-m2)}while(m1===m2||b1===b2||Math.abs(xs)>6||Math.abs(m1*xs+b1)>8||Math.abs(-b1/m1)>9||b1===0);
   const ys=m1*xs+b1,n=-b1/m1;
-  return{q:`Gib in GeoGebra die beiden Geraden ein:<div class="formel">${linEq(m1,b1)} &nbsp;&nbsp;und&nbsp;&nbsp; ${linEq(m2,b2,"g")}</div>Eingabe: <code>f(x)=${ggNum(m1)}x${b1<0?"":"+"}${b1}</code> und <code>g(x)=${ggNum(m2)}x${b2<0?"":"+"}${b2}</code> (Dezimal<b>punkt</b>!). Bestimme den Schnittpunkt der Geraden und die Nullstelle von <i>f</i>. Runde auf zwei Nachkommastellen.`,
+  return{q:`<span class="kn">mit b · ab f(x) = m·x + b</span> Gib in GeoGebra die beiden Geraden ein:<div class="formel">${linEq(m1,b1)} &nbsp;&nbsp;und&nbsp;&nbsp; ${linEq(m2,b2,"g")}</div>Eingabe: <code>f(x)=${ggNum(m1)}x${b1<0?"":"+"}${b1}</code> und <code>g(x)=${ggNum(m2)}x${b2<0?"":"+"}${b2}</code> (Dezimal<b>punkt</b>!). Bestimme den Schnittpunkt der Geraden und die Nullstelle von <i>f</i>. Runde auf zwei Nachkommastellen.`,
     fields:[{type:"point",label:"Schnittpunkt S",ans:[xs,ys],tol:.011},{type:"num",label:"Nullstelle von <i>f</i>: <i>x</i> =",ans:n,tol:.011}],
     tip:"Befehle in der Eingabezeile: <code>Schneide(f,g)</code> für den Schnittpunkt, <code>Nullstelle(f)</code> für die Nullstelle. Oder mit dem Werkzeug „Schneide“ auf beide Geraden tippen.",
     sol:`S(${fmt(xs,2)} | ${fmt(ys,2)}), Nullstelle von <i>f</i>: <i>x</i> ${Math.abs(n-rnd(n,2))<1e-9?"=":"≈"} ${fmt(n,2)}. Rechnerisch: ${linTerm(m1,b1)} = ${linTerm(m2,b2)} ergibt <i>x</i> ${Math.abs(xs-rnd(xs,2))<1e-9?"=":"≈"} ${fmt(xs,2)}.`}}};
@@ -399,7 +411,7 @@ EX.sd={title:"Graphen mit dem Steigungsdreieck",gen(lv){
       fields:[{type:"num",label:"<i>m</i> =",ans:m,tol:1e-6},{type:"term",label:`${f_()} =`,f:x=>m*x}],
       tip:`Steigung = (Weg nach oben bzw. unten) : (Weg nach rechts). Geht es nach unten, ist m negativ.`,
       sol:`Das Dreieck geht ${dx} nach rechts und ${fmt(Math.abs(m*dx))} nach ${m>0?"oben":"unten"}: <i>m</i> = ${m*dx<0?MINUS:""}${fmt(Math.abs(m*dx))} : ${dx} = ${fmt(m)}. Also ${linEq(m,0)}.`}}
-  if(lv==="m"){let m,b;do{m=randM("frac");b=R.int(-3,3)}while(Number.isInteger(m)||!visible(m,b));const q=denOf(m),p=m*q;
+  if(lv==="m"){let m,b=0;do{m=randM("frac")}while(Number.isInteger(m)||!visible(m,b));const q=denOf(m),p=m*q;
     return{q:`Gegeben ist ${linEq(m,b)}. Du willst den Graphen mit einem Steigungsdreieck zeichnen. Du beginnst im Punkt P(0 | ${fmt(b)}) und gehst ${q} Kästchen-Einheiten nach rechts.`,
       fields:[{type:"num",label:"Wie viele Einheiten musst du dann nach oben gehen? (nach unten: negative Zahl)",ans:p,tol:1e-6},{type:"point",label:"Dann landest du im Punkt Q",ans:[q,b+p],tol:1e-6}],
       tip:`Bei <i>m</i> = ${fracHTML(m)} gilt: ${q} nach rechts und ${fmt(Math.abs(p))} nach ${p>0?"oben":"unten"}. Der Nenner sagt „nach rechts“, der Zähler „nach oben/unten“.`,
@@ -407,7 +419,7 @@ EX.sd={title:"Graphen mit dem Steigungsdreieck",gen(lv){
   let m,b;do{m=randM("frac");b=R.nz(-3,3)}while(!visible(m,b));
   const cand=[{m,b,ok:1},{m:-m,b},{m:1/m,b},{m,b:-b}].filter((o,i,a)=>a.findIndex(z=>Math.abs(z.m-o.m)<1e-9&&z.b===o.b)===i);
   while(cand.length<4)cand.push({m:m+1,b});const opts=R.shuffle(cand.slice(0,4));
-  return{q:`Welcher Graph gehört zur Funktion mit <span class="formel">${linEq(m,b)}</span>? Achte auf das Steigungsdreieck.`,
+  return{q:`<span class="kn">mit b · ab f(x) = m·x + b</span> Welcher Graph gehört zur Funktion mit <span class="formel">${linEq(m,b)}</span>? Achte auf das Steigungsdreieck.`,
     fields:[{type:"choice",grid:true,label:"Wähle den passenden Graphen:",options:opts.map(o=>linePlot([{m:o.m,b:o.b}],{w:190,h:190,segs:triSegs(o.m,o.b,0,denOf(o.m))})),ans:opts.findIndex(o=>o.ok)}],
     tip:"Prüfe zuerst den Schnittpunkt mit der y-Achse (b), dann das Steigungsdreieck: Nenner = nach rechts, Zähler = nach oben (negativ: nach unten).",
     sol:`Der Graph schneidet die y-Achse bei ${fmt(b)}. Steigung ${fracHTML(m)}: ${denOf(m)} nach rechts, ${fmt(Math.abs(m*denOf(m)))} nach ${m>0?"oben":"unten"}.`}}};
@@ -535,10 +547,10 @@ const ITEMS=[
   kurz:`<p>Eine <b>Funktion</b> ordnet jedem x-Wert <b>genau einen</b> y-Wert zu.</p><p><i>f</i>(3) = 50 bedeutet: Zum x-Wert 3 gehört der y-Wert 50, der Punkt P(3 | 50) liegt auf dem Graphen. Im Sachzusammenhang: „Nach 3 Minuten beträgt die Höhe 50 m.“</p><p>Ablesen: x-Wert auf der waagerechten Achse suchen, senkrecht zum Graphen, dann waagerecht zur y-Achse. Umgekehrt für „Wann ist der Wert …?“. Je steiler der Graph, desto schneller ändert sich der Wert.</p>`},
  {id:"wt",txt:"Ich kann für lineare Funktionen eine Wertetabelle erstellen und den Graphen zeichnen.",buch:"Beispiel 2 S. 41",ueb:"S. 41 Nr. 3, S. 42 Nr. 4 und 7",blatt:"Einstieg II.1 Aufgabe 2 (Pflicht) · Trainingsblatt II.1 Nr. 2, Trainingsblatt (1) II.3 (freiwillig)",
   kurz:`<p>Setze die x-Werte nacheinander in die Funktionsgleichung ein. Beispiel <i>f</i>(<i>x</i>) = 2<i>x</i> − 1:</p><table class="wt"><tr><th><i>x</i></th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th><i>f</i>(<i>x</i>)</th><td>−5</td><td>−3</td><td>−1</td><td>1</td><td>3</td></tr></table><p>Punkte ins Koordinatensystem eintragen und mit dem Lineal verbinden. Bei einer linearen Funktion liegen alle Punkte auf einer <b>Geraden</b>. Erhöht sich x um 1, ändert sich y immer um <i>m</i>.</p>`},
- {id:"gg",txt:"Ich kann Geraden in GeoGebra eingeben, mit Schiebereglern für m und b untersuchen und Wertetabellen, Nullstellen und Schnittpunkte ablesen.",buch:"Methode „Digitale Hilfsmittel verwenden“ (Mediencode 4r96hx), Randspalte S. 41 und 51",ueb:"S. 51 Nr. 4, S. 53 Nr. 11b, S. 54 Nr. 16d, S. 62 Nr. 1 (Kontrolle mit dem Funktionenplotter)",blatt:"Arbeit am iPad mit GeoGebra",
-  kurz:`<p><b>Gerade eingeben:</b> In die Eingabezeile <code>f(x)=m*x</code> tippen. GeoGebra fragt nach <b>Schiebereglern</b> → bestätigen. Für die Verschiebung: <code>f(x)=m*x+b</code>.</p><ul><li><b>Schieberegler m</b>: verändert die Steigung (steiler, flacher, fallend).</li><li><b>Schieberegler b</b>: verschiebt die Gerade parallel nach oben/unten, sie schneidet die y-Achse bei (0 | b).</li><li>Schrittweite in den Einstellungen des Schiebereglers auf 0,1 oder 0,5 stellen.</li></ul><p><b>Punkt eingeben:</b> <code>P=(2,3)</code> (Koordinaten mit Komma trennen, Dezimalzahlen mit Punkt: <code>0.5</code>).<br><b>Wertetabelle:</b> Tabellen-Ansicht öffnen bzw. beim Graphen „Wertetabelle anzeigen“ wählen.<br><b>Nullstelle:</b> <code>Nullstelle(f)</code> · <b>Schnittpunkt:</b> <code>Schneide(f,g)</code></p>`},
  {id:"sd",txt:"Ich kann den Graphen einer linearen Funktion mithilfe eines geeigneten Steigungsdreiecks zeichnen.",buch:"Beispiel 1 S. 45, Beispiel 1 S. 50",ueb:"S. 46 Nr. 3, S. 47 Nr. 7, S. 65 Nr. 3",blatt:"Einstieg II.2 Funktionen mit y = m · x (Pflicht) · Trainingsblätter II.2 (freiwillig)",
   kurz:`<p>So zeichnest du <i>f</i>(<i>x</i>) = <span class="frac"><span>2</span><span>3</span></span><i>x</i> + 1:</p><ol><li>Startpunkt auf der y-Achse: P(0 | 1) (das ist <i>b</i>).</li><li>Steigungsdreieck: <b>3 nach rechts</b> (Nenner), <b>2 nach oben</b> (Zähler). Bei negativer Steigung nach <b>unten</b>.</li><li>Den neuen Punkt Q(3 | 3) mit P verbinden.</li></ol><p>Bei ganzzahliger Steigung, z. B. <i>m</i> = −2: 1 nach rechts, 2 nach unten.</p>`},
+ {id:"gg",test:"l",txt:"Ich kann Geraden in GeoGebra eingeben, mit Schiebereglern für m und b untersuchen und Wertetabellen, Nullstellen und Schnittpunkte ablesen.",buch:"Methode „Digitale Hilfsmittel verwenden“ (Mediencode 4r96hx), Randspalte S. 41 und 51",ueb:"S. 51 Nr. 4, S. 53 Nr. 11b, S. 54 Nr. 16d, S. 62 Nr. 1 (Kontrolle mit dem Funktionenplotter)",blatt:"Arbeit am iPad mit GeoGebra",
+  kurz:`<p><b>Gerade eingeben:</b> In die Eingabezeile <code>f(x)=m*x</code> tippen. GeoGebra fragt nach <b>Schiebereglern</b> → bestätigen. Für die Verschiebung: <code>f(x)=m*x+b</code>.</p><ul><li><b>Schieberegler m</b>: verändert die Steigung (steiler, flacher, fallend).</li><li><b>Schieberegler b</b>: verschiebt die Gerade parallel nach oben/unten, sie schneidet die y-Achse bei (0 | b).</li><li>Schrittweite in den Einstellungen des Schiebereglers auf 0,1 oder 0,5 stellen.</li></ul><p><b>Punkt eingeben:</b> <code>P=(2,3)</code> (Koordinaten mit Komma trennen, Dezimalzahlen mit Punkt: <code>0.5</code>).<br><b>Wertetabelle:</b> Tabellen-Ansicht öffnen bzw. beim Graphen „Wertetabelle anzeigen“ wählen.<br><b>Nullstelle:</b> <code>Nullstelle(f)</code> · <b>Schnittpunkt:</b> <code>Schneide(f,g)</code></p>`},
  {id:"ga",txt:"Ich kann die Funktionsgleichung einer linearen Funktion mithilfe ihres Graphen aufstellen.",buch:"Beispiel 2 S. 45, Beispiel 2 S. 50",ueb:"S. 65 Nr. 4 und 5, S. 67 Nr. 17, S. 71 Runde 2 Nr. 1a",blatt:"Einstieg II.3 Lineare Funktionen (Pflicht) · Trainingsblätter II.3 mit Hilfekarten (freiwillig)",
   kurz:`<p>Eine <b>lineare Funktion</b> hat die Gleichung <span class="m"><i>f</i>(<i>x</i>) = <i>m</i> · <i>x</i> + <i>b</i></span>.</p><ul><li><b><i>b</i></b> = <b>y-Achsenabschnitt</b>: Dort schneidet der Graph die y-Achse, im Punkt (0 | <i>b</i>).</li><li><b><i>m</i></b> = <b>Steigung</b>: Um so viel ändert sich y, wenn x um 1 größer wird. <i>m</i> &gt; 0: Gerade steigt, <i>m</i> &lt; 0: Gerade fällt.</li></ul><p>Ablesen: Erst <i>b</i> an der y-Achse, dann mit einem Steigungsdreieck zwischen zwei Gitterpunkten <i>m</i> = Höhe : Breite.</p>`},
  {id:"sk",txt:"Ich kann die Funktionsgleichung einer linearen Funktion im Sachzusammenhang aufstellen.",buch:"Beispiel 3 S. 50",ueb:"S. 54 Nr. 17, S. 67 Nr. 14, S. 71 Runde 2 Nr. 2",blatt:"Einstieg II.3 Aufgabe 1 und 2 (Pflicht) · Trainingsblatt II.3 Telefontarife (freiwillig)",
@@ -566,13 +578,19 @@ const SHEETS=[
   {id:"co",name:"Check-out Kapitel II",info:"Gute Klassenarbeitsvorbereitung, mit Lösungen"}]}
 ];
 
+/* ================= Unterrichtsstand ================= */
+const ST_IDX=(typeof STAND!=="undefined"&&STAND.nach)?ITEMS.findIndex(it=>it.id===STAND.nach):-1;
+function later(i){return ST_IDX>=0&&i>ST_IDX}
+function standHTML(){return `<div class="stand">📍 Bis hier sind wir im Unterricht${STAND.datum?` <span class="hint">(Stand: ${STAND.datum})</span>`:""}<div class="hint">Alles darunter kommt noch. Du darfst schon reinschauen, musst es aber noch nicht können.</div></div>`}
+function withStand(arr){return arr.map((h,i)=>h+(i===ST_IDX&&ST_IDX<ITEMS.length-1?standHTML():"")).join("")}
+function testItems(){return ST_IDX>=0?ITEMS.slice(0,ST_IDX+1):ITEMS}
 const EMO=["😰","🙁","🙂","😄"];
 
 /* ================= Rendering ================= */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function renderChecklist(){const box=document.getElementById("cklist");const st=store.get("ck",{});
-  box.innerHTML=ITEMS.map((it,i)=>`<div class="ck"><div><div class="txt">${it.txt}</div><div class="meta">📘 Buch: ${it.buch} · Üben im Buch: ${it.ueb}${it.blatt?`<br>📄 ${it.blatt}`:""}<br>Übung auf dieser Seite: <a href="#blk-${it.id}">${EX[it.id].title}</a></div></div>
-   <div class="rate">${["vorher","nachher"].map(w=>`<div><span class="l">${w}</span>${EMO.map((e,k)=>`<button data-id="${it.id}" data-w="${w}" data-k="${k}" class="${(st[it.id]||{})[w]===k?"on":""}" title="${["unsicher","eher unsicher","eher sicher","sicher"][k]}">${e}</button>`).join("")}</div>`).join("")}</div></div>`).join("");
+  box.innerHTML=withStand(ITEMS.map((it,i)=>`<div class="ck${later(i)?" spaeter":""}"><div><div class="txt">${later(i)?'<span class="kn">kommt noch</span> ':""}${it.txt}</div><div class="meta">📘 Buch: ${it.buch} · Üben im Buch: ${it.ueb}${it.blatt?`<br>📄 ${it.blatt}`:""}<br>Übung auf dieser Seite: <a href="#blk-${it.id}">${EX[it.id].title}</a></div></div>
+   <div class="rate">${["vorher","nachher"].map(w=>`<div><span class="l">${w}</span>${EMO.map((e,k)=>`<button data-id="${it.id}" data-w="${w}" data-k="${k}" class="${(st[it.id]||{})[w]===k?"on":""}" title="${["unsicher","eher unsicher","eher sicher","sicher"][k]}">${e}</button>`).join("")}</div>`).join("")}</div></div>`));
   box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=store.get("ck",{});s[b.dataset.id]=s[b.dataset.id]||{};const k=+b.dataset.k;s[b.dataset.id][b.dataset.w]=s[b.dataset.id][b.dataset.w]===k?null:k;store.set("ck",s);renderChecklist();renderLS()})}
 
 function fieldHTML(f,i,pre){const id=pre+"-"+i;
@@ -622,11 +640,11 @@ function renderTaskInto(box,exId,lv,opts={}){
     box.querySelector('[data-a="new"]').onclick=()=>renderTaskInto(box,exId,lv,opts)}
 }
 function renderBlocks(){const wrap=document.getElementById("bloecke");
-  wrap.innerHTML=ITEMS.map((it,i)=>`<section class="card block" id="blk-${it.id}"><h3><span class="num">${i+1}</span><span>${it.txt}</span></h3>
+  wrap.innerHTML=withStand(ITEMS.map((it,i)=>`<section class="card block${later(i)?" spaeter":""}" id="blk-${it.id}"><h3><span class="num">${i+1}</span><span>${later(i)?'<span class="kn">kommt noch</span> ':""}${it.txt}</span></h3>
    <details class="kurz"><summary>📖 Kurz erklärt</summary><div class="inner">${it.kurz}</div></details>
    <div class="ex" data-ex="${it.id}"><div class="head"><span class="badge">ÜBUNG</span><span>${EX[it.id].title}</span><span class="count"></span></div><div class="body" hidden>
      <div class="levels">Schwierigkeit: <button data-lv="l" class="on"><span class="dot l"></span>leicht</button><button data-lv="m" class="m"><span class="dot m"></span>mittel</button><button data-lv="s" class="s"><span class="dot s"></span>schwierig</button></div>
-     <div class="task"></div></div></div></section>`).join("");
+     <div class="task"></div></div></div></section>`));
   wrap.querySelectorAll(".ex").forEach(ex=>{const id=ex.dataset.ex,body=ex.querySelector(".body"),task=ex.querySelector(".task");let lv="l";
     const open=()=>{if(body.hidden){body.hidden=false;if(!task._task)renderTaskInto(task,id,lv)}else body.hidden=true};
     ex.querySelector(".head").onclick=open;
@@ -640,13 +658,13 @@ function renderSheets(){const box=document.getElementById("sheets");if(!box||typ
   box.querySelectorAll("input[data-s]").forEach(c=>c.onchange=()=>{const s=store.get("sheets",{});s[c.dataset.s]=c.checked;store.set("sheets",s)})}
 /* Abschlusstest */
 function startTest(){const box=document.getElementById("testBox");box.innerHTML="";const res={};store.set("test",{});
-  ITEMS.forEach((it,i)=>{const d=document.createElement("div");d.className="testitem";d.innerHTML=`<h4>Aufgabe ${i+1} <span style="font-weight:400;color:var(--grau)">(${EX[it.id].title})</span></h4><div></div>`;box.appendChild(d);
-    renderTaskInto(d.lastChild,it.id,"m",{test:true,onResult:(ok)=>{const t=store.get("test",{});t[it.id]=ok;store.set("test",t);showTestSum();renderLS()}})});
+  testItems().forEach((it,i)=>{const d=document.createElement("div");d.className="testitem";d.innerHTML=`<h4>Aufgabe ${i+1} <span style="font-weight:400;color:var(--grau)">(${EX[it.id].title})</span></h4><div></div>`;box.appendChild(d);
+    renderTaskInto(d.lastChild,it.id,it.test||"m",{test:true,onResult:(ok)=>{const t=store.get("test",{});t[it.id]=ok;store.set("test",t);showTestSum();renderLS()}})});
   showTestSum()}
 function showTestSum(){const t=store.get("test",{});const done=Object.keys(t).length;const ok=Object.values(t).filter(Boolean).length;const el=document.getElementById("testSum");
   if(!done){el.textContent="";return}
-  const wrong=ITEMS.filter(it=>t[it.id]===false);
-  el.innerHTML=`Bisher: ${ok} von ${done} bearbeiteten Aufgaben richtig${done===ITEMS.length?" (Test vollständig)":""}.`+(wrong.length?`<br><span style="font-weight:400">Übe noch einmal: ${wrong.map(it=>`<a href="#blk-${it.id}">${EX[it.id].title}</a>`).join(", ")}</span>`:"")}
+  const wrong=testItems().filter(it=>t[it.id]===false);
+  el.innerHTML=`Bisher: ${ok} von ${done} bearbeiteten Aufgaben richtig${done===testItems().length?" (Test vollständig)":""}.`+(wrong.length?`<br><span style="font-weight:400">Übe noch einmal: ${wrong.map(it=>`<a href="#blk-${it.id}">${EX[it.id].title}</a>`).join(", ")}</span>`:"")}
 
 /* Lernstand */
 function renderLS(){const ck=store.get("ck",{}),s=store.get("solved",{}),t=store.get("test",{});
@@ -654,6 +672,7 @@ function renderLS(){const ck=store.get("ck",{}),s=store.get("solved",{}),t=store
   document.getElementById("lsTable").innerHTML=`<table class="ls"><tr><th>Das muss ich können</th><th>vorher</th><th>nachher</th><th>Übungen richtig</th><th>Test</th></tr>${ITEMS.map(it=>{const c=ck[it.id]||{};const so=s[it.id];const n=so?`${so.l+so.m+so.s} <span class="hint">(${so.l}/${so.m}/${so.s})</span>`:"–";
     return `<tr><td>${it.txt}</td><td class="c">${c.vorher!=null?EMO[c.vorher]:"–"}</td><td class="c">${c.nachher!=null?EMO[c.nachher]:"–"}</td><td>${n}</td><td class="c">${t[it.id]===true?"✔":t[it.id]===false?"✘":"–"}</td></tr>`}).join("")}</table><p class="hint">Übungen richtig: gesamt (leicht/mittel/schwierig)</p>`}
 
+{const n=testItems().length;const W=["","eine","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn"];const e=document.getElementById("testN");if(e)e.textContent=(W[n]||n).replace(/^./,c=>c.toUpperCase())+(n===1?" Aufgabe":" Aufgaben");const e2=document.getElementById("testScope");if(e2&&ST_IDX>=0&&ST_IDX<ITEMS.length-1)e2.textContent=" Der Test fragt nur ab, was wir im Unterricht schon hatten (bis zur Markierung 📍).";}
 document.getElementById("testStart").onclick=()=>{document.getElementById("testStart").textContent="Neuen Test starten";startTest()};
 document.getElementById("resetAll").onclick=()=>{if(confirm("Wirklich alle Einschätzungen, Zähler und Testergebnisse auf diesem Gerät löschen?")){store.clear();renderChecklist();renderSheets();updateCounts();renderLS();document.getElementById("testBox").innerHTML="";showTestSum()}};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#blk-"]');if(!a)return;const ex=document.querySelector(a.getAttribute("href")+" .ex");if(ex&&ex.querySelector(".body").hidden)ex.querySelector(".head").click()});
