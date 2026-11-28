@@ -124,7 +124,7 @@ footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
       <li><b>Nachher einschätzen und sichern:</b> Schätze dich noch einmal ein (Zeile „nachher“). Unter „Mein Lernstand“ siehst du alles auf einen Blick und kannst es als PDF speichern.</li>
     </ol>
     <p>Jede Übung gibt es in drei Stufen: <span class="dot l"></span>leicht, <span class="dot m"></span>mittel, <span class="dot s"></span>schwierig. Fang mit Grün an und steigere dich.</p>
-    <p>✏️ Schreib Nebenrechnungen ins Heft oder aufs iPad, so wie in der Klassenarbeit.</p>
+    <p>✏️ Schreib Nebenrechnungen ins Heft oder aufs iPad, so wie in der Klassenarbeit. Bei den Übungen mit 💻 brauchst du GeoGebra.</p>
     <p class="hint">Eingabe-Tipps: Dezimalzahlen mit Komma (<code>0,5</code>), Brüche mit <b>/</b> (<code>3/4</code>), Funktionsterme wie <code>2/3x - 1</code> oder <code>-0,5x + 4</code>, Potenzen mit <b>^</b> (<code>x^2</code>), mehrere Zahlen mit Semikolon trennen (<code>2; 7</code>).</p>
   </section>
   <section class="card">
@@ -146,7 +146,7 @@ footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
 
   <section class="card" id="test">
     <h2>Abschlusstest</h2>
-    <p>Acht Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
+    <p>Neun Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
     <div class="btns"><button class="btn pri" id="testStart">Test starten</button></div>
     <div id="testBox"></div>
     <div id="testSum" class="testres"></div>
@@ -355,7 +355,7 @@ EX.wt={title:"Wertetabelle erstellen und Graph zuordnen",gen(lv){
     return{q:`Gegeben ist <i>f</i> mit <div class="formel">${linEq(m,b)}.</div>a) Fülle die Wertetabelle aus. b) Welcher Graph gehört zu <i>f</i>?`,
       fields:[{type:"table",rows:[{h:"<i>x</i>",cells:xsT.map(x=>({v:x}))},{h:"<i>f</i>(<i>x</i>)",cells:xsT.map(x=>({ans:m*x+b}))}]},
         {type:"choice",grid:true,label:"Welcher Graph gehört zu <i>f</i>?",options:opts.map(o=>linePlot([{m:o.m,b:o.b}],{w:190,h:190})),ans:opts.findIndex(o=>o.ok)}],
-      tip:"Brüche: ½ · 2 = 1, ½ · (−1) = −0,5. Zum Graphen: Trage zwei Punkte aus deiner Tabelle ein und vergleiche.",
+      tip:"Brüche: ½ · 2 = 1, ½ · (−1) = −0,5. Zum Graphen: Trage zwei Punkte aus deiner Tabelle ein und vergleiche. 💻 Kontrolle: Funktion in GeoGebra eingeben und die Wertetabelle anzeigen lassen.",
       sol:xsT.map(x=>`${f_("f",fmt(x))} = ${fmt(m*x+b)}`).join(", ")+`. Der richtige Graph geht durch (0 | ${fmt(b)}) und (2 | ${fmt(2*m+b)}).`}}
   /* schwierig: Funktion aus unvollständiger Tabelle */
   let m,b;do{m=R.pick([-1.5,-1,-0.5,0.5,1.5,2,-2]);b=R.int(-3,4)}while(!visible(m,b,8));
@@ -367,6 +367,30 @@ EX.wt={title:"Wertetabelle erstellen und Graph zuordnen",gen(lv){
     fields:[{type:"table",rows:[{h:"<i>x</i>",cells:cells1},{h:"<i>f</i>(<i>x</i>)",cells:cells2}]}],
     tip:"Bestimme zuerst, um wie viel sich der y-Wert ändert, wenn x um 1 größer wird (Steigung m). Der y-Wert bei x = 0 ist der y-Achsenabschnitt. Für die letzte Spalte: Wie oft musst du m addieren, um zum gegebenen y-Wert zu kommen?",
     sol:`Aus den gegebenen Werten: <i>m</i> = ${fmt(m)}, <i>b</i> = ${fmt(b)}, also ${linEq(m,b)}. Fehlende Werte: ${xs.map((x,i)=>known.has(i)?"":`${f_("f",fmt(x))} = ${fmt(m*x+b)}`).filter(Boolean).join(", ")}. Der y-Wert ${fmt(yGiven)} gehört zu <i>x</i> = ${xAns}.`}}};
+
+
+/* GeoGebra: Schieberegler */
+function ggNum(v){return String(rnd(v,4))}
+EX.gg={title:"💻 Geraden mit GeoGebra und Schieberegler",gen(lv){
+  if(lv==="l"){let m,x0;do{m=R.pick([-3,-2.5,-2,-1.5,-1,-0.5,0.5,1,1.5,2,2.5,3]);x0=R.pick([1,2,3,4])}while(Math.abs(m*x0)>8);const P=[x0,m*x0];
+    const xs=[-2,-1,0,1,2,3];
+    return{q:`Öffne GeoGebra und gib <code>f(x)=m*x</code> ein. Lass dir einen Schieberegler für <i>m</i> erstellen. Gib außerdem den Punkt <code>P=(${ggNum(P[0])},${ggNum(P[1])})</code> ein.<br>Bewege den Schieberegler, bis der Graph genau durch ${pt("P",...P)} geht.`,
+      fields:[{type:"num",label:"Dann ist <i>m</i> =",ans:m,tol:1e-6},{type:"table",label:"Lies mit der Wertetabelle in GeoGebra ab (oder rechne):",rows:[{h:"<i>x</i>",cells:xs.map(x=>({v:x}))},{h:"<i>f</i>(<i>x</i>)",cells:xs.map(x=>({ans:m*x}))}]}],
+      tip:`Achte darauf, dass der Schieberegler in kleinen Schritten geht (Einstellungen: Schrittweite 0,5 oder 0,1). Kontrolle ohne GeoGebra: <i>m</i> = y-Wert : x-Wert = ${fmt(P[1])} : ${fmt(P[0])}.`,
+      sol:`<i>m</i> = ${fmt(P[1])} : ${fmt(P[0])} = ${fmt(m)}, also ${linEq(m,0)}. Wertetabelle: ${xs.map(x=>`${f_("f",fmt(x))} = ${fmt(m*x)}`).join(", ")}.`}}
+  if(lv==="m"){let m,b;do{m=R.pick([-2,-1.5,-1,-0.5,0.5,1,1.5,2]);b=R.nz(-4,4)}while(!visible(m,b));const x1=R.pick([-2,-1,1]),x2=x1+R.pick([2,3,4]);const A=[x1,m*x1+b],B=[x2,m*x2+b];
+    return{q:`Gib in GeoGebra <code>f(x)=m*x+b</code> ein und erstelle Schieberegler für <i>m</i> und <i>b</i>. Gib die Punkte <code>A=(${ggNum(A[0])},${ggNum(A[1])})</code> und <code>B=(${ggNum(B[0])},${ggNum(B[1])})</code> ein.<br>Stelle die Schieberegler so ein, dass die Gerade durch A und B verläuft.`,
+      fields:[{type:"num",label:"<i>m</i> =",ans:m,tol:1e-6},{type:"num",label:"<i>b</i> =",ans:b,tol:1e-6},
+        {type:"choice",label:"Was passiert mit der Geraden, wenn du nur den Schieberegler <i>b</i> bewegst?",options:["Sie wird parallel nach oben oder unten verschoben.","Sie dreht sich um den Ursprung.","Sie wird steiler oder flacher.","Sie wird nach links oder rechts gekippt."],ans:0}],
+      tip:"Stelle zuerst b so ein, dass die Gerade die y-Achse an der richtigen Stelle schneidet. Dann drehst du mit m, bis beide Punkte getroffen werden. b verschiebt, m verändert die Steigung.",
+      sol:`<i>m</i> = ${fmt(m)} und <i>b</i> = ${fmt(b)}: ${linEq(m,b)}. Mit <i>b</i> verschiebst du die Gerade parallel nach oben (b größer) oder unten (b kleiner), die Steigung bleibt gleich.`}}
+  /* schwierig: Schnittpunkt / Nullstelle mit GeoGebra */
+  let m1,b1,m2,b2,xs;do{m1=R.pick([0.4,0.5,0.6,1.2,1.5,-0.8]);b1=R.int(-3,3);m2=R.pick([-1.5,-1,-0.6,2,2.5,-2]);b2=R.int(-4,5);xs=(b2-b1)/(m1-m2)}while(m1===m2||b1===b2||Math.abs(xs)>6||Math.abs(m1*xs+b1)>8||Math.abs(-b1/m1)>9||b1===0);
+  const ys=m1*xs+b1,n=-b1/m1;
+  return{q:`Gib in GeoGebra die beiden Geraden ein:<div class="formel">${linEq(m1,b1)} &nbsp;&nbsp;und&nbsp;&nbsp; ${linEq(m2,b2,"g")}</div>Eingabe: <code>f(x)=${ggNum(m1)}x${b1<0?"":"+"}${b1}</code> und <code>g(x)=${ggNum(m2)}x${b2<0?"":"+"}${b2}</code> (Dezimal<b>punkt</b>!). Bestimme den Schnittpunkt der Geraden und die Nullstelle von <i>f</i>. Runde auf zwei Nachkommastellen.`,
+    fields:[{type:"point",label:"Schnittpunkt S",ans:[xs,ys],tol:.011},{type:"num",label:"Nullstelle von <i>f</i>: <i>x</i> =",ans:n,tol:.011}],
+    tip:"Befehle in der Eingabezeile: <code>Schneide(f,g)</code> für den Schnittpunkt, <code>Nullstelle(f)</code> für die Nullstelle. Oder mit dem Werkzeug „Schneide“ auf beide Geraden tippen.",
+    sol:`S(${fmt(xs,2)} | ${fmt(ys,2)}), Nullstelle von <i>f</i>: <i>x</i> ${Math.abs(n-rnd(n,2))<1e-9?"=":"≈"} ${fmt(n,2)}. Rechnerisch: ${linTerm(m1,b1)} = ${linTerm(m2,b2)} ergibt <i>x</i> ${Math.abs(xs-rnd(xs,2))<1e-9?"=":"≈"} ${fmt(xs,2)}.`}}};
 
 /* 3 Steigungsdreieck */
 EX.sd={title:"Graphen mit dem Steigungsdreieck",gen(lv){
@@ -467,7 +491,7 @@ EX.ns={title:"Nullstellen und x-Werte berechnen",gen(lv){
   if(lv==="l"){const m=R.nz(-5,5),x0=R.int(-5,5);const b=-m*x0;
     return{q:`Berechne die Nullstelle der Funktion <i>f</i> mit <span class="formel">${linEq(m,b)}</span>.`,
       fields:[{type:"num",label:"<i>x</i><sub>0</sub> =",ans:x0,tol:1e-6}],
-      tip:"Nullstelle: Setze f(x) = 0 und löse die Gleichung nach x auf.",
+      tip:"Nullstelle: Setze f(x) = 0 und löse die Gleichung nach x auf. 💻 Kontrolle in GeoGebra: <code>Nullstelle(f)</code>.",
       sol:`${linTerm(m,b)} = 0 ⇒ ${fmt(m)}<i>x</i> = ${fmt(-b)} ⇒ <i>x</i> = ${fmt(x0)}.`}}
   if(lv==="m"){let m,b;do{m=randM("frac");b=R.int(-6,6)}while(b===0);const x0=-b/m;const v=R.nz(-6,8);const xv=(v-b)/m;
     return{q:`Gegeben ist <span class="formel">${linEq(m,b)}</span>. Bestimme die Nullstelle und die Stelle <i>x</i>, für die <i>f</i>(<i>x</i>) = ${fmt(v)} gilt.`,
@@ -511,6 +535,8 @@ const ITEMS=[
   kurz:`<p>Eine <b>Funktion</b> ordnet jedem x-Wert <b>genau einen</b> y-Wert zu.</p><p><i>f</i>(3) = 50 bedeutet: Zum x-Wert 3 gehört der y-Wert 50, der Punkt P(3 | 50) liegt auf dem Graphen. Im Sachzusammenhang: „Nach 3 Minuten beträgt die Höhe 50 m.“</p><p>Ablesen: x-Wert auf der waagerechten Achse suchen, senkrecht zum Graphen, dann waagerecht zur y-Achse. Umgekehrt für „Wann ist der Wert …?“. Je steiler der Graph, desto schneller ändert sich der Wert.</p>`},
  {id:"wt",txt:"Ich kann für lineare Funktionen eine Wertetabelle erstellen und den Graphen zeichnen.",buch:"Beispiel 2 S. 41",ueb:"S. 41 Nr. 3, S. 42 Nr. 4 und 7",blatt:"Einstieg II.1 Aufgabe 2 (Pflicht) · Trainingsblatt II.1 Nr. 2, Trainingsblatt (1) II.3 (freiwillig)",
   kurz:`<p>Setze die x-Werte nacheinander in die Funktionsgleichung ein. Beispiel <i>f</i>(<i>x</i>) = 2<i>x</i> − 1:</p><table class="wt"><tr><th><i>x</i></th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th><i>f</i>(<i>x</i>)</th><td>−5</td><td>−3</td><td>−1</td><td>1</td><td>3</td></tr></table><p>Punkte ins Koordinatensystem eintragen und mit dem Lineal verbinden. Bei einer linearen Funktion liegen alle Punkte auf einer <b>Geraden</b>. Erhöht sich x um 1, ändert sich y immer um <i>m</i>.</p>`},
+ {id:"gg",txt:"Ich kann Geraden in GeoGebra eingeben, mit Schiebereglern für m und b untersuchen und Wertetabellen, Nullstellen und Schnittpunkte ablesen.",buch:"Methode „Digitale Hilfsmittel verwenden“ (Mediencode 4r96hx), Randspalte S. 41 und 51",ueb:"S. 51 Nr. 4, S. 53 Nr. 11b, S. 54 Nr. 16d, S. 62 Nr. 1 (Kontrolle mit dem Funktionenplotter)",blatt:"Arbeit am iPad mit GeoGebra",
+  kurz:`<p><b>Gerade eingeben:</b> In die Eingabezeile <code>f(x)=m*x</code> tippen. GeoGebra fragt nach <b>Schiebereglern</b> → bestätigen. Für die Verschiebung: <code>f(x)=m*x+b</code>.</p><ul><li><b>Schieberegler m</b>: verändert die Steigung (steiler, flacher, fallend).</li><li><b>Schieberegler b</b>: verschiebt die Gerade parallel nach oben/unten, sie schneidet die y-Achse bei (0 | b).</li><li>Schrittweite in den Einstellungen des Schiebereglers auf 0,1 oder 0,5 stellen.</li></ul><p><b>Punkt eingeben:</b> <code>P=(2,3)</code> (Koordinaten mit Komma trennen, Dezimalzahlen mit Punkt: <code>0.5</code>).<br><b>Wertetabelle:</b> Tabellen-Ansicht öffnen bzw. beim Graphen „Wertetabelle anzeigen“ wählen.<br><b>Nullstelle:</b> <code>Nullstelle(f)</code> · <b>Schnittpunkt:</b> <code>Schneide(f,g)</code></p>`},
  {id:"sd",txt:"Ich kann den Graphen einer linearen Funktion mithilfe eines geeigneten Steigungsdreiecks zeichnen.",buch:"Beispiel 1 S. 45, Beispiel 1 S. 50",ueb:"S. 46 Nr. 3, S. 47 Nr. 7, S. 65 Nr. 3",blatt:"Einstieg II.2 Funktionen mit y = m · x (Pflicht) · Trainingsblätter II.2 (freiwillig)",
   kurz:`<p>So zeichnest du <i>f</i>(<i>x</i>) = <span class="frac"><span>2</span><span>3</span></span><i>x</i> + 1:</p><ol><li>Startpunkt auf der y-Achse: P(0 | 1) (das ist <i>b</i>).</li><li>Steigungsdreieck: <b>3 nach rechts</b> (Nenner), <b>2 nach oben</b> (Zähler). Bei negativer Steigung nach <b>unten</b>.</li><li>Den neuen Punkt Q(3 | 3) mit P verbinden.</li></ol><p>Bei ganzzahliger Steigung, z. B. <i>m</i> = −2: 1 nach rechts, 2 nach unten.</p>`},
  {id:"ga",txt:"Ich kann die Funktionsgleichung einer linearen Funktion mithilfe ihres Graphen aufstellen.",buch:"Beispiel 2 S. 45, Beispiel 2 S. 50",ueb:"S. 65 Nr. 4 und 5, S. 67 Nr. 17, S. 71 Runde 2 Nr. 1a",blatt:"Einstieg II.3 Lineare Funktionen (Pflicht) · Trainingsblätter II.3 mit Hilfekarten (freiwillig)",
@@ -534,7 +560,7 @@ const SHEETS=[
   {id:"e4",name:"II.4 Einstieg: Funktionsgleichungen bestimmen",info:"Steigung aus zwei Punkten, y-Achsenabschnitt berechnen"},
   {id:"e5",name:"II.5 Einstieg: Nullstellen und Schnittpunkte",info:"Fische in der Tüte, Nullstelle, Schnittpunkt zweier Geraden"}]},
  {title:"Freiwillig: Trainingsblätter und Extras",hint:"Zum Weiterüben. Die Aufgaben auf dieser Seite sind ähnlich aufgebaut.",items:[
-  {id:"t1",name:"II.1 Trainingsblätter (2 Seiten)"},{id:"t2",name:"II.2 Trainingsblätter (2 Seiten)"},
+  {id:"t1",name:"II.1 Trainingsblätter (2 Seiten)"},{id:"t2",name:"II.2 Trainingsblätter (2 Seiten)"},{id:"gg",name:"GeoGebra: Schieberegler-Übungen auf dieser Seite",info:"Übung 3 mit 💻"},
   {id:"t3",name:"II.3 Trainingsblatt (1) mit Hilfekarten und Trainingsblatt Telefontarife"},
   {id:"t4",name:"II.4 Trainingsblätter und Extra „Pokaljagd“"},{id:"t5",name:"II.5 Trainingsblätter (2 Seiten)"},
   {id:"co",name:"Check-out Kapitel II",info:"Gute Klassenarbeitsvorbereitung, mit Lösungen"}]}
