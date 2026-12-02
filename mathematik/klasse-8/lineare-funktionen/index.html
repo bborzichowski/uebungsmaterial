@@ -95,6 +95,21 @@ label.sheet input{margin-top:4px;transform:scale(1.25)}
 .spaeter:hover{opacity:1}
 .kn{display:inline-block;font-size:.72rem;font-weight:600;background:#eef0f4;color:var(--grau);border:1px solid var(--rand);border-radius:4px;padding:1px 6px;vertical-align:1px}
 @media print{.stand{display:none}}
+.tafel{background:#2f4a3a;color:#f3f6f2;border-radius:10px;padding:12px 16px;margin:8px 0 14px}
+.tafel .hint{color:#d6e2d8}
+.tafel svg.plot{background:#fff;border-radius:6px}
+.tafelhead{font-weight:700;font-size:1.02rem;margin-bottom:6px}
+.tafelgrid{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.zgrid{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.zsvg{min-width:260px}
+@media (max-width:640px){.tafelgrid,.zgrid{grid-template-columns:1fr}}
+ol.steps{margin:.2em 0;padding-left:1.3em}ol.steps li{margin:.35em 0}
+.tafel .frac>span:first-child{border-bottom-color:#f3f6f2}
+.zeichner{border:1px solid var(--rand);border-radius:10px;padding:12px 16px;margin:8px 0 14px;background:#fbfcfe}
+.zdots{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.zdot{display:inline-block;min-width:28px;text-align:center;padding:2px 8px;border-radius:12px;background:#eef0f4;color:var(--grau);font-size:.85rem;font-weight:600}
+.zdot.on{background:var(--orange);color:#fff}
+.ztxt{min-height:3.2em}
 /* Test & Lernstand */
 .testitem{border:1px solid var(--rand);border-radius:8px;padding:12px;margin:12px 0}
 .testitem h4{margin:0 0 6px;font-size:1rem}
@@ -180,7 +195,7 @@ const PREFIX="k8-linfkt-";
           (info, wt, sd, gg, ga, sk, zp, ns, sp)
           nach:"" blendet die Markierung aus
    datum: wird neben der Markierung angezeigt */
-const STAND={nach:"gg",datum:"28.11.2026"};
+const STAND={nach:"gg",datum:"02.12.2026"};
 /* ================= Speicher ================= */
 const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}},
@@ -340,6 +355,46 @@ function makeInfoGen(CTXS){return function(lv){
     fields:[{type:"select",label:"Abschnitt:",options:opts,ans:ai},{type:"num",label:`${up?"Zunahme":"Abnahme"}:`,ans:Math.abs(best),tol:C.ys/4,unit:C.yu}],
     tip:"Je steiler der Graph in einem Abschnitt ist, desto stärker ändert sich der Wert. Lies Anfangs- und Endwert des Abschnitts ab und bilde die Differenz.",
     sol:`Am steilsten ${up?"steigt":"fällt"} der Graph von ${opts[ai]}: von ${fmt(ys[ai])} auf ${fmt(ys[ai+1])} ${C.yu}, also um ${fmt(Math.abs(best))} ${C.yu}.`}}}
+/* ================= Zeichnen nach Tafelbild: 4 Schritte ================= */
+/* Steigungsdreieck wie an der Tafel: von (0|b) aus HU senkrecht, dann LU waagerecht */
+function stepSVG(m,b,step,o={}){
+  const W=o.w||300,lo=-5,hi=5,u=W/(hi-lo+1),pad=u/2,X=x=>pad+(x-lo)*u,Y=y=>pad+(hi-y)*u,H=W;
+  const lu=o.lu||denOf(m),hu=m*lu;
+  let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%" xmlns="http://www.w3.org/2000/svg">`;
+  for(let x=lo;x<=hi;x++)for(let y=lo;y<=hi;y++)s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="1" fill="#c9d1dc"/>`;
+  if(step>=1){
+    s+=`<line x1="${X(lo)-6}" y1="${Y(0)}" x2="${X(hi)+8}" y2="${Y(0)}" stroke="#333" stroke-width="1.3"/><polygon points="${X(hi)+12},${Y(0)} ${X(hi)+4},${Y(0)-4} ${X(hi)+4},${Y(0)+4}" fill="#333"/>`;
+    s+=`<line x1="${X(0)}" y1="${Y(lo)+6}" x2="${X(0)}" y2="${Y(hi)-8}" stroke="#333" stroke-width="1.3"/><polygon points="${X(0)},${Y(hi)-12} ${X(0)-4},${Y(hi)-4} ${X(0)+4},${Y(hi)-4}" fill="#333"/>`;
+    for(let k=lo;k<=hi;k++){if(!k)continue;s+=`<line x1="${X(k)}" y1="${Y(0)-3}" x2="${X(k)}" y2="${Y(0)+3}" stroke="#333"/><text x="${X(k)}" y="${Y(0)+14}" font-size="10" text-anchor="middle">${fmt(k)}</text><line x1="${X(0)-3}" y1="${Y(k)}" x2="${X(0)+3}" y2="${Y(k)}" stroke="#333"/><text x="${X(0)-6}" y="${Y(k)+3.5}" font-size="10" text-anchor="end">${fmt(k)}</text>`}
+    s+=`<text x="${X(hi)+6}" y="${Y(0)-8}" font-size="12" font-style="italic">x</text><text x="${X(0)+7}" y="${Y(hi)-2}" font-size="12" font-style="italic">f(x)</text>`}
+  const cross=(x,y,c)=>`<path d="M${X(x)-5},${Y(y)-5}L${X(x)+5},${Y(y)+5}M${X(x)-5},${Y(y)+5}L${X(x)+5},${Y(y)-5}" stroke="${c}" stroke-width="2.2"/>`;
+  if(step>=4){const pts=[];for(let x=lo-0.6;x<=hi+0.6;x+=0.05){const y=m*x+b;if(y>=lo-0.6&&y<=hi+0.6)pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`)}
+    s+=`<polyline points="${pts.join(" ")}" fill="none" stroke="#1f6fd1" stroke-width="2.4"/>`}
+  if(step>=3){const y1=b+hu;
+    s+=`<polygon points="${X(0)},${Y(b)} ${X(0)},${Y(y1)} ${X(lu)},${Y(y1)}" fill="#e07b00" fill-opacity=".18"/>`;
+    s+=`<line x1="${X(0)}" y1="${Y(b)}" x2="${X(0)}" y2="${Y(y1)}" stroke="#e07b00" stroke-width="2.4"/><line x1="${X(0)}" y1="${Y(y1)}" x2="${X(lu)}" y2="${Y(y1)}" stroke="#e07b00" stroke-width="2.4"/>`;
+    s+=`<text x="${X(0)-8}" y="${(Y(b)+Y(y1))/2+4}" font-size="12" font-weight="700" fill="#b35c00" text-anchor="end">HU = ${fmt(hu)}</text>`;
+    s+=`<text x="${(X(0)+X(lu))/2}" y="${Y(y1)+(hu<0?16:-7)}" font-size="12" font-weight="700" fill="#b35c00" text-anchor="middle">LU = ${fmt(lu)}</text>`;
+    s+=cross(lu,y1,"#c0392b")}
+  if(step>=2){s+=cross(0,b,"#c0392b")+`<text x="${X(0)+9}" y="${Y(b)-7}" font-size="12" font-weight="700" fill="#c0392b">b = ${fmt(b)}</text>`}
+  return s+`</svg>`}
+const STEP_TXT=[
+  (m,b)=>`Zeichne den Graphen von <span class="formel">${linEq(m,b)}</span>. Klicke auf „Nächster Schritt“.`,
+  (m,b)=>`<b>1. Das beschriftete Koordinatensystem.</b> Achsen mit Pfeilen, Einheiten, Beschriftung <i>x</i> und <i>f</i>(<i>x</i>).`,
+  (m,b)=>`<b>2. Trage den y-Achsenabschnitt ein</b> (hier <i>b</i> = ${fmt(b)}): Punkt (0 | ${fmt(b)}).`,
+  (m,b)=>{const lu=denOf(m),hu=m*lu;return `<b>3. Zeichne das Steigungsdreieck:</b> <i>m</i> = ${fracHTML(m)} = <span class="frac"><span>HU</span><span>LU</span></span>, also HU = ${fmt(hu)} (${fmt(Math.abs(hu))} nach ${hu<0?"unten":"oben"}) und LU = ${fmt(lu)} (${fmt(lu)} nach rechts).`},
+  (m,b)=>`<b>4. Zeichne die Gerade durch die beiden Punkte</b>, mit dem Lineal über die Punkte hinaus.`];
+const ZST={m:-1.5,b:4,step:0};
+function zeichnerDraw(){const el=document.getElementById("zeichner");if(!el)return;
+  el.querySelector(".zsvg").innerHTML=stepSVG(ZST.m,ZST.b,ZST.step);
+  el.querySelector(".ztxt").innerHTML=STEP_TXT[ZST.step](ZST.m,ZST.b);
+  el.querySelectorAll(".zdot").forEach((d,i)=>d.classList.toggle("on",i<=ZST.step));
+  el.querySelector('[data-z="prev"]').disabled=ZST.step===0;el.querySelector('[data-z="next"]').disabled=ZST.step===4}
+function zeichnerNew(){let m,b;do{m=R.pick([-3,-2,-1,1,2,3,0.5,-0.5,1.5,-1.5,2/3,-2/3,0.75,-0.75,1/3,-1/3,0.25,2.5]);b=R.int(-3,4)}while(Math.abs(b+m*denOf(m))>4.5||!visible(m,b));ZST.m=m;ZST.b=b;ZST.step=0;zeichnerDraw()}
+function afterRender(){const el=document.getElementById("zeichner");if(!el)return;
+  el.querySelector('[data-z="prev"]').onclick=()=>{ZST.step=Math.max(0,ZST.step-1);zeichnerDraw()};
+  el.querySelector('[data-z="next"]').onclick=()=>{ZST.step=Math.min(4,ZST.step+1);zeichnerDraw()};
+  el.querySelector('[data-z="new"]').onclick=zeichnerNew;zeichnerDraw()}
 
 /* ================= Aufgaben: Lineare Funktionen (Klasse 8) ================= */
 const EX={};
@@ -391,7 +446,7 @@ EX.gg={title:"💻 Geraden mit GeoGebra und Schieberegler",gen(lv){
       tip:`Achte darauf, dass der Schieberegler in kleinen Schritten geht (Einstellungen: Schrittweite 0,5 oder 0,1). Kontrolle ohne GeoGebra: <i>m</i> = y-Wert : x-Wert = ${fmt(P[1])} : ${fmt(P[0])}.`,
       sol:`<i>m</i> = ${fmt(P[1])} : ${fmt(P[0])} = ${fmt(m)}, also ${linEq(m,0)}. Je größer |<i>m</i>|, desto steiler die Gerade; ist <i>m</i> negativ, fällt sie. Wertetabelle: ${xs.map(x=>`${f_("f",fmt(x))} = ${fmt(m*x)}`).join(", ")}.`}}
   if(lv==="m"){let m,b;do{m=R.pick([-2,-1.5,-1,-0.5,0.5,1,1.5,2]);b=R.nz(-4,4)}while(!visible(m,b));const x1=R.pick([-2,-1,1]),x2=x1+R.pick([2,3,4]);const A=[x1,m*x1+b],B=[x2,m*x2+b];
-    return{q:`<span class="kn">mit b · ab f(x) = m·x + b</span> Gib in GeoGebra <code>f(x)=m*x+b</code> ein und erstelle Schieberegler für <i>m</i> und <i>b</i>. Gib die Punkte <code>A=(${ggNum(A[0])},${ggNum(A[1])})</code> und <code>B=(${ggNum(B[0])},${ggNum(B[1])})</code> ein.<br>Stelle die Schieberegler so ein, dass die Gerade durch A und B verläuft.`,
+    return{q:`Gib in GeoGebra <code>f(x)=m*x+b</code> ein und erstelle Schieberegler für <i>m</i> und <i>b</i>. Gib die Punkte <code>A=(${ggNum(A[0])},${ggNum(A[1])})</code> und <code>B=(${ggNum(B[0])},${ggNum(B[1])})</code> ein.<br>Stelle die Schieberegler so ein, dass die Gerade durch A und B verläuft.`,
       fields:[{type:"num",label:"<i>m</i> =",ans:m,tol:1e-6},{type:"num",label:"<i>b</i> =",ans:b,tol:1e-6},
         {type:"choice",label:"Was passiert mit der Geraden, wenn du nur den Schieberegler <i>b</i> bewegst?",options:["Sie wird parallel nach oben oder unten verschoben.","Sie dreht sich um den Ursprung.","Sie wird steiler oder flacher.","Sie wird nach links oder rechts gekippt."],ans:0}],
       tip:"Stelle zuerst b so ein, dass die Gerade die y-Achse an der richtigen Stelle schneidet. Dann drehst du mit m, bis beide Punkte getroffen werden. b verschiebt, m verändert die Steigung.",
@@ -399,53 +454,58 @@ EX.gg={title:"💻 Geraden mit GeoGebra und Schieberegler",gen(lv){
   /* schwierig: Schnittpunkt / Nullstelle mit GeoGebra */
   let m1,b1,m2,b2,xs;do{m1=R.pick([0.4,0.5,0.6,1.2,1.5,-0.8]);b1=R.int(-3,3);m2=R.pick([-1.5,-1,-0.6,2,2.5,-2]);b2=R.int(-4,5);xs=(b2-b1)/(m1-m2)}while(m1===m2||b1===b2||Math.abs(xs)>6||Math.abs(m1*xs+b1)>8||Math.abs(-b1/m1)>9||b1===0);
   const ys=m1*xs+b1,n=-b1/m1;
-  return{q:`<span class="kn">mit b · ab f(x) = m·x + b</span> Gib in GeoGebra die beiden Geraden ein:<div class="formel">${linEq(m1,b1)} &nbsp;&nbsp;und&nbsp;&nbsp; ${linEq(m2,b2,"g")}</div>Eingabe: <code>f(x)=${ggNum(m1)}x${b1<0?"":"+"}${b1}</code> und <code>g(x)=${ggNum(m2)}x${b2<0?"":"+"}${b2}</code> (Dezimal<b>punkt</b>!). Bestimme den Schnittpunkt der Geraden und die Nullstelle von <i>f</i>. Runde auf zwei Nachkommastellen.`,
+  return{q:`Gib in GeoGebra die beiden Geraden ein:<div class="formel">${linEq(m1,b1)} &nbsp;&nbsp;und&nbsp;&nbsp; ${linEq(m2,b2,"g")}</div>Eingabe: <code>f(x)=${ggNum(m1)}x${b1<0?"":"+"}${b1}</code> und <code>g(x)=${ggNum(m2)}x${b2<0?"":"+"}${b2}</code> (Dezimal<b>punkt</b>!). Bestimme den Schnittpunkt der Geraden und die Nullstelle von <i>f</i>. Runde auf zwei Nachkommastellen.`,
     fields:[{type:"point",label:"Schnittpunkt S",ans:[xs,ys],tol:.011},{type:"num",label:"Nullstelle von <i>f</i>: <i>x</i> =",ans:n,tol:.011}],
     tip:"Befehle in der Eingabezeile: <code>Schneide(f,g)</code> für den Schnittpunkt, <code>Nullstelle(f)</code> für die Nullstelle. Oder mit dem Werkzeug „Schneide“ auf beide Geraden tippen.",
     sol:`S(${fmt(xs,2)} | ${fmt(ys,2)}), Nullstelle von <i>f</i>: <i>x</i> ${Math.abs(n-rnd(n,2))<1e-9?"=":"≈"} ${fmt(n,2)}. Rechnerisch: ${linTerm(m1,b1)} = ${linTerm(m2,b2)} ergibt <i>x</i> ${Math.abs(xs-rnd(xs,2))<1e-9?"=":"≈"} ${fmt(xs,2)}.`}}};
 
 /* 3 Steigungsdreieck */
-EX.sd={title:"Graphen mit dem Steigungsdreieck",gen(lv){
-  if(lv==="l"){const m=R.pick([-3,-2,-1,1,2,3,0.5,-0.5]);const dx=Number.isInteger(m)?1:2;
-    return{q:`Die Abbildung zeigt eine Ursprungsgerade mit einem Steigungsdreieck. Lies die Steigung <i>m</i> ab und gib die Funktionsgleichung an.`+linePlot([{m,b:0,label:"f",lx:m>0?3.2:-4,ly:undefined}],{segs:triSegs(m,0,1,dx)}),
-      fields:[{type:"num",label:"<i>m</i> =",ans:m,tol:1e-6},{type:"term",label:`${f_()} =`,f:x=>m*x}],
-      tip:`Steigung = (Weg nach oben bzw. unten) : (Weg nach rechts). Geht es nach unten, ist m negativ.`,
-      sol:`Das Dreieck geht ${dx} nach rechts und ${fmt(Math.abs(m*dx))} nach ${m>0?"oben":"unten"}: <i>m</i> = ${m*dx<0?MINUS:""}${fmt(Math.abs(m*dx))} : ${dx} = ${fmt(m)}. Also ${linEq(m,0)}.`}}
-  if(lv==="m"){let m,b=0;do{m=randM("frac")}while(Number.isInteger(m)||!visible(m,b));const q=denOf(m),p=m*q;
-    return{q:`Gegeben ist ${linEq(m,b)}. Du willst den Graphen mit einem Steigungsdreieck zeichnen. Du beginnst im Punkt P(0 | ${fmt(b)}) und gehst ${q} Kästchen-Einheiten nach rechts.`,
-      fields:[{type:"num",label:"Wie viele Einheiten musst du dann nach oben gehen? (nach unten: negative Zahl)",ans:p,tol:1e-6},{type:"point",label:"Dann landest du im Punkt Q",ans:[q,b+p],tol:1e-6}],
-      tip:`Bei <i>m</i> = ${fracHTML(m)} gilt: ${q} nach rechts und ${fmt(Math.abs(p))} nach ${p>0?"oben":"unten"}. Der Nenner sagt „nach rechts“, der Zähler „nach oben/unten“.`,
-      sol:`<i>m</i> = ${fracHTML(m)}: ${q} nach rechts, ${fmt(Math.abs(p))} nach ${p>0?"oben":"unten"}. Von P(0 | ${fmt(b)}) kommst du zu Q(${q} | ${fmt(b+p)}). Die Gerade durch P und Q ist der Graph.`+linePlot([{m,b}],{segs:triSegs(m,b,0,q),points:[{x:0,y:b,label:"P"},{x:q,y:b+p,label:"Q"}]})}}
-  if(Math.random()<.5){let m1,b1,m2,b2,sx,sy,g=0;do{m1=R.pick([-2,-1,-0.5,0.5,1,2,1.5,-1.5]);m2=R.pick([-2,-1,-0.5,0.5,1,2,-1.5,1.5]);sx=R.int(-3,3);sy=R.int(-3,3);b1=sy-m1*sx;b2=sy-m2*sx}while((m1===m2||!Number.isInteger(b1)||!Number.isInteger(b2)||Math.abs(b1)>4||Math.abs(b2)>4||b1===b2)&&g++<500);
-    return{q:`<span class="kn">mit b · ab f(x) = m·x + b</span> ✏️ <b>Zeichne im Heft</b> (1 Kästchen = 0,5 Einheiten, Achsen von −5 bis 5) die Graphen von <div class="formel">${linEq(m1,b1)} &nbsp;und&nbsp; ${linEq(m2,b2,"g")}</div>mit je einem Steigungsdreieck. Lies den Schnittpunkt der beiden Geraden ab.`,
+EX.sd={title:"Graphen mit dem Steigungsdreieck zeichnen",gen(lv){
+  const STEPS=["Das beschriftete Koordinatensystem zeichnen","Den y-Achsenabschnitt b eintragen","Das Steigungsdreieck zeichnen (m = HU/LU)","Die Gerade durch die beiden Punkte zeichnen"];
+  if(lv==="l"||lv==="m"){let m,b;do{m=lv==="l"?R.pick([-3,-2,-1,1,2,3]):randM("frac");b=R.int(-3,4)}while((lv==="m"&&Number.isInteger(m))||Math.abs(b+m*denOf(m))>4.5);
+    const lu=denOf(m),hu=m*lu;
+    return{q:`Du zeichnest den Graphen von <span class="formel">${linEq(m,b)}</span> in der Reihenfolge von der Tafel. Fülle die Schritte 2 und 3 aus.`,
+      fields:[{type:"num",label:"<b>Schritt 2:</b> y-Achsenabschnitt <i>b</i> =",ans:b,tol:1e-6},
+        {type:"num",label:`<b>Schritt 3:</b> Steigungsdreieck mit LU = ${lu}. Dann ist HU =`,ans:hu,tol:1e-6},
+        {type:"point",label:"Damit landest du im zweiten Punkt",ans:[lu,b+hu],tol:1e-6}],
+      tip:`Der y-Achsenabschnitt ist die Zahl ohne <i>x</i>. Die Steigung ist <i>m</i> = HU : LU. ${lu===1?"Bei einer ganzen Zahl ist LU = 1, also HU = m.":"Bei einem Bruch ist LU der Nenner und HU der Zähler (mit Vorzeichen)."} Ein negatives HU heißt: nach unten.`,
+      sol:`b = ${fmt(b)}: Punkt (0 | ${fmt(b)}). <i>m</i> = ${fracHTML(m)} = <span class="frac"><span>HU</span><span>LU</span></span> ⇒ HU = ${fmt(hu)}, LU = ${lu}. Von (0 | ${fmt(b)}) aus ${fmt(Math.abs(hu))} nach ${hu<0?"unten":"oben"} und ${lu} nach rechts: (${lu} | ${fmt(b+hu)}). Dann die Gerade durch beide Punkte.`+stepSVG(m,b,4,{w:240})}}
+  const r=Math.random();
+  if(r<.34){const order=R.shuffle([0,1,2,3]);
+    return{q:`Bringe die Schritte zum Zeichnen eines Graphen mit Steigungsdreieck in die richtige Reihenfolge.`,
+      fields:[1,2,3,4].map(k=>({type:"select",label:`Schritt ${k}:`,options:order.map(o=>STEPS[o]),ans:order.indexOf(k-1)})),
+      tip:"Ohne Koordinatensystem kann man nichts eintragen. Der erste Punkt liegt immer auf der y-Achse.",
+      sol:STEPS.map((t,k)=>`${k+1}. ${t}`).join("<br>")}}
+  if(r<.67){let m1,b1,m2,b2,sx,sy,g=0;do{m1=R.pick([-2,-1,-0.5,0.5,1,2,1.5,-1.5]);m2=R.pick([-2,-1,-0.5,0.5,1,2,-1.5,1.5]);sx=R.int(-3,3);sy=R.int(-3,3);b1=sy-m1*sx;b2=sy-m2*sx}while((m1===m2||!Number.isInteger(b1)||!Number.isInteger(b2)||Math.abs(b1)>4||Math.abs(b2)>4||b1===b2)&&g++<500);
+    return{q:`✏️ <b>Zeichne im Heft</b> (1 Kästchen = 0,5 Einheiten, Achsen von −5 bis 5) nach den 4 Schritten die Graphen von <div class="formel">${linEq(m1,b1)} &nbsp;und&nbsp; ${linEq(m2,b2,"g")}</div>Lies den Schnittpunkt der beiden Geraden ab.`,
       fields:[{type:"point",label:"Schnittpunkt S",ans:[sx,sy],tol:1e-6}],
-      tip:"Startpunkt jeder Geraden ist (0 | b) auf der y-Achse. Von dort mit dem Steigungsdreieck den zweiten Punkt finden und mit dem Lineal lang durchziehen. 💻 Kontrolle in GeoGebra: <code>Schneide(f,g)</code>.",
+      tip:"Für jede Gerade: Punkt (0 | b) eintragen, mit HU und LU den zweiten Punkt finden, mit dem Lineal lang durchziehen. 💻 Kontrolle in GeoGebra: <code>Schneide(f,g)</code>.",
       sol:`S(${fmt(sx)} | ${fmt(sy)}). Probe: <i>f</i>(${fmt(sx)}) = ${fmt(m1*sx+b1)} und <i>g</i>(${fmt(sx)}) = ${fmt(m2*sx+b2)}.`+linePlot([{m:m1,b:b1,label:"f",lx:4.2,ly:Math.max(-4.5,Math.min(4.5,m1*4.2+b1+0.5))},{m:m2,b:b2,label:"g",lx:-4.6,ly:Math.max(-4.5,Math.min(4.5,m2*-4.6+b2+0.5))}],{points:[{x:sx,y:sy,label:"S"}]})}}
-  let m,b;do{m=randM("frac");b=R.nz(-3,3)}while(!visible(m,b));
+  let m,b;do{m=randM("frac");b=R.nz(-3,3)}while(!visible(m,b)||Math.abs(b+m*denOf(m))>4.5);
   const cand=[{m,b,ok:1},{m:-m,b},{m:1/m,b},{m,b:-b}].filter((o,i,a)=>a.findIndex(z=>Math.abs(z.m-o.m)<1e-9&&z.b===o.b)===i);
   while(cand.length<4)cand.push({m:m+1,b});const opts=R.shuffle(cand.slice(0,4));
-  return{q:`<span class="kn">mit b · ab f(x) = m·x + b</span> Welcher Graph gehört zur Funktion mit <span class="formel">${linEq(m,b)}</span>? Achte auf das Steigungsdreieck.`,
-    fields:[{type:"choice",grid:true,label:"Wähle den passenden Graphen:",options:opts.map(o=>linePlot([{m:o.m,b:o.b}],{w:190,h:190,segs:triSegs(o.m,o.b,0,denOf(o.m))})),ans:opts.findIndex(o=>o.ok)}],
-    tip:"Prüfe zuerst den Schnittpunkt mit der y-Achse (b), dann das Steigungsdreieck: Nenner = nach rechts, Zähler = nach oben (negativ: nach unten).",
-    sol:`Der Graph schneidet die y-Achse bei ${fmt(b)}. Steigung ${fracHTML(m)}: ${denOf(m)} nach rechts, ${fmt(Math.abs(m*denOf(m)))} nach ${m>0?"oben":"unten"}.`}}};
+  return{q:`Welcher Graph gehört zur Funktion mit <span class="formel">${linEq(m,b)}</span>? Achte auf b und auf HU und LU.`,
+    fields:[{type:"choice",grid:true,label:"Wähle den passenden Graphen:",options:opts.map(o=>stepSVG(o.m,o.b,4,{w:180})),ans:opts.findIndex(o=>o.ok)}],
+    tip:"Prüfe zuerst b (Punkt auf der y-Achse), dann das Steigungsdreieck: HU = Zähler (negativ: nach unten), LU = Nenner (nach rechts).",
+    sol:`b = ${fmt(b)}; <i>m</i> = ${fracHTML(m)}: HU = ${fmt(m*denOf(m))}, LU = ${denOf(m)}.`}}};
 
 /* 4 Funktionsgleichung aus dem Graphen */
 EX.ga={title:"Funktionsgleichung am Graphen ablesen",gen(lv){
   if(lv==="l"){const m=R.pick([-3,-2,-1,1,2,3,0.5,-0.5]);const b=R.int(-2,2);
     return{q:`Bestimme die Funktionsgleichung der abgebildeten Geraden.`+linePlot([{m,b,label:"f",lx:m>0?3:-4.5}]),
       fields:[{type:"num",label:"y-Achsenabschnitt <i>b</i> =",ans:b,tol:1e-6},{type:"num",label:"Steigung <i>m</i> =",ans:m,tol:1e-6},{type:"term",label:`${f_()} =`,f:x=>m*x+b}],
-      tip:"b: Wo schneidet die Gerade die y-Achse? m: Zeichne ein Steigungsdreieck (1 oder 2 nach rechts, dann hoch oder runter bis zur Geraden).",
-      sol:`<i>b</i> = ${fmt(b)}, <i>m</i> = ${fmt(m)}, also ${linEq(m,b)}.`}}
+      tip:"b: Wo schneidet die Gerade die y-Achse? m: Zeichne ein Steigungsdreieck zwischen zwei gut ablesbaren Punkten und lies HU und LU ab: m = HU : LU (HU nach unten ist negativ).",
+      sol:`<i>b</i> = ${fmt(b)}; Steigungsdreieck: HU = ${fmt(m*denOf(m))}, LU = ${denOf(m)}, also <i>m</i> = ${fmt(m)}. ${linEq(m,b)}.`+stepSVG(m,b,4,{w:220})}}
   if(lv==="m"){let m,b;do{m=randM("frac");b=R.nz(-3,3)}while(!visible(m,b));
     return{q:`Bestimme die Funktionsgleichung der abgebildeten Geraden.`+linePlot([{m,b,label:"f",lx:-4.6,ly:Math.max(-4.5,Math.min(4.5,m*-4.6+b))}]),
       fields:[{type:"term",label:`${f_()} =`,f:x=>m*x+b}],
-      tip:"Lies b an der y-Achse ab. Suche dann einen zweiten Punkt, der genau auf einer Gitterecke liegt, und zeichne das Steigungsdreieck dorthin. Brüche gibst du z. B. als 2/3x ein.",
-      sol:`y-Achsenabschnitt ${fmt(b)}; Steigungsdreieck: ${denOf(m)} nach rechts, ${fmt(Math.abs(m*denOf(m)))} nach ${m>0?"oben":"unten"}, also <i>m</i> = ${fracHTML(m)}. ${linEq(m,b)}.`+linePlot([{m,b}],{segs:triSegs(m,b,0,denOf(m))})}}
+      tip:"Lies b an der y-Achse ab. Suche dann einen zweiten Punkt, der genau auf einer Gitterecke liegt, und zeichne das Steigungsdreieck dorthin: m = HU : LU. Brüche gibst du z. B. als 2/3x ein.",
+      sol:`y-Achsenabschnitt <i>b</i> = ${fmt(b)}; Steigungsdreieck: HU = ${fmt(m*denOf(m))}, LU = ${denOf(m)}, also <i>m</i> = <span class="frac"><span>HU</span><span>LU</span></span> = ${fracHTML(m)}. ${linEq(m,b)}.`+stepSVG(m,b,4,{w:240})}}
   let L;do{const m1=randM("frac"),m2=randM("half");L=[{m:m1,b:R.int(-3,3),label:"f"},{m:m2,b:R.int(-3,3),label:"g"}]}while(!L.every(l=>visible(l.m,l.b))||Math.abs(L[0].m-L[1].m)<1e-9);
   const fitLx=(l,xs)=>{for(const x of xs){const y=l.m*x+l.b;if(Math.abs(y)<4.2)return x}return 0};L[0].lx=fitLx(L[0],[4.3,3.8,3.3,2.8,2.3,1.8,1.3]);L[1].lx=fitLx(L[1],[-4.5,-4,-3.5,-3,-2.5,-2,-1.5]);L.forEach(l=>{l.ly=l.m*l.lx+l.b+(l.m>0?0.6:0.2)});
   return{q:`Bestimme die Funktionsgleichungen der Geraden <i>f</i> (blau) und <i>g</i> (rot).`+linePlot(L),
     fields:[{type:"term",label:`${f_()} =`,f:x=>L[0].m*x+L[0].b},{type:"term",label:`${f_("g")} =`,f:x=>L[1].m*x+L[1].b}],
-    tip:"Für jede Gerade getrennt: y-Achsenabschnitt b ablesen, dann mit einem Steigungsdreieck die Steigung m bestimmen.",
+    tip:"Für jede Gerade getrennt: y-Achsenabschnitt b ablesen, dann mit einem Steigungsdreieck HU und LU ablesen: m = HU : LU.",
     sol:`${linEq(L[0].m,L[0].b)} und ${linEq(L[1].m,L[1].b,"g")}.`}}};
 
 /* 5 Sachzusammenhang */
@@ -491,7 +551,7 @@ EX.zp={title:"Funktionsgleichung aus zwei Punkten",gen(lv){
   if(lv==="m"){const {m,b,P,Q}=twoPts("frac");
     return{q:`Die Gerade <i>g</i> verläuft durch ${pt("A",...P)} und ${pt("B",...Q)}. Bestimme ihre Funktionsgleichung.`,
       fields:[{type:"num",label:"<i>m</i> =",ans:m,tol:denOf(m)===3?.006:1e-6},{type:"num",label:"<i>b</i> =",ans:b,tol:denOf(b)===3?.006:1e-6},{type:"term",label:`${f_("g")} =`,f:x=>m*x+b}],
-      tip:"1. Steigung mit der Formel berechnen. 2. Einen Punkt in <i>y</i> = <i>m</i> · <i>x</i> + <i>b</i> einsetzen und nach b auflösen.",
+      tip:"1. Steigung berechnen: m = HU : LU = (y<sub>B</sub> − y<sub>A</sub>) : (x<sub>B</sub> − x<sub>A</sub>). 2. Einen Punkt in <i>y</i> = <i>m</i> · <i>x</i> + <i>b</i> einsetzen und nach b auflösen.",
       sol:`<i>m</i> = ${fmt(Q[1]-P[1])} : ${fmt(Q[0]-P[0])} = ${fracHTML(m)}. A einsetzen: ${fmt(P[1])} = ${fracHTML(m)} · ${P[0]<0?"("+fmt(P[0])+")":fmt(P[0])} + <i>b</i> ⇒ <i>b</i> = ${fmt(b)}. Also ${linEq(m,b,"g")}.`}}
   /* schwierig: Sachkontext mit zwei Messwerten */
   const T=R.pick([
@@ -553,11 +613,17 @@ const ITEMS=[
  {id:"wt",txt:"Ich kann für lineare Funktionen eine Wertetabelle erstellen und den Graphen zeichnen.",buch:"Beispiel 2 S. 41",ueb:"S. 41 Nr. 3, S. 42 Nr. 4 und 7",blatt:"Einstieg II.1 Aufgabe 2 (Pflicht) · Trainingsblatt II.1 Nr. 2, Trainingsblatt (1) II.3 (freiwillig)",
   kurz:`<p>Setze die x-Werte nacheinander in die Funktionsgleichung ein. Beispiel <i>f</i>(<i>x</i>) = 2<i>x</i> − 1:</p><table class="wt"><tr><th><i>x</i></th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th><i>f</i>(<i>x</i>)</th><td>−5</td><td>−3</td><td>−1</td><td>1</td><td>3</td></tr></table><p>Punkte ins Koordinatensystem eintragen und mit dem Lineal verbinden. Bei einer linearen Funktion liegen alle Punkte auf einer <b>Geraden</b>. Erhöht sich x um 1, ändert sich y immer um <i>m</i>.</p>`},
  {id:"sd",txt:"Ich kann den Graphen einer linearen Funktion mithilfe eines geeigneten Steigungsdreiecks zeichnen.",buch:"Beispiel 1 S. 45, Beispiel 1 S. 50",ueb:"S. 46 Nr. 3, S. 47 Nr. 7, S. 65 Nr. 3",blatt:"Einstieg II.2 Funktionen mit y = m · x (Pflicht) · Trainingsblätter II.2 (freiwillig)",
-  kurz:`<p>So zeichnest du <i>f</i>(<i>x</i>) = <span class="frac"><span>2</span><span>3</span></span><i>x</i> + 1:</p><ol><li>Startpunkt auf der y-Achse: P(0 | 1) (das ist <i>b</i>).</li><li>Steigungsdreieck: <b>3 nach rechts</b> (Nenner), <b>2 nach oben</b> (Zähler). Bei negativer Steigung nach <b>unten</b>.</li><li>Den neuen Punkt Q(3 | 3) mit P verbinden.</li></ol><p>Bei ganzzahliger Steigung, z. B. <i>m</i> = −2: 1 nach rechts, 2 nach unten.</p><p>✏️ Graphen zeichnest du <b>im Heft mit Lineal</b> (das kommt auch in der Klassenarbeit dran) und kontrollierst 💻 mit GeoGebra. Den <b>Schnittpunkt zweier Geraden</b> kannst du an der Zeichnung ablesen.</p>`},
+  kurz:`<div class="tafel"><div class="tafelhead">📋 Tafelbild vom 01./02.12.</div>
+<p><b>Merke:</b> Bei Ursprungsgeraden haben wir <i>y</i> = <i>m</i> · <i>x</i> geschrieben. Jetzt schreiben wir <span class="m"><i>f</i>(<i>x</i>) = <i>m</i> · <i>x</i> + <i>b</i></span>. <i>f</i>(<i>x</i>) ist der Funktionswert an der Stelle <i>x</i>, deshalb beschriften wir die senkrechte Achse jetzt mit <i>f</i>(<i>x</i>) statt mit <i>y</i>.</p>
+<p><b>Beispiel:</b> <span class="m"><i>f</i>(<i>x</i>) = ${MINUS}${fracHTML(1.5)}<i>x</i> + 4</span></p>
+<div class="tafelgrid"><ol class="steps"><li><b>Das beschriftete KS</b> zeichnen.</li><li><b>Den y-Achsenabschnitt eintragen</b> (hier <i>b</i> = 4).</li><li><b>Das Steigungsdreieck zeichnen:</b> <i>m</i> = <span class="frac"><span>${MINUS}3</span><span>2</span></span> = <span class="frac"><span>HU</span><span>LU</span></span>, also HU = ${MINUS}3 (3 nach unten) und LU = 2 (2 nach rechts).</li><li><b>Die Gerade durch die beiden Punkte</b> zeichnen.</li></ol><div>${stepSVG(-1.5,4,4,{w:250})}</div></div>
+<p class="hint">HU = Höhenunterschied, LU = Längenunterschied. Die Reihenfolge ist wichtig, halte sie auch in der Klassenarbeit ein.</p></div>
+<div class="zeichner" id="zeichner"><div class="tafelhead">✏️ Schritt für Schritt nachzeichnen</div><div class="zgrid"><div class="zsvg"></div><div><div class="zdots">${[0,1,2,3,4].map(i=>`<span class="zdot">${i?i:"Start"}</span>`).join("")}</div><p class="ztxt"></p><div class="btns"><button class="btn" data-z="prev">◀ zurück</button><button class="btn pri" data-z="next">Nächster Schritt ▶</button><button class="btn" data-z="new">Neue Gerade</button></div><p class="hint">Zeichne im Heft mit und vergleiche nach jedem Schritt.</p></div></div></div>
+<p>✏️ Graphen zeichnest du <b>im Heft mit Lineal</b> und kontrollierst 💻 mit GeoGebra. Den <b>Schnittpunkt zweier Geraden</b> kannst du an der Zeichnung ablesen.</p>`},
  {id:"gg",test:"l",txt:"Ich kann Geraden in GeoGebra eingeben, mit Schiebereglern für m und b untersuchen und Wertetabellen, Nullstellen und Schnittpunkte ablesen.",buch:"Methode „Digitale Hilfsmittel verwenden“ (Mediencode 4r96hx), Randspalte S. 41 und 51",ueb:"S. 51 Nr. 4, S. 53 Nr. 11b und 12d, S. 54 Nr. 16d, S. 57 Nr. 5b, S. 63 Nr. 10c, S. 67 Nr. 15b, 16c und 18 (mit GeoGebra), S. 62 Nr. 1 (Kontrolle mit dem Funktionenplotter)",blatt:"Arbeit am iPad mit GeoGebra",
   kurz:`<p><b>Gerade eingeben:</b> In die Eingabezeile <code>f(x)=m*x</code> tippen. GeoGebra fragt nach <b>Schiebereglern</b> → bestätigen. Für die Verschiebung: <code>f(x)=m*x+b</code>.</p><ul><li><b>Schieberegler m</b>: verändert die Steigung (steiler, flacher, fallend).</li><li><b>Schieberegler b</b>: verschiebt die Gerade parallel nach oben/unten, sie schneidet die y-Achse bei (0 | b).</li><li>Schrittweite in den Einstellungen des Schiebereglers auf 0,1 oder 0,5 stellen.</li></ul><p><b>Punkt eingeben:</b> <code>P=(2,3)</code> (Koordinaten mit Komma trennen, Dezimalzahlen mit Punkt: <code>0.5</code>).<br><b>Wertetabelle:</b> Tabellen-Ansicht öffnen bzw. beim Graphen „Wertetabelle anzeigen“ wählen.<br><b>Nullstelle:</b> <code>Nullstelle(f)</code> · <b>Schnittpunkt:</b> <code>Schneide(f,g)</code></p>`},
  {id:"ga",txt:"Ich kann die Funktionsgleichung einer linearen Funktion mithilfe ihres Graphen aufstellen.",buch:"Beispiel 2 S. 45, Beispiel 2 S. 50",ueb:"S. 65 Nr. 4 und 5, S. 67 Nr. 17, S. 71 Runde 2 Nr. 1a",blatt:"Einstieg II.3 Lineare Funktionen (Pflicht) · Trainingsblätter II.3 mit Hilfekarten (freiwillig)",
-  kurz:`<p>Eine <b>lineare Funktion</b> hat die Gleichung <span class="m"><i>f</i>(<i>x</i>) = <i>m</i> · <i>x</i> + <i>b</i></span>.</p><ul><li><b><i>b</i></b> = <b>y-Achsenabschnitt</b>: Dort schneidet der Graph die y-Achse, im Punkt (0 | <i>b</i>).</li><li><b><i>m</i></b> = <b>Steigung</b>: Um so viel ändert sich y, wenn x um 1 größer wird. <i>m</i> &gt; 0: Gerade steigt, <i>m</i> &lt; 0: Gerade fällt.</li></ul><p>Ablesen: Erst <i>b</i> an der y-Achse, dann mit einem Steigungsdreieck zwischen zwei Gitterpunkten <i>m</i> = Höhe : Breite.</p>`},
+  kurz:`<p>Eine <b>lineare Funktion</b> hat die Gleichung <span class="m"><i>f</i>(<i>x</i>) = <i>m</i> · <i>x</i> + <i>b</i></span>.</p><ul><li><b><i>b</i></b> = <b>y-Achsenabschnitt</b>: Dort schneidet der Graph die y-Achse, im Punkt (0 | <i>b</i>).</li><li><b><i>m</i></b> = <b>Steigung</b>: Um so viel ändert sich y, wenn x um 1 größer wird. <i>m</i> &gt; 0: Gerade steigt, <i>m</i> &lt; 0: Gerade fällt.</li></ul><p>Ablesen: Erst <i>b</i> an der y-Achse, dann mit einem Steigungsdreieck zwischen zwei Gitterpunkten <span class="m"><i>m</i> = <span class="frac"><span>HU</span><span>LU</span></span></span> (Höhenunterschied : Längenunterschied).</p>`},
  {id:"sk",txt:"Ich kann die Funktionsgleichung einer linearen Funktion im Sachzusammenhang aufstellen.",buch:"Beispiel 3 S. 50",ueb:"S. 54 Nr. 17, S. 67 Nr. 14, S. 71 Runde 2 Nr. 2",blatt:"Einstieg II.3 Aufgabe 1 und 2 (Pflicht) · Trainingsblatt II.3 Telefontarife (freiwillig)",
   kurz:`<p>Im Sachzusammenhang:</p><ul><li><b><i>b</i></b> ist der <b>Startwert</b> bei <i>x</i> = 0: Grundgebühr, Anfangshöhe, Anfangsmenge …</li><li><b><i>m</i></b> ist die <b>Änderung pro Einheit</b>: Preis pro km, Stundenlohn, cm pro Stunde … Nimmt etwas ab, ist <i>m</i> negativ.</li></ul><p>Beispiel: Grundgebühr 7 €, 0,03 € pro Minute → <i>f</i>(<i>x</i>) = 0,03<i>x</i> + 7. Ob ein Punkt dazugehört: x einsetzen und den y-Wert vergleichen.</p>`},
  {id:"zp",txt:"Ich kann die Funktionsgleichung einer linearen Funktion mithilfe zweier Punkte bzw. aus gegebenen Daten aufstellen.",buch:"Beispiel 1 und 2 S. 56",ueb:"S. 59 Nr. 15, S. 66 Nr. 8 und 9, S. 68 Nr. 20, S. 71 Runde 1 Nr. 3",blatt:"Einstieg II.4 Funktionsgleichungen bestimmen (Pflicht) · Trainingsblätter II.4 und Extra „Pokaljagd“ (freiwillig)",
@@ -681,7 +747,7 @@ function renderLS(){const ck=store.get("ck",{}),s=store.get("solved",{}),t=store
 document.getElementById("testStart").onclick=()=>{document.getElementById("testStart").textContent="Neuen Test starten";startTest()};
 document.getElementById("resetAll").onclick=()=>{if(confirm("Wirklich alle Einschätzungen, Zähler und Testergebnisse auf diesem Gerät löschen?")){store.clear();renderChecklist();renderSheets();updateCounts();renderLS();document.getElementById("testBox").innerHTML="";showTestSum()}};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#blk-"]');if(!a)return;const ex=document.querySelector(a.getAttribute("href")+" .ex");if(ex&&ex.querySelector(".body").hidden)ex.querySelector(".head").click()});
-renderChecklist();renderSheets();renderBlocks();renderLS();showTestSum();
+renderChecklist();renderSheets();renderBlocks();renderLS();showTestSum();if(typeof afterRender==="function")afterRender();
 
 </script>
 </body>
