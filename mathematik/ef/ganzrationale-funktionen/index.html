@@ -56,6 +56,7 @@ span.m i,.formel i{font-style:italic}
 .field .lab{font-size:1rem}
 input.in{font-size:1rem;padding:6px 8px;border:1px solid #b9c2d0;border-radius:6px;width:90px}
 input.in.wide{width:min(340px,100%)}
+@media (max-width:480px){input.in:not(.wide){width:64px}}
 input.in.ok,select.ok{border-color:var(--gruen);background:#eef9f2}
 input.in.bad,select.bad{border-color:var(--rot);background:#fdf0ee}
 select{font-size:1rem;padding:5px;border:1px solid #b9c2d0;border-radius:6px}
@@ -507,8 +508,8 @@ function renderChecklist(){const box=document.getElementById("cklist");const st=
   box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=store.get("ck",{});s[b.dataset.id]=s[b.dataset.id]||{};const k=+b.dataset.k;s[b.dataset.id][b.dataset.w]=s[b.dataset.id][b.dataset.w]===k?null:k;store.set("ck",s);renderChecklist();renderLS()})}
 
 function fieldHTML(f,i,pre){const id=pre+"-"+i;
-  if(f.type==="num")return `<div class="field"><span class="lab">${f.label}</span><input class="in" id="${id}" inputmode="decimal" autocomplete="off">${f.unit?`<span>${f.unit}</span>`:""}</div>`;
-  if(f.type==="point")return `<div class="field"><span class="lab">${f.label} (</span><input class="in" id="${id}-x" inputmode="decimal" autocomplete="off"><span class="lab">|</span><input class="in" id="${id}-y" inputmode="decimal" autocomplete="off"><span class="lab">)</span></div>`;
+  if(f.type==="num")return `<div class="field"><span class="lab">${f.label}</span><input class="in" id="${id}" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="point")return `<div class="field"><span class="lab">${f.label} (</span><input class="in" id="${id}-x" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span class="lab">|</span><input class="in" id="${id}-y" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span class="lab">)</span></div>`;
   if(f.type==="term")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. 2x^3 - 4x + 1"><div class="keys">${["x","^","(",")","/"].map(k=>`<button type="button" data-ins="${k}" data-for="${id}">${k==="^"?"x<sup>n</sup>":k}</button>`).join("")}</div></div>`;
   if(f.type==="list")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" placeholder="z. B. -2; 0; 3"><span class="hint">Mehrere Zahlen mit Semikolon ; trennen. Gibt es keine, schreibe „keine“.</span></div>`;
   if(f.type==="select")return `<div class="field"><span class="lab">${f.label}</span><select id="${id}"><option value="">– wählen –</option>${f.options.map((o,k)=>`<option value="${k}">${o}</option>`).join("")}</select>${f.unit?`<span>${f.unit}</span>`:""}</div>`;
@@ -524,13 +525,13 @@ function checkField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementBy
   if(f.type==="select"){const el=$(id);const ok=el.value!==""&&+el.value===ansIndex(f);mark(el,ok);return ok}
   if(f.type==="choice"){const sel=document.querySelector(`input[name="${id}"]:checked`);f.options.forEach((o,k)=>$(id+"-l"+k).classList.remove("ok","bad"));if(!sel)return false;const ok=+sel.value===ansIndex(f);$(id+"-l"+sel.value).classList.add(ok?"ok":"bad");return ok}
   }catch(e){return false}return false}
-function bindKeys(root){root.querySelectorAll("button[data-ins]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.for);const k=b.dataset.ins;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;el.value=el.value.slice(0,s)+k+el.value.slice(e);el.focus();el.setSelectionRange(s+k.length,s+k.length)})}
+function bindKeys(root){if(!root._fx){root._fx=1;root.addEventListener("focusin",e=>{if(e.target.matches("input.in"))root._last=e.target})}root.querySelectorAll("button[data-ins]").forEach(b=>b.onclick=()=>{const el=b.dataset.for?document.getElementById(b.dataset.for):(root._last&&root.contains(root._last)?root._last:root.querySelector("input.in"));if(!el)return;const k=b.dataset.ins;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;el.value=el.value.slice(0,s)+k+el.value.slice(e);el.focus();el.setSelectionRange(s+k.length,s+k.length)})}
 function inputHint(f,i,pre){/* prüft, ob Eingabe lesbar ist */const id=pre+"-"+i;const el=document.getElementById(id);if(!el||!el.value)return "";try{if(f.type==="term")parseTerm(el.value);else if(f.type==="num")parseNum(el.value);else if(f.type==="list")parseList(el.value)}catch(e){return "Eine Eingabe konnte nicht gelesen werden. Prüfe Klammern und Zeichen. "}return ""}
 
 let uid=0;
 function renderTaskInto(box,exId,lv,opts={}){
   const t=EX[exId].gen(lv);const pre="t"+(++uid);box._task=t;box._pre=pre;
-  box.innerHTML=`<div class="q">${t.q}</div>${t.fields.map((f,i)=>fieldHTML(f,i,pre)).join("")}
+  box.innerHTML=`<div class="q">${t.q}</div>${t.fields.map((f,i)=>fieldHTML(f,i,pre)).join("")}${t.fields.some(f=>/num|point|list/.test(f.type))?`<div class="field"><div class="keys">${["−",",","/"].map(k=>`<button type="button" data-ins="${k}">${k}</button>`).join("")}<span class="hint">Tippe zuerst in ein Eingabefeld und dann auf eine Taste.</span></div></div>`:""}
    <div class="btns"><button class="btn pri" data-a="check">Prüfen</button>${opts.test?"":`<button class="btn" data-a="tip">Tipp</button><button class="btn" data-a="sol">Lösung zeigen</button><button class="btn" data-a="new">Neue Aufgabe</button>`}</div>
    <div class="fb"></div><div class="tip">💡 ${t.tip}</div><div class="sol"><b>Lösung:</b> ${t.sol}</div>`;
   bindKeys(box);
