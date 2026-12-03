@@ -110,6 +110,8 @@ ol.steps{margin:.2em 0;padding-left:1.3em}ol.steps li{margin:.35em 0}
 .zdot{display:inline-block;min-width:28px;text-align:center;padding:2px 8px;border-radius:12px;background:#eef0f4;color:var(--grau);font-size:.85rem;font-weight:600}
 .zdot.on{background:var(--orange);color:#fff}
 .ztxt{min-height:3.2em}
+.diag{display:none;margin-top:8px;padding:8px 12px;background:#fff;border:1px solid var(--rand);border-left:4px solid var(--orange);border-radius:6px;color:var(--text,#1d2330);font-weight:400}
+.diag.show{display:block}.diag ul{margin:.2em 0;padding-left:1.1em}.diag li{margin:.3em 0}
 /* Test & Lernstand */
 .testitem{border:1px solid var(--rand);border-radius:8px;padding:12px;margin:12px 0}
 .testitem h4{margin:0 0 6px;font-size:1rem}
@@ -395,6 +397,54 @@ function afterRender(){const el=document.getElementById("zeichner");if(!el)retur
   el.querySelector('[data-z="prev"]').onclick=()=>{ZST.step=Math.max(0,ZST.step-1);zeichnerDraw()};
   el.querySelector('[data-z="next"]').onclick=()=>{ZST.step=Math.min(4,ZST.step+1);zeichnerDraw()};
   el.querySelector('[data-z="new"]').onclick=zeichnerNew;zeichnerDraw()}
+
+/* ================= „Zeige meinen Fehler“ ================= */
+const near=(a,b,t=1e-6)=>Math.abs(a-b)<=t+1e-9*Math.max(1,Math.abs(b));
+function labelTxt(f,i){const d=document.createElement("div");d.innerHTML=f.label||"";let s=d.textContent.replace(/\s+/g," ").trim().replace(/[=:]\s*$/,"");if(!s)s=f.type==="table"?"Wertetabelle":`Eingabe ${i+1}`;return s.length>70?s.slice(0,67)+"…":s}
+function numDiag(v,ans,tol,others){tol=Math.max(tol||1e-6,1e-6);
+  if(ans!==0&&near(v,-ans,tol))return "Der Betrag stimmt, aber das <b>Vorzeichen</b> ist falsch. Typische Ursache: ein Minus vergessen, z. B. bei (−2)·3, bei −(−4) oder beim Umstellen einer Gleichung (Vorzeichen beim Rüberbringen nicht gewechselt).";
+  if(ans!==0&&v!==0&&near(v*ans,1,1e-6))return "Du hast den <b>Kehrwert</b> raus. Hast du Zähler und Nenner vertauscht, z. B. LU : HU statt HU : LU?";
+  if(ans!==0&&v!==0&&near(v*ans,-1,1e-6))return "Du hast den <b>Kehrwert mit falschem Vorzeichen</b>. Prüfe: HU : LU (nicht LU : HU) und ob HU nach oben oder unten geht.";
+  for(const o of others||[])if(o.val!==undefined&&!near(o.val,ans,tol)&&near(v,o.val,tol))return `Diese Zahl gehört eher in das Feld „${o.lab}“. Hast du zwei Werte <b>vertauscht</b>?`;
+  if(ans!==0){const q=v/ans;for(const [k,t] of [[10,"10-mal so groß"],[100,"100-mal so groß"],[0.1,"10-mal so klein"],[0.01,"100-mal so klein"]])if(near(q,k,1e-6))return `Deine Zahl ist ${t} wie das Ergebnis. Prüfe das <b>Komma</b> bzw. die Einheit.`;
+    if(near(q,2,1e-6))return "Dein Ergebnis ist genau <b>doppelt so groß</b>. Hast du irgendwo mit 2 malgenommen statt geteilt?";
+    if(near(q,0.5,1e-6))return "Dein Ergebnis ist genau <b>halb so groß</b>. Hast du irgendwo durch 2 geteilt statt malgenommen?"}
+  const rel=Math.abs(v-ans)/Math.max(1,Math.abs(ans));
+  if(rel<0.03)return "Fast! Du liegst nur ganz knapp daneben. Prüfe das <b>Runden</b> und die Nachkommastellen.";
+  if(Number.isInteger(ans)&&Number.isInteger(v)&&Math.abs(v-ans)===1)return "Du liegst <b>genau um 1 daneben</b>. Beim Ablesen: Kästchen nachzählen. Beim Rechnen: letzte Addition/Subtraktion prüfen.";
+  return `Dein Wert ist <b>zu ${v>ans?"groß":"klein"}</b>. Rechne Schritt für Schritt nach, achte besonders auf Minuszeichen und Klammern.`}
+function readNum(el){if(!el||!String(el.value).trim())return {empty:true};try{return {v:parseNum(el.value)}}catch(e){return {bad:true}}}
+const EMPTY="Hier fehlt noch eine Eingabe.",BAD="Die Eingabe ist nicht lesbar. Dezimalzahlen mit Komma (0,5), Brüche mit / (3/4).";
+function termDiag(src,f){let u;try{u=parseTerm(src).f}catch(e){return "Dein Term ist nicht lesbar. Schreibe z. B. <code>-3/2x + 4</code> oder <code>0,5x - 1</code>."}
+  const lin=g=>near(g(2)-2*g(1)+g(0),0,1e-7)&&near(g(-3)-g(0),-3*(g(1)-g(0)),1e-6);
+  if(lin(f)&&lin(u)){const mt=f(1)-f(0),bt=f(0),mu=u(1)-u(0),bu=u(0);const P=[];
+    if(near(mu,mt)&&bt!==0&&near(bu,-bt))return "Die Steigung <i>m</i> stimmt, aber <b><i>b</i> hat das falsche Vorzeichen</b>. Liegt der Schnittpunkt mit der y-Achse unter der x-Achse, ist <i>b</i> negativ.";
+    if(near(bu,bt)&&mt!==0&&near(mu,-mt))return "<i>b</i> stimmt, aber <b>die Steigung hat das falsche Vorzeichen</b>. Fällt die Gerade (HU nach unten), ist <i>m</i> negativ. Typisch: das Minus vor dem Bruch vergessen.";
+    if(mt!==0&&bt!==0&&near(mu,-mt)&&near(bu,-bt))return "<b>Beide Vorzeichen</b> (bei <i>m</i> und bei <i>b</i>) sind falsch. Hast du das Minus vor einer Klammer falsch aufgelöst?";
+    if(!near(mt,bt)&&near(mu,bt)&&near(bu,mt))return "Du hast <b><i>m</i> und <i>b</i> vertauscht</b>. Die Steigung steht vor dem <i>x</i>, <i>b</i> ist die Zahl ohne <i>x</i>.";
+    if(near(bu,bt)&&mt!==0&&mu!==0&&near(mu*mt,1))return "<i>b</i> stimmt, aber bei der Steigung hast du <b>HU und LU vertauscht</b>: <i>m</i> = HU : LU.";
+    if(near(bu,bt))return "Der y-Achsenabschnitt <i>b</i> stimmt, aber <b>die Steigung <i>m</i> nicht</b>. Zeichne ein Steigungsdreieck und lies HU und LU noch einmal ab.";
+    if(near(mu,mt))return "Die Steigung <i>m</i> stimmt, aber <b>der y-Achsenabschnitt <i>b</i> nicht</b>. Wo schneidet die Gerade die y-Achse? Oder: Punkt einsetzen und nach <i>b</i> umstellen.";
+    return "Weder <i>m</i> noch <i>b</i> stimmen. Bestimme zuerst <i>b</i>, dann <i>m</i> = HU : LU."}
+  const x0=2;return `Probe mit <i>x</i> = ${x0}: Dein Term ergibt ${fmt(rnd(u(x0),4))}, richtig wäre ${fmt(rnd(f(x0),4))}. ${lin(f)&&!lin(u)?"Dein Term ist nicht linear, prüfe Potenzen und Klammern.":"Prüfe Klammern, Vorzeichen und Potenzen."}`}
+function diagnose(t,pre){const $=s=>document.getElementById(s);const out=[];
+  const others=t.fields.map((f,i)=>f.type==="num"?{lab:labelTxt(f,i),val:f.ans}:{});
+  t.fields.forEach((f,i)=>{const id=pre+"-"+i,lab=labelTxt(f,i);let msg="";
+    if(f.type==="num"){const r=readNum($(id));if(r.empty)msg=EMPTY;else if(r.bad)msg=BAD;else if(!near(r.v,f.ans,f.tol))msg=numDiag(r.v,f.ans,f.tol,others.filter((o,k)=>k!==i))}
+    else if(f.type==="point"){const rx=readNum($(id+"-x")),ry=readNum($(id+"-y"));
+      if(rx.empty||ry.empty)msg=EMPTY;else if(rx.bad||ry.bad)msg=BAD;else{const ox=near(rx.v,f.ans[0],f.tol),oy=near(ry.v,f.ans[1],f.tol);
+        if(!ox||!oy){if(near(rx.v,f.ans[1],f.tol)&&near(ry.v,f.ans[0],f.tol))msg="Du hast <b><i>x</i> und <i>y</i> vertauscht</b>. Im Punkt P(<i>x</i> | <i>y</i>) steht zuerst der x-Wert.";
+          else msg=(ox?"":"<i>x</i>-Koordinate: "+numDiag(rx.v,f.ans[0],f.tol))+(ox||oy?"":"<br>")+(oy?"":"<i>y</i>-Koordinate: "+numDiag(ry.v,f.ans[1],f.tol))}}}
+    else if(f.type==="term"){const el=$(id);if(!el.value.trim())msg=EMPTY;else{let ok=false;try{ok=sameFn(parseTerm(el.value).f,f.f)}catch(e){}if(!ok)msg=termDiag(el.value,f.f)}}
+    else if(f.type==="list"){const el=$(id);if(!el.value.trim())msg=EMPTY;else{let L;try{L=parseList(el.value)}catch(e){msg=BAD}
+      if(L){const A=f.ans.slice().sort((a,b)=>a-b);const miss=A.filter(a=>!L.some(v=>near(v,a,f.tol))),extra=L.filter(v=>!A.some(a=>near(v,a,f.tol)));
+        if(miss.length||extra.length)msg=[miss.length?`Es fehlen noch <b>${miss.length}</b> Wert${miss.length>1?"e":""}. Gibt es mehrere Stellen?`:"",extra.length?`${extra.length===1?"Ein Wert ist":extra.length+" Werte sind"} falsch${extra.some(v=>A.some(a=>near(v,-a,f.tol)))?" (Vorzeichen prüfen!)":""}.`:""].filter(Boolean).join(" ")}}}
+    else if(f.type==="table"){const bad=[];const head=f.rows[0];f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans===undefined)return;const rr=readNum($(id+"-"+ri+"-"+ci));const colLab=(ri>0&&head.cells[ci]&&head.cells[ci].v!==undefined)?`bei ${typeof head.cells[ci].v==="number"?"x = "+fmt(head.cells[ci].v):head.cells[ci].v}`:`Spalte ${ci+1}`;
+        if(rr.empty)bad.push(`${colLab}: ${EMPTY}`);else if(rr.bad)bad.push(`${colLab}: ${BAD}`);else if(!near(rr.v,c.ans,c.tol??1e-6)){const hx=head.cells[ci]&&head.cells[ci].v;bad.push(`${colLab}: ${numDiag(rr.v,c.ans,c.tol)}${typeof hx==="number"&&hx<0&&ri>0?" <i>Achtung bei negativem x: Minus mal Minus ergibt Plus, Minus mal Plus ergibt Minus. Setze negative Zahlen in Klammern ein.</i>":""}`)}}));msg=bad.join("<br>")}
+    else if(f.type==="select"){const el=$(id);if(el&&String(el.value)!==String(ansIndex(f)))msg="Diese Auswahl stimmt nicht. Lies dir die Möglichkeiten noch einmal genau durch.";}
+    else if(f.type==="choice"){const c=document.querySelector(`input[name="${id}"]:checked`);if(!c)msg="Du hast noch nichts ausgewählt.";else if(String(c.value)!==String(ansIndex(f)))msg="Diese Antwort stimmt nicht. Vergleiche die anderen Möglichkeiten mit dem Tipp.";}
+    if(msg)out.push(`<li><b>${lab}:</b> ${msg}</li>`)});
+  return out.length?`<ul>${out.join("")}</ul>`:"Ich finde keinen typischen Fehler. Prüfe die rot markierten Felder noch einmal."}
 
 /* ================= Aufgaben: Lineare Funktionen (Klasse 8) ================= */
 const EX={};
@@ -702,6 +752,8 @@ function renderTaskInto(box,exId,lv,opts={}){
     const res=t.fields.map((f,i)=>checkField(f,i,pre));const all=res.every(Boolean);const n=res.filter(Boolean).length;
     fb.className="fb "+(all?"ok":"bad");
     fb.innerHTML=all?"✔ Richtig, sehr gut!":(hint||"")+(n?`Teilweise richtig (${n} von ${res.length}). Die rot markierten Eingaben stimmen noch nicht.`:"Das stimmt leider noch nicht. Schau dir den Tipp an oder versuche es noch einmal.");
+    if(!all){fb.insertAdjacentHTML("beforeend",`<div class="btns" style="margin-top:8px"><button class="btn diagbtn">🔍 Zeige meinen Fehler</button></div><div class="diag"></div>`);
+      const bt=fb.querySelector(".diagbtn"),dg=fb.querySelector(".diag");bt.onclick=()=>{dg.innerHTML=diagnose(t,pre);dg.classList.add("show");bt.remove()}}
     if(opts.onResult)opts.onResult(all,box);
     if(all&&!opts.test&&!box._counted){box._counted=true;const s=store.get("solved",{});s[exId]=s[exId]||{l:0,m:0,s:0};s[exId][lv]++;store.set("solved",s);updateCounts();renderLS()}
     if(opts.test){box._done=true;e.target.disabled=true;box.querySelector(".sol").classList.add("show")}
