@@ -315,7 +315,7 @@ let plotId=0;
 
 /* ===== UNTERRICHTSSTAND: hier eintragen, bis zu welchem Checklistenpunkt ihr im Unterricht seid =====
    bis: id des letzten behandelten Punkts (zeichnen, punkt, ablesen, umf, auf, anw) – oder "" für keine Markierung */
-const STAND={bis:"ablesen",datum:"30.11.2026"};
+const STAND={bis:"umf",datum:"03.12.2026"};
 
 /* ================= Hilfen für quadratische Funktionen (Klasse 9) ================= */
 function aHTML(a){if(a===1)return "";if(a===-1)return MINUS;return fmt(a)}
@@ -337,16 +337,21 @@ function parPlot(list,opt={}){const w=opt.win||{xmin:-6,xmax:6,ymin:-6,ymax:6};
   list.forEach((p,i)=>fns.push({f:spfFn(p.a,p.d,p.e),color:p.color||cols[i],label:p.label,lx:p.lx,ly:p.ly}));
   return plot({...w,w:opt.w||330,h:opt.h||330,fns,points:opt.points||[],lines:opt.segs||[],id:++plotId})}
 /* Quadratische Ergänzung als Rechenweg (Normalform -> Scheitelpunktform) */
-function qeSteps(a,d,e){const [,b,c]=spfToNorm(a,d,e);const p=rnd(b/a);const h=rnd(p/2);
-  const inner=`${X}<sup>2</sup> ${p<0?MINUS:"+"} ${fmt(Math.abs(p))}${X}`;
-  const cTxt=c===0?"":(c>0?" + "+fmt(c):" "+MINUS+" "+fmt(-c));
-  let s=`${normEq(a,b,c)}<br>`;
-  if(a!==1)s+=`= ${aHTML(a)}${a===-1?"":" · "}[${inner}]${cTxt} &nbsp;(<i>a</i> ausklammern)<br>`;
-  const L=a===1?"":`${aHTML(a)}${a===-1?"":" · "}`;
-  s+=`= ${L}[${inner} + ${fmt(Math.abs(h))}<sup>2</sup> ${MINUS} ${fmt(Math.abs(h))}<sup>2</sup>]${cTxt} &nbsp;(quadratisch ergänzen)<br>`;
-  s+=`= ${L}[(${X} ${h<0?MINUS:"+"} ${fmt(Math.abs(h))})<sup>2</sup> ${MINUS} ${fmt(h*h)}]${cTxt} &nbsp;(binomische Formel)<br>`;
-  if(a!==1)s+=`= ${L}(${X} ${h<0?MINUS:"+"} ${fmt(Math.abs(h))})<sup>2</sup> ${-a*h*h<0?MINUS:"+"} ${fmt(Math.abs(a*h*h))}${cTxt} &nbsp;(ausmultiplizieren)<br>`;
-  s+=`= ${spfHTML(a,d,e)}. &nbsp;Scheitelpunkt ${pt("S",d,e)}.`;return s}
+function qeSteps1(d,e){const [,b,c]=spfToNorm(1,d,e);const h=rnd(b/2);const H=fmt(Math.abs(h)),Q=fmt(h*h);
+  const cTxt=c===0?"":(c>0?" + "+fmt(c):" "+MINUS+" "+fmt(-c));const bx=`${b<0?MINUS:"+"} ${fmt(Math.abs(b))}${X}`;
+  return `${normEq(1,b,c)}<br>`
+   +`= (${X}<sup>2</sup> ${bx} + ${Q}) ${MINUS} ${Q}${cTxt} &nbsp;(halbieren und quadrieren: ${fmt(Math.abs(b))} : 2 = ${H}, ${H}<sup>2</sup> = ${Q}; + ${Q} ${MINUS} ${Q} ist „Null“)<br>`
+   +`= (${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${MINUS} ${Q}${cTxt} &nbsp;(faktorisieren mit der binomischen Formel)<br>`
+   +`= ${spfHTML(1,d,e)}. &nbsp;Scheitelpunkt ${pt("S",d,e)}.`}
+function qeSteps(a,d,e){if(a===1)return qeSteps1(d,e);const [,b,c]=spfToNorm(a,d,e);const p=rnd(b/a);const h=rnd(p/2);const H=fmt(Math.abs(h)),Q=fmt(h*h);
+  const cTxt=c===0?"":(c>0?" + "+fmt(c):" "+MINUS+" "+fmt(-c));const L=`${aHTML(a)}${a===-1?"":" · "}`;
+  const inner=`${X}<sup>2</sup> ${p<0?MINUS:"+"} ${fmt(Math.abs(p))}${X}`;const k=rnd(-a*h*h);
+  return `${normEq(a,b,c)}<br>`
+   +`= ${L}[${inner}]${cTxt} &nbsp;(${fmt(a)} ausklammern)<br>`
+   +`= ${L}[(${inner} + ${Q}) ${MINUS} ${Q}]${cTxt} &nbsp;(halbieren und quadrieren: ${H}<sup>2</sup> = ${Q})<br>`
+   +`= ${L}[(${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${MINUS} ${Q}]${cTxt} &nbsp;(faktorisieren)<br>`
+   +`= ${L}(${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${k<0?MINUS:"+"} ${fmt(Math.abs(k))}${cTxt} &nbsp;(äußere Klammer auflösen: ${fmt(a)} · (${MINUS}${Q}) = ${fmt(k)})<br>`
+   +`= ${spfHTML(a,d,e)}. &nbsp;Scheitelpunkt ${pt("S",d,e)}.`}
 /* Normalform aus Scheitelpunktform: Rechenweg */
 function ausmultSteps(a,d,e){const [,b,c]=spfToNorm(a,d,e);
   const L=a===1?"":(a===-1?MINUS:fmt(a)+" · ");const eTxt=e===0?"":(e>0?" + "+fmt(e):" "+MINUS+" "+fmt(-e));
@@ -425,9 +430,14 @@ EX.umf={title:"Scheitelpunktform und Normalform umformen",gen(lv){
   const toSpf=(a,d,e)=>{const [A,B,C]=spfToNorm(a,d,e);
     return{q:`Forme mit quadratischer Ergänzung in die Scheitelpunktform um und gib den Scheitelpunkt an: <div class="formel">${normEq(A,B,C)}</div>`,
       fields:[{type:"term",label:`Scheitelpunktform: ${f_()} =`,f:spfFn(a,d,e),needParen:true},{type:"point",label:"Scheitelpunkt S",ans:[d,e],tol:1e-6}],
-      tip:`${a!==1?"1. <i>a</i> aus den ersten beiden Summanden ausklammern. ":""}Halbiere die Zahl vor dem <i>x</i> (in der Klammer) und quadriere sie. Addiere und subtrahiere dieses Quadrat, dann binomische Formel anwenden. Eingabe z. B. <code>2(x-3)^2-5</code>.<br>${GG}<code>Extremum(f)</code> liefert den Scheitelpunkt zur Kontrolle.`,
+      tip:`${a!==1?"1. <i>a</i> aus den ersten beiden Summanden ausklammern. ":""}Merkhilfe: <b>„Halbieren und Quadrieren“</b>. Halbiere die Zahl vor dem <i>x</i> und quadriere sie. Addiere und subtrahiere dieses Quadrat (das ist eine „Null“), dann mit der binomischen Formel faktorisieren. Eingabe z. B. <code>2(x-3)^2-5</code>.<br>${GG}<code>Extremum(f)</code> liefert den Scheitelpunkt zur Kontrolle.`,
       sol:qeSteps(a,d,e)}};
-  if(lv==="l")return toNorm(1,R.nz(-5,5),R.int(-6,6));
+  const ergaenze=()=>{const h=R.pick([1,2,3,4,5,6,7,8,9,10,12])*R.pick([1,-1]);const b=2*h;
+    return{q:`Ergänze so, dass du eine binomische Formel anwenden kannst: <div class="formel">${X}<sup>2</sup> ${b<0?MINUS:"+"} ${fmt(Math.abs(b))}${X} + ▢ = (${X} ${h<0?MINUS:"+"} ◯)<sup>2</sup></div>`,
+      fields:[{type:"num",label:"▢ =",ans:h*h,tol:1e-6},{type:"num",label:"◯ =",ans:Math.abs(h),tol:1e-6}],
+      tip:`<b>„Halbieren und Quadrieren“</b>: Halbiere die Zahl vor dem <i>x</i> (das ist ◯) und quadriere das Ergebnis (das ist ▢). Kontrolle: (${X} + 3)<sup>2</sup> = ${X}<sup>2</sup> + 6${X} + 9.`,
+      sol:`${fmt(Math.abs(b))} : 2 = ${fmt(Math.abs(h))} und ${fmt(Math.abs(h))}<sup>2</sup> = ${h*h}. Also ${X}<sup>2</sup> ${b<0?MINUS:"+"} ${fmt(Math.abs(b))}${X} + ${h*h} = (${X} ${h<0?MINUS:"+"} ${fmt(Math.abs(h))})<sup>2</sup>.`}};
+  if(lv==="l")return Math.random()<.5?ergaenze():toNorm(1,R.nz(-5,5),R.int(-6,6));
   if(lv==="m")return toSpf(1,R.nz(-5,5),R.int(-6,6));
   const a=R.pick([2,3,-2,-1,0.5,-0.5,-3]),d=R.nz(-4,4),e=R.int(-6,6);
   return Math.random()<.35?toNorm(a,d,e):toSpf(a,d,e)}};
@@ -527,7 +537,14 @@ const ITEMS=[
  {id:"ablesen",n:4,txt:"Ich kann die Scheitelpunktform anhand der zugehörigen Parabel ermitteln.",buch:"Merkkasten und Beispiel 2 S. 46",ueb:"S. 47 Nr. 4, S. 48 Nr. 8 und 9, S. 61 Nr. 6, S. 65 Runde 1 Nr. 3 und Runde 2 Nr. 2 · Teste dich: S. 44 Nr. 16",blatt:"Einstieg II.3 (1) und (2) Scheitelpunktform (Pflicht) · Trainingsblätter II.3 (freiwillig)",
   kurz:`<p><b>Scheitelpunktform:</b> <span class="m"><i>f</i>(<i>x</i>) = <i>a</i> · (<i>x</i> − <i>d</i>)<sup>2</sup> + <i>e</i></span> mit Scheitelpunkt <b>S(<i>d</i> | <i>e</i>)</b>.</p><ul><li><i>d</i>: Verschiebung nach rechts (<i>d</i> &gt; 0) bzw. links (<i>d</i> &lt; 0). Achtung: (<i>x</i> + 3) bedeutet <i>d</i> = −3!</li><li><i>e</i>: Verschiebung nach oben bzw. unten.</li></ul><p>Tipp aus dem Buch: Setzt man die x-Koordinate des Scheitelpunkts ein, muss die Klammer 0 ergeben.</p><p><b>Ablesen:</b> S ablesen. Dann vom Scheitelpunkt 1 nach rechts: So weit, wie du nach oben (+) bzw. unten (−) gehen musst, ist <i>a</i>.</p><p>Beispiel: S(1 | −4), 1 nach rechts → 2 nach oben: <i>g</i>(<i>x</i>) = 2 · (<i>x</i> − 1)<sup>2</sup> − 4.</p>`},
  {id:"umf",n:5,txt:"Ich kann die Scheitelpunktform und die Normalform ineinander umformen.",buch:"Lehrtext S. 50 und Beispiel 1 S. 51",ueb:"S. 52 Nr. 3 und 4, S. 53 Nr. 9, S. 60 Nr. 4, S. 65 Runde 1 Nr. 2 · Teste dich: S. 52 Nr. 6 und 7, S. 54 Nr. 15",blatt:"Einstieg II.4 Normalform und quadratische Ergänzung (Pflicht) · Trainingsblätter II.4 (freiwillig)",
-  kurz:`<p><b>Normalform:</b> <i>f</i>(<i>x</i>) = <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i></p><p><b>Scheitelpunktform → Normalform:</b> binomische Formel, ausmultiplizieren, zusammenfassen.<br>−2 · (<i>x</i> − 2,5)<sup>2</sup> − 5,5 = −2 · (<i>x</i><sup>2</sup> − 5<i>x</i> + 6,25) − 5,5 = −2<i>x</i><sup>2</sup> + 10<i>x</i> − 18</p><p><b>Normalform → Scheitelpunktform (quadratische Ergänzung):</b></p><ol><li><i>a</i> ausklammern: 3<i>x</i><sup>2</sup> − 30<i>x</i> + 73 = 3 · [<i>x</i><sup>2</sup> − 10<i>x</i>] + 73</li><li>Zahl vor <i>x</i> halbieren und quadrieren: 5<sup>2</sup> = 25 addieren und subtrahieren: 3 · [<i>x</i><sup>2</sup> − 10<i>x</i> + 25 − 25] + 73</li><li>binomische Formel: 3 · [(<i>x</i> − 5)<sup>2</sup> − 25] + 73</li><li>äußere Klammer ausmultiplizieren: 3 · (<i>x</i> − 5)<sup>2</sup> − 75 + 73 = 3 · (<i>x</i> − 5)<sup>2</sup> − 2, also S(5 | −2)</li></ol>`},
+  kurz:`<p><b>Normalform:</b> <i>f</i>(<i>x</i>) = <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i>. <b>Scheitelpunktform → Normalform:</b> binomische Formel, ausmultiplizieren, zusammenfassen: (<i>x</i> + 3)<sup>2</sup> + 1 = <i>x</i><sup>2</sup> + 6<i>x</i> + 9 + 1 = <i>x</i><sup>2</sup> + 6<i>x</i> + 10.</p>
+<p><b>Normalform → Scheitelpunktform: quadratische Ergänzung</b> (Tafelbild vom 03.12.)</p>
+<div class="formel" style="text-align:left;line-height:1.9"><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 6<i>x</i> + 1<br>= (<i>x</i><sup>2</sup> + 6<i>x</i> <b>+ 9</b>) <b>− 9</b> + 1 &nbsp;&nbsp;<span class="hint">„Halbieren und Quadrieren“: 6 : 2 = 3, 3<sup>2</sup> = 9; + 9 − 9 ist eine „Null“</span><br>= (<i>x</i> + 3)<sup>2</sup> − 9 + 1 &nbsp;&nbsp;<span class="hint">„Faktorisieren“ mit der binomischen Formel</span><br>= (<i>x</i> + 3)<sup>2</sup> − 8, &nbsp;also S(−3 | −8)</div>
+<p>Weitere Beispiele von der Tafel:</p><ul><li><i>x</i><sup>2</sup> + 8<i>x</i> + 17 = (<i>x</i><sup>2</sup> + 8<i>x</i> + 16) − 16 + 17 = (<i>x</i> + 4)<sup>2</sup> + 1</li><li><i>x</i><sup>2</sup> + 10<i>x</i> + 20 = (<i>x</i><sup>2</sup> + 10<i>x</i> + 25) − 25 + 20 = (<i>x</i> + 5)<sup>2</sup> − 5</li><li><i>x</i><sup>2</sup> − 12<i>x</i> = (<i>x</i><sup>2</sup> − 12<i>x</i> + 36) − 36 = (<i>x</i> − 6)<sup>2</sup> − 36</li></ul>
+<p><b>Diese Terme sind schon „fertige“ Quadrate</b> (die Zahl am Ende ist die halbierte und quadrierte Zahl vor dem <i>x</i>):</p><ul><li><i>x</i><sup>2</sup> + 2<i>x</i> + 1 = (<i>x</i> + 1)<sup>2</sup></li><li><i>x</i><sup>2</sup> + 4<i>x</i> + 4 = (<i>x</i> + 2)<sup>2</sup></li><li><i>x</i><sup>2</sup> − 10<i>x</i> + 25 = (<i>x</i> − 5)<sup>2</sup></li><li><i>x</i><sup>2</sup> − 24<i>x</i> + 144 = (<i>x</i> − 12)<sup>2</sup></li></ul>
+<p><b>Steht vor dem <i>x</i><sup>2</sup> eine andere Zahl als 1, klammerst du sie zuerst aus:</b></p>
+<div class="formel" style="text-align:left;line-height:1.9"><i>f</i>(<i>x</i>) = 2<i>x</i><sup>2</sup> − 8<i>x</i> + 7<br>= 2 · [<i>x</i><sup>2</sup> − 4<i>x</i>] + 7 &nbsp;&nbsp;<span class="hint">2 aus den ersten beiden Summanden ausklammern (−8 : 2 = −4), die 7 bleibt draußen</span><br>= 2 · [(<i>x</i><sup>2</sup> − 4<i>x</i> <b>+ 4</b>) <b>− 4</b>] + 7 &nbsp;&nbsp;<span class="hint">in der Klammer „Halbieren und Quadrieren“: 4 : 2 = 2, 2<sup>2</sup> = 4</span><br>= 2 · [(<i>x</i> − 2)<sup>2</sup> − 4] + 7 &nbsp;&nbsp;<span class="hint">faktorisieren</span><br>= 2 · (<i>x</i> − 2)<sup>2</sup> − 8 + 7 &nbsp;&nbsp;<span class="hint">äußere Klammer auflösen: 2 · (−4) = −8</span><br>= 2 · (<i>x</i> − 2)<sup>2</sup> − 1, &nbsp;also S(2 | −1)</div>
+<p class="hint">Typischer Fehler: Die −4 in der eckigen Klammer muss auch mit 2 malgenommen werden! Probe: 2 · (<i>x</i> − 2)<sup>2</sup> − 1 = 2 · (<i>x</i><sup>2</sup> − 4<i>x</i> + 4) − 1 = 2<i>x</i><sup>2</sup> − 8<i>x</i> + 7 ✓</p>`},
  {id:"auf",n:6,txt:"Ich kann quadratische Funktionsgleichungen aufstellen.",buch:"Lehrtext S. 55 und Beispiel 1 S. 56",ueb:"S. 57 Nr. 2 und 4, S. 61 Nr. 8 bis 10, S. 65 Runde 2 Nr. 3 · Teste dich: S. 44 Nr. 15, S. 57 Nr. 5 und 6, S. 59 Nr. 13",blatt:"Einstieg II.5 Aufstellen quadratischer Funktionsgleichungen (Pflicht) · Trainingsblätter II.5 (freiwillig)",
   kurz:`<p><b>Scheitelpunkt und ein Punkt bekannt:</b> S(1 | 2), A(3 | 0)</p><ol><li>S einsetzen: <i>f</i>(<i>x</i>) = <i>a</i> · (<i>x</i> − 1)<sup>2</sup> + 2</li><li>A einsetzen: 0 = <i>a</i> · 2<sup>2</sup> + 2 ⇒ <i>a</i> = −0,5</li><li><i>f</i>(<i>x</i>) = −0,5 · (<i>x</i> − 1)<sup>2</sup> + 2</li></ol><p><b>y-Achsenabschnitt <i>c</i> und zwei Punkte bekannt</b> (Beispiel 1 S. 56): Ansatz <i>f</i>(<i>x</i>) = <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i>. Der Punkt auf der y-Achse liefert <i>c</i>. Die anderen beiden Punkte einsetzen → lineares Gleichungssystem für <i>a</i> und <i>b</i> lösen. Probe machen!</p><p>💻 Das Gleichungssystem kannst du mit GeoGebra kontrollieren: <code>Löse({a+b=1, 4a+2b=3},{a,b})</code></p>`},
  {id:"anw",n:7,txt:"Ich kann mithilfe von quadratischen Funktionen Anwendungen modellieren.",buch:"Beispiel 2 S. 51, Beispiel 2 S. 56",ueb:"S. 53 Nr. 12 und 13, S. 58 Nr. 9 und 11, S. 62 Nr. 14, S. 65 Runde 1 Nr. 4 und Runde 2 Nr. 4 · Teste dich: S. 59 Nr. 14",blatt:"Check-out Kapitel II, Aufgabe 7 (freiwillig)",
