@@ -74,6 +74,7 @@ select{font-size:1rem;padding:5px;border:1px solid #b9c2d0;border-radius:6px}
 .fb.ok{display:block;background:#eef9f2;border:1px solid #9fd8b6}
 .fb.bad{display:block;background:#fdf0ee;border:1px solid #efb3ab}
 .rech{font-family:"Times New Roman",Georgia,serif;font-size:1.05rem;line-height:1.9;margin:8px 0 8px 8px}.rech span{color:var(--grau);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.85rem;margin-left:10px}
+.diag{margin-top:10px;padding:8px 12px;border-radius:6px;background:#fff6e5;border:1px solid #f0c987;display:none}.diag.show{display:block}.diag ul{margin:6px 0 0;padding-left:1.2em}.diag li{margin:4px 0}
 .tip,.sol{margin-top:10px;padding:8px 12px;border-radius:6px;background:var(--blau-hell);border:1px solid #c5d6ef;display:none}
 .tip.show,.sol.show{display:block}
 svg.plot{display:block;margin:8px auto;max-width:100%;height:auto;background:#fff}
@@ -536,24 +537,87 @@ function checkField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementBy
 function bindKeys(root){if(!root._fx){root._fx=1;root.addEventListener("focusin",e=>{if(e.target.matches("input.in"))root._last=e.target})}root.querySelectorAll("button[data-ins]").forEach(b=>b.onclick=()=>{const el=b.dataset.for?document.getElementById(b.dataset.for):(root._last&&root.contains(root._last)?root._last:root.querySelector("input.in"));if(!el)return;const k=b.dataset.ins;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;el.value=el.value.slice(0,s)+k+el.value.slice(e);el.focus();el.setSelectionRange(s+k.length,s+k.length)})}
 function inputHint(f,i,pre){/* prüft, ob Eingabe lesbar ist */const id=pre+"-"+i;const el=document.getElementById(id);if(!el||!el.value)return "";try{if(f.type==="term")parseTerm(el.value);else if(f.type==="num")parseNum(el.value);else if(f.type==="list")parseList(el.value)}catch(e){return "Eine Eingabe konnte nicht gelesen werden. Prüfe Klammern und Zeichen. "}return ""}
 
+/* ================= Fehleranalyse ("Zeige meinen Fehler") ================= */
+const SUP={0:"⁰",1:"¹",2:"²",3:"³",4:"⁴",5:"⁵",6:"⁶",7:"⁷",8:"⁸"};
+function pw(n){return n===0?"der Zahl ohne x":n===1?"x":"x"+SUP[n]}
+function polyFit(fn){const xs=[-4,-3,-2,-1,0,1,2,3,4];const n=xs.length;const A=xs.map(x=>xs.map((_,j)=>x**j));const b=xs.map(x=>fn(x));
+  if(b.some(v=>!isFinite(v)))return null;
+  for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
+    for(let r=0;r<n;r++){if(r===i)continue;const m=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=m*A[i][c];b[r]-=m*b[i]}}
+  const c=b.map((v,i)=>rnd(v/A[i][i],6));
+  for(const x of [0.5,1.7,-2.3,2.9,-0.8]){const v=fn(x),w=P.eval(c,x);if(!isFinite(v)||Math.abs(v-w)>1e-6*Math.max(1,Math.abs(v)))return null}
+  return c}
+function syntaxMsg(s){s=String(s);const o=(s.match(/\(/g)||[]).length,c=(s.match(/\)/g)||[]).length;
+  if(o!==c)return `Deine Eingabe hat ${o} öffnende, aber ${c} schließende Klammer${c===1?"":"n"}.`;
+  const bad=s.replace(/[0-9xX.,+\-−–*·⋅×/:^()\s²³⁴⁵]/g,"");if(bad)return `Das Zeichen „${bad[0]}“ kann ich nicht lesen. Erlaubt sind Zahlen, x, + − · / ^ und Klammern.`;
+  if(/[+\-−*/^]\s*$/.test(s))return "Deine Eingabe endet mit einem Rechenzeichen. Da fehlt noch etwas.";
+  if(/[+\-−*/^]\s*[+*/^]/.test(s))return "Zwei Rechenzeichen stehen direkt hintereinander.";
+  return "Deine Eingabe kann ich nicht lesen. Prüfe Klammern und Rechenzeichen."}
+function near(a,b,t){return Math.abs(a-b)<=t+1e-9}
+function diagValue(v,ans,tol,what){const w=what?what+": ":"";
+  if(ans!==0&&near(v,-ans,tol))return w+"Das Vorzeichen stimmt nicht.";
+  if(ans!==0&&v!==0&&near(1/v,ans,Math.max(tol,1e-6))&&!near(v,ans,tol))return w+"Das ist der Kehrwert. Hast du Zähler und Nenner vertauscht?";
+  if(near(v,ans,Math.max(0.1,0.05*Math.abs(ans))))return w+"Fast richtig. Prüfe die Rundung bzw. lies genauer ab.";
+  if(ans!==0&&(near(v,ans*10,tol)||near(v,ans/10,tol)))return w+"Die Ziffern stimmen, aber das Komma sitzt an der falschen Stelle.";
+  return w+"Der Wert stimmt nicht."}
+function diagTerm(f,val){let r;try{r=parseTerm(val)}catch(e){return [syntaxMsg(val)]}
+  const s=r.f,t=f.f;
+  if(sameFn(x=>-s(x),t))return ["Dein Term hat überall genau das falsche Vorzeichen. Wahrscheinlich fehlt ein Minuszeichen, zum Beispiel vor einer Klammer: −(a − b) = −a + b."];
+  if(!sameFn(s,x=>s(-x))&&sameFn(x=>s(-x),t))return ["Bei deinem Term sind x und −x vertauscht. Prüfe, ob du jedes x richtig durch (−x) ersetzt hast bzw. ob die Verschiebungsrichtung stimmt."];
+  const d=s(0.37)-t(0.37);if(isFinite(d)&&Math.abs(d)>1e-9&&sameFn(x=>s(x)-d,t))return [`Dein Term ist überall um ${fmt(Math.abs(d))} zu ${d>0?"groß":"klein"}. Prüfe die Zahl ohne x bzw. die Verschiebung in y-Richtung.`];
+  for(let h=-6;h<=6;h++){if(!h)continue;if(sameFn(s,x=>t(x+h)))return [`Dein Graph liegt um ${Math.abs(h)} nach ${h>0?"links":"rechts"} verschoben gegenüber dem richtigen. Denk dran: f(x − c) verschiebt nach rechts, f(x + c) nach links.`]}
+  const tv=t(1.3);if(Math.abs(tv)>1e-9){const k=s(1.3)/tv;if(Math.abs(k-1)>1e-9&&Math.abs(k+1)>1e-9&&sameFn(s,x=>k*t(x)))return [`Dein Term ist das ${fmt(rnd(k,3))}-Fache des richtigen. Prüfe den Streckfaktor bzw. den Vorfaktor.`]}
+  const ps=polyFit(s),pt=polyFit(t);
+  if(ps&&pt){const out=[];let oddSign=false;const n=Math.max(ps.length,pt.length);
+    for(let i=n-1;i>=0;i--){const a=ps[i]||0,b=pt[i]||0;if(Math.abs(a-b)<1e-6)continue;
+      if(Math.abs(b)<1e-9)out.push(`Dein Term enthält einen Summanden mit ${pw(i)}, den es im richtigen Ergebnis nicht gibt.`);
+      else if(Math.abs(a)<1e-9)out.push(`Bei dir fehlt der Summand mit ${pw(i)}.`);
+      else if(Math.abs(a+b)<1e-6){out.push(`Beim Summanden mit ${pw(i)} stimmt das Vorzeichen nicht.`);if(i%2)oddSign=true}
+      else out.push(`Beim Summanden mit ${pw(i)} stimmt die Zahl davor nicht.`)}
+    if(oddSign)out.push("Tipp: Bei ungeraden Hochzahlen bleibt das Minus erhalten, z. B. (−x)³ = −x³. Bei geraden fällt es weg: (−x)² = x². Und ein Minus vor einer Klammer ändert alle Vorzeichen in der Klammer.");
+    if(out.length)return out}
+  return ["Dein Term stimmt nicht mit dem richtigen überein. Geh deine Rechnung Schritt für Schritt durch."]}
+function diagList(f,val){let v;try{v=parseList(val)}catch(e){return [syntaxMsg(val)+" Trenne mehrere Zahlen mit Semikolon ;"]}
+  v=v.filter((x,i)=>v.findIndex(y=>near(x,y,f.tol))===i);
+  let miss=f.ans.filter(a=>!v.some(x=>near(x,a,f.tol))),extra=v.filter(x=>!f.ans.some(a=>near(x,a,f.tol)));const out=[];
+  extra=extra.filter(e=>{const j=miss.findIndex(m=>near(m,-e,f.tol));if(j>=0&&Math.abs(e)>1e-9){out.push(`Bei ${fmt(e)} stimmt das Vorzeichen nicht. Denk dran: Aus (x + a) = 0 folgt x = −a.`);miss.splice(j,1);return false}return true});
+  if(miss.some(m=>Math.abs(m)<1e-9)){out.push("Die Nullstelle x = 0 fehlt. Wenn du x (oder x²) ausklammerst, gilt x = 0 ∨ …");miss=miss.filter(m=>Math.abs(m)>1e-9)}
+  if(miss.length)out.push(`Es fehl${miss.length===1?"t noch eine Nullstelle":"en noch "+miss.length+" Nullstellen"}.`);
+  extra.forEach(e=>out.push(`${fmt(e)} ist keine Nullstelle. Mach die Probe durch Einsetzen.`));
+  if(!v.length&&f.ans.length)out.push("Die Funktion hat Nullstellen. Versuche auszuklammern.");
+  return out.length?out:["Prüfe deine Nullstellen noch einmal."]}
+function diagnoseField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementById(s);const lab=String(f.label).replace(/<[^>]+>/g,"").replace(/[:=(|]\s*$/,"").trim();
+  let msgs=[];
+  try{
+  if(f.type==="term"){const v=$(id).value;msgs=v.trim()?diagTerm(f,v):["Hier fehlt noch deine Eingabe."]}
+  else if(f.type==="list"){const v=$(id).value;msgs=v.trim()?diagList(f,v):["Hier fehlt noch deine Eingabe."]}
+  else if(f.type==="num"){const v=$(id).value;if(!v.trim())msgs=["Hier fehlt noch deine Eingabe."];else{let x;try{x=parseNum(v)}catch(e){msgs=[syntaxMsg(v)]}if(x!==undefined)msgs=[diagValue(x,f.ans,f.tol)]}}
+  else if(f.type==="point"){const vx=$(id+"-x").value,vy=$(id+"-y").value;if(!vx.trim()||!vy.trim())msgs=["Trage x- und y-Koordinate ein."];else{let x,y;try{x=parseNum(vx);y=parseNum(vy)}catch(e){msgs=[syntaxMsg(vx+" "+vy)]}
+      if(x!==undefined&&y!==undefined){if(near(x,f.ans[1],f.tol)&&near(y,f.ans[0],f.tol)&&!near(x,f.ans[0],f.tol))msgs=["Du hast x- und y-Koordinate vertauscht. Schreibweise: (x | y)."];
+        else{if(!near(x,f.ans[0],f.tol))msgs.push(diagValue(x,f.ans[0],f.tol,"x-Koordinate"));if(!near(y,f.ans[1],f.tol))msgs.push(diagValue(y,f.ans[1],f.tol,"y-Koordinate"))}}}}
+  else if(f.type==="select"||f.type==="choice"){const sel=f.type==="select"?$(id).value:(document.querySelector(`input[name="${id}"]:checked`)||{}).value;msgs=[sel===""||sel===undefined?"Du hast noch nichts ausgewählt.":"Diese Auswahl stimmt nicht. Lies den Tipp und überlege noch einmal."]}
+  }catch(e){msgs=["Deine Eingabe kann ich nicht auswerten."]}
+  return `<li><b>${lab||"Eingabe"}</b>: ${msgs.join(" ")}</li>`}
+
 let uid=0;
 function renderTaskInto(box,exId,lv,opts={}){
   const t=EX[exId].gen(lv);const pre="t"+(++uid);box._task=t;box._pre=pre;
   box.innerHTML=`<div class="q">${t.q}</div>${t.fields.map((f,i)=>fieldHTML(f,i,pre)).join("")}${t.fields.some(f=>/num|point|list/.test(f.type))?`<div class="field"><div class="keys">${["−",",","/"].map(k=>`<button type="button" data-ins="${k}">${k}</button>`).join("")}<span class="hint">Tippe zuerst in ein Eingabefeld und dann auf eine Taste.</span></div></div>`:""}
-   <div class="btns"><button class="btn pri" data-a="check">Prüfen</button>${opts.test?"":`<button class="btn" data-a="tip">Tipp</button><button class="btn" data-a="sol">Lösung zeigen</button><button class="btn" data-a="new">Neue Aufgabe</button>`}</div>
-   <div class="fb"></div><div class="tip">💡 ${t.tip}</div><div class="sol"><b>Lösung:</b> ${t.sol}</div>`;
+   <div class="btns"><button class="btn pri" data-a="check">Prüfen</button><button class="btn" data-a="diag" hidden>🔍 Zeige meinen Fehler</button>${opts.test?"":`<button class="btn" data-a="tip">Tipp</button><button class="btn" data-a="sol">Lösung zeigen</button><button class="btn" data-a="new">Neue Aufgabe</button>`}</div>
+   <div class="fb"></div><div class="diag"></div><div class="tip">💡 ${t.tip}</div><div class="sol"><b>Lösung:</b> ${t.sol}</div>`;
   bindKeys(box);
-  const fb=box.querySelector(".fb");
+  const fb=box.querySelector(".fb"),dg=box.querySelector(".diag"),db=box.querySelector('[data-a="diag"]');
   box.querySelector('[data-a="check"]').onclick=e=>{
     if(opts.test&&box._done)return;
     let hint="";t.fields.forEach((f,i)=>hint+=inputHint(f,i,pre));
-    const res=t.fields.map((f,i)=>checkField(f,i,pre));const all=res.every(Boolean);const n=res.filter(Boolean).length;
-    fb.className="fb "+(all?"ok":"bad");
+    const res=t.fields.map((f,i)=>checkField(f,i,pre));const all=res.every(Boolean);const n=res.filter(Boolean).length;box._res=res;
+    fb.className="fb "+(all?"ok":"bad");dg.classList.remove("show");db.hidden=all;
     fb.innerHTML=all?"✔ Richtig, sehr gut!":(hint||"")+(n?`Teilweise richtig (${n} von ${res.length}). Die rot markierten Eingaben stimmen noch nicht.`:"Das stimmt leider noch nicht. Schau dir den Tipp an oder versuche es noch einmal.");
     if(opts.onResult)opts.onResult(all,box);
     if(all&&!opts.test&&!box._counted){box._counted=true;const s=store.get("solved",{});s[exId]=s[exId]||{l:0,m:0,s:0};s[exId][lv]++;store.set("solved",s);updateCounts();renderLS()}
     if(opts.test){box._done=true;e.target.disabled=true;box.querySelector(".sol").classList.add("show")}
   };
+  db.onclick=()=>{const res=box._res||[];dg.innerHTML="🔍 <b>Das ist mir aufgefallen:</b><ul>"+t.fields.map((f,i)=>res[i]?"":diagnoseField(f,i,pre)).join("")+"</ul>";dg.classList.add("show")};
   if(!opts.test){box.querySelector('[data-a="tip"]').onclick=()=>box.querySelector(".tip").classList.toggle("show");
     box.querySelector('[data-a="sol"]').onclick=()=>box.querySelector(".sol").classList.toggle("show");
     box.querySelector('[data-a="new"]').onclick=()=>renderTaskInto(box,exId,lv,opts)}
