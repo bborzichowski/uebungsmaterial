@@ -176,21 +176,30 @@ code{font-size:.92em}
   </section>
 
   <section class="card" id="geogebra">
-    <h2>💻 Mit GeoGebra kontrollieren</h2>
-    <p>Mit diesen Befehlen kannst du deine Ergebnisse überprüfen. <b>Rechnen musst du trotzdem selbst</b> – im hilfsmittelfreien Teil der Klausur zählt dein Rechenweg.</p>
+    <h2>💻 Mit GeoGebra arbeiten</h2>
+    <p>Diese Befehle stehen in der GeoGebra-Befehlsliste der Fachschaft bzw. in deinem Methodenlernen-Heft. Im hilfsmittelfreien Teil der Klausur rechnest du von Hand.</p>
     <table class="gg">
       <tr><th>Was?</th><th>Eingabe</th></tr>
-      <tr><td>Funktion eingeben</td><td><code>f(x)=0.5x^3-2x</code></td></tr>
+      <tr><td>Funktion zeichnen</td><td><code>f(x)=0.5x^3-2x</code></td></tr>
+      <tr><td>Funktionswert</td><td><code>f(3)</code></td></tr>
       <tr><td>Differenzenquotient (mittlere Änderungsrate) in [1; 3]</td><td><code>(f(3)-f(1))/(3-1)</code></td></tr>
-      <tr><td>Sekante durch zwei Punkte und ihre Steigung</td><td><code>s=Gerade((1,f(1)),(3,f(3)))</code>, dann <code>Steigung(s)</code></td></tr>
-      <tr><td>Grenzwert des Differenzenquotienten (CAS)</td><td><code>Grenzwert(((1+h)^2-1^2)/h, h, 0)</code></td></tr>
-      <tr><td>Ableitungsfunktion</td><td><code>f'(x)</code> oder <code>Ableitung(f)</code></td></tr>
+      <tr><td>Sekante durch zwei Punkte des Graphen</td><td><code>Gerade((1,f(1)),(3,f(3)))</code></td></tr>
+      <tr><td>Ableitung bestimmen (Variante 1)</td><td><code>f'(x)</code>, zweite Ableitung <code>f''(x)</code></td></tr>
+      <tr><td>Ableitung bestimmen (Variante 2)</td><td><code>g(x)=Ableitung(f(x))</code></td></tr>
       <tr><td>Ableitung an einer Stelle</td><td><code>f'(2)</code></td></tr>
-      <tr><td>Tangente an der Stelle 2</td><td><code>t=Tangente(2, f)</code></td></tr>
-      <tr><td>Normale im Punkt P</td><td><code>P=(2,f(2))</code>, dann <code>Senkrechte(P, t)</code></td></tr>
-      <tr><td>Steigungswinkel in Grad</td><td><code>atand(f'(2))</code></td></tr>
+      <tr><td>Tangente zeichnen lassen</td><td><code>Tangente(2,f(x))</code> (erst die Stelle, dann die Funktion)</td></tr>
+      <tr><td>Normale</td><td>Es gibt keinen eigenen Befehl. Entweder <i>m</i><sub>n</sub> = −1/<i>f</i>′(<i>x</i><sub>0</sub>) einsetzen wie bei der Tangente, oder im Grafik-Rechner: <code>B=(2,f(2))</code>, <code>t=Tangente(2,f(x))</code>, <code>Senkrechte(B,t)</code></td></tr>
+      <tr><td>Steigungswinkel</td><td><code>tan⁻¹(f'(2))</code> oder <code>arctan(f'(2))</code>. Achtung: Das Ergebnis in ° bekommst du nur im <b>Geometrie-Rechner</b>.</td></tr>
+      <tr><td>Gleichung lösen, z. B. Stelle mit Steigung 3</td><td><code>Löse(f'(x)=3)</code></td></tr>
     </table>
     <p class="hint">Achtung: In GeoGebra schreibst du Dezimalzahlen mit <b>Punkt</b> (<code>0.5</code>), nicht mit Komma. Auf dieser Seite gibst du dagegen Kommas ein (<code>0,5</code>).</p>
+    <details class="kurz"><summary>📝 So dokumentierst du in der Klausur (Operatoren)</summary><div class="inner">
+      <p><b>angeben / nennen:</b> Das Ergebnis reicht, z. B. <i>m</i><sub>t</sub> = 3.</p>
+      <p><b>berechnen</b> (auch „rechnerisch bestimmen“): Den rechnerischen Ansatz mit den wesentlichen Schritten aufschreiben. GeoGebra darfst du zum Lösen nutzen („Löse“-Befehl, Rechner angeben). Ein Analyse-Befehl wie <code>Tangente(…)</code> allein reicht <b>nicht</b>.</p>
+      <p><b>bestimmen / ermitteln:</b> Der Weg ist frei, auch GeoGebra-Befehle sind erlaubt. Das Vorgehen und den Rechner musst du aber notieren.</p>
+      <p>Beispiel: Tangente an <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> − 2<i>x</i><sup>2</sup> an der Stelle <i>x</i><sub>0</sub> = −1</p>
+      <table class="wt"><tr><th>Berechnen Sie …</th><th>Bestimmen Sie …</th></tr><tr><td style="text-align:left"><i>t</i>(<i>x</i>) = <i>m</i><sub>t</sub><i>x</i> + <i>b</i><br><i>m</i><sub>t</sub> = <i>f</i>′(−1) = 7, <i>y</i><sub>0</sub> = <i>f</i>(−1) = −3<br>−3 = 7 · (−1) + <i>b</i> ⇒ <i>b</i> = 4<br>⇒ <i>t</i>(<i>x</i>) = 7<i>x</i> + 4</td><td style="text-align:left">Im Grafik-Rechner die Tangente an <i>f</i> bei <i>x</i><sub>0</sub> = −1 angezeigt:<br><i>t</i>(<i>x</i>) = 7<i>x</i> + 4</td></tr></table>
+    </div></details>
   </section>
 
   <div id="bloecke"></div>
@@ -522,7 +531,7 @@ EX.tn={title:"Tangente, Normale und Steigungswinkel",gen(lv){
     if(lv==="m")q+=`Bestimme die Gleichungen der Tangente und der Normalen an den Graphen von <i>f</i> im Punkt P(${fmt(x0)} | <i>f</i>(${fmt(x0)})).`;
     else{const al=Math.atan(m)*180/Math.PI;q+=`Bestimme die Gleichungen der Tangente und der Normalen im Punkt P(${fmt(x0)} | <i>f</i>(${fmt(x0)})) sowie den Steigungswinkel α der Tangente. Runde α auf eine Nachkommastelle.`;
       fields.push({type:"num",label:"α ≈",ans:al,tol:0.051,unit:"°"});sol+=`<br>Steigungswinkel: tan(α) = <i>m</i><sub>t</sub> = ${fmt(m)} ⇒ α = tan<sup>−1</sup>(${fmt(m)}) ≈ ${fmt(al,1)}°.${m<0?" (Bei negativer Steigung ergibt sich ein negativer Winkel.)":""}`}}
-  return{q,fields,tip:`1. <i>f</i>′(<i>x</i>) bilden und <i>m</i><sub>t</sub> = <i>f</i>′(${fmt(x0)}) berechnen. 2. <i>f</i>(${fmt(x0)}) berechnen (Berührpunkt). 3. Punkt in <i>t</i>(<i>x</i>) = <i>m</i><sub>t</sub>·<i>x</i> + <i>b</i> einsetzen und nach <i>b</i> auflösen.${lv!=="l"?" Normale: <i>m</i><sub>n</sub> = −1/<i>m</i><sub>t</sub>, dann genauso mit <i>n</i>(<i>x</i>) = <i>m</i><sub>n</sub>·<i>x</i> + <i>c</i>. Brüche gibst du mit / ein, z. B. -1/3x+2/3.":""}${lv==="s"?" Winkel: α = tan<sup>−1</sup>(<i>m</i><sub>t</sub>), Taschenrechner auf DEG.":""} 💻 Kontrolle in GeoGebra: <code>Tangente(${fmt(x0).replace(MINUS,"-")}, f)</code>.`,sol}}};
+  return{q,fields,tip:`1. <i>f</i>′(<i>x</i>) bilden und <i>m</i><sub>t</sub> = <i>f</i>′(${fmt(x0)}) berechnen. 2. <i>f</i>(${fmt(x0)}) berechnen (Berührpunkt). 3. Punkt in <i>t</i>(<i>x</i>) = <i>m</i><sub>t</sub>·<i>x</i> + <i>b</i> einsetzen und nach <i>b</i> auflösen.${lv!=="l"?" Normale: <i>m</i><sub>n</sub> = −1/<i>m</i><sub>t</sub>, dann genauso mit <i>n</i>(<i>x</i>) = <i>m</i><sub>n</sub>·<i>x</i> + <i>c</i>. Brüche gibst du mit / ein, z. B. -1/3x+2/3.":""}${lv==="s"?" Winkel: α = tan<sup>−1</sup>(<i>m</i><sub>t</sub>). 💻 In GeoGebra: <code>tan⁻¹(f'("+fmt(x0).replace(MINUS,"-")+"))</code> – das Ergebnis in ° bekommst du im Geometrie-Rechner.":""} 💻 Kontrolle in GeoGebra: <code>Tangente(${fmt(x0).replace(MINUS,"-")}, f(x))</code>. Bei „berechnen“ musst du <i>m</i><sub>t</sub> und <i>b</i> trotzdem aufschreiben.`,sol}}};
 
 
 /* ================= Checkliste & Kurz erklärt ================= */
@@ -552,11 +561,6 @@ const SHEETS=[
   {id:"e3",name:"III.3 Einstieg: Die Ableitungsfunktion"},
   {id:"e4",name:"III.4 Einstieg: Ableitungsregeln"},
   {id:"e5",name:"III.5 Einstieg: Tangente und Normale"}]},
- {title:"Stationenlernen: Einführung in die Differentialrechnung",hint:"Pflichtstationen bearbeiten alle, Wahlstationen sind zum Weiterüben, wenn du dich noch unsicher fühlst.",items:[
-  {id:"p1",name:"P1 Petras Schulweg",info:"Pflicht"},{id:"p2",name:"P2 Hungergefühl",info:"Pflicht"},{id:"w1",name:"W1 Ulis Fieberkurve",info:"Wahl"},{id:"w2",name:"W2 Lukas Fahrradtour",info:"Wahl"},
-  {id:"p3",name:"P3 Fahrplan der Zugspitzbahn",info:"Pflicht"},{id:"w3",name:"W3 Die Weltrekorde der Sprinter",info:"Wahl"},{id:"p4",name:"P4 Entwicklung von Wertpapieren",info:"Pflicht"},
-  {id:"p5",name:"P5 Die Radarfalle",info:"Pflicht"},{id:"w4",name:"W4 Höhenprofil einer Radtour",info:"Wahl"},{id:"p6",name:"P6 Die Ableitung (Lesestation)",info:"Pflicht"},
-  {id:"p7",name:"P7 Graphisches Ableiten 1",info:"Pflicht"},{id:"p8",name:"P8 Graphisches Ableiten 2 (f aus f′)",info:"Pflicht"},{id:"p9",name:"P9 Graphisches Ableiten 3 (f′ aus f)",info:"Pflicht"}]},
  {title:"Freiwillig: Trainingsblätter, Extras und Check-out",hint:"Zum Weiterüben. Die Aufgaben auf dieser Seite sind ähnlich aufgebaut.",items:[
   {id:"t1",name:"III.1 Trainingsblätter (leicht, mittel/schwer)"},{id:"t2",name:"III.2 Trainingsblätter (leicht, mittel/schwer)"},
   {id:"x1",name:"III.2 EXTRA: Der Tangentensurfer"},{id:"x2",name:"III.2 EXTRA: Domino Funktionen und ihre Ableitungen"},{id:"x3",name:"III.2 EXTRA für zwei: Graph einer Ableitungsfunktion skizzieren"},
