@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ableitung (EF) – Übungsmaterial</title>
+<style>
+:root{--blau:#1f4e8c;--blau-hell:#eaf1fb;--gelb:#fff8e1;--gelb-rand:#f2d98a;--gruen:#2e8b57;--rot:#c0392b;--orange:#e0a100;--grau:#5b6573;--rand:#d8dee8;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#1d2330;line-height:1.5;font-size:16px}
+main{max-width:920px;margin:0 auto;padding:16px}
+a{color:var(--blau)}
+.crumb{font-size:.85rem;color:var(--grau)}
+h1{color:var(--blau);margin:.2em 0 .1em;font-size:1.9rem}
+.sub{color:var(--grau);margin:0 0 1em}
+.card{background:#fff;border:1px solid var(--rand);border-radius:10px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{margin:0 0 .6em;font-size:1.3rem}
+.hinweis{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.intro ol{padding-left:1.3em}.intro li{margin:.35em 0}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:.2em}
+.dot.l{background:var(--gruen)}.dot.m{background:var(--orange)}.dot.s{background:var(--rot)}
+/* Checkliste */
+.ck{border-top:1px solid var(--rand);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:start}
+.ck:first-of-type{border-top:none}
+.ck .txt{font-weight:500}
+.ck .meta{font-size:.85rem;color:var(--grau);margin-top:4px}
+.ck .meta a{font-weight:500}
+.rate{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--grau)}
+.rate div{display:flex;align-items:center;gap:3px}
+.rate span.l{width:52px;text-align:right;margin-right:4px}
+.rate button{border:1px solid var(--rand);background:#fff;border-radius:6px;font-size:1.15rem;padding:1px 5px;cursor:pointer;filter:grayscale(1);opacity:.55}
+.rate button.on{filter:none;opacity:1;border-color:var(--blau);background:var(--blau-hell)}
+@media (max-width:640px){.ck{grid-template-columns:1fr}.rate span.l{text-align:left}}
+/* Übungsblöcke */
+.block h3{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:1.05rem}
+.num{flex:none;background:var(--blau);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+details.kurz{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+details.kurz summary{cursor:pointer;font-weight:600}
+details.kurz .inner{padding-top:6px}
+.ex{border:1px solid var(--rand);border-radius:8px}
+.ex>.head{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;font-weight:600}
+.badge{background:var(--blau);color:#fff;font-size:.7rem;border-radius:4px;padding:2px 6px;letter-spacing:.05em}
+.ex .count{margin-left:auto;font-size:.8rem;color:var(--gruen);font-weight:500}
+.ex .body{border-top:1px solid var(--rand);padding:12px}
+.levels{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--grau);margin-bottom:10px}
+.levels button{border:1px solid var(--rand);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.levels button.on{background:#e8f5ee;border-color:var(--gruen)}
+.levels button.on.m{background:#fff6dc;border-color:var(--orange)}
+.levels button.on.s{background:#fdecea;border-color:var(--rot)}
+.q{margin:6px 0 10px}
+.formel{text-align:center;font-size:1.2rem;margin:10px 0;font-family:"Times New Roman",Georgia,serif}
+span.m,.formel{font-family:"Times New Roman",Georgia,serif}
+span.m i,.formel i{font-style:italic}
+.field{margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.field .lab{font-size:1rem}
+input.in{font-size:1rem;padding:6px 8px;border:1px solid #b9c2d0;border-radius:6px;width:90px}
+input.in.wide{width:min(340px,100%)}
+@media (max-width:480px){input.in:not(.wide){width:64px}}
+input.in.ok,select.ok{border-color:var(--gruen);background:#eef9f2}
+input.in.bad,select.bad{border-color:var(--rot);background:#fdf0ee}
+select{font-size:1rem;padding:5px;border:1px solid #b9c2d0;border-radius:6px}
+.radios{display:flex;flex-direction:column;gap:4px;width:100%}
+.radios label{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:1px solid transparent;border-radius:6px;cursor:pointer}
+.radios label.ok{border-color:var(--gruen);background:#eef9f2}
+.radios label.bad{border-color:var(--rot);background:#fdf0ee}
+.keys{display:flex;gap:4px;flex-wrap:wrap;width:100%}
+.keys button{min-width:36px;padding:4px 8px;border:1px solid var(--rand);background:#f7f8fb;border-radius:6px;cursor:pointer;font-size:.95rem}
+.hint{font-size:.8rem;color:var(--grau);width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--rand);background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:.95rem}
+.btn.pri{background:var(--blau);color:#fff;border-color:var(--blau)}
+.fb{margin-top:10px;padding:8px 12px;border-radius:6px;display:none}
+.fb.ok{display:block;background:#eef9f2;border:1px solid #9fd8b6}
+.fb.bad{display:block;background:#fdf0ee;border:1px solid #efb3ab}
+.rech{font-family:"Times New Roman",Georgia,serif;font-size:1.05rem;line-height:1.9;margin:8px 0 8px 8px}.rech span{color:var(--grau);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.85rem;margin-left:10px}
+.diag{margin-top:10px;padding:8px 12px;border-radius:6px;background:#fff6e5;border:1px solid #f0c987;display:none}.diag.show{display:block}.diag ul{margin:6px 0 0;padding-left:1.2em}.diag li{margin:4px 0}
+.tip,.sol{margin-top:10px;padding:8px 12px;border-radius:6px;background:var(--blau-hell);border:1px solid #c5d6ef;display:none}
+.tip.show,.sol.show{display:block}
+svg.plot{display:block;margin:8px auto;max-width:100%;height:auto;background:#fff}
+table.wt{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+table.wt td,table.wt th{border:1px solid #b9c2d0;padding:4px 9px;text-align:center}
+table.wt th{background:#f1f4f9;font-weight:600;text-align:left}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+/* Test & Lernstand */
+.testitem{border:1px solid var(--rand);border-radius:8px;padding:12px;margin:12px 0}
+.testitem h4{margin:0 0 6px;font-size:1rem}
+.testres{font-weight:600;margin-top:8px}
+table.ls{width:100%;border-collapse:collapse;font-size:.92rem}
+table.ls td,table.ls th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.ls td.c{text-align:center;font-size:1.15rem}
+.printhead{display:none}
+footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
+@media print{
+  body{background:#fff}
+  main>*:not(#lernstand){display:none!important}
+  #lernstand{border:none;box-shadow:none}
+  #lernstand .btns{display:none}
+  .printhead{display:block}
+}
+/* Arbeitsblätter, Graphen-Auswahl */
+.tscroll{overflow-x:auto;max-width:100%}
+.radios.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.radios.grid label{flex-direction:column;align-items:center;border-color:var(--rand)}
+.radios.grid svg.plot{margin:2px auto}
+h3.sh{font-size:1.02rem;margin:14px 0 2px}
+label.sheet{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-top:1px solid var(--rand);cursor:pointer}
+label.sheet input{margin-top:4px;transform:scale(1.25)}
+/* Labor & GeoGebra */
+.labgrid{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:start}
+@media (max-width:700px){.labgrid{grid-template-columns:1fr}}
+.labctrl label{display:block;margin:6px 0 10px;font-size:.95rem}
+.labctrl input[type=range]{width:100%;max-width:320px;display:block}
+table.gg{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+table.gg td,table.gg th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.gg code{background:#f1f4f9;padding:1px 5px;border-radius:4px;white-space:nowrap}
+code{font-size:.92em}
+/* Unterrichtsstand: gelber Balken */
+.stand{margin:18px 0;padding:12px 16px;background:#ffe14d;border-left:8px solid #e0a800;border-radius:8px;font-weight:700;color:#3d3000;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.stand span{font-weight:400;display:block;font-size:.9rem;color:#3d3000}
+.spaeter{opacity:.6;transition:opacity .2s}.spaeter:hover,.spaeter:focus-within{opacity:1}
+.spaeter-tag{display:inline-block;font-size:.72rem;font-weight:600;background:#eef1f6;color:var(--grau);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../../../">Übersicht</a> › Mathematik › <a href="../">EF</a></div>
+  <h1>Ableitung</h1>
+  <p class="sub">Klausurvorbereitung EF: Kapitel III (mittlere und momentane Änderungsrate, Ableitungsfunktion, Ableitungsregeln, Tangente und Normale)</p>
+  <noscript><div class="hinweis">Für die Übungen muss JavaScript eingeschaltet sein.</div></noscript>
+
+  <section class="card intro">
+    <h2>So übst du mit dieser Seite</h2>
+    <div class="hinweis">🔒 Diese Seite ist nur für dich zum Üben. <b>Nichts von dem, was du hier eingibst, löst oder einschätzt, wird übertragen</b> – weder an deine Lehrkraft noch an jemand anderen. Es wird nichts benotet. Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert.</div>
+    <ol>
+      <li><b>Vorher einschätzen:</b> Geh die Checkliste durch und schätze dich bei jeder Zeile ehrlich ein (Zeile „vorher“). Dort steht auch, wo du im Buch nachlesen kannst.</li>
+      <li><b>Üben:</b> Übe vor allem die Punkte, bei denen du unsicher bist. Die Aufgaben werden jedes Mal neu erzeugt, du kannst also beliebig oft üben.</li>
+      <li><b>Testen:</b> Mach den Abschlusstest. Er zeigt dir, was du noch einmal üben solltest.</li>
+      <li><b>Nachher einschätzen und sichern:</b> Schätze dich noch einmal ein (Zeile „nachher“). Unter „Mein Lernstand“ siehst du alles auf einen Blick und kannst es als PDF speichern.</li>
+    </ol>
+    <p>Jede Übung gibt es in drei Stufen: <span class="dot l"></span>leicht, <span class="dot m"></span>mittel, <span class="dot s"></span>schwierig. Fang mit Grün an und steigere dich.</p>
+    <p>✏️ Schreib Nebenrechnungen ins Heft oder aufs iPad, so wie in der Klausur. Der <b>gelbe Balken</b> zeigt, bis wohin wir im Unterricht gekommen sind.</p>
+    <p class="hint">Eingabe-Tipps: Potenzen mit <b>^</b> (z. B. <code>3x^2 - 4x + 1</code>), Dezimalzahlen mit Komma (<code>0,5</code>), Brüche mit <b>/</b> (<code>-1/3x + 2/3</code>), mehrere Zahlen mit Semikolon trennen (<code>-2; 0; 3</code>). Beim Differenzenquotienten schreibst du Terme mit <b>h</b> (<code>6 + 2h</code>).</p>
+  </section>
+
+  <section class="card">
+    <h2>Erst wiederholen?</h2>
+    <p>Ganzrationale Funktionen (Kapitel II) übst du auf der Seite <a href="../ganzrationale-funktionen/">Ganzrationale Funktionen &amp; mittlere Änderungsrate</a>. Die Punkte 1 und 2 dieser Seite (mittlere Änderungsrate) gibt es dort auch.</p>
+  </section>
+
+  <section class="card" id="checkliste">
+    <h2>Checkliste: Das muss ich können</h2>
+    <div class="hinweis">🔒 Deine Einschätzung ist nur für dich. Sie wird nicht übertragen, deine Lehrkraft sieht sie nicht. Sei also ruhig ehrlich zu dir selbst.</div>
+    <div id="cklist"></div>
+  </section>
+
+  <section class="card" id="arbeitsblaetter">
+    <h2>Meine Arbeitsblätter</h2>
+    <div id="sheets"></div>
+  </section>
+
+  <section class="card" id="labor">
+    <h2>🔬 Von der Sekante zur Tangente</h2>
+    <p>Wähle eine Funktion und eine Stelle <i>x</i><sub>0</sub>. Mach <i>h</i> immer kleiner: Der Punkt Q rückt an P heran, aus der <span style="color:#c0392b">Sekante</span> wird die <span style="color:#e07b00">Tangente</span>. Die Sekantensteigung (mittlere Änderungsrate) nähert sich der Ableitung <i>f</i>′(<i>x</i><sub>0</sub>) (lokale Änderungsrate).</p>
+    <div class="labgrid">
+      <div id="labPlot"></div>
+      <div class="labctrl">
+        <label>Funktion <select id="lf"><option value="0">f(x) = x²</option><option value="1">f(x) = 0,5x³ − 2x</option><option value="2">f(x) = −0,5x² + 2x + 1</option></select></label>
+        <label>Stelle <i>x</i><sub>0</sub> = <b id="vx"></b><input type="range" id="lx" min="-2" max="2" step="0.5" value="1"></label>
+        <label><i>h</i> = <b id="vh"></b><input type="range" id="lh" min="-2" max="2" step="0.1" value="1"></label>
+        <label><input type="checkbox" id="lt"> Tangente anzeigen</label>
+        <div id="labInfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="geogebra">
+    <h2>💻 Mit GeoGebra kontrollieren</h2>
+    <p>Mit diesen Befehlen kannst du deine Ergebnisse überprüfen. <b>Rechnen musst du trotzdem selbst</b> – im hilfsmittelfreien Teil der Klausur zählt dein Rechenweg.</p>
+    <table class="gg">
+      <tr><th>Was?</th><th>Eingabe</th></tr>
+      <tr><td>Funktion eingeben</td><td><code>f(x)=0.5x^3-2x</code></td></tr>
+      <tr><td>Differenzenquotient (mittlere Änderungsrate) in [1; 3]</td><td><code>(f(3)-f(1))/(3-1)</code></td></tr>
+      <tr><td>Sekante durch zwei Punkte und ihre Steigung</td><td><code>s=Gerade((1,f(1)),(3,f(3)))</code>, dann <code>Steigung(s)</code></td></tr>
+      <tr><td>Grenzwert des Differenzenquotienten (CAS)</td><td><code>Grenzwert(((1+h)^2-1^2)/h, h, 0)</code></td></tr>
+      <tr><td>Ableitungsfunktion</td><td><code>f'(x)</code> oder <code>Ableitung(f)</code></td></tr>
+      <tr><td>Ableitung an einer Stelle</td><td><code>f'(2)</code></td></tr>
+      <tr><td>Tangente an der Stelle 2</td><td><code>t=Tangente(2, f)</code></td></tr>
+      <tr><td>Normale im Punkt P</td><td><code>P=(2,f(2))</code>, dann <code>Senkrechte(P, t)</code></td></tr>
+      <tr><td>Steigungswinkel in Grad</td><td><code>atand(f'(2))</code></td></tr>
+    </table>
+    <p class="hint">Achtung: In GeoGebra schreibst du Dezimalzahlen mit <b>Punkt</b> (<code>0.5</code>), nicht mit Komma. Auf dieser Seite gibst du dagegen Kommas ein (<code>0,5</code>).</p>
+  </section>
+
+  <div id="bloecke"></div>
+
+  <section class="card" id="test">
+    <h2>Abschlusstest</h2>
+    <p>Sieben Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
+    <div class="btns"><button class="btn pri" id="testStart">Test starten</button></div>
+    <div id="testBox"></div>
+    <div id="testSum" class="testres"></div>
+  </section>
+
+  <section class="card" id="lernstand">
+    <div class="printhead"><b>Mein Lernstand</b> – Ableitung (EF), Stand: <span id="lsDate"></span></div>
+    <h2>Mein Lernstand</h2>
+    <div id="lsTable"></div>
+    <div class="btns">
+      <button class="btn pri" onclick="window.print()">Als PDF speichern / drucken</button>
+      <button class="btn" id="resetAll">Alles zurücksetzen</button>
+    </div>
+    <p class="hint">Tipp: Im Druckdialog „Als PDF speichern“ wählen und die Datei in deinem Notizbuch ablegen.</p>
+  </section>
+
+  <footer>Übungsmaterial für den eigenen Unterricht · Aufgaben werden zufällig erzeugt · Buchseiten beziehen sich auf Lambacher Schweizer EF (NRW)</footer>
+</main>
+
+<script>
+"use strict";
+/* ================= Speicher ================= */
+const PREFIX="ef-ableitung-";
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}},
+  clear(){try{Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+
+/* ================= Zufall & Zahlen ================= */
+const R={int:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+  pick:a=>a[Math.floor(Math.random()*a.length)],
+  nz(a,b){let v;do{v=R.int(a,b)}while(v===0);return v},
+  sign:()=>Math.random()<.5?-1:1,
+  shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+  distinct(n,a,b,ex=[]){const s=new Set(ex),r=[];let g=0;while(r.length<n&&g++<500){const v=R.int(a,b);if(!s.has(v)){s.add(v);r.push(v)}}return r}};
+const MINUS="−";
+function rnd(x,d=6){const f=10**d;return Math.round(x*f)/f}
+function fmt(x,d=4){x=rnd(x,d);if(Object.is(x,-0))x=0;let s=String(Math.abs(x));if(s.includes("e"))s=Math.abs(x).toFixed(d);return (x<0?MINUS:"")+s.replace(".",",")}
+function toFrac(x){for(let den=1;den<=40;den++){const n=x*den;if(Math.abs(n-Math.round(n))<1e-9)return [Math.round(n),den]}return null}
+function fracHTML(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);const [n,d]=fr;return (n<0?MINUS:"")+`<span class="frac"><span>${Math.abs(n)}</span><span>${d}</span></span>`}
+function fracText(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);return (fr[0]<0?MINUS:"")+Math.abs(fr[0])+"/"+fr[1]}
+function numBoth(x){const fr=toFrac(x);if(fr&&fr[1]!==1&&fr[1]<=12){const dec=fmt(x,3);return fracHTML(x)+(String(dec).length<8?" = "+dec:" ≈ "+fmt(x,2))}return Math.abs(x-rnd(x,2))<1e-9?fmt(x):"≈ "+fmt(x,2)}
+const X="<i>x</i>";
+function f_(name="f",arg=X){return `<i>${name}</i>(${arg})`}
+function pt(name,x,y){return `${name}(${fmt(x)}&nbsp;|&nbsp;${fmt(y)})`}
+
+/* ================= Polynome ================= */
+const P={
+  trim(c){c=c.map(v=>Math.abs(v)<1e-12?0:v);while(c.length>1&&c[c.length-1]===0)c.pop();return c},
+  add(a,b){const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r[i]=(a[i]||0)+(b[i]||0);return P.trim(r)},
+  scale(a,k){return P.trim(a.map(v=>v*k))},
+  mul(a,b){const r=new Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return P.trim(r)},
+  pow(a,n){let r=[1];for(let i=0;i<n;i++)r=P.mul(r,a);return r},
+  eval(c,x){let s=0;for(let i=c.length-1;i>=0;i--)s=s*x+c[i];return s},
+  deriv(c){return P.trim(c.slice(1).map((v,i)=>v*(i+1)))},
+  mono(k,n){const c=new Array(n+1).fill(0);c[n]=k;return c},
+  neg(c){return P.scale(c,-1)},
+  compNeg(c){return P.trim(c.map((v,i)=>i%2?-v:v))},
+  shift(c,h){/* c(x-h) */let r=[0];c.forEach((v,i)=>{r=P.add(r,P.scale(P.pow([-h,1],i),v))});return r},
+  deg(c){c=P.trim(c);return c.length-1},
+  parity(c){c=P.trim(c);let ev=true,od=true;c.forEach((v,i)=>{if(v!==0){if(i%2)ev=false;else od=false}});if(ev)return "gerade";if(od)return "ungerade";return "keine"},
+  /* HTML eines Polynoms; order: Array von Exponenten (für ungeordnete Darstellung) */
+  html(c,order,v=X){c=P.trim(c);let ex=order||[...c.keys()].reverse();ex=ex.filter(i=>(c[i]||0)!==0);if(!ex.length)return "0";
+    return ex.map((i,j)=>termHTML(c[i],i,j===0,v)).join("")}
+};
+function termHTML(k,n,first,v=X){const s=k<0?(first?MINUS:" "+MINUS+" "):(first?"":" + ");const a=Math.abs(k);
+  let co=(a===1&&n>0)?"":(Math.abs(a-rnd(a,3))>1e-9?fracHTML(a):fmt(a));let xs=n===0?"":(n===1?v:`${v}<sup>${n}</sup>`);return s+co+xs}
+/* Faktor-Darstellung */
+function linHTML(r,v=X){/* (x - r) */if(r===0)return v;return `(${v} ${r>0?MINUS:"+"} ${fmt(Math.abs(r))})`}
+
+/* ================= Term-Parser ================= */
+function parseTerm(src){
+  let s=String(src).trim().replace(/[−–]/g,"-").replace(/[·⋅×]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4").replace(/⁵/g,"^5").replace(/,/g,".").replace(/\s+/g,"").replace(/X/g,"x").replace(/:/g,"/");
+  if(!s)throw new Error("leer");
+  const toks=[];let i=0;
+  while(i<s.length){const ch=s[i];
+    if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);if((t.match(/\./g)||[]).length>1||t===".")throw new Error("Zahl");toks.push({t:"n",v:parseFloat(t)});i=j;continue}
+    if(ch==="x"){toks.push({t:"x"});i++;continue}
+    if("+-*/^()".includes(ch)){toks.push({t:ch});i++;continue}
+    throw new Error("Zeichen "+ch)}
+  let p=0;let usesX=false;
+  const peek=()=>toks[p],eat=t=>{if(!toks[p]||toks[p].t!==t)throw new Error("erwartet "+t);p++};
+  function expr(){let n=term();while(peek()&&(peek().t==="+"||peek().t==="-")){const op=toks[p++].t;const m=term();const a=n;n=op==="+"?x=>a(x)+m(x):x=>a(x)-m(x)}return n}
+  function term(){let n=unary();while(peek()){const t=peek().t;if(t==="*"||t==="/"){p++;const m=unary();const a=n;n=t==="*"?x=>a(x)*m(x):x=>a(x)/m(x)}else if(t==="n"||t==="x"||t==="("){const m=power();const a=n;n=x=>a(x)*m(x)}else break}return n}
+  function unary(){const t=peek();if(t&&t.t==="-"){p++;const m=unary();return x=>-m(x)}if(t&&t.t==="+"){p++;return unary()}return power()}
+  function power(){const b=atom();if(peek()&&peek().t==="^"){p++;const e=unary();return x=>Math.pow(b(x),e(x))}return b}
+  function atom(){const t=peek();if(!t)throw new Error("Ende");p++;
+    if(t.t==="n"){const v=t.v;return ()=>v}
+    if(t.t==="x"){usesX=true;return x=>x}
+    if(t.t==="("){const n=expr();eat(")");return n}
+    throw new Error("unerwartet "+t.t)}
+  const f=expr();if(p<toks.length)throw new Error("Rest");
+  return {f,usesX}}
+function parseNum(s){const r=parseTerm(s);if(r.usesX)throw new Error("x");const v=r.f(0);if(!isFinite(v))throw new Error("nan");return v}
+function sameFn(f,g){const xs=[-2.3,-1.1,-0.4,0,0.7,1.3,2.9,3.7];for(const x of xs){const a=f(x),b=g(x);if(!isFinite(a)||!isFinite(b))return false;if(Math.abs(a-b)>1e-6*Math.max(1,Math.abs(b)))return false}return true}
+function parseList(s){s=String(s).trim();if(/^(keine|-|—)$/i.test(s))return [];return s.split(/;|\bund\b|\|/).map(t=>t.trim()).filter(t=>t).map(parseNum)}
+
+/* ================= Graph (SVG) ================= */
+function plot(o){
+  const {xmin,xmax,ymin,ymax}=o;const W=o.w||420;const xs=o.xstep||1,ys=o.ystep||1;
+  const ux=W/(xmax-xmin);const H=Math.round(o.h||Math.min(420,Math.max(220,ux*(ymax-ymin)*(o.yscale||1))));const uy=H/(ymax-ymin);
+  const X_=x=>(x-xmin)*ux,Y_=y=>H-(y-ymin)*uy;let s=`<svg class="plot" viewBox="-14 -12 ${W+28} ${H+24}" width="${W+28}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">`;
+  for(let x=Math.ceil(xmin/xs)*xs;x<=xmax+1e-9;x+=xs)s+=`<line x1="${X_(x)}" y1="0" x2="${X_(x)}" y2="${H}" stroke="#e3e8f0"/>`;
+  for(let y=Math.ceil(ymin/ys)*ys;y<=ymax+1e-9;y+=ys)s+=`<line x1="0" y1="${Y_(y)}" x2="${W}" y2="${Y_(y)}" stroke="#e3e8f0"/>`;
+  const x0=X_(0),y0=Y_(0);
+  s+=`<line x1="0" y1="${y0}" x2="${W+8}" y2="${y0}" stroke="#333"/><polygon points="${W+10},${y0} ${W+2},${y0-4} ${W+2},${y0+4}" fill="#333"/><text x="${W+6}" y="${y0-7}" font-style="italic">${o.xlab||"x"}</text>`;
+  s+=`<line x1="${x0}" y1="${H}" x2="${x0}" y2="-8" stroke="#333"/><polygon points="${x0},-10 ${x0-4},-2 ${x0+4},-2" fill="#333"/><text x="${x0+6}" y="-2" font-style="italic">${o.ylab||"y"}</text>`;
+  const lx=o.xlabEvery||xs,ly=o.ylabEvery||ys;
+  for(let x=Math.ceil(xmin/lx)*lx;x<=xmax+1e-9;x+=lx){if(Math.abs(x)<1e-9)continue;s+=`<line x1="${X_(x)}" y1="${y0-3}" x2="${X_(x)}" y2="${y0+3}" stroke="#333"/><text x="${X_(x)}" y="${y0+14}" text-anchor="middle">${fmt(x)}</text>`}
+  for(let y=Math.ceil(ymin/ly)*ly;y<=ymax+1e-9;y+=ly){if(Math.abs(y)<1e-9)continue;s+=`<line x1="${x0-3}" y1="${Y_(y)}" x2="${x0+3}" y2="${Y_(y)}" stroke="#333"/><text x="${x0-5}" y="${Y_(y)+4}" text-anchor="end">${fmt(y)}</text>`}
+  s+=`<text x="${x0-5}" y="${y0+14}" text-anchor="end">0</text>`;
+  s+=`<defs><clipPath id="cp${o.id||""}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+  (o.fns||[]).forEach(fn=>{let d="";let pen=false;const N=400;for(let i=0;i<=N;i++){const x=xmin+(xmax-xmin)*i/N;const y=fn.f(x);if(!isFinite(y)||y>ymax+50||y<ymin-50){pen=false;continue}d+=(pen?"L":"M")+X_(x).toFixed(1)+","+Y_(y).toFixed(1);pen=true}
+    s+=`<path d="${d}" fill="none" stroke="${fn.color||"#1f6fd1"}" stroke-width="2.2" clip-path="url(#cp${o.id||""})"/>`;
+    if(fn.label){const lxp=fn.lx??xmax-0.4;s+=`<text x="${X_(lxp)}" y="${Y_(fn.ly??fn.f(lxp))-6}" fill="${fn.color||"#1f6fd1"}" font-style="italic" font-size="13">${fn.label}</text>`}});
+  (o.lines||[]).forEach(l=>{s+=`<line x1="${X_(l[0])}" y1="${Y_(l[1])}" x2="${X_(l[2])}" y2="${Y_(l[3])}" stroke="${l[4]||"#e07b00"}" stroke-width="1.8" clip-path="url(#cp${o.id||""})"/>`});
+  (o.points||[]).forEach(q=>{s+=`<circle cx="${X_(q.x)}" cy="${Y_(q.y)}" r="3.5" fill="${q.color||"#c0392b"}"/>`;if(q.label)s+=`<text x="${X_(q.x)+(q.dx??6)}" y="${Y_(q.y)+(q.dy??-6)}" fill="${q.color||"#c0392b"}" font-size="12">${q.label}</text>`});
+  return s+"</svg>"}
+let plotId=0;
+
+/* ================= Hilfsfunktionen für Aufgaben ================= */
+function cubicExt(p,q,yp,d,sgn){const a=sgn*6*d/((q-p)**3);const c=P.trim([yp-a*(p**3/3-(p+q)*p*p/2+p*q*p),a*p*q,-a*(p+q)/2,a/3]);return c}
+function windowFor(pts,padx=2,pady=2){let xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);let xmin=Math.floor(Math.min(...xs,0)-padx),xmax=Math.ceil(Math.max(...xs,0)+padx),ymin=Math.floor(Math.min(...ys,0)-pady),ymax=Math.ceil(Math.max(...ys,0)+pady);return {xmin,xmax,ymin,ymax}}
+function realRoots(f,a,b){const r=[];const N=4000;let px=a,pv=f(a);if(Math.abs(pv)<1e-12)r.push(a);for(let i=1;i<=N;i++){const x=a+(b-a)*i/N,v=f(x);if(Math.abs(v)<1e-12){r.push(x)}else if(pv*v<0){let lo=px,hi=x;for(let k=0;k<80;k++){const m=(lo+hi)/2;if(f(lo)*f(m)<=0)hi=m;else lo=m}r.push((lo+hi)/2)}px=x;pv=v}
+  return r.filter((v,i)=>i===0||Math.abs(v-r[i-1])>1e-6)}
+const LIM=["+∞",MINUS+"∞"];
+function ggStr(c){c=P.trim(c);let s="";for(let i=c.length-1;i>=0;i--){const v=c[i];if(!v)continue;const a=Math.abs(v);s+=(v<0?"-":(s?"+":""))+((a===1&&i>0)?"":String(rnd(a)))+(i===0?"":i===1?"x":"x^"+i)}return s||"0"}
+
+/* ================= Aufgaben-Generatoren ================= */
+const EX={};
+
+/* 1 Differenzenquotient */
+EX.dq={title:"Differenzenquotient berechnen",gen(lv){
+  if(lv==="m"){let a,h,k,x1,x2,f,y1,y2,g=0;do{a=R.pick([1,-1,0.5,-0.5]);h=R.int(-2,2);k=R.int(-2,3);f=x=>a*(x-h)**2+k;x1=R.int(-3,2);x2=x1+R.int(2,4);y1=f(x1);y2=f(x2)}while((Math.abs(y1%1)>1e-9||Math.abs(y2%1)>1e-9||Math.abs(y1)>7||Math.abs(y2)>7)&&g++<300);
+    const m=(y2-y1)/(x2-x1);const w=windowFor([[x1,y1],[x2,y2],[h,k]],1.5,1.5);
+    const svg=plot({...w,fns:[{f,label:"f",lx:w.xmax-0.5}],points:[{x:x1,y:y1,label:"P"},{x:x2,y:y2,label:"Q"}],lines:[[x1-20,y1-20*m,x2+20,y2+20*m,"#e07b00"]],id:++plotId});
+    return{q:`Bestimme mithilfe der Sekante durch P und Q den Differenzenquotienten (die mittlere Änderungsrate) der Funktion <i>f</i> im Intervall [${fmt(x1)}; ${fmt(x2)}].`+svg,
+      fields:[{type:"num",label:"Differenzenquotient m =",ans:m,tol:1e-6}],
+      tip:"Lies P und Q ab. Die Sekantensteigung ist m = Δy / Δx = (y<sub>Q</sub> − y<sub>P</sub>) / (x<sub>Q</sub> − x<sub>P</sub>). Du kannst auch ein Steigungsdreieck zeichnen.",
+      sol:`${pt("P",x1,y1)}, ${pt("Q",x2,y2)}. m = (${fmt(y2)} ${MINUS} ${y1<0?"("+fmt(y1)+")":fmt(y1)}) / (${fmt(x2)} ${MINUS} ${x1<0?"("+fmt(x1)+")":fmt(x1)}) = ${fmt(y2-y1)} / ${fmt(x2-x1)} = ${numBoth(m)}.`}}
+  let c,x1,x2;
+  if(lv==="l"){c=P.trim([R.int(-5,5),0,R.nz(-3,3)]);x1=R.int(-3,2);x2=x1+R.int(1,4)}
+  else{c=P.trim([R.int(-3,3),R.nz(-4,4),0,R.pick([1,-1,2,0.5])]);x1=R.pick([-2,-1,0,1]);x2=x1+R.pick([0.5,1.5,1,2,2.5])}
+  const y1=P.eval(c,x1),y2=P.eval(c,x2),m=(y2-y1)/(x2-x1);
+  const I=`[${fracHTML(x1)}; ${fracHTML(x2)}]`;
+  return{q:`Berechne den Differenzenquotienten der Funktion <i>f</i> im Intervall ${I}.<div class="formel">${f_()} = ${P.html(c)}</div>`,
+    fields:[{type:"num",label:"Differenzenquotient =",ans:m,tol:1e-4}],
+    tip:"Differenzenquotient = (f(x₂) − f(x₁)) / (x₂ − x₁). Berechne zuerst die beiden Funktionswerte. Brüche darfst du als 3/4 eingeben.",
+    sol:`${f_("f",fracHTML(x2))} = ${fracHTML(y2)}, ${f_("f",fracHTML(x1))} = ${fracHTML(y1)}. Differenzenquotient = (${fracHTML(y2)} ${MINUS} ${y1<0?"("+fracHTML(y1)+")":fracHTML(y1)}) / (${fracHTML(x2)} ${MINUS} ${x1<0?"("+fracHTML(x1)+")":fracHTML(x1)}) = ${numBoth(m)}.`}}};
+
+/* 2 Mittlere Änderungsrate im Sachzusammenhang */
+const CTX=[
+  {g:"die Temperatur der Flüssigkeit",G:"Temperatur",xn:"Zeit",xu:"min",xuL:"Minute",yu:"°C",xs:[0,10,20,30,40,50,60],y0:[5,15],step:[-4,9],up:"steigt",down:"sinkt",zu:"Zeitraum",pre:"Bei einem Experiment wurde die Temperatur einer Flüssigkeit gemessen."},
+  {g:"der Wasserstand",G:"Wasserstand",xn:"Zeit",xu:"h",xuL:"Stunde",yu:"cm",xs:[0,2,4,6,8,10,12],y0:[120,180],step:[-18,25],up:"steigt",down:"sinkt",zu:"Zeitraum",pre:"Nach starkem Regen wurde der Wasserstand eines Flusses alle zwei Stunden gemessen."},
+  {g:"die Höhe der Pflanze",G:"Höhe",xn:"Zeit",xu:"Tage",xuL:"Tag",yu:"mm",xs:[0,1,2,3,4,5,6,7],y0:[0,3],step:[0,5],up:"wächst",down:"schrumpft",zu:"Zeitraum",pre:"Die Höhe einer Kressepflanze wurde täglich gemessen.",hx:"Zeit (in Tagen)",zt:(a,b)=>`Von Tag ${a} bis Tag ${b}`,zp:b=>`Am Tag ${b}`},
+  {g:"die Anzahl der Besucher im Freibad",G:"Besucherzahl",xn:"Uhrzeit",xu:"Uhr",xuL:"Stunde",yu:"Personen",xs:[9,10,11,12,13,14,15,16],y0:[40,120],step:[-60,180],up:"steigt",down:"sinkt",zu:"Zeitraum",pre:"In einem Freibad wurde stündlich gezählt, wie viele Personen sich im Bad aufhalten.",per:"Personen pro Stunde"}
+];
+function ctxData(C){let ys,g=0;do{ys=[R.int(...C.y0)];for(let i=1;i<C.xs.length;i++)ys.push(ys[i-1]+R.int(...C.step))}while(ys.some(y=>y<0)&&g++<100);return ys}
+function rateUnit(C){return C.per||`${C.yu} pro ${C.xuL}`}
+EX.kx={title:"Mittlere Änderungsrate im Sachzusammenhang",gen(lv){
+  const C=R.pick(CTX);let ys=ctxData(C);const xs=C.xs;
+  const table=`<table class="wt"><tr><th>${C.hx||C.xn+" (in "+C.xu+")"}</th>${xs.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>${C.G} (in ${C.yu})</th>${ys.map(y=>`<td>${fmt(y)}</td>`).join("")}</tr></table>`;
+  if(lv==="s"){let rates,mx,g=0;do{ys=ctxData(C);rates=xs.slice(1).map((x,i)=>(ys[i+1]-ys[i])/(x-xs[i]));mx=Math.max(...rates)}while((rates.filter(r=>Math.abs(r-mx)<1e-9).length>1||mx<=0)&&g++<200);
+    const tb=`<table class="wt"><tr><th>${C.hx||C.xn+" (in "+C.xu+")"}</th>${xs.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>${C.G} (in ${C.yu})</th>${ys.map(y=>`<td>${fmt(y)}</td>`).join("")}</tr></table>`;
+    const opts=xs.slice(1).map((x,i)=>`[${xs[i]}; ${x}]`);const ai=rates.indexOf(mx);
+    return{q:`${C.pre}${tb}Bestimme das Intervall zwischen zwei benachbarten Messungen, in dem ${C.g} am stärksten zunimmt, und gib die mittlere Änderungsrate in diesem Intervall an.`,
+      fields:[{type:"select",label:"Intervall:",options:opts,ans:ai},{type:"num",label:"mittlere Änderungsrate =",ans:mx,tol:1e-6,unit:rateUnit(C)}],
+      tip:"Berechne für jedes Intervall die mittlere Änderungsrate (Differenz der Werte geteilt durch Differenz der Zeiten). Gesucht ist die größte positive Rate.",
+      sol:`Änderungsraten: ${rates.map((r,i)=>`${opts[i]}: ${fmt(r,2)}`).join(" · ")}. Am stärksten nimmt ${C.g} im Intervall ${opts[ai]} zu, durchschnittlich um ${fmt(mx,2)} ${rateUnit(C)}.`}}
+  let i,j,r,g=0;do{i=R.int(0,xs.length-3);j=R.int(i+2,xs.length-1);r=(ys[j]-ys[i])/(xs[j]-xs[i])}while((Math.abs(r)<1e-9||Math.abs(r*100-Math.round(r*100))>1e-9)&&g++<200);
+  if(Math.abs(r)<1e-9){ys[j]+=xs[j]-xs[i];r=(ys[j]-ys[i])/(xs[j]-xs[i])}
+  const table2=`<table class="wt"><tr><th>${C.hx||C.xn+" (in "+C.xu+")"}</th>${xs.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>${C.G} (in ${C.yu})</th>${ys.map(y=>`<td>${fmt(y)}</td>`).join("")}</tr></table>`;
+  const I=`[${xs[i]}; ${xs[j]}]`;const ru=rateUnit(C);
+  const fields=[{type:"num",label:`mittlere Änderungsrate im Intervall ${I}:`,ans:r,tol:0.006}];
+  if(lv==="l")fields.push({type:"select",label:"Einheit:",options:R.shuffle([ru,`${C.xu} pro ${C.yu}`,C.yu,`${C.yu} · ${C.xu}`]),ansText:ru});
+  else{const vb=r>0?C.up:C.down,vw=r>0?C.down:C.up;const ab=Math.abs(r);const zr=C.zt?C.zt(xs[i],xs[j]):`Im Zeitraum von ${xs[i]} bis ${xs[j]} ${C.xu}`;
+    const corr=`${zr} ${vb} ${C.g} durchschnittlich um ${fmt(ab,2)} ${ru}.`;
+    const o=[corr,`${zr} ${vw} ${C.g} durchschnittlich um ${fmt(ab,2)} ${ru}.`,(C.zp?C.zp(xs[j]):`Zum Zeitpunkt ${xs[j]} ${C.xu}`)+` beträgt ${C.g} ${fmt(r,2)} ${C.yu}.`,`${zr} ${vb} ${C.g} in jedem einzelnen Abschnitt um genau ${fmt(ab,2)} ${ru}.`];
+    fields.push({type:"choice",label:"Welche Deutung ist richtig?",options:R.shuffle(o),ansText:corr})}
+  return{q:`${C.pre}${table2}Bestimme die mittlere Änderungsrate im Intervall ${I}${lv==="m"?" und deute sie im Sachzusammenhang":" und gib die passende Einheit an"}. Runde auf zwei Nachkommastellen.`,
+    fields,tip:`Mittlere Änderungsrate = (Wert am Ende − Wert am Anfang) / (Ende − Anfang). Einheit: Einheit der Größe pro Einheit der Zeit, hier ${ru}.`,
+    sol:`(${fmt(ys[j])} ${MINUS} ${fmt(ys[i])}) / (${xs[j]} ${MINUS} ${xs[i]}) = ${fmt(ys[j]-ys[i])} / ${xs[j]-xs[i]} ${Math.abs(r-rnd(r,2))<1e-9?"=":"≈"} ${fmt(r,2)} ${ru}. Im Durchschnitt ${r>0?C.up:C.down} ${C.g} in diesem Zeitraum um ${fmt(Math.abs(r),2)} ${ru}. Das heißt nicht, dass die Änderung in jedem Abschnitt gleich groß ist.`}}};
+
+/* ===== UNTERRICHTSSTAND: hier eintragen, bis zu welchem Checklistenpunkt ihr im Unterricht seid =====
+   bis: id des letzten behandelten Punkts (dq, kx, tg, hq, af, ar, tn) – oder "" für keine Markierung */
+const STAND={bis:"kx",datum:"07.12.2026"};
+
+/* ================= Hilfen Kapitel III ================= */
+const H="<i>h</i>",X0="<i>x</i><sub>0</sub>";
+const LIMH=`lim<sub style="font-size:.7em"><i>h</i>→0</sub>`;
+function integ(c,C=0){return P.trim([C,...c.map((v,i)=>v/(i+1))])}
+function par(v){return v<0?"("+fmt(v)+")":fmt(v)}
+function parF(v){return v<0?"("+fracHTML(v)+")":fracHTML(v)}
+function isHalf(v){return Math.abs(v*2-Math.round(v*2))<1e-9}
+function isInt(v){return Math.abs(v-Math.round(v))<1e-9}
+/* lineare Funktion m·x + b mit Brüchen */
+function linMB(m,b,v=X){let s="";
+  if(Math.abs(m)>1e-12){s=m===1?v:m===-1?MINUS+v:fracHTML(m)+v}
+  if(Math.abs(b)>1e-12){if(!s)s=fracHTML(b);else s+=b>0?" + "+fracHTML(b):" "+MINUS+" "+fracHTML(-b)}
+  return s||"0"}
+function lineAnsText(m,b){return `${fracText(m)}x ${b<0?"-":"+"} ${fracText(Math.abs(b))}`}
+/* Fenster für einen Funktionsgraphen */
+function winFor(f,xmin,xmax,lo=-7,hi=7){let mn=Infinity,mx=-Infinity;for(let i=0;i<=200;i++){const y=f(xmin+(xmax-xmin)*i/200);mn=Math.min(mn,y);mx=Math.max(mx,y)}
+  return {xmin,xmax,ymin:Math.max(lo,Math.min(-1,Math.floor(mn)-1)),ymax:Math.min(hi,Math.max(1,Math.ceil(mx)+1))}}
+function latticeOnLine(x0,y0,m){for(const k of [1,2,3,4,-1,-2,-3,-4]){const y=y0+m*k;if(isInt(y)&&isInt(x0+k))return [x0+k,y]}return null}
+
+/* 3 Lokale Änderungsrate grafisch (Tangente) */
+EX.tg={title:"Lokale Änderungsrate mit der Tangente bestimmen",gen(lv){
+  let c,x0,m,y0;
+  for(let g=0;g<2000;g++){
+    if(lv==="l"){const a=R.pick([1,-1,0.5,-0.5]);const p=R.int(-2,2),q=R.int(-3,3);const d=Math.abs(a)===1?R.pick([-2,-1,1,2]):R.pick([-2,2]);x0=p+d;c=P.add(P.scale(P.pow([-p,1],2),a),[q])}
+    else{const a=R.pick([0.5,-0.5,0.25,-0.25,1,-1]);const b=R.pick([0,0.5,-0.5,1,-1]);c=P.trim([R.int(-2,2),R.int(-3,3),b,a]);x0=R.int(-2,2)}
+    y0=P.eval(c,x0);m=P.eval(P.deriv(c),x0);
+    if(Math.abs(y0)>4||Math.abs(m)>3||!isHalf(m)||!isHalf(y0))continue;
+    if(lv!=="l"&&Math.abs(m)<0.4)continue;
+    if(lv==="s"){const y2=P.eval(c,x0+2);if(!isInt(y0)||!isInt(y2)||Math.abs(y2)>6||Math.abs((y2-y0)/2-m)<0.4)continue}
+    if(!latticeOnLine(x0,y0,m))continue;
+    const w=winFor(x=>P.eval(c,x),Math.min(-1,x0-3),Math.max(1,x0+3));if(w.ymax-w.ymin<4)continue;
+    break}
+  const f=x=>P.eval(c,x);const w=winFor(f,Math.min(-1,x0-3),Math.max(1,x0+3));const Q=latticeOnLine(x0,y0,m);
+  const pts=[{x:x0,y:y0,label:"P"}];if(lv==="s")pts.push({x:x0+2,y:f(x0+2),label:"Q",color:"#2e8b57"});
+  const svg=plot({...w,fns:[{f,label:"f",lx:w.xmax-0.6}],lines:[[x0-30,y0-30*m,x0+30,y0+30*m,"#e07b00"]],points:pts,id:++plotId});
+  const ti=`Die Tangente geht durch ${pt("P",x0,y0)} und z. B. durch (${fmt(Q[0])}&nbsp;|&nbsp;${fmt(Q[1])}). Steigungsdreieck: Δ<i>x</i> = ${fmt(Q[0]-x0)}, Δ<i>y</i> = ${fmt(Q[1]-y0)}, also <i>m</i> = ${fmt(Q[1]-y0)} : ${par(Q[0]-x0)} = ${fmt(m)}. Damit ist <i>f</i>′(${fmt(x0)}) = ${fmt(m)}.`;
+  const tip="Zeichne an die orange Tangente ein Steigungsdreieck (am besten zwischen zwei Gitterpunkten) und berechne <i>m</i> = Δ<i>y</i> / Δ<i>x</i>. Die Steigung der Tangente ist die lokale Änderungsrate <i>f</i>′(<i>x</i><sub>0</sub>).";
+  if(lv==="l")return{q:`Die Abbildung zeigt den Graphen von <i>f</i> und die Tangente an den Graphen im Punkt P. Bestimme die lokale Änderungsrate von <i>f</i> an der Stelle ${X0} = ${fmt(x0)}.`+svg,
+    fields:[{type:"num",label:`<i>f</i>′(${fmt(x0)}) =`,ans:m,tol:1e-6}],tip,sol:ti};
+  if(lv==="m"){const corr="Die lokale Änderungsrate ist die Steigung der Tangente in einem Punkt. Die mittlere Änderungsrate ist die Steigung einer Sekante durch zwei Punkte.";
+    const opts=[corr,"Die lokale Änderungsrate ist die Steigung einer Sekante durch zwei Punkte. Die mittlere Änderungsrate ist die Steigung der Tangente in einem Punkt.","Die lokale Änderungsrate ist der Funktionswert <i>f</i>(<i>x</i><sub>0</sub>). Die mittlere Änderungsrate ist der Mittelwert von zwei Funktionswerten.","Lokale und mittlere Änderungsrate sind immer gleich groß. Sie werden nur unterschiedlich berechnet."];
+    return{q:`Die Abbildung zeigt den Graphen von <i>f</i> und die Tangente im Punkt P. Bestimme die lokale Änderungsrate an der Stelle ${X0} = ${fmt(x0)} und entscheide, welche Aussage stimmt.`+svg,
+      fields:[{type:"num",label:`<i>f</i>′(${fmt(x0)}) =`,ans:m,tol:1e-6},{type:"choice",label:"Welche Aussage stimmt?",options:R.shuffle(opts),ansText:corr}],tip,sol:ti+" Die lokale Änderungsrate gehört zu <b>einer Stelle</b> (Tangente), die mittlere Änderungsrate zu einem <b>Intervall</b> (Sekante)."}}
+  const y2=f(x0+2),ms=(y2-y0)/2;
+  return{q:`Die Abbildung zeigt den Graphen von <i>f</i>, die Tangente im Punkt P und den Punkt Q. Bestimme die lokale Änderungsrate an der Stelle ${X0} = ${fmt(x0)} und die mittlere Änderungsrate im Intervall [${fmt(x0)}; ${fmt(x0+2)}].`+svg,
+    fields:[{type:"num",label:`lokale Änderungsrate <i>f</i>′(${fmt(x0)}) =`,ans:m,tol:1e-6},{type:"num",label:`mittlere Änderungsrate in [${fmt(x0)}; ${fmt(x0+2)}] =`,ans:ms,tol:1e-6},
+      {type:"select",label:"Vergleich:",options:["Die lokale Änderungsrate ist größer.","Die mittlere Änderungsrate ist größer.","Beide sind gleich groß."],ans:m>ms?0:1}],
+    tip:tip+" Für die mittlere Änderungsrate brauchst du die <b>Sekante</b> durch P und Q: (<i>y</i><sub>Q</sub> − <i>y</i><sub>P</sub>) / (<i>x</i><sub>Q</sub> − <i>x</i><sub>P</sub>).",
+    sol:ti+` Sekante durch ${pt("P",x0,y0)} und ${pt("Q",x0+2,y2)}: (${fmt(y2)} ${MINUS} ${par(y0)}) / 2 = ${fmt(ms)}. ${m>ms?`${fmt(m)} &gt; ${fmt(ms)}: Die lokale Änderungsrate ist größer.`:`${fmt(ms)} &gt; ${fmt(m)}: Die mittlere Änderungsrate ist größer.`}`}}};
+
+/* 4 Ableitung mit dem Differenzenquotienten */
+EX.hq={title:"Ableitung mit dem Differenzenquotienten (h → 0)",gen(lv){
+  let c;let x0=R.nz(-3,3);
+  if(lv==="l")c=P.trim([R.int(-5,5),0,R.pick([1,-1,2,-2,3,0.5])]);
+  else if(lv==="m")c=P.trim([R.int(-5,5),R.nz(-4,4),R.pick([1,-1,2,-2,3,-3,0.5])]);
+  else{c=P.trim([R.int(-3,3),0,0,R.pick([1,-1,2,0.5])]);x0=R.int(-2,2)}
+  const fx0=P.eval(c,x0);const S=P.shift(c,-x0);const num=P.trim([0,...S.slice(1)]);const dq=P.trim(S.slice(1));const m=dq[0];
+  const arg=x0===0?H:`(${fmt(x0)} + ${H})`;
+  const sub=P.html(c,null,arg);
+  const sol=`<div class="rech"><span style="margin:0">Differenzenquotient an der Stelle ${X0} = ${fmt(x0)}:</span><br><span class="frac"><span><i>f</i>(${fmt(x0)} + ${H}) ${MINUS} <i>f</i>(${fmt(x0)})</span><span>${H}</span></span> = <span class="frac"><span>${sub} ${MINUS} ${parF(fx0)}</span><span>${H}</span></span><br>
+    = <span class="frac"><span>${P.html(S,null,H)} ${MINUS} ${parF(fx0)}</span><span>${H}</span></span> <span>| ausmultiplizieren${c.length>3?" (Tipp: (a + h)³ = (a + h)²·(a + h))":" (binomische Formel)"}</span><br>
+    = <span class="frac"><span>${P.html(num,null,H)}</span><span>${H}</span></span> <span>| zusammenfassen</span><br>
+    = ${P.html(dq,null,H)} <span>| ${H} ausklammern und kürzen</span><br>
+    Für ${H} → 0 strebt das gegen ${fmt(m)}: ${LIMH} (${P.html(dq,null,H)}) = ${fmt(m)}.</div>Also ist <i>f</i>′(${fmt(x0)}) = ${fmt(m)}.`;
+  return{q:`Gegeben ist die Funktion <i>f</i> mit<div class="formel">${f_()} = ${P.html(c)}.</div>Berechne die Ableitung von <i>f</i> an der Stelle ${X0} = ${fmt(x0)} mithilfe des Differenzenquotienten <span class="m"><span class="frac"><span><i>f</i>(<i>x</i><sub>0</sub> + <i>h</i>) − <i>f</i>(<i>x</i><sub>0</sub>)</span><span><i>h</i></span></span></span> für <i>h</i> → 0. Gib zuerst den vereinfachten Differenzenquotienten an (ohne Bruch, mit <i>h</i>).`,
+    fields:[{type:"term",v:"h",label:"vereinfachter Differenzenquotient =",f:h=>P.eval(dq,h)},{type:"num",label:`<i>f</i>′(${fmt(x0)}) =`,ans:m,tol:1e-6}],
+    tip:`Setze ${fmt(x0)} + <i>h</i> in den Funktionsterm ein und multipliziere aus${lv==="s"?" (zuerst (a + h)² ausrechnen, dann noch einmal mit (a + h) malnehmen)":" (binomische Formel)"}. Ziehe <i>f</i>(${fmt(x0)}) = ${fmt(fx0)} ab: Alle Summanden ohne <i>h</i> fallen weg. Dann <i>h</i> ausklammern und kürzen. Zum Schluss <i>h</i> = 0 einsetzen (erst jetzt ist das erlaubt).`,sol}}};
+
+/* 5 Graph der Ableitungsfunktion */
+EX.af={title:"Graph der Ableitungsfunktion skizzieren",gen(lv){
+  let fp,roots;
+  if(lv==="l"){const r=R.int(-2,2);const k=R.pick([1,-1,2,-2,0.5,-0.5]);fp=P.scale([-r,1],k);roots=[r]}
+  else if(lv==="m"){const r1=R.int(-3,1),d=R.pick([2,3,4]),r2=r1+d;const D=R.pick([2,3,4]);const k=R.sign()*6*D/d**3;fp=P.scale(P.mul([-r1,1],[-r2,1]),k);roots=[r1,r2]}
+  else{let rs;do{rs=R.distinct(3,-3,3).sort((a,b)=>a-b)}while(rs[1]-rs[0]<2||rs[2]-rs[1]<2);const k=R.sign()*R.pick([0.25,0.5]);fp=P.scale(P.mul(P.mul([-rs[0],1],[-rs[1],1]),[-rs[2],1]),k);roots=rs}
+  let F=integ(fp);const mid=(Math.min(...roots)+Math.max(...roots))/2;F=P.add(F,[-P.eval(F,mid)+R.int(-1,1)]);
+  const f=x=>P.eval(F,x),g=x=>P.eval(fp,x);
+  const xmin=-4,xmax=4;const wf=winFor(f,xmin,xmax,-6,6);const wg=winFor(g,Math.min(...roots)-1.5,Math.max(...roots)+1.5,-6,6);wg.xmin=xmin;wg.xmax=xmax;
+  const sh=R.pick([-1,1]);
+  const cands=[{f:g,ok:true},{f:x=>-g(x)},{f:x=>g(x-sh)},{f}];
+  const opts=R.shuffle(cands);const L="ABCD";
+  const optHTML=opts.map((o,k)=>`<b>(${L[k]})</b>`+plot({...wg,w:190,fns:[{f:o.f,color:"#e07b00"}],id:++plotId}));
+  const ai=opts.findIndex(o=>o.ok);
+  const svg=plot({...wf,w:340,fns:[{f,label:"f",lx:xmax-0.6}],id:++plotId});
+  /* Monotonie beschreiben */
+  const bounds=[-Infinity,...roots,Infinity];const parts=[];
+  for(let i=0;i<bounds.length-1;i++){const a=bounds[i],b=bounds[i+1];const xm=isFinite(a)&&isFinite(b)?(a+b)/2:isFinite(a)?a+1:b-1;const pos=g(xm)>0;
+    const iv=!isFinite(a)?`<i>x</i> &lt; ${fmt(b)}`:!isFinite(b)?`<i>x</i> &gt; ${fmt(a)}`:`${fmt(a)} &lt; <i>x</i> &lt; ${fmt(b)}`;
+    parts.push(`für ${iv} ${pos?"steigt":"fällt"} <i>f</i>, also verläuft <i>f</i>′ dort ${pos?"oberhalb":"unterhalb"} der x-Achse`)}
+  const sol=`An ${roots.length>1?"den Stellen":"der Stelle"} ${roots.map(fmt).join(roots.length===2?" und ":", ")} hat der Graph von <i>f</i> eine waagerechte Tangente (${lv==="l"?"Scheitelpunkt":"Hoch- und Tiefpunkte"}). Dort hat <i>f</i>′ ${roots.length>1?"Nullstellen":"eine Nullstelle"}. ${parts.join("; ").replace(/^f/,"F")}. Das passt nur zu Abbildung <b>(${L[ai]})</b>.`;
+  const fields=[{type:"list",label:"Nullstellen von <i>f</i>′:",ans:roots,tol:0.05},{type:"choice",grid:true,label:"Welche Abbildung zeigt den Graphen von <i>f</i>′?",options:optHTML,ans:ai}];
+  return{q:`Die Abbildung zeigt den Graphen einer Funktion <i>f</i>. Lies ab, wo <i>f</i>′ Nullstellen hat, und entscheide, welcher orange Graph zur Ableitungsfunktion <i>f</i>′ gehört.`+svg,
+    fields,tip:"Suche zuerst die Stellen mit <b>waagerechter Tangente</b>: Dort ist <i>f</i>′(<i>x</i>) = 0. Wo der Graph von <i>f</i> <b>steigt</b>, liegt <i>f</i>′ <b>oberhalb</b> der x-Achse, wo er <b>fällt</b>, liegt <i>f</i>′ <b>unterhalb</b>. Je steiler <i>f</i>, desto weiter ist <i>f</i>′ von der x-Achse entfernt.",sol}}};
+
+/* 6 Ableitungsregeln */
+function polyRand(nt,coefs,maxDeg=5){const ex=R.shuffle([0,1,2,3,4,5].filter(e=>e<=maxDeg)).slice(0,nt).sort((a,b)=>b-a);let c=[0];ex.forEach(e=>{c=P.add(c,P.mono(R.pick(coefs),e))});return P.trim(c)}
+EX.ar={title:"Ableitungsregeln anwenden",gen(lv){
+  if(lv==="l"){const c=polyRand(R.pick([2,3]),[1,-1,2,-2,3,-3,4,5,-5,6,-4]);const d=P.deriv(c);
+    return{q:`Bestimme die Ableitungsfunktion <i>f</i>′.<div class="formel">${f_()} = ${P.html(c)}</div>`,
+      fields:[{type:"term",label:"<i>f</i>′(<i>x</i>) =",f:x=>P.eval(d,x)}],
+      tip:"Potenzregel: <i>x</i><sup><i>n</i></sup> wird zu <i>n</i> · <i>x</i><sup><i>n</i>−1</sup> (die Hochzahl wandert nach vorne und wird um 1 kleiner). Faktorregel: Zahlen vor dem <i>x</i> bleiben stehen. Summenregel: jeden Summanden einzeln ableiten. Eine Zahl ohne <i>x</i> fällt weg.",
+      sol:`Summandenweise ableiten: ${f_("f′")} = ${P.html(d)}.`}}
+  if(lv==="m"){let c;do{c=polyRand(3,[0.5,-0.5,1/3,-1/3,0.25,-0.25,1.5,-2,3,2/3,0.2,-1,4],5)}while(P.deriv(c).length<2);const d=P.deriv(c);const x0=R.pick([-2,-1,1,2]);const v=P.eval(d,x0);
+    return{q:`Gegeben ist <i>f</i> mit<div class="formel">${f_()} = ${P.html(c)}.</div>Bestimme <i>f</i>′(<i>x</i>) und berechne <i>f</i>′(${fmt(x0)}).`,
+      fields:[{type:"term",label:"<i>f</i>′(<i>x</i>) =",f:x=>P.eval(d,x)},{type:"num",label:`<i>f</i>′(${fmt(x0)}) =`,ans:v,tol:1e-4}],
+      tip:"Faktorregel: Der Bruch bzw. die Dezimalzahl vor dem <i>x</i> bleibt stehen und wird mit der Hochzahl malgenommen, z. B. <span class=\"m\"><span class=\"frac\"><span>1</span><span>3</span></span></span><i>x</i><sup>3</sup> → <span class=\"m\"><span class=\"frac\"><span>1</span><span>3</span></span></span> · 3<i>x</i><sup>2</sup> = <i>x</i><sup>2</sup>. Brüche gibst du mit / ein, z. B. 2/3x^2. Für <i>f</i>′(" + fmt(x0) + ") setzt du in <i>f</i>′ ein, nicht in <i>f</i>.",
+      sol:`${f_("f′")} = ${P.html(d)}. Einsetzen: <i>f</i>′(${fmt(x0)}) = ${P.html(d,null,"("+fmt(x0)+")")} = ${numBoth(v)}.`}}
+  /* schwierig: erst ausmultiplizieren */
+  const t=R.pick(["bin","xk","prod","cub"]);let c,shown,extra;
+  if(t==="bin"){const a=R.nz(-4,4),k=R.pick([1,2,-1,0.5]);c=P.scale(P.pow([a,1],2),k);shown=`${k===1?"":k===-1?MINUS:fmt(k)+" · "}(${X} ${a>0?"+":MINUS} ${Math.abs(a)})<sup>2</sup>`}
+  else if(t==="xk"){const a=R.int(2,6),k=R.pick([1,-1,2,0.5]);c=P.scale(P.mul([0,1],[a,-1]),k);shown=`${k===1?"":k===-1?MINUS:fmt(k)}${X} · (${a} ${MINUS} ${X})`}
+  else if(t==="prod"){const a=R.nz(-4,4),b=R.nz(-4,4);c=P.mul([-a,1],[b,1]);shown=`(${X} ${a>0?MINUS:"+"} ${Math.abs(a)}) · (${X} ${b>0?"+":MINUS} ${Math.abs(b)})`}
+  else{const a=3*R.nz(-2,2);c=P.mul([0,0,1],[-a,1]);shown=`${X}<sup>2</sup> · (${X} ${a>0?MINUS:"+"} ${Math.abs(a)})`}
+  const d=P.deriv(c);const fields=[{type:"term",label:"<i>f</i>′(<i>x</i>) =",f:x=>P.eval(d,x)}];let sol=`Erst ausmultiplizieren: ${f_()} = ${P.html(c)}. Dann ableiten: ${f_("f′")} = ${P.html(d)}.`;let q2;
+  if(t==="cub"){const a=-c[2];const z=[0,2*a/3].sort((u,v)=>u-v);fields.push({type:"list",label:"Stellen mit waagerechter Tangente:",ans:z,tol:1e-6});q2="Bestimme außerdem die Stellen, an denen der Graph von <i>f</i> eine waagerechte Tangente hat.";
+    sol+=` Waagerechte Tangente: <i>f</i>′(<i>x</i>) = 0 ⇔ ${X}(3${X} ${a>0?MINUS:"+"} ${Math.abs(2*a)}) = 0 ⇔ <i>x</i> = 0 ∨ <i>x</i> = ${fmt(2*a/3)}.`}
+  else{const xs=R.int(-3,3);const m=P.eval(d,xs);fields.push({type:"num",label:`Stelle mit <i>f</i>′(<i>x</i>) = ${fmt(m)}: <i>x</i> =`,ans:xs,tol:1e-6});q2=`Bestimme außerdem die Stelle, an der der Graph von <i>f</i> die Steigung ${fmt(m)} hat.`;
+    sol+=` Steigung ${fmt(m)}: ${P.html(d)} = ${fmt(m)} ⇔ <i>x</i> = ${fmt(xs)}.`}
+  return{q:`Gegeben ist <i>f</i> mit<div class="formel">${f_()} = ${shown}.</div>Bestimme die Ableitungsfunktion <i>f</i>′. ${q2}`,fields,
+    tip:"Ein Produkt mit <i>x</i> darin kannst du (mit unseren Regeln) nicht direkt ableiten. <b>Multipliziere zuerst aus</b> (binomische Formel bzw. jeden mit jedem), dann summandenweise ableiten. Für die gesuchte Stelle setzt du <i>f</i>′(<i>x</i>) gleich dem Wert und löst nach <i>x</i> auf.",sol}}};
+
+/* 7 Tangente und Normale */
+EX.tn={title:"Tangente, Normale und Steigungswinkel",gen(lv){
+  let c,x0,m;
+  for(let g=0;g<500;g++){
+    if(lv==="s")c=P.trim([R.int(-3,3),R.int(-3,3),R.pick([0,1,-1]),R.pick([1,-1,0.5,-0.5])]);
+    else c=P.trim([R.int(-4,4),R.int(-4,4),R.nz(-2,2)]);
+    x0=R.int(-2,2);m=P.eval(P.deriv(c),x0);
+    if(lv==="l"||(Math.abs(m)>1e-9&&Math.abs(m)<=8))break}
+  const d=P.deriv(c);const y0=P.eval(c,x0);const b=y0-m*x0;
+  const stepT=`${f_("f′")} = ${P.html(d)}, also <i>m</i><sub>t</sub> = <i>f</i>′(${fmt(x0)}) = ${fmt(m)}. Berührpunkt: <i>f</i>(${fmt(x0)}) = ${fmt(y0)}, also ${pt("B",x0,y0)}.<br>B in <i>t</i>(<i>x</i>) = ${m===1?"":m===-1?MINUS:fmt(m)}${m===0?"":X+" + "}<i>b</i> einsetzen: ${fmt(y0)} = ${fmt(m)} · ${par(x0)} + <i>b</i> ⇒ <i>b</i> = ${fmt(b)}. Tangente: <i>t</i>(<i>x</i>) = ${linMB(m,b)}.`;
+  const fields=[];let q=`Gegeben ist die Funktion <i>f</i> mit<div class="formel">${f_()} = ${P.html(c)}.</div>`;let sol=stepT;
+  const tfield={type:"term",ph:"z. B. 3x + 2",label:"Tangente: <i>t</i>(<i>x</i>) =",f:x=>m*x+b};
+  if(lv==="l"){q+=`Bestimme die Steigung der Tangente und die Tangentengleichung im Punkt P(${fmt(x0)} | <i>f</i>(${fmt(x0)})).`;fields.push({type:"num",label:"<i>m</i><sub>t</sub> =",ans:m,tol:1e-6},tfield)}
+  else{const mn=-1/m,cn=y0-mn*x0;fields.push(tfield,{type:"term",ph:"z. B. -1/3x - 4/3",label:"Normale: <i>n</i>(<i>x</i>) =",f:x=>mn*x+cn});
+    sol+=`<br>Normale: <i>m</i><sub>n</sub> = ${MINUS}<span class="frac"><span>1</span><span><i>m</i><sub>t</sub></span></span> = ${fracHTML(mn)}. B einsetzen: ${fmt(y0)} = ${fracHTML(mn)} · ${par(x0)} + <i>c</i> ⇒ <i>c</i> = ${fracHTML(cn)}. Normale: <i>n</i>(<i>x</i>) = ${linMB(mn,cn)}.`;
+    if(lv==="m")q+=`Bestimme die Gleichungen der Tangente und der Normalen an den Graphen von <i>f</i> im Punkt P(${fmt(x0)} | <i>f</i>(${fmt(x0)})).`;
+    else{const al=Math.atan(m)*180/Math.PI;q+=`Bestimme die Gleichungen der Tangente und der Normalen im Punkt P(${fmt(x0)} | <i>f</i>(${fmt(x0)})) sowie den Steigungswinkel α der Tangente. Runde α auf eine Nachkommastelle.`;
+      fields.push({type:"num",label:"α ≈",ans:al,tol:0.051,unit:"°"});sol+=`<br>Steigungswinkel: tan(α) = <i>m</i><sub>t</sub> = ${fmt(m)} ⇒ α = tan<sup>−1</sup>(${fmt(m)}) ≈ ${fmt(al,1)}°.${m<0?" (Bei negativer Steigung ergibt sich ein negativer Winkel.)":""}`}}
+  return{q,fields,tip:`1. <i>f</i>′(<i>x</i>) bilden und <i>m</i><sub>t</sub> = <i>f</i>′(${fmt(x0)}) berechnen. 2. <i>f</i>(${fmt(x0)}) berechnen (Berührpunkt). 3. Punkt in <i>t</i>(<i>x</i>) = <i>m</i><sub>t</sub>·<i>x</i> + <i>b</i> einsetzen und nach <i>b</i> auflösen.${lv!=="l"?" Normale: <i>m</i><sub>n</sub> = −1/<i>m</i><sub>t</sub>, dann genauso mit <i>n</i>(<i>x</i>) = <i>m</i><sub>n</sub>·<i>x</i> + <i>c</i>. Brüche gibst du mit / ein, z. B. -1/3x+2/3.":""}${lv==="s"?" Winkel: α = tan<sup>−1</sup>(<i>m</i><sub>t</sub>), Taschenrechner auf DEG.":""} 💻 Kontrolle in GeoGebra: <code>Tangente(${fmt(x0).replace(MINUS,"-")}, f)</code>.`,sol}}};
+
+
+/* ================= Checkliste & Kurz erklärt ================= */
+const ITEMS=[
+ {id:"dq",txt:"Ich kann den Differenzenquotienten (die mittlere Änderungsrate) einer Funktion in einem vorgegebenen Intervall bestimmen und als Sekantensteigung deuten.",buch:"Merkkasten und Beispiel 1 S. 75",ueb:"S. 75 Nr. 2, S. 76 Nr. 3 und 5 (Test 1)",blatt:"Einstieg III.1 · Trainingsblätter III.1 · Check-out Nr. 1",
+  kurz:`<p>Der <b>Differenzenquotient</b> <span class="m"><span class="frac"><span><i>f</i>(<i>x</i><sub>2</sub>) − <i>f</i>(<i>x</i><sub>1</sub>)</span><span><i>x</i><sub>2</sub> − <i>x</i><sub>1</sub></span></span></span> gibt die <b>mittlere Änderungsrate</b> der Funktionswerte im Intervall [<i>x</i><sub>1</sub>; <i>x</i><sub>2</sub>] an.</p><p>Geometrisch ist er die <b>Steigung der Sekante</b> durch P(<i>x</i><sub>1</sub> | <i>f</i>(<i>x</i><sub>1</sub>)) und Q(<i>x</i><sub>2</sub> | <i>f</i>(<i>x</i><sub>2</sub>)): <i>m</i> = <span class="m"><span class="frac"><span>Δ<i>y</i></span><span>Δ<i>x</i></span></span></span>.</p><p>Beispiel (Buch S. 75): <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup>, Intervall [7; 9]: <span class="m"><span class="frac"><span>9<sup>2</sup> − 7<sup>2</sup></span><span>9 − 7</span></span></span> = <span class="m"><span class="frac"><span>32</span><span>2</span></span></span> = 16.</p>`},
+ {id:"kx",txt:"Ich kann die mittlere Änderungsrate einer Funktion bestimmen und im Anwendungskontext ihre Bedeutung interpretieren.",buch:"Beispiel 2 S. 75",ueb:"S. 76 Nr. 4 und 6 (Test 1), S. 77 Nr. 9 und 10 (Test 2)",blatt:"Trainingsblätter III.1 · Check-out Nr. 2",
+  kurz:`<p>Mittlere Änderungsrate = (Endwert − Anfangswert) / (Endzeit − Anfangszeit).</p><p><b>Einheit:</b> Einheit der Größe <b>pro</b> Einheit der Zeit, z. B. °C pro Minute oder Mio. Bakterien pro Stunde.</p><p><b>Deutung:</b> „Im Zeitraum von … bis … steigt (sinkt) die Temperatur <b>durchschnittlich</b> um … °C pro Minute.“ Bei negativer Rate nimmt die Größe ab. Die mittlere Änderungsrate sagt nichts über einen einzelnen Zeitpunkt und nicht, dass die Änderung gleichmäßig war.</p>`},
+ {id:"tg",txt:"Ich kann die momentane (bzw. lokale) Änderungsrate einer Funktion an einer Stelle näherungsweise geometrisch mithilfe der Steigung der Tangente bestimmen und kenne den Unterschied zur mittleren Änderungsrate.",buch:"Merkkasten S. 79, Beispiel a) S. 79",ueb:"S. 80 Nr. 2, 3 und 5 (Test 1)",blatt:"Einstieg III.2 · Trainingsblätter III.2 · EXTRA Der Tangentensurfer · Check-out Nr. 3",
+  kurz:`<p>Die <b>Tangente</b> berührt den Graphen im Punkt P(<i>x</i><sub>0</sub> | <i>f</i>(<i>x</i><sub>0</sub>)) und schmiegt sich dort an ihn an. Ihre Steigung ist die <b>Ableitung</b> <i>f</i>′(<i>x</i><sub>0</sub>), also die <b>momentane</b> bzw. <b>lokale Änderungsrate</b> an der Stelle <i>x</i><sub>0</sub>.</p><p>„Der Graph von <i>f</i> hat an der Stelle <i>x</i><sub>0</sub> die Steigung <i>f</i>′(<i>x</i><sub>0</sub>).“</p><p><b>Grafisch bestimmen:</b> Tangente möglichst genau anlegen, Steigungsdreieck einzeichnen, <i>m</i> = Δ<i>y</i> / Δ<i>x</i> berechnen.</p><table class="wt"><tr><th></th><th>mittlere Änderungsrate</th><th>lokale Änderungsrate</th></tr><tr><th>gehört zu</th><td>einem Intervall [<i>x</i><sub>1</sub>; <i>x</i><sub>2</sub>]</td><td>einer Stelle <i>x</i><sub>0</sub></td></tr><tr><th>Gerade</th><td>Sekante (2 Punkte)</td><td>Tangente (1 Berührpunkt)</td></tr><tr><th>Beispiel</th><td>Durchschnittsgeschwindigkeit</td><td>Momentangeschwindigkeit</td></tr></table>`},
+ {id:"hq",txt:"Ich kann die momentane (bzw. lokale) Änderungsrate bzw. Ableitung einer Funktion an einer Stelle mithilfe des Differenzenquotienten bestimmen.",buch:"Lehrtext S. 78, Merkkasten und Beispiel b) S. 79, Beispiel 1 S. 84",ueb:"S. 81 Nr. 7 und 9, S. 82 Nr. 14",blatt:"Trainingsblätter III.2 · Check-out Nr. 4",
+  kurz:`<p>Wenn der Grenzwert ${"<span class=\"m\">lim<sub style=\"font-size:.7em\"><i>h</i>→0</sub> <span class=\"frac\"><span><i>f</i>(<i>x</i><sub>0</sub> + <i>h</i>) − <i>f</i>(<i>x</i><sub>0</sub>)</span><span><i>h</i></span></span></span>"} des Differenzenquotienten existiert, heißt er <b>Ableitung von <i>f</i> an der Stelle <i>x</i><sub>0</sub></b>, kurz <i>f</i>′(<i>x</i><sub>0</sub>) (lies: „<i>f</i> Strich von <i>x</i><sub>0</sub>“).</p><p><b>Vorgehen</b> (Buch S. 79, <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup>, <i>x</i><sub>0</sub> = 1):</p><div class="rech"><span class="frac"><span><i>f</i>(1 + <i>h</i>) − <i>f</i>(1)</span><span><i>h</i></span></span> = <span class="frac"><span>(1 + <i>h</i>)<sup>2</sup> − 1<sup>2</sup></span><span><i>h</i></span></span> <span>| einsetzen</span><br>= <span class="frac"><span>1 + 2<i>h</i> + <i>h</i><sup>2</sup> − 1</span><span><i>h</i></span></span> <span>| binomische Formel</span><br>= <span class="frac"><span>2<i>h</i> + <i>h</i><sup>2</sup></span><span><i>h</i></span></span> = 2 + <i>h</i> <span>| <i>h</i> ausklammern und kürzen</span><br>lim<sub style="font-size:.7em"><i>h</i>→0</sub> (2 + <i>h</i>) = 2, also <i>f</i>′(1) = 2.</div><p><b>Achtung:</b> Erst kürzen, dann <i>h</i> = 0 einsetzen. Vorher steht <i>h</i> im Nenner, und durch 0 darf man nicht teilen.</p>`},
+ {id:"af",txt:"Ich kann den Graphen der Ableitungsfunktion f′ zu einer Funktion f skizzieren und das Vorgehen hierzu erläutern.",buch:"Merkkasten S. 83, Lehrtext und Beispiel 2 S. 84",ueb:"S. 85 Nr. 2, 3 und 5 (Test 1), Nr. 6, S. 86 Nr. 7 und 9",blatt:"Einstieg III.3 · Trainingsblätter III.3 · EXTRA Domino · EXTRA für zwei: Graph einer Ableitungsfunktion skizzieren · Check-out Nr. 5",
+  kurz:`<p>Die Funktion, die jeder Stelle <i>x</i> die Ableitung <i>f</i>′(<i>x</i>) zuordnet, heißt <b>Ableitungsfunktion</b> <i>f</i>′.</p><ul><li>Ist die Steigung des Graphen von <i>f</i> <b>positiv</b>, so verläuft der Graph von <i>f</i>′ <b>oberhalb</b> der x-Achse.</li><li>Ist die Steigung des Graphen von <i>f</i> <b>null</b> (waagerechte Tangente), so hat der Graph von <i>f</i>′ eine <b>Nullstelle</b>.</li><li>Ist die Steigung des Graphen von <i>f</i> <b>negativ</b>, so verläuft der Graph von <i>f</i>′ <b>unterhalb</b> der x-Achse.</li></ul><p>Es gilt jeweils auch die Umkehrung.</p><p><b>Vorgehen beim Skizzieren:</b> 1. Stellen mit waagerechter Tangente suchen und als Nullstellen von <i>f</i>′ eintragen. 2. Für jeden Abschnitt dazwischen entscheiden: steigt oder fällt <i>f</i>? 3. Wo <i>f</i> am steilsten ist, ist <i>f</i>′ am weitesten von der x-Achse entfernt.</p>`},
+ {id:"ar",txt:"Ich kann die Ableitungsregeln (Potenz-, Summen- und Faktorregel) anwenden.",buch:"Merkkasten und Beispiel S. 88",ueb:"S. 88 Nr. 1 und 2, S. 89 Nr. 4 (Test 1) und 5, S. 90 Nr. 12 (Test 2)",blatt:"Einstieg III.4 · Trainingsblätter III.4 · EXTRA Ableitungsregeln Fitnesstraining · Check-out Nr. 6",
+  kurz:`<table class="wt"><tr><th>Potenzregel</th><td><i>f</i>(<i>x</i>) = <i>x</i><sup><i>n</i></sup> ⇒ <i>f</i>′(<i>x</i>) = <i>n</i> · <i>x</i><sup><i>n</i>−1</sup></td><td><i>x</i><sup>5</sup> → 5<i>x</i><sup>4</sup></td></tr><tr><th>Summenregel</th><td><i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>) + <i>h</i>(<i>x</i>) ⇒ <i>f</i>′(<i>x</i>) = <i>g</i>′(<i>x</i>) + <i>h</i>′(<i>x</i>)</td><td>summandenweise ableiten</td></tr><tr><th>Faktorregel</th><td><i>f</i>(<i>x</i>) = <i>r</i> · <i>g</i>(<i>x</i>) ⇒ <i>f</i>′(<i>x</i>) = <i>r</i> · <i>g</i>′(<i>x</i>)</td><td>7<i>x</i><sup>4</sup> → 7 · 4<i>x</i><sup>3</sup> = 28<i>x</i><sup>3</sup></td></tr></table><p>Spezialfälle: <i>x</i> → 1 (denn <i>x</i><sup>0</sup> = 1), eine konstante Zahl → 0.</p><p>Beispiel (Buch S. 88): <i>f</i>(<i>x</i>) = 3<i>x</i>(<i>x</i><sup>2</sup> − 2) + 5 = 3<i>x</i><sup>3</sup> − 6<i>x</i> + 5 <span class="hint">(erst ausmultiplizieren!)</span> ⇒ <i>f</i>′(<i>x</i>) = 9<i>x</i><sup>2</sup> − 6.</p><p>Parameter werden wie Zahlen behandelt: <i>f</i>(<i>x</i>) = <i>a</i> · <i>x</i><sup>2</sup> ⇒ <i>f</i>′(<i>x</i>) = 2<i>a</i><i>x</i>.</p>`},
+ {id:"tn",txt:"Ich kann die Gleichung der Tangente und der Normalen an den Graphen einer Funktion in einem bestimmten Punkt bestimmen. Ich kann den Steigungswinkel in diesem Punkt bestimmen.",buch:"Merkkasten S. 92, Beispiel 1 und 2 S. 92",ueb:"S. 93 Nr. 2, 3 und 4, Nr. 5 (Test 1) und 6",blatt:"Einstieg III.5 · Trainingsblätter III.5 · EXTRA Das tangiert uns (Spiel) · Check-out Nr. 7",
+  kurz:`<p><b>Tangente</b> in P(<i>x</i><sub>0</sub> | <i>f</i>(<i>x</i><sub>0</sub>)): <i>t</i>(<i>x</i>) = <i>m</i><sub>t</sub> · <i>x</i> + <i>b</i> mit <i>m</i><sub>t</sub> = <i>f</i>′(<i>x</i><sub>0</sub>).<br><b>Normale</b> (senkrecht zur Tangente): <i>n</i>(<i>x</i>) = <i>m</i><sub>n</sub> · <i>x</i> + <i>c</i> mit <i>m</i><sub>n</sub> = −<span class="m"><span class="frac"><span>1</span><span><i>m</i><sub>t</sub></span></span></span>, also <i>m</i><sub>t</sub> · <i>m</i><sub>n</sub> = −1.</p><p><b>Beispiel 1</b> (Buch S. 92): <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup>, <i>x</i><sub>0</sub> = −1</p><div class="rech"><i>f</i>′(<i>x</i>) = 3<i>x</i><sup>2</sup>, <i>f</i>′(−1) = 3 ⇒ <i>m</i><sub>t</sub> = 3 und <i>m</i><sub>n</sub> = −<span class="frac"><span>1</span><span>3</span></span><br><i>f</i>(−1) = −1, also liegt P(−1 | −1) auf <i>t</i>:<br>−1 = 3 · (−1) + <i>b</i> <span>| + 3</span><br>2 = <i>b</i> ⇒ <i>t</i>(<i>x</i>) = 3<i>x</i> + 2<br>−1 = −<span class="frac"><span>1</span><span>3</span></span> · (−1) + <i>c</i> <span>| − <span class="frac"><span>1</span><span>3</span></span></span><br>−<span class="frac"><span>4</span><span>3</span></span> = <i>c</i> ⇒ <i>n</i>(<i>x</i>) = −<span class="frac"><span>1</span><span>3</span></span><i>x</i> − <span class="frac"><span>4</span><span>3</span></span></div><p><b>Steigungswinkel</b>: tan(α) = <i>f</i>′(<i>x</i><sub>0</sub>) = <i>m</i><sub>t</sub>, also α = tan<sup>−1</sup>(<i>m</i><sub>t</sub>). Beispiel 2: <i>f</i>′(0) = 3 ⇒ α = tan<sup>−1</sup>(3) ≈ 71,6°. Bei negativer Steigung ergibt sich ein negativer Winkel.</p>`}
+];
+const EMO=["😰","🙁","🙂","😄"];
+
+/* ================= Arbeitsblätter ================= */
+const SHEETS=[
+ {title:"Pflicht: Einstiegsblätter",hint:"Diese Blätter bearbeiten alle. Hake ab, was du erledigt hast.",items:[
+  {id:"e1",name:"III.1 Einstieg: Mittlere Änderungsrate – Differenzenquotient"},
+  {id:"e2",name:"III.2 Einstieg: Momentane Änderungsrate – Ableitung"},
+  {id:"e3",name:"III.3 Einstieg: Die Ableitungsfunktion"},
+  {id:"e4",name:"III.4 Einstieg: Ableitungsregeln"},
+  {id:"e5",name:"III.5 Einstieg: Tangente und Normale"}]},
+ {title:"Stationenlernen: Einführung in die Differentialrechnung",hint:"Pflichtstationen bearbeiten alle, Wahlstationen sind zum Weiterüben, wenn du dich noch unsicher fühlst.",items:[
+  {id:"p1",name:"P1 Petras Schulweg",info:"Pflicht"},{id:"p2",name:"P2 Hungergefühl",info:"Pflicht"},{id:"w1",name:"W1 Ulis Fieberkurve",info:"Wahl"},{id:"w2",name:"W2 Lukas Fahrradtour",info:"Wahl"},
+  {id:"p3",name:"P3 Fahrplan der Zugspitzbahn",info:"Pflicht"},{id:"w3",name:"W3 Die Weltrekorde der Sprinter",info:"Wahl"},{id:"p4",name:"P4 Entwicklung von Wertpapieren",info:"Pflicht"},
+  {id:"p5",name:"P5 Die Radarfalle",info:"Pflicht"},{id:"w4",name:"W4 Höhenprofil einer Radtour",info:"Wahl"},{id:"p6",name:"P6 Die Ableitung (Lesestation)",info:"Pflicht"},
+  {id:"p7",name:"P7 Graphisches Ableiten 1",info:"Pflicht"},{id:"p8",name:"P8 Graphisches Ableiten 2 (f aus f′)",info:"Pflicht"},{id:"p9",name:"P9 Graphisches Ableiten 3 (f′ aus f)",info:"Pflicht"}]},
+ {title:"Freiwillig: Trainingsblätter, Extras und Check-out",hint:"Zum Weiterüben. Die Aufgaben auf dieser Seite sind ähnlich aufgebaut.",items:[
+  {id:"t1",name:"III.1 Trainingsblätter (leicht, mittel/schwer)"},{id:"t2",name:"III.2 Trainingsblätter (leicht, mittel/schwer)"},
+  {id:"x1",name:"III.2 EXTRA: Der Tangentensurfer"},{id:"x2",name:"III.2 EXTRA: Domino Funktionen und ihre Ableitungen"},{id:"x3",name:"III.2 EXTRA für zwei: Graph einer Ableitungsfunktion skizzieren"},
+  {id:"t3",name:"III.3 Trainingsblätter (leicht, mittel/schwer)"},{id:"t4",name:"III.4 Trainingsblätter (leicht, mittel/schwer)"},{id:"x4",name:"III.4 EXTRA: Ableitungsregeln Fitnesstraining"},
+  {id:"t5",name:"III.5 Trainingsblätter (leicht, mittel/schwer)"},{id:"x5",name:"III.5 EXTRA: Das tangiert uns (Spiel)"},
+  {id:"co",name:"Check-out Kapitel III",info:"Gute Klausurvorbereitung, mit Lösungen"},
+  {id:"kt",name:"Buch: Klausurtraining S. 95–97 und Probeklausur S. 99",info:"Lösungen im Buch S. 244 und S. 248, Rückblick zum Nachlesen S. 98"}]}
+];
+
+/* ================= Labor: Von der Sekante zur Tangente ================= */
+const LABF=[{c:[0,0,1],t:"<i>x</i><sup>2</sup>"},{c:[0,-2,0,0.5],t:"0,5<i>x</i><sup>3</sup> − 2<i>x</i>"},{c:[1,2,-0.5],t:"−0,5<i>x</i><sup>2</sup> + 2<i>x</i> + 1"}];
+function initLabor(){const box=document.getElementById("labor");if(!box)return;const g=id=>document.getElementById(id);
+  const upd=()=>{const F=LABF[+g("lf").value];const c=F.c,f=x=>P.eval(c,x),d=P.deriv(c);const x0=+g("lx").value;let h=Math.round(+g("lh").value*10)/10;g("vx").textContent=fmt(x0);g("vh").textContent=fmt(h);
+    const y0=f(x0),m=P.eval(d,x0);const showT=g("lt").checked;const lines=[],pts=[{x:x0,y:y0,label:"P"}];let info="";
+    if(h!==0){const y1=f(x0+h),ms=(y1-y0)/h;lines.push([x0-30,y0-30*ms,x0+30,y0+30*ms,"#c0392b"]);pts.push({x:x0+h,y:y1,label:"Q",color:"#c0392b"});
+      info=`<p>${pt("P",x0,rnd(y0,3))}, Q(${fmt(x0+h)} | ${fmt(y1,3)})</p><p><span style="color:#c0392b">Sekantensteigung</span> <span class="m"><span class="frac"><span><i>f</i>(${fmt(x0)} + <i>h</i>) − <i>f</i>(${fmt(x0)})</span><span><i>h</i></span></span></span> = <b>${fmt(ms,4)}</b></p>`}
+    else info=`<p><i>h</i> = 0 geht nicht: Dann fallen P und Q zusammen, und durch 0 darf man nicht teilen. Genau deshalb braucht man den <b>Grenzwert</b> für <i>h</i> → 0.</p>`;
+    if(showT){lines.push([x0-30,y0-30*m,x0+30,y0+30*m,"#e07b00"]);info+=`<p><span style="color:#e07b00">Tangentensteigung</span> <i>f</i>′(${fmt(x0)}) = <b>${fmt(m)}</b></p>`}
+    const tab=[1,0.1,0.01,0.001,-0.001,-0.01,-0.1,-1].map(hh=>`<tr><td>${fmt(hh)}</td><td>${fmt((f(x0+hh)-y0)/hh,4)}</td></tr>`).join("");
+    info+=`<table class="wt"><tr><th><i>h</i></th><th>Sekantensteigung</th></tr>${tab}</table>`;
+    g("labPlot").innerHTML=plot({xmin:-4,xmax:4,ymin:-5,ymax:6,w:330,h:360,fns:[{f,label:"f",lx:3.2}],lines,points:pts,id:"lab"});g("labInfo").innerHTML=`<p class="formel" style="text-align:left">${f_()} = ${F.t}</p>`+info};
+  ["lf","lx","lh","lt"].forEach(id=>g(id).addEventListener("input",upd));upd()}
+
+/* ================= Rendering ================= */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function standIdx(){if(typeof STAND==="undefined"||!STAND.bis)return -1;return ITEMS.findIndex(it=>it.id===STAND.bis)}
+function standHTML(t){return `<div class="stand">📍 Bis hier sind wir im Unterricht${STAND.datum?` (Stand: ${STAND.datum})`:""}<span>${t||"Die Themen darunter kommen noch. Du darfst aber gern schon hineinschauen."}</span></div>`}
+function later(i){const k=standIdx();return k>=0&&i>k}
+function renderChecklist(){const box=document.getElementById("cklist");const st=store.get("ck",{});
+  box.innerHTML=ITEMS.map((it,i)=>`${later(i)&&!later(i-1)?standHTML():""}<div class="ck${later(i)?" spaeter":""}"><div><div class="txt">${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</div><div class="meta">📘 Buch: ${it.buch} · Üben im Buch: ${it.ueb}${it.blatt?`<br>📄 ${it.blatt}`:""}<br>Übung auf dieser Seite: <a href="#blk-${it.id}">${EX[it.id].title}</a></div></div>
+   <div class="rate">${["vorher","nachher"].map(w=>`<div><span class="l">${w}</span>${EMO.map((e,k)=>`<button data-id="${it.id}" data-w="${w}" data-k="${k}" class="${(st[it.id]||{})[w]===k?"on":""}" title="${["unsicher","eher unsicher","eher sicher","sicher"][k]}">${e}</button>`).join("")}</div>`).join("")}</div></div>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=store.get("ck",{});s[b.dataset.id]=s[b.dataset.id]||{};const k=+b.dataset.k;s[b.dataset.id][b.dataset.w]=s[b.dataset.id][b.dataset.w]===k?null:k;store.set("ck",s);renderChecklist();renderLS()})}
+
+function fieldHTML(f,i,pre){const id=pre+"-"+i;
+  if(f.type==="num")return `<div class="field"><span class="lab">${f.label}</span><input class="in" id="${id}" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="point")return `<div class="field"><span class="lab">${f.label} (</span><input class="in" id="${id}-x" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span class="lab">|</span><input class="in" id="${id}-y" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span class="lab">)</span></div>`;
+  if(f.type==="term")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${f.ph||(f.v?"z. B. 6 + 2h":"z. B. 2x^3 - 4x + 1")}"><div class="keys">${[f.v||"x","^","(",")","/"].map(k=>`<button type="button" data-ins="${k}" data-for="${id}">${k==="^"?"x<sup>n</sup>":k}</button>`).join("")}</div></div>`;
+  if(f.type==="list")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" placeholder="z. B. -2; 0; 3"><span class="hint">Mehrere Zahlen mit Semikolon ; trennen. Gibt es keine, schreibe „keine“.</span></div>`;
+  if(f.type==="select")return `<div class="field"><span class="lab">${f.label}</span><select id="${id}"><option value="">– wählen –</option>${f.options.map((o,k)=>`<option value="${k}">${o}</option>`).join("")}</select>${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="choice")return `<div class="field"><span class="lab" style="width:100%">${f.label}</span><div class="radios${f.grid?" grid":""}">${f.options.map((o,k)=>`<label id="${id}-l${k}"><input type="radio" name="${id}" value="${k}"> <span>${o}</span></label>`).join("")}</div></div>`}
+/* Terme in h: h wird intern wie x gelesen; ein x im h-Term ist ein Fehler */
+function tv(f,s){s=String(s);if(!f.v)return s;if(/x/i.test(s))return "§";return s.replace(new RegExp(f.v,"gi"),"x")}
+function ansIndex(f){return f.ansText!==undefined?f.options.indexOf(f.ansText):f.ans}
+function mark(el,ok){if(!el)return;el.classList.remove("ok","bad");el.classList.add(ok?"ok":"bad")}
+function checkField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementById(s);
+  try{
+  if(f.type==="num"){const el=$(id);let ok=false;try{ok=Math.abs(parseNum(el.value)-f.ans)<=f.tol+1e-9}catch(e){}mark(el,ok);return ok}
+  if(f.type==="point"){const ex=$(id+"-x"),ey=$(id+"-y");let ox=false,oy=false;try{ox=Math.abs(parseNum(ex.value)-f.ans[0])<=f.tol+1e-9}catch(e){}try{oy=Math.abs(parseNum(ey.value)-f.ans[1])<=f.tol+1e-9}catch(e){}mark(ex,ox);mark(ey,oy);return ox&&oy}
+  if(f.type==="term"){const el=$(id);let ok=false;try{const r=parseTerm(tv(f,el.value));ok=sameFn(r.f,f.f)}catch(e){}mark(el,ok);return ok}
+  if(f.type==="list"){const el=$(id);let ok=false;try{const v=parseList(el.value).sort((a,b)=>a-b);const u=v.filter((x,k)=>k===0||Math.abs(x-v[k-1])>f.tol);ok=u.length===f.ans.length&&u.every((x,k)=>Math.abs(x-f.ans[k])<=f.tol+1e-9)}catch(e){}mark(el,ok);return ok}
+  if(f.type==="select"){const el=$(id);const ok=el.value!==""&&+el.value===ansIndex(f);mark(el,ok);return ok}
+  if(f.type==="choice"){const sel=document.querySelector(`input[name="${id}"]:checked`);f.options.forEach((o,k)=>$(id+"-l"+k).classList.remove("ok","bad"));if(!sel)return false;const ok=+sel.value===ansIndex(f);$(id+"-l"+sel.value).classList.add(ok?"ok":"bad");return ok}
+  }catch(e){return false}return false}
+function bindKeys(root){if(!root._fx){root._fx=1;root.addEventListener("focusin",e=>{if(e.target.matches("input.in"))root._last=e.target})}root.querySelectorAll("button[data-ins]").forEach(b=>b.onclick=()=>{const el=b.dataset.for?document.getElementById(b.dataset.for):(root._last&&root.contains(root._last)?root._last:root.querySelector("input.in"));if(!el)return;const k=b.dataset.ins;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;el.value=el.value.slice(0,s)+k+el.value.slice(e);el.focus();el.setSelectionRange(s+k.length,s+k.length)})}
+function inputHint(f,i,pre){/* prüft, ob Eingabe lesbar ist */const id=pre+"-"+i;const el=document.getElementById(id);if(!el||!el.value)return "";try{if(f.type==="term")parseTerm(tv(f,el.value));else if(f.type==="num")parseNum(el.value);else if(f.type==="list")parseList(el.value)}catch(e){return "Eine Eingabe konnte nicht gelesen werden. Prüfe Klammern und Zeichen. "}return ""}
+
+/* ================= Fehleranalyse ("Zeige meinen Fehler") ================= */
+const SUP={0:"⁰",1:"¹",2:"²",3:"³",4:"⁴",5:"⁵",6:"⁶",7:"⁷",8:"⁸"};
+function pw(n){return n===0?"der Zahl ohne x":n===1?"x":"x"+SUP[n]}
+function polyFit(fn){const xs=[-4,-3,-2,-1,0,1,2,3,4];const n=xs.length;const A=xs.map(x=>xs.map((_,j)=>x**j));const b=xs.map(x=>fn(x));
+  if(b.some(v=>!isFinite(v)))return null;
+  for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
+    for(let r=0;r<n;r++){if(r===i)continue;const m=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=m*A[i][c];b[r]-=m*b[i]}}
+  const c=b.map((v,i)=>{const w=v/A[i][i];return Math.abs(w-rnd(w,6))<1e-7?rnd(w,6):w});
+  for(const x of [0.5,1.7,-2.3,2.9,-0.8]){const v=fn(x),w=P.eval(c,x);if(!isFinite(v)||Math.abs(v-w)>1e-6*Math.max(1,Math.abs(v)))return null}
+  return c}
+function syntaxMsg(s){s=String(s);const o=(s.match(/\(/g)||[]).length,c=(s.match(/\)/g)||[]).length;
+  if(o!==c)return `Deine Eingabe hat ${o} öffnende, aber ${c} schließende Klammer${c===1?"":"n"}.`;
+  const bad=s.replace(/[0-9xX.,+\-−–*·⋅×/:^()\s²³⁴⁵]/g,"");if(bad)return `Das Zeichen „${bad[0]}“ kann ich nicht lesen. Erlaubt sind Zahlen, x, + − · / ^ und Klammern.`;
+  if(/[+\-−*/^]\s*$/.test(s))return "Deine Eingabe endet mit einem Rechenzeichen. Da fehlt noch etwas.";
+  if(/[+\-−*/^]\s*[+*/^]/.test(s))return "Zwei Rechenzeichen stehen direkt hintereinander.";
+  return "Deine Eingabe kann ich nicht lesen. Prüfe Klammern und Rechenzeichen."}
+function near(a,b,t){return Math.abs(a-b)<=t+1e-9}
+function diagValue(v,ans,tol,what){const w=what?what+": ":"";
+  if(ans!==0&&near(v,-ans,tol))return w+"Das Vorzeichen stimmt nicht.";
+  if(ans!==0&&v!==0&&near(1/v,ans,Math.max(tol,1e-6))&&!near(v,ans,tol))return w+"Das ist der Kehrwert. Hast du Zähler und Nenner vertauscht?";
+  if(near(v,ans,Math.max(0.1,0.05*Math.abs(ans))))return w+"Fast richtig. Prüfe die Rundung bzw. lies genauer ab.";
+  if(ans!==0&&(near(v,ans*10,tol)||near(v,ans/10,tol)))return w+"Die Ziffern stimmen, aber das Komma sitzt an der falschen Stelle.";
+  return w+"Der Wert stimmt nicht."}
+function diagTerm(f,val){let r;try{r=parseTerm(val)}catch(e){return [syntaxMsg(val)]}
+  const s=r.f,t=f.f;
+  if(sameFn(x=>-s(x),t))return ["Dein Term hat überall genau das falsche Vorzeichen. Wahrscheinlich fehlt ein Minuszeichen, zum Beispiel vor einer Klammer: −(a − b) = −a + b."];
+  if(!sameFn(s,x=>s(-x))&&sameFn(x=>s(-x),t))return ["Bei deinem Term sind x und −x vertauscht. Prüfe, ob du jedes x richtig durch (−x) ersetzt hast bzw. ob die Verschiebungsrichtung stimmt."];
+  const d=s(0.37)-t(0.37);if(isFinite(d)&&Math.abs(d)>1e-9&&sameFn(x=>s(x)-d,t))return [`Dein Term ist überall um ${fmt(Math.abs(d))} zu ${d>0?"groß":"klein"}. Prüfe die Zahl ohne x bzw. die Verschiebung in y-Richtung.`];
+  for(let h=-6;h<=6;h++){if(!h)continue;if(sameFn(s,x=>t(x+h)))return [`Dein Graph liegt um ${Math.abs(h)} nach ${h>0?"links":"rechts"} verschoben gegenüber dem richtigen. Denk dran: f(x − c) verschiebt nach rechts, f(x + c) nach links.`]}
+  const tv=t(1.3);if(Math.abs(tv)>1e-9){const k=s(1.3)/tv;if(Math.abs(k-1)>1e-9&&Math.abs(k+1)>1e-9&&sameFn(s,x=>k*t(x)))return [`Dein Term ist das ${fmt(rnd(k,3))}-Fache des richtigen. Prüfe den Streckfaktor bzw. den Vorfaktor.`]}
+  const ps=polyFit(s),pt=polyFit(t);
+  if(ps&&pt){const out=[];let oddSign=false;const n=Math.max(ps.length,pt.length);
+    for(let i=n-1;i>=0;i--){const a=ps[i]||0,b=pt[i]||0;if(Math.abs(a-b)<1e-6)continue;
+      if(Math.abs(b)<1e-9)out.push(`Dein Term enthält einen Summanden mit ${pw(i)}, den es im richtigen Ergebnis nicht gibt.`);
+      else if(Math.abs(a)<1e-9)out.push(`Bei dir fehlt der Summand mit ${pw(i)}.`);
+      else if(Math.abs(a+b)<1e-6){out.push(`Beim Summanden mit ${pw(i)} stimmt das Vorzeichen nicht.`);if(i%2)oddSign=true}
+      else out.push(`Beim Summanden mit ${pw(i)} stimmt die Zahl davor nicht.`)}
+    if(oddSign)out.push("Tipp: Bei ungeraden Hochzahlen bleibt das Minus erhalten, z. B. (−x)³ = −x³. Bei geraden fällt es weg: (−x)² = x². Und ein Minus vor einer Klammer ändert alle Vorzeichen in der Klammer.");
+    if(out.length)return out}
+  return ["Dein Term stimmt nicht mit dem richtigen überein. Geh deine Rechnung Schritt für Schritt durch."]}
+function diagList(f,val){let v;try{v=parseList(val)}catch(e){return [syntaxMsg(val)+" Trenne mehrere Zahlen mit Semikolon ;"]}
+  v=v.filter((x,i)=>v.findIndex(y=>near(x,y,f.tol))===i);
+  let miss=f.ans.filter(a=>!v.some(x=>near(x,a,f.tol))),extra=v.filter(x=>!f.ans.some(a=>near(x,a,f.tol)));const out=[];
+  extra=extra.filter(e=>{const j=miss.findIndex(m=>near(m,-e,f.tol));if(j>=0&&Math.abs(e)>1e-9){out.push(`Bei ${fmt(e)} stimmt das Vorzeichen nicht. Denk dran: Aus (x + a) = 0 folgt x = −a.`);miss.splice(j,1);return false}return true});
+  if(miss.some(m=>Math.abs(m)<1e-9)){out.push("Die Nullstelle x = 0 fehlt. Wenn du x (oder x²) ausklammerst, gilt x = 0 ∨ …");miss=miss.filter(m=>Math.abs(m)>1e-9)}
+  if(miss.length)out.push(`Es fehl${miss.length===1?"t noch eine Nullstelle":"en noch "+miss.length+" Nullstellen"}.`);
+  extra.forEach(e=>out.push(`${fmt(e)} ist keine Nullstelle. Mach die Probe durch Einsetzen.`));
+  if(!v.length&&f.ans.length)out.push("Die Funktion hat Nullstellen. Versuche auszuklammern.");
+  return out.length?out:["Prüfe deine Nullstellen noch einmal."]}
+function diagnoseField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementById(s);const lab=String(f.label).replace(/<[^>]+>/g,"").replace(/[:=(|]\s*$/,"").trim();
+  let msgs=[];
+  try{
+  if(f.type==="term"){const raw=$(id).value,v=tv(f,raw);msgs=f.v&&/x/i.test(raw)?["Gesucht ist ein Term mit h, nicht mit x."]:v.trim()?diagTerm(f,v):["Hier fehlt noch deine Eingabe."]}
+  else if(f.type==="list"){const v=$(id).value;msgs=v.trim()?diagList(f,v):["Hier fehlt noch deine Eingabe."]}
+  else if(f.type==="num"){const v=$(id).value;if(!v.trim())msgs=["Hier fehlt noch deine Eingabe."];else{let x;try{x=parseNum(v)}catch(e){msgs=[syntaxMsg(v)]}if(x!==undefined)msgs=[diagValue(x,f.ans,f.tol)]}}
+  else if(f.type==="point"){const vx=$(id+"-x").value,vy=$(id+"-y").value;if(!vx.trim()||!vy.trim())msgs=["Trage x- und y-Koordinate ein."];else{let x,y;try{x=parseNum(vx);y=parseNum(vy)}catch(e){msgs=[syntaxMsg(vx+" "+vy)]}
+      if(x!==undefined&&y!==undefined){if(near(x,f.ans[1],f.tol)&&near(y,f.ans[0],f.tol)&&!near(x,f.ans[0],f.tol))msgs=["Du hast x- und y-Koordinate vertauscht. Schreibweise: (x | y)."];
+        else{if(!near(x,f.ans[0],f.tol))msgs.push(diagValue(x,f.ans[0],f.tol,"x-Koordinate"));if(!near(y,f.ans[1],f.tol))msgs.push(diagValue(y,f.ans[1],f.tol,"y-Koordinate"))}}}}
+  else if(f.type==="select"||f.type==="choice"){const sel=f.type==="select"?$(id).value:(document.querySelector(`input[name="${id}"]:checked`)||{}).value;msgs=[sel===""||sel===undefined?"Du hast noch nichts ausgewählt.":"Diese Auswahl stimmt nicht. Lies den Tipp und überlege noch einmal."]}
+  }catch(e){msgs=["Deine Eingabe kann ich nicht auswerten."]}
+  return `<li><b>${lab||"Eingabe"}</b>: ${msgs.join(" ")}</li>`}
+
+let uid=0;
+function renderTaskInto(box,exId,lv,opts={}){
+  const t=EX[exId].gen(lv);const pre="t"+(++uid);box._task=t;box._pre=pre;
+  box.innerHTML=`<div class="q">${t.q}</div>${t.fields.map((f,i)=>fieldHTML(f,i,pre)).join("")}${t.fields.some(f=>/num|point|list/.test(f.type))?`<div class="field"><div class="keys">${["−",",","/"].map(k=>`<button type="button" data-ins="${k}">${k}</button>`).join("")}<span class="hint">Tippe zuerst in ein Eingabefeld und dann auf eine Taste.</span></div></div>`:""}
+   <div class="btns"><button class="btn pri" data-a="check">Prüfen</button><button class="btn" data-a="diag" hidden>🔍 Zeige meinen Fehler</button>${opts.test?"":`<button class="btn" data-a="tip">Tipp</button><button class="btn" data-a="sol">Lösung zeigen</button><button class="btn" data-a="new">Neue Aufgabe</button>`}</div>
+   <div class="fb"></div><div class="diag"></div><div class="tip">💡 ${t.tip}</div><div class="sol"><b>Lösung:</b> ${t.sol}</div>`;
+  bindKeys(box);
+  const fb=box.querySelector(".fb"),dg=box.querySelector(".diag"),db=box.querySelector('[data-a="diag"]');
+  box.querySelector('[data-a="check"]').onclick=e=>{
+    if(opts.test&&box._done)return;
+    let hint="";t.fields.forEach((f,i)=>hint+=inputHint(f,i,pre));
+    const res=t.fields.map((f,i)=>checkField(f,i,pre));const all=res.every(Boolean);const n=res.filter(Boolean).length;box._res=res;
+    fb.className="fb "+(all?"ok":"bad");dg.classList.remove("show");db.hidden=all;
+    fb.innerHTML=all?"✔ Richtig, sehr gut!":(hint||"")+(n?`Teilweise richtig (${n} von ${res.length}). Die rot markierten Eingaben stimmen noch nicht.`:"Das stimmt leider noch nicht. Schau dir den Tipp an oder versuche es noch einmal.");
+    if(opts.onResult)opts.onResult(all,box);
+    if(all&&!opts.test&&!box._counted){box._counted=true;const s=store.get("solved",{});s[exId]=s[exId]||{l:0,m:0,s:0};s[exId][lv]++;store.set("solved",s);updateCounts();renderLS()}
+    if(opts.test){box._done=true;e.target.disabled=true;box.querySelector(".sol").classList.add("show")}
+  };
+  db.onclick=()=>{const res=box._res||[];dg.innerHTML="🔍 <b>Das ist mir aufgefallen:</b><ul>"+t.fields.map((f,i)=>res[i]?"":diagnoseField(f,i,pre)).join("")+"</ul>";dg.classList.add("show")};
+  if(!opts.test){box.querySelector('[data-a="tip"]').onclick=()=>box.querySelector(".tip").classList.toggle("show");
+    box.querySelector('[data-a="sol"]').onclick=()=>box.querySelector(".sol").classList.toggle("show");
+    box.querySelector('[data-a="new"]').onclick=()=>renderTaskInto(box,exId,lv,opts)}
+}
+function renderBlocks(){const wrap=document.getElementById("bloecke");
+  wrap.innerHTML=ITEMS.map((it,i)=>`${later(i)&&!later(i-1)?standHTML():""}<section class="card block${later(i)?" spaeter":""}" id="blk-${it.id}"><h3><span class="num">${i+1}</span><span>${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</span></h3>
+   <details class="kurz"><summary>📖 Kurz erklärt</summary><div class="inner">${it.kurz}</div></details>
+   <div class="ex" data-ex="${it.id}"><div class="head"><span class="badge">ÜBUNG</span><span>${EX[it.id].title}</span><span class="count"></span></div><div class="body" hidden>
+     <div class="levels">Schwierigkeit: <button data-lv="l" class="on"><span class="dot l"></span>leicht</button><button data-lv="m" class="m"><span class="dot m"></span>mittel</button><button data-lv="s" class="s"><span class="dot s"></span>schwierig</button></div>
+     <div class="task"></div></div></div></section>`).join("");
+  wrap.querySelectorAll(".ex").forEach(ex=>{const id=ex.dataset.ex,body=ex.querySelector(".body"),task=ex.querySelector(".task");let lv="l";
+    const open=()=>{if(body.hidden){body.hidden=false;if(!task._task)renderTaskInto(task,id,lv)}else body.hidden=true};
+    ex.querySelector(".head").onclick=open;
+    ex.querySelectorAll(".levels button").forEach(b=>b.onclick=()=>{lv=b.dataset.lv;ex.querySelectorAll(".levels button").forEach(x=>x.classList.toggle("on",x===b));renderTaskInto(task,id,lv)})});
+  updateCounts()}
+function updateCounts(){const s=store.get("solved",{});document.querySelectorAll(".ex").forEach(ex=>{const c=s[ex.dataset.ex];const n=c?c.l+c.m+c.s:0;ex.querySelector(".count").textContent=n?`✔ ${n}× richtig`:""})}
+
+/* Arbeitsblätter */
+function renderSheets(){const box=document.getElementById("sheets");if(!box||typeof SHEETS==="undefined")return;const st=store.get("sheets",{});
+  box.innerHTML=SHEETS.map(g=>`<h3 class="sh">${g.title}</h3><p class="hint" style="margin:.2em 0 .5em">${g.hint}</p>${g.items.map(s=>`<label class="sheet"><input type="checkbox" data-s="${s.id}" ${st[s.id]?"checked":""}><span><b>${s.name}</b>${s.info?`<br><span class="hint">${s.info}</span>`:""}</span></label>`).join("")}`).join("");
+  box.querySelectorAll("input[data-s]").forEach(c=>c.onchange=()=>{const s=store.get("sheets",{});s[c.dataset.s]=c.checked;store.set("sheets",s)})}
+/* Abschlusstest */
+function startTest(){const box=document.getElementById("testBox");box.innerHTML="";const res={};store.set("test",{});
+  ITEMS.forEach((it,i)=>{if(later(i)&&!later(i-1)){const m=document.createElement("div");m.innerHTML=standHTML("Die Aufgaben darunter kannst du überspringen oder schon ausprobieren.");box.appendChild(m.firstChild)}const d=document.createElement("div");d.className="testitem"+(later(i)?" spaeter":"");d.innerHTML=`<h4>Aufgabe ${i+1} <span style="font-weight:400;color:var(--grau)">(${EX[it.id].title})</span></h4><div></div>`;box.appendChild(d);
+    renderTaskInto(d.lastChild,it.id,"m",{test:true,onResult:(ok)=>{const t=store.get("test",{});t[it.id]=ok;store.set("test",t);showTestSum();renderLS()}})});
+  showTestSum()}
+function showTestSum(){const t=store.get("test",{});const done=Object.keys(t).length;const ok=Object.values(t).filter(Boolean).length;const el=document.getElementById("testSum");
+  if(!done){el.textContent="";return}
+  const wrong=ITEMS.filter(it=>t[it.id]===false);
+  el.innerHTML=`Bisher: ${ok} von ${done} bearbeiteten Aufgaben richtig${done===ITEMS.length?" (Test vollständig)":""}.`+(wrong.length?`<br><span style="font-weight:400">Übe noch einmal: ${wrong.map(it=>`<a href="#blk-${it.id}">${EX[it.id].title}</a>`).join(", ")}</span>`:"")}
+
+/* Lernstand */
+function renderLS(){const ck=store.get("ck",{}),s=store.get("solved",{}),t=store.get("test",{});
+  document.getElementById("lsDate").textContent=new Date().toLocaleDateString("de-DE");
+  document.getElementById("lsTable").innerHTML=`<table class="ls"><tr><th>Das muss ich können</th><th>vorher</th><th>nachher</th><th>Übungen richtig</th><th>Test</th></tr>${ITEMS.map(it=>{const c=ck[it.id]||{};const so=s[it.id];const n=so?`${so.l+so.m+so.s} <span class="hint">(${so.l}/${so.m}/${so.s})</span>`:"–";
+    return `<tr><td>${it.txt}</td><td class="c">${c.vorher!=null?EMO[c.vorher]:"–"}</td><td class="c">${c.nachher!=null?EMO[c.nachher]:"–"}</td><td>${n}</td><td class="c">${t[it.id]===true?"✔":t[it.id]===false?"✘":"–"}</td></tr>`}).join("")}</table><p class="hint">Übungen richtig: gesamt (leicht/mittel/schwierig)</p>`}
+
+document.getElementById("testStart").onclick=()=>{document.getElementById("testStart").textContent="Neuen Test starten";startTest()};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Wirklich alle Einschätzungen, Zähler, Arbeitsblatt-Haken und Testergebnisse auf diesem Gerät löschen?")){store.clear();renderChecklist();renderSheets();updateCounts();renderLS();document.getElementById("testBox").innerHTML="";showTestSum()}};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#blk-"]');if(!a)return;const ex=document.querySelector(a.getAttribute("href")+" .ex");if(ex&&ex.querySelector(".body").hidden)ex.querySelector(".head").click()});
+renderChecklist();renderSheets();renderBlocks();renderLS();showTestSum();initLabor();
+</script>
+</body>
+</html>
