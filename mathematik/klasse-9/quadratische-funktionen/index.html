@@ -319,7 +319,7 @@ let plotId=0;
 
 /* ===== UNTERRICHTSSTAND: hier eintragen, bis zu welchem Checklistenpunkt ihr im Unterricht seid =====
    bis: id des letzten behandelten Punkts (zeichnen, punkt, ablesen, umf, auf, anw) – oder "" für keine Markierung */
-const STAND={bis:"anw",datum:"10.12.2026"};
+const STAND={bis:"anw",datum:"10.12.2026",hinweis:"Das letzte Kapitel (8: Schnittpunkte) erarbeiten wir nach den Weihnachtsferien."};
 
 /* ================= Hilfen für quadratische Funktionen (Klasse 9) ================= */
 function aHTML(a){if(a===1)return "";if(a===-1)return MINUS;return fmt(a)}
@@ -606,7 +606,7 @@ const EMO=["😰","🙁","🙂","😄"];
 /* ================= Rendering ================= */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function standIdx(){if(typeof STAND==="undefined"||!STAND.bis)return -1;return ITEMS.findIndex(it=>it.id===STAND.bis)}
-function standHTML(t){return `<div class="stand">📍 Bis hier sind wir im Unterricht${STAND.datum?` (Stand: ${STAND.datum})`:""}<span>${t||"Die Themen darunter kommen noch. Du darfst aber gern schon hineinschauen."}</span></div>`}
+function standHTML(t){return `<div class="stand">📍 Bis hier sind wir im Unterricht${STAND.datum?` (Stand: ${STAND.datum})`:""}<span>${STAND.hinweis?`<b>${STAND.hinweis}</b><br>`:""}${t||"Die Themen darunter kommen noch. Du darfst aber gern schon hineinschauen."}</span></div>`}
 function later(i){const k=standIdx();return k>=0&&i>k}
 function renderChecklist(){const box=document.getElementById("cklist");const st=store.get("ck",{});
   box.innerHTML=ITEMS.map((it,i)=>`${later(i)&&!later(i-1)?standHTML():""}<div class="ck${later(i)?" spaeter":""}"><div><div class="txt">${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</div><div class="meta">📘 Buch: ${it.buch} · Üben im Buch: ${it.ueb}${it.blatt?`<br>📄 ${it.blatt}`:""}<br>Übung auf dieser Seite: <a href="#blk-${it.id}">${EX[it.id].title}</a></div></div>
