@@ -132,6 +132,7 @@ footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
 .zplchk{display:block;margin:4px 0;font-weight:600;cursor:pointer}.zplchk input{width:18px;height:18px;vertical-align:-3px;margin-right:6px}.zpltxt p{margin:8px 0}a.btn{text-decoration:none;display:inline-block}
 .ptab{border-collapse:collapse;font-size:1.25em;margin:4px 0 8px}.ptab td{padding:0 3px;text-align:center}.ptab .gap{width:28px}.ptab tr.idx td{font-size:.62em;color:#d6e2d8}.tline{margin:6px 0}.tnote{border-left:2px solid #f3f6f2;padding:4px 0 4px 12px;align-self:start}
 .tafel2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:6px 0 10px}.tafel2>div+div{border-left:2px solid #f3f6f2;padding-left:16px}table.gl{border-collapse:collapse;margin:4px 0}table.gl td{padding:2px 5px;white-space:nowrap}table.gl td.r{text-align:right}table.gl td.l{text-align:left}table.gl td.op{border-left:2px solid #f3f6f2;padding-left:8px;font-size:.92em}@media (max-width:640px){.tafel2{grid-template-columns:1fr}.tafel2>div+div{border-left:0;padding-left:0}}
+.standnote{font-weight:700;margin:4px 0;color:#7a5a00}
 </style>
 </head>
 <body>
@@ -200,8 +201,9 @@ const PREFIX="k8-linfkt-";
    nach:  Kürzel des letzten Checklistenpunkts, den wir im Unterricht schon hatten
           (info, wt, sd, gg, ga, sk, zp, ns, sp)
           nach:"" blendet die Markierung aus
-   datum: wird neben der Markierung angezeigt */
-const STAND={nach:"ns",datum:"16.12.2026"};
+   datum: wird neben der Markierung angezeigt
+   hinweis: optionaler Zusatztext unter der Markierung ("" = keiner) */
+const STAND={nach:"ns",datum:"22.12.2026",hinweis:"📅 Die Sachkontextaufgaben (Punkt 9) folgen im neuen Jahr."};
 /* ================= Speicher ================= */
 const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}},
@@ -772,7 +774,7 @@ const SHEETS=[
 /* ================= Unterrichtsstand ================= */
 const ST_IDX=(typeof STAND!=="undefined"&&STAND.nach)?ITEMS.findIndex(it=>it.id===STAND.nach):-1;
 function later(i){return ST_IDX>=0&&i>ST_IDX}
-function standHTML(){return `<div class="stand">📍 Bis hier sind wir im Unterricht${STAND.datum?` <span class="hint">(Stand: ${STAND.datum})</span>`:""}<div class="hint">Alles darunter kommt noch. Du darfst schon reinschauen, musst es aber noch nicht können.</div></div>`}
+function standHTML(){return `<div class="stand">📍 Bis hier sind wir im Unterricht${STAND.datum?` <span class="hint">(Stand: ${STAND.datum})</span>`:""}${STAND.hinweis?`<div class="standnote">${STAND.hinweis}</div>`:""}<div class="hint">Alles darunter kommt noch. Du darfst schon reinschauen, musst es aber noch nicht können.</div></div>`}
 function withStand(arr){return arr.map((h,i)=>h+(i===ST_IDX&&ST_IDX<ITEMS.length-1?standHTML():"")).join("")}
 function testItems(){return ST_IDX>=0?ITEMS.slice(0,ST_IDX+1):ITEMS}
 const EMO=["😰","🙁","🙂","😄"];
@@ -833,7 +835,7 @@ function renderTaskInto(box,exId,lv,opts={}){
     box.querySelector('[data-a="new"]').onclick=()=>renderTaskInto(box,exId,lv,opts)}
 }
 function renderBlocks(){const wrap=document.getElementById("bloecke");
-  wrap.innerHTML=withStand(ITEMS.map((it,i)=>`<section class="card block${later(i)?" spaeter":""}" id="blk-${it.id}"><h3><span class="num">${i+1}</span><span>${later(i)?'<span class="kn">kommt noch</span> ':""}${it.txt}</span></h3>
+  wrap.innerHTML=withStand(ITEMS.map((it,i)=>`<section class="card block${later(i)?" spaeter":""}" id="blk-${it.id}"><h3><span class="num">${i+1}</span><span>${later(i)?'<span class="kn">kommt noch</span> ':""}${it.txt}</span></h3>${later(i)&&it.id==="sp"&&STAND.hinweis?`<p class="standnote">${STAND.hinweis} Du darfst die Übungen aber schon ausprobieren.</p>`:""}
    <details class="kurz"><summary>📖 Kurz erklärt</summary><div class="inner">${it.kurz}</div></details>
    <div class="ex" data-ex="${it.id}"><div class="head"><span class="badge">ÜBUNG</span><span>${EX[it.id].title}</span><span class="count"></span></div><div class="body" hidden>
      <div class="levels">Schwierigkeit: <button data-lv="l" class="on"><span class="dot l"></span>leicht</button><button data-lv="m" class="m"><span class="dot m"></span>mittel</button><button data-lv="s" class="s"><span class="dot s"></span>schwierig</button></div>
