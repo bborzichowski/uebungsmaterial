@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Untersuchung von Funktionen (EF) – Übungsmaterial</title>
+<style>
+:root{--blau:#1f4e8c;--blau-hell:#eaf1fb;--gelb:#fff8e1;--gelb-rand:#f2d98a;--gruen:#2e8b57;--rot:#c0392b;--orange:#e0a100;--grau:#5b6573;--rand:#d8dee8;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#1d2330;line-height:1.5;font-size:16px}
+main{max-width:920px;margin:0 auto;padding:16px}
+a{color:var(--blau)}
+.crumb{font-size:.85rem;color:var(--grau)}
+h1{color:var(--blau);margin:.2em 0 .1em;font-size:1.9rem}
+.sub{color:var(--grau);margin:0 0 1em}
+.card{background:#fff;border:1px solid var(--rand);border-radius:10px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{margin:0 0 .6em;font-size:1.3rem}
+.hinweis{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.intro ol{padding-left:1.3em}.intro li{margin:.35em 0}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:.2em}
+.dot.l{background:var(--gruen)}.dot.m{background:var(--orange)}.dot.s{background:var(--rot)}
+/* Checkliste */
+.ck{border-top:1px solid var(--rand);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:start}
+.ck:first-of-type{border-top:none}
+.ck .txt{font-weight:500}
+.ck .meta{font-size:.85rem;color:var(--grau);margin-top:4px}
+.ck .meta a{font-weight:500}
+.rate{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--grau)}
+.rate div{display:flex;align-items:center;gap:3px}
+.rate span.l{width:52px;text-align:right;margin-right:4px}
+.rate button{border:1px solid var(--rand);background:#fff;border-radius:6px;font-size:1.15rem;padding:1px 5px;cursor:pointer;filter:grayscale(1);opacity:.55}
+.rate button.on{filter:none;opacity:1;border-color:var(--blau);background:var(--blau-hell)}
+@media (max-width:640px){.ck{grid-template-columns:1fr}.rate span.l{text-align:left}}
+/* Übungsblöcke */
+.block h3{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:1.05rem}
+.num{flex:none;background:var(--blau);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+details.kurz{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+details.kurz summary{cursor:pointer;font-weight:600}
+details.kurz .inner{padding-top:6px}
+.ex{border:1px solid var(--rand);border-radius:8px}
+.ex>.head{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;font-weight:600}
+.badge{background:var(--blau);color:#fff;font-size:.7rem;border-radius:4px;padding:2px 6px;letter-spacing:.05em}
+.ex .count{margin-left:auto;font-size:.8rem;color:var(--gruen);font-weight:500}
+.ex .body{border-top:1px solid var(--rand);padding:12px}
+.levels{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--grau);margin-bottom:10px}
+.levels button{border:1px solid var(--rand);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.levels button.on{background:#e8f5ee;border-color:var(--gruen)}
+.levels button.on.m{background:#fff6dc;border-color:var(--orange)}
+.levels button.on.s{background:#fdecea;border-color:var(--rot)}
+.q{margin:6px 0 10px}
+.formel{text-align:center;font-size:1.2rem;margin:10px 0;font-family:"Times New Roman",Georgia,serif}
+span.m,.formel{font-family:"Times New Roman",Georgia,serif}
+span.m i,.formel i{font-style:italic}
+.field{margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.field .lab{font-size:1rem}
+input.in{font-size:1rem;padding:6px 8px;border:1px solid #b9c2d0;border-radius:6px;width:90px}
+input.in.wide{width:min(340px,100%)}
+@media (max-width:480px){input.in:not(.wide){width:64px}}
+input.in.ok,select.ok{border-color:var(--gruen);background:#eef9f2}
+input.in.bad,select.bad{border-color:var(--rot);background:#fdf0ee}
+select{font-size:1rem;padding:5px;border:1px solid #b9c2d0;border-radius:6px}
+.radios{display:flex;flex-direction:column;gap:4px;width:100%}
+.radios label{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:1px solid transparent;border-radius:6px;cursor:pointer}
+.radios label.ok{border-color:var(--gruen);background:#eef9f2}
+.radios label.bad{border-color:var(--rot);background:#fdf0ee}
+.keys{display:flex;gap:4px;flex-wrap:wrap;width:100%}
+.keys button{min-width:36px;padding:4px 8px;border:1px solid var(--rand);background:#f7f8fb;border-radius:6px;cursor:pointer;font-size:.95rem}
+.hint{font-size:.8rem;color:var(--grau);width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--rand);background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:.95rem}
+.btn.pri{background:var(--blau);color:#fff;border-color:var(--blau)}
+.fb{margin-top:10px;padding:8px 12px;border-radius:6px;display:none}
+.fb.ok{display:block;background:#eef9f2;border:1px solid #9fd8b6}
+.fb.bad{display:block;background:#fdf0ee;border:1px solid #efb3ab}
+.rech{font-family:"Times New Roman",Georgia,serif;font-size:1.05rem;line-height:1.9;margin:8px 0 8px 8px}.rech span{color:var(--grau);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.85rem;margin-left:10px}
+.diag{margin-top:10px;padding:8px 12px;border-radius:6px;background:#fff6e5;border:1px solid #f0c987;display:none}.diag.show{display:block}.diag ul{margin:6px 0 0;padding-left:1.2em}.diag li{margin:4px 0}
+.tip,.sol{margin-top:10px;padding:8px 12px;border-radius:6px;background:var(--blau-hell);border:1px solid #c5d6ef;display:none}
+.tip.show,.sol.show{display:block}
+svg.plot{display:block;margin:8px auto;max-width:100%;height:auto;background:#fff}
+table.wt{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+table.wt td,table.wt th{border:1px solid #b9c2d0;padding:4px 9px;text-align:center}
+table.wt th{background:#f1f4f9;font-weight:600;text-align:left}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+/* Test & Lernstand */
+.testitem{border:1px solid var(--rand);border-radius:8px;padding:12px;margin:12px 0}
+.testitem h4{margin:0 0 6px;font-size:1rem}
+.testres{font-weight:600;margin-top:8px}
+table.ls{width:100%;border-collapse:collapse;font-size:.92rem}
+table.ls td,table.ls th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.ls td.c{text-align:center;font-size:1.15rem}
+.printhead{display:none}
+footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
+@media print{
+  body{background:#fff}
+  main>*:not(#lernstand){display:none!important}
+  #lernstand{border:none;box-shadow:none}
+  #lernstand .btns{display:none}
+  .printhead{display:block}
+}
+/* Arbeitsblätter, Graphen-Auswahl */
+.tscroll{overflow-x:auto;max-width:100%}
+.radios.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.radios.grid label{flex-direction:column;align-items:center;border-color:var(--rand)}
+.radios.grid svg.plot{margin:2px auto}
+h3.sh{font-size:1.02rem;margin:14px 0 2px}
+label.sheet{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-top:1px solid var(--rand);cursor:pointer}
+label.sheet input{margin-top:4px;transform:scale(1.25)}
+/* Labor & GeoGebra */
+.labgrid{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:start}
+@media (max-width:700px){.labgrid{grid-template-columns:1fr}}
+.labctrl label{display:block;margin:6px 0 10px;font-size:.95rem}
+.labctrl input[type=range]{width:100%;max-width:320px;display:block}
+table.gg{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+table.gg td,table.gg th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.gg code{background:#f1f4f9;padding:1px 5px;border-radius:4px;white-space:nowrap}
+code{font-size:.92em}
+table.wt.li td{text-align:left}
+.labgrid>*{min-width:0}
+@media screen{#lsTable{overflow-x:auto}}
+/* Unterrichtsstand: gelber Balken */
+.stand{margin:18px 0;padding:12px 16px;background:#ffe14d;border-left:8px solid #e0a800;border-radius:8px;font-weight:700;color:#3d3000;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.stand span{font-weight:400;display:block;font-size:.9rem;color:#3d3000}
+.spaeter{opacity:.6;transition:opacity .2s}.spaeter:hover,.spaeter:focus-within{opacity:1}
+.spaeter-tag{display:inline-block;font-size:.72rem;font-weight:600;background:#eef1f6;color:var(--grau);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../../../">Übersicht</a> › Mathematik › <a href="../">EF</a></div>
+  <h1>Untersuchung von Funktionen</h1>
+  <p class="sub">Klausurvorbereitung EF: Kapitel IV (Monotonie, Extremstellen, Krümmungsverhalten, Wendestellen, Funktionen in Sachzusammenhängen)</p>
+  <noscript><div class="hinweis">Für die Übungen muss JavaScript eingeschaltet sein.</div></noscript>
+
+  <section class="card intro">
+    <h2>So übst du mit dieser Seite</h2>
+    <div class="hinweis">🔒 Diese Seite ist nur für dich zum Üben. <b>Nichts von dem, was du hier eingibst, löst oder einschätzt, wird übertragen</b> – weder an deine Lehrkraft noch an jemand anderen. Es wird nichts benotet. Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert.</div>
+    <ol>
+      <li><b>Vorher einschätzen:</b> Geh die Checkliste durch und schätze dich bei jeder Zeile ehrlich ein (Zeile „vorher“). Dort steht auch, wo du im Buch nachlesen kannst.</li>
+      <li><b>Üben:</b> Übe vor allem die Punkte, bei denen du unsicher bist. Die Aufgaben werden jedes Mal neu erzeugt, du kannst also beliebig oft üben.</li>
+      <li><b>Testen:</b> Mach den Abschlusstest. Er zeigt dir, was du noch einmal üben solltest.</li>
+      <li><b>Nachher einschätzen und sichern:</b> Schätze dich noch einmal ein (Zeile „nachher“). Unter „Mein Lernstand“ siehst du alles auf einen Blick und kannst es als PDF speichern.</li>
+    </ol>
+    <p>Jede Übung gibt es in drei Stufen: <span class="dot l"></span>leicht, <span class="dot m"></span>mittel, <span class="dot s"></span>schwierig. Fang mit Grün an und steigere dich.</p>
+    <p>✏️ Schreib Nebenrechnungen ins Heft oder aufs iPad, so wie in der Klausur. Der <b>gelbe Balken</b> zeigt, bis wohin wir im Unterricht gekommen sind.</p>
+    <p class="hint">Eingabe-Tipps: Potenzen mit <b>^</b> (z. B. <code>3x^2 - 4x + 1</code>), Dezimalzahlen mit Komma (<code>0,5</code>), Brüche mit <b>/</b> (<code>-1/3x + 2/3</code>), mehrere Zahlen mit Semikolon trennen (<code>-2; 0; 3</code>). Auf zwei Nachkommastellen gerundete Werte werden bei Brüchen auch akzeptiert (<code>1,33</code> statt <code>4/3</code>).</p>
+  </section>
+
+  <section class="card">
+    <h2>Erst wiederholen? (Check-in)</h2>
+    <p>Das brauchst du für Kapitel IV. Im Buch gibt es dazu einen kurzen Test auf S. 103 (Lösungen S. 249).</p>
+    <div class="tscroll"><table class="gg">
+      <tr><th>Das solltest du schon können</th><th>Hier kannst du es üben</th></tr>
+      <tr><td>Nullstellen ganzrationaler Funktionen bestimmen (Ausklammern, pq-Formel)</td><td><a href="../ganzrationale-funktionen/#blk-ns">Nullstellen</a></td></tr>
+      <tr><td>den Graphen der Ableitungsfunktion skizzieren</td><td><a href="../ableitung/#blk-af">Graph der Ableitungsfunktion</a></td></tr>
+      <tr><td>mit den Ableitungsregeln ableiten</td><td><a href="../ableitung/#blk-ar">Ableitungsregeln</a></td></tr>
+      <tr><td>die Gleichung einer Tangente bestimmen</td><td><a href="../ableitung/#blk-tn">Tangente und Normale</a></td></tr>
+      <tr><td>die Ableitung im Sachzusammenhang deuten</td><td>Buch S. 78 und S. 103 Nr. 5</td></tr>
+    </table></div>
+  </section>
+
+  <section class="card" id="checkliste">
+    <h2>Checkliste: Das muss ich können</h2>
+    <div class="hinweis">🔒 Deine Einschätzung ist nur für dich. Sie wird nicht übertragen, deine Lehrkraft sieht sie nicht. Sei also ruhig ehrlich zu dir selbst.</div>
+    <div id="cklist"></div>
+  </section>
+
+  <section class="card" id="arbeitsblaetter">
+    <h2>Meine Arbeitsblätter</h2>
+    <div id="sheets"></div>
+  </section>
+
+  <section class="card" id="labor">
+    <h2>🔬 f, f′ und f″ im Vergleich</h2>
+    <p>Schieb die Stelle <i>x</i> von links nach rechts und beobachte alle drei Graphen gleichzeitig. Was passiert bei <i>f</i>, wenn <i>f</i>′ oder <i>f</i>″ eine Nullstelle hat?</p>
+    <div class="labgrid">
+      <div id="labPlot"></div>
+      <div class="labctrl">
+        <label>Funktion <select id="lf" style="max-width:100%"></select></label>
+        <label>Stelle <i>x</i> = <b id="vx"></b><input type="range" id="lx" min="-2" max="4" step="0.25" value="-1"></label>
+        <label>Graph färben nach <select id="lc"><option value="">gar nicht</option><option value="m">Monotonie</option><option value="k">Krümmung</option></select></label>
+        <div id="labInfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="ueberblick">
+    <h2>🧭 Überblick: Welche Ableitung brauche ich wofür?</h2>
+    <div class="tscroll"><table class="gg">
+      <tr><th>Gesucht</th><th>Notwendige Bedingung</th><th>Hinreichende Bedingung</th></tr>
+      <tr><td><b>Nullstelle</b></td><td colspan="2"><i>f</i>(<i>x</i>) = 0 lösen</td></tr>
+      <tr><td><b>Hochpunkt</b></td><td><i>f</i>′(<i>x</i><sub>0</sub>) = 0</td><td><i>f</i>″(<i>x</i><sub>0</sub>) &lt; 0 oder <i>f</i>′ wechselt von + nach −</td></tr>
+      <tr><td><b>Tiefpunkt</b></td><td><i>f</i>′(<i>x</i><sub>0</sub>) = 0</td><td><i>f</i>″(<i>x</i><sub>0</sub>) &gt; 0 oder <i>f</i>′ wechselt von − nach +</td></tr>
+      <tr><td><b>Wendepunkt</b></td><td><i>f</i>″(<i>x</i><sub>0</sub>) = 0</td><td><i>f</i>‴(<i>x</i><sub>0</sub>) ≠ 0 oder <i>f</i>″ wechselt das Vorzeichen</td></tr>
+      <tr><td><b>Sattelpunkt</b></td><td colspan="2">Wendepunkt, bei dem zusätzlich <i>f</i>′(<i>x</i><sub>0</sub>) = 0 ist</td></tr>
+      <tr><td><b>Monotonie</b></td><td colspan="2">Vorzeichen von <i>f</i>′: + steigt, − fällt</td></tr>
+      <tr><td><b>Krümmung</b></td><td colspan="2">Vorzeichen von <i>f</i>″: + linksgekrümmt, − rechtsgekrümmt</td></tr>
+    </table></div>
+    <p><b>Merkregel N-E-W</b> (vgl. Buch S. 124 Nr. 8): <b>N</b>ullstelle, <b>E</b>xtremstelle, <b>W</b>endestelle. Von Zeile zu Zeile rückt alles um einen Platz weiter.</p>
+    <table class="wt"><tr><th><i>f</i></th><td>N</td><td><b>E</b></td><td><b>W</b></td><td></td><td></td></tr><tr><th><i>f</i>′</th><td></td><td><b>N</b></td><td><b>E</b></td><td>W</td><td></td></tr><tr><th><i>f</i>″</th><td></td><td></td><td><b>N</b></td><td>E</td><td>W</td></tr></table>
+    <p class="hint">So liest du es: Wo <i>f</i> eine Extremstelle (E) hat, hat <i>f</i>′ eine Nullstelle (N). Abwärts gilt das bei ganzrationalen Funktionen immer (ohne Randextrema). Aufwärts gilt es nur, wenn an der Nullstelle auch das Vorzeichen wechselt.</p>
+  </section>
+
+  <section class="card" id="geogebra">
+    <h2>💻 Mit GeoGebra arbeiten</h2>
+    <p>Die Befehle orientieren sich an der GeoGebra-Befehlsliste der Fachschaft. Im hilfsmittelfreien Teil der Klausur rechnest du von Hand.</p>
+    <div class="tscroll"><table class="gg">
+      <tr><th>Was?</th><th>Eingabe</th></tr>
+      <tr><td>Funktion zeichnen</td><td><code>f(x)=x^3-3x^2+1</code></td></tr>
+      <tr><td>Ableitungen</td><td><code>f'(x)</code>, <code>f''(x)</code>, <code>f&#39;&#39;&#39;(x)</code> oder <code>Ableitung(f(x))</code></td></tr>
+      <tr><td>Mögliche Extremstellen (notwendige Bedingung)</td><td><code>Löse(f'(x)=0)</code></td></tr>
+      <tr><td>Hinreichende Bedingung prüfen</td><td><code>f''(2)</code></td></tr>
+      <tr><td>Hoch- und Tiefpunkte ausgeben</td><td><code>Extremum(f(x))</code></td></tr>
+      <tr><td>Wendepunkte ausgeben</td><td><code>Wendepunkt(f(x))</code></td></tr>
+      <tr><td>Wendetangente zeichnen lassen</td><td><code>Tangente(1,f(x))</code> (erst die Wendestelle, dann die Funktion)</td></tr>
+      <tr><td>Wo steigt <i>f</i>? Wo ist der Graph linksgekrümmt?</td><td><code>Löse(f'(x)&gt;0)</code>, <code>Löse(f''(x)&gt;0)</code></td></tr>
+      <tr><td>Randwerte bei einem Intervall [0; 5]</td><td><code>f(0)</code> und <code>f(5)</code>. <code>Extremum</code> zeigt Randextrema <b>nicht</b> an!</td></tr>
+    </table></div>
+    <p class="hint">Achtung: In GeoGebra schreibst du Dezimalzahlen mit <b>Punkt</b> (<code>0.5</code>), nicht mit Komma. Auf dieser Seite gibst du dagegen Kommas ein (<code>0,5</code>).</p>
+    <details class="kurz"><summary>📝 So dokumentierst du in der Klausur (Operatoren)</summary><div class="inner">
+      <p><b>angeben / nennen:</b> Das Ergebnis reicht, z. B. H(0 | 1).</p>
+      <p><b>berechnen</b> (auch „rechnerisch bestimmen“): Ableitungen, notwendige und hinreichende Bedingung aufschreiben. GeoGebra darfst du zum Lösen der Gleichung nutzen („Löse“-Befehl, Rechner angeben). Ein Analyse-Befehl wie <code>Extremum(…)</code> oder <code>Wendepunkt(…)</code> allein reicht <b>nicht</b>.</p>
+      <p><b>bestimmen / ermitteln:</b> Der Weg ist frei, auch GeoGebra-Befehle sind erlaubt. Das Vorgehen und den Rechner musst du aber notieren.</p>
+      <p>Beispiel: Extrempunkte von <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> − 3<i>x</i><sup>2</sup> + 1</p>
+      <div class="tscroll"><table class="wt"><tr><th>Berechnen Sie …</th><th>Bestimmen Sie …</th></tr><tr><td style="text-align:left"><i>f</i>′(<i>x</i>) = 3<i>x</i><sup>2</sup> − 6<i>x</i>, <i>f</i>″(<i>x</i>) = 6<i>x</i> − 6<br>notw. Bed.: <i>f</i>′(<i>x</i>) = 0 ⇔ <i>x</i> = 0 ∨ <i>x</i> = 2<br>hinr. Bed.: <i>f</i>″(0) = −6 &lt; 0 ⇒ Maximum<br><i>f</i>″(2) = 6 &gt; 0 ⇒ Minimum<br><i>f</i>(0) = 1, <i>f</i>(2) = −3 ⇒ H(0 | 1), T(2 | −3)</td><td style="text-align:left">Im Grafik-Rechner <i>f</i> eingegeben und<br>Extremum(<i>f</i>(<i>x</i>)) angezeigt:<br>H(0 | 1), T(2 | −3)</td></tr></table></div>
+    </div></details>
+  </section>
+
+  <div id="bloecke"></div>
+
+  <section class="card" id="test">
+    <h2>Abschlusstest</h2>
+    <p>Sieben Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
+    <div class="btns"><button class="btn pri" id="testStart">Test starten</button></div>
+    <div id="testBox"></div>
+    <div id="testSum" class="testres"></div>
+  </section>
+
+  <section class="card" id="lernstand">
+    <div class="printhead"><b>Mein Lernstand</b> – Untersuchung von Funktionen (EF), Stand: <span id="lsDate"></span></div>
+    <h2>Mein Lernstand</h2>
+    <div id="lsTable"></div>
+    <div class="btns">
+      <button class="btn pri" onclick="window.print()">Als PDF speichern / drucken</button>
+      <button class="btn" id="resetAll">Alles zurücksetzen</button>
+    </div>
+    <p class="hint">Tipp: Im Druckdialog „Als PDF speichern“ wählen und die Datei in deinem Notizbuch ablegen.</p>
+  </section>
+
+  <footer>Übungsmaterial für den eigenen Unterricht · Aufgaben werden zufällig erzeugt · Buchseiten beziehen sich auf Lambacher Schweizer EF (NRW)</footer>
+</main>
+
+<script>
+"use strict";
+/* ================= Speicher ================= */
+const PREFIX="ef-untersuchung-";
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}},
+  clear(){try{Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+
+/* ================= Zufall & Zahlen ================= */
+const R={int:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+  pick:a=>a[Math.floor(Math.random()*a.length)],
+  nz(a,b){let v;do{v=R.int(a,b)}while(v===0);return v},
+  sign:()=>Math.random()<.5?-1:1,
+  shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+  distinct(n,a,b,ex=[]){const s=new Set(ex),r=[];let g=0;while(r.length<n&&g++<500){const v=R.int(a,b);if(!s.has(v)){s.add(v);r.push(v)}}return r}};
+const MINUS="−";
+function rnd(x,d=6){const f=10**d;return Math.round(x*f)/f}
+function fmt(x,d=4){x=rnd(x,d);if(Object.is(x,-0))x=0;let s=String(Math.abs(x));if(s.includes("e"))s=Math.abs(x).toFixed(d);return (x<0?MINUS:"")+s.replace(".",",")}
+function toFrac(x){for(let den=1;den<=40;den++){const n=x*den;if(Math.abs(n-Math.round(n))<1e-9)return [Math.round(n),den]}return null}
+let DEZ=false; /* true: Dezimalzahlen statt Brüche (Sachaufgaben) */
+function fracHTML(x){if(DEZ||Math.abs(x-rnd(x,2))<1e-9)return fmt(x);const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);const [n,d]=fr;return (n<0?MINUS:"")+`<span class="frac"><span>${Math.abs(n)}</span><span>${d}</span></span>`}
+function fracText(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);return (fr[0]<0?MINUS:"")+Math.abs(fr[0])+"/"+fr[1]}
+function numBoth(x){const fr=toFrac(x);if(!DEZ&&Math.abs(x-rnd(x,2))>1e-9&&fr&&fr[1]!==1&&fr[1]<=12){const dec=fmt(x,3);return fracHTML(x)+(Math.abs(x-rnd(x,3))<1e-9?" = "+dec:" ≈ "+fmt(x,2))}return Math.abs(x-rnd(x,2))<1e-9?fmt(x):"≈ "+fmt(x,2)}
+const X="<i>x</i>";
+function f_(name="f",arg=X){return `<i>${name}</i>(${arg})`}
+function pt(name,x,y){return `${name}(${fmt(x)}&nbsp;|&nbsp;${fmt(y)})`}
+
+/* ================= Polynome ================= */
+const P={
+  trim(c){c=c.map(v=>Math.abs(v)<1e-12?0:v);while(c.length>1&&c[c.length-1]===0)c.pop();return c},
+  add(a,b){const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r[i]=(a[i]||0)+(b[i]||0);return P.trim(r)},
+  scale(a,k){return P.trim(a.map(v=>v*k))},
+  mul(a,b){const r=new Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return P.trim(r)},
+  pow(a,n){let r=[1];for(let i=0;i<n;i++)r=P.mul(r,a);return r},
+  eval(c,x){let s=0;for(let i=c.length-1;i>=0;i--)s=s*x+c[i];return s},
+  deriv(c){return P.trim(c.slice(1).map((v,i)=>v*(i+1)))},
+  mono(k,n){const c=new Array(n+1).fill(0);c[n]=k;return c},
+  neg(c){return P.scale(c,-1)},
+  compNeg(c){return P.trim(c.map((v,i)=>i%2?-v:v))},
+  shift(c,h){/* c(x-h) */let r=[0];c.forEach((v,i)=>{r=P.add(r,P.scale(P.pow([-h,1],i),v))});return r},
+  deg(c){c=P.trim(c);return c.length-1},
+  parity(c){c=P.trim(c);let ev=true,od=true;c.forEach((v,i)=>{if(v!==0){if(i%2)ev=false;else od=false}});if(ev)return "gerade";if(od)return "ungerade";return "keine"},
+  /* HTML eines Polynoms; order: Array von Exponenten (für ungeordnete Darstellung) */
+  html(c,order,v=X){c=P.trim(c);let ex=order||[...c.keys()].reverse();ex=ex.filter(i=>(c[i]||0)!==0);if(!ex.length)return "0";
+    return ex.map((i,j)=>termHTML(c[i],i,j===0,v)).join("")}
+};
+function termHTML(k,n,first,v=X){const s=k<0?(first?MINUS:" "+MINUS+" "):(first?"":" + ");const a=Math.abs(k);
+  let co=(a===1&&n>0)?"":(Math.abs(a-rnd(a,3))>1e-9?fracHTML(a):fmt(a));let xs=n===0?"":(n===1?v:`${v}<sup>${n}</sup>`);return s+co+xs}
+/* Faktor-Darstellung */
+function linHTML(r,v=X){/* (x - r) */if(r===0)return v;return `(${v} ${r>0?MINUS:"+"} ${fmt(Math.abs(r))})`}
+
+/* ================= Term-Parser ================= */
+function parseTerm(src){
+  let s=String(src).trim().replace(/[−–]/g,"-").replace(/[·⋅×]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4").replace(/⁵/g,"^5").replace(/,/g,".").replace(/\s+/g,"").replace(/X/g,"x").replace(/:/g,"/");
+  if(!s)throw new Error("leer");
+  const toks=[];let i=0;
+  while(i<s.length){const ch=s[i];
+    if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);if((t.match(/\./g)||[]).length>1||t===".")throw new Error("Zahl");toks.push({t:"n",v:parseFloat(t)});i=j;continue}
+    if(ch==="x"){toks.push({t:"x"});i++;continue}
+    if("+-*/^()".includes(ch)){toks.push({t:ch});i++;continue}
+    throw new Error("Zeichen "+ch)}
+  let p=0;let usesX=false;
+  const peek=()=>toks[p],eat=t=>{if(!toks[p]||toks[p].t!==t)throw new Error("erwartet "+t);p++};
+  function expr(){let n=term();while(peek()&&(peek().t==="+"||peek().t==="-")){const op=toks[p++].t;const m=term();const a=n;n=op==="+"?x=>a(x)+m(x):x=>a(x)-m(x)}return n}
+  function term(){let n=unary();while(peek()){const t=peek().t;if(t==="*"||t==="/"){p++;const m=unary();const a=n;n=t==="*"?x=>a(x)*m(x):x=>a(x)/m(x)}else if(t==="n"||t==="x"||t==="("){const m=power();const a=n;n=x=>a(x)*m(x)}else break}return n}
+  function unary(){const t=peek();if(t&&t.t==="-"){p++;const m=unary();return x=>-m(x)}if(t&&t.t==="+"){p++;return unary()}return power()}
+  function power(){const b=atom();if(peek()&&peek().t==="^"){p++;const e=unary();return x=>Math.pow(b(x),e(x))}return b}
+  function atom(){const t=peek();if(!t)throw new Error("Ende");p++;
+    if(t.t==="n"){const v=t.v;return ()=>v}
+    if(t.t==="x"){usesX=true;return x=>x}
+    if(t.t==="("){const n=expr();eat(")");return n}
+    throw new Error("unerwartet "+t.t)}
+  const f=expr();if(p<toks.length)throw new Error("Rest");
+  return {f,usesX}}
+function parseNum(s){const r=parseTerm(s);if(r.usesX)throw new Error("x");const v=r.f(0);if(!isFinite(v))throw new Error("nan");return v}
+function sameFn(f,g){const xs=[-2.3,-1.1,-0.4,0,0.7,1.3,2.9,3.7];for(const x of xs){const a=f(x),b=g(x);if(!isFinite(a)||!isFinite(b))return false;if(Math.abs(a-b)>1e-6*Math.max(1,Math.abs(b)))return false}return true}
+function parseList(s){s=String(s).trim();if(/^(keine|-|—)$/i.test(s))return [];return s.split(/;|\bund\b|\|/).map(t=>t.trim()).filter(t=>t).map(parseNum)}
+
+/* ================= Graph (SVG) ================= */
+function plot(o){
+  const {xmin,xmax,ymin,ymax}=o;const W=o.w||420;const xs=o.xstep||1,ys=o.ystep||1;
+  const ux=W/(xmax-xmin);const H=Math.round(o.h||Math.min(420,Math.max(220,ux*(ymax-ymin)*(o.yscale||1))));const uy=H/(ymax-ymin);
+  const X_=x=>(x-xmin)*ux,Y_=y=>H-(y-ymin)*uy;let s=`<svg class="plot" viewBox="-14 -12 ${W+28} ${H+24}" width="${W+28}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">`;
+  for(let x=Math.ceil(xmin/xs)*xs;x<=xmax+1e-9;x+=xs)s+=`<line x1="${X_(x)}" y1="0" x2="${X_(x)}" y2="${H}" stroke="#e3e8f0"/>`;
+  for(let y=Math.ceil(ymin/ys)*ys;y<=ymax+1e-9;y+=ys)s+=`<line x1="0" y1="${Y_(y)}" x2="${W}" y2="${Y_(y)}" stroke="#e3e8f0"/>`;
+  const x0=X_(0),y0=Y_(0);
+  s+=`<line x1="0" y1="${y0}" x2="${W+8}" y2="${y0}" stroke="#333"/><polygon points="${W+10},${y0} ${W+2},${y0-4} ${W+2},${y0+4}" fill="#333"/><text x="${W+6}" y="${y0-7}" font-style="italic">${o.xlab||"x"}</text>`;
+  s+=`<line x1="${x0}" y1="${H}" x2="${x0}" y2="-8" stroke="#333"/><polygon points="${x0},-10 ${x0-4},-2 ${x0+4},-2" fill="#333"/><text x="${x0+6}" y="-2" font-style="italic">${o.ylab||"y"}</text>`;
+  const lx=o.xlabEvery||xs,ly=o.ylabEvery||ys;
+  for(let x=Math.ceil(xmin/lx)*lx;x<=xmax+1e-9;x+=lx){if(Math.abs(x)<1e-9)continue;s+=`<line x1="${X_(x)}" y1="${y0-3}" x2="${X_(x)}" y2="${y0+3}" stroke="#333"/><text x="${X_(x)}" y="${y0+14}" text-anchor="middle">${fmt(x)}</text>`}
+  for(let y=Math.ceil(ymin/ly)*ly;y<=ymax+1e-9;y+=ly){if(Math.abs(y)<1e-9)continue;s+=`<line x1="${x0-3}" y1="${Y_(y)}" x2="${x0+3}" y2="${Y_(y)}" stroke="#333"/><text x="${x0-5}" y="${Y_(y)+4}" text-anchor="end">${fmt(y)}</text>`}
+  s+=`<text x="${x0-5}" y="${y0+14}" text-anchor="end">0</text>`;
+  s+=`<defs><clipPath id="cp${o.id||""}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+  (o.fns||[]).forEach(fn=>{let d="";let pen=false;const N=400;for(let i=0;i<=N;i++){const x=xmin+(xmax-xmin)*i/N;const y=fn.f(x);if(!isFinite(y)||y>ymax+50||y<ymin-50){pen=false;continue}d+=(pen?"L":"M")+X_(x).toFixed(1)+","+Y_(y).toFixed(1);pen=true}
+    s+=`<path d="${d}" fill="none" stroke="${fn.color||"#1f6fd1"}" stroke-width="2.2" clip-path="url(#cp${o.id||""})"/>`;
+    if(fn.label){const lxp=fn.lx??xmax-0.4;s+=`<text x="${X_(lxp)}" y="${Y_(fn.ly??fn.f(lxp))-6}" fill="${fn.color||"#1f6fd1"}" font-style="italic" font-size="13">${fn.label}</text>`}});
+  (o.lines||[]).forEach(l=>{s+=`<line x1="${X_(l[0])}" y1="${Y_(l[1])}" x2="${X_(l[2])}" y2="${Y_(l[3])}" stroke="${l[4]||"#e07b00"}" stroke-width="1.8" clip-path="url(#cp${o.id||""})"/>`});
+  (o.points||[]).forEach(q=>{s+=`<circle cx="${X_(q.x)}" cy="${Y_(q.y)}" r="3.5" fill="${q.color||"#c0392b"}"/>`;if(q.label)s+=`<text x="${X_(q.x)+(q.dx??6)}" y="${Y_(q.y)+(q.dy??-6)}" fill="${q.color||"#c0392b"}" font-size="12">${q.label}</text>`});
+  return s+"</svg>"}
+let plotId=0;
+
+/* ================= Hilfsfunktionen für Aufgaben ================= */
+function cubicExt(p,q,yp,d,sgn){const a=sgn*6*d/((q-p)**3);const c=P.trim([yp-a*(p**3/3-(p+q)*p*p/2+p*q*p),a*p*q,-a*(p+q)/2,a/3]);return c}
+function windowFor(pts,padx=2,pady=2){let xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);let xmin=Math.floor(Math.min(...xs,0)-padx),xmax=Math.ceil(Math.max(...xs,0)+padx),ymin=Math.floor(Math.min(...ys,0)-pady),ymax=Math.ceil(Math.max(...ys,0)+pady);return {xmin,xmax,ymin,ymax}}
+function realRoots(f,a,b){const r=[];const N=4000;let px=a,pv=f(a);if(Math.abs(pv)<1e-12)r.push(a);for(let i=1;i<=N;i++){const x=a+(b-a)*i/N,v=f(x);if(Math.abs(v)<1e-12){r.push(x)}else if(pv*v<0){let lo=px,hi=x;for(let k=0;k<80;k++){const m=(lo+hi)/2;if(f(lo)*f(m)<=0)hi=m;else lo=m}r.push((lo+hi)/2)}px=x;pv=v}
+  return r.filter((v,i)=>i===0||Math.abs(v-r[i-1])>1e-6)}
+const LIM=["+∞",MINUS+"∞"];
+function ggStr(c){c=P.trim(c);let s="";for(let i=c.length-1;i>=0;i--){const v=c[i];if(!v)continue;const a=Math.abs(v);s+=(v<0?"-":(s?"+":""))+((a===1&&i>0)?"":String(rnd(a)))+(i===0?"":i===1?"x":"x^"+i)}return s||"0"}
+
+/* ================= Aufgaben-Generatoren ================= */
+const EX={};
+
+/* ===== UNTERRICHTSSTAND: hier eintragen, bis zu welchem Checklistenpunkt ihr im Unterricht seid =====
+   bis: id des letzten behandelten Punkts (mo, vz, za, kr, gf, we, sz),
+        "start" = Kapitel IV noch nicht begonnen, "" = keine Markierung */
+const STAND={bis:"start",datum:"22.12.2026"};
+
+/* ================= Hilfen Kapitel IV ================= */
+/* M: Formeln in $…$ – Buchstaben kursiv, ' → ′, x_0 → tiefgestellt, ^2 → hochgestellt, - → − */
+function M(s){return String(s).replace(/\$([^$]+)\$/g,(_,t)=>t.split(/(<[^>]+>|&[a-z]+;)/).map((p,i)=>i%2?p:p
+  .replace(/'/g,"′").replace(/′′′/g,"‴").replace(/′′/g,"″").replace(/-/g,MINUS).replace(/[a-zGK]/g,"<i>$&</i>").replace(/_(\d)/g,"<sub>$1</sub>").replace(/\^(\d)/g,"<sup>$1</sup>")).join("")).replace(/ - /g," "+MINUS+" ")}
+const fh=(z,n)=>`<span class="frac"><span>${z}</span><span>${n}</span></span>`;
+function integ(c,C=0){return P.trim([C,...c.map((v,i)=>v/(i+1))])}
+function par(v){return v<0?"("+fracHTML(v)+")":fracHTML(v)}
+function isInt(v){return Math.abs(v-Math.round(v))<1e-9}
+function linMB(m,b,v=X){let s="";
+  if(Math.abs(m)>1e-12){s=m===1?v:m===-1?MINUS+v:fracHTML(m)+v}
+  if(Math.abs(b)>1e-12){if(!s)s=fracHTML(b);else s+=b>0?" + "+fracHTML(b):" "+MINUS+" "+fracHTML(-b)}
+  return s||"0"}
+function ptF(name,x,y){return `${name}(${fracHTML(x)}&nbsp;|&nbsp;${fracHTML(y)})`}
+const gg=v=>fmt(v).replace(MINUS,"-").replace(",",".");
+const F=(n,v,w)=>{const z=numBoth(w);return M(`$${n}$`)+`(${fracHTML(v)}) ${z[0]==="≈"?"":"= "}${z}`};
+const FX=(n,c,v=X)=>f_(n,v)+" = "+P.html(c,null,v);
+const D=(c,n=1)=>{for(let i=0;i<n;i++)c=P.deriv(c);return c};
+const TFO=["wahr","falsch"],MON=["streng monoton zunehmend","streng monoton abnehmend"],KRO=["linksgekrümmt","rechtsgekrümmt"],ART=["Hochpunkt","Tiefpunkt","Sattelpunkt"],
+  VZ=["von + nach −","von − nach +","kein Vorzeichenwechsel"];
+/* Nullstellenrechnung für d(x) = 0 mit Rechenschritten */
+function nullLines(d,v=X){d=P.trim(d);const n=P.deg(d),L=[];const t=s=>` <span>| ${s}</span>`;
+  L.push(`${P.html(d,null,v)} = 0`);
+  if(n===1){const [b,a]=d;if(b)L[0]+=t(b>0?MINUS+" "+fracHTML(b):"+ "+fracHTML(-b));let k=0;if(b){L.push(`⇔ ${termHTML(a,1,true,v)} = ${fracHTML(-b)}`);k=1}
+    if(a!==1){L[k]+=t(": "+par(a));L.push(`⇔ ${v} = ${fracHTML(-b/a)}`)}return L}
+  if(n===2){const [c,b,a]=d;
+    if(!b&&!c){L.push(`⇔ ${v} = 0`);return L}
+    if(!b){const r=-c/a;L[0]+=t(c>0?MINUS+" "+fracHTML(c):"+ "+fracHTML(-c));L.push(`⇔ ${termHTML(a,2,true,v)} = ${fracHTML(-c)}`);if(a!==1){L[1]+=t(": "+par(a));L.push(`⇔ ${v}<sup>2</sup> = ${fracHTML(r)}`)}
+      if(r<0){L.push("Ein Quadrat ist nie negativ, also gibt es keine Lösung.");return L}
+      L[L.length-1]+=t("√");const s=Math.sqrt(r);L.push(`⇔ ${v} = ${fracHTML(-s)} ∨ ${v} = ${fracHTML(s)}`);return L}
+    if(!c){L[0]+=t(v+" ausklammern");L.push(`⇔ ${v} · (${P.html([b,a],null,v)}) = 0`);L.push(`⇔ ${v} = 0 ∨ ${v} = ${fracHTML(-b/a)}`);return L}
+    const p=b/a,q=c/a;if(a!==1){L[0]+=t(": "+par(a));L.push(`⇔ ${P.html([q,p,1],null,v)} = 0`)}
+    L[L.length-1]+=t("pq-Formel");const w=Math.sqrt(Math.max(0,rnd(p*p/4-q,9)));
+    L.push(`⇔ ${v}<sub>1/2</sub> = ${fracHTML(-p/2)} ± √(${par(p/2)}<sup>2</sup> ${q>0?MINUS:"+"} ${fracHTML(Math.abs(q))}) = ${fracHTML(-p/2)} ± ${fracHTML(w)}`);
+    L.push(w?`⇔ ${v} = ${fracHTML(-p/2-w)} ∨ ${v} = ${fracHTML(-p/2+w)}`:`⇔ ${v} = ${fracHTML(-p/2)}`);return L}
+  /* Grad ≥ 3: x bzw. x² ausklammern */
+  let k=0;while(!d[k])k++;if(k===n){L.push(`⇔ ${v} = 0`);return L}
+  const xk=k===1?v:`${v}<sup>${k}</sup>`,rest=d.slice(k);L[0]+=t(xk+" ausklammern");L.push(`⇔ ${xk} · (${P.html(rest,null,v)}) = 0`);
+  L.push(`⇔ ${v} = 0 ∨ ${P.html(rest,null,v)} = 0`);const sub=nullLines(rest,v);L.push(sub[sub.length-1].replace("⇔",`⇔ ${v} = 0 ∨`));return L}
+const rech=l=>`<div class="rech">${(Array.isArray(l)?l:[l]).join("<br>")}</div>`;
+const dez=(...a)=>{DEZ=true;try{return nullLines(...a)}finally{DEZ=false}};
+/* Intervalle und Testwerte zwischen den Stellen */
+function ivs(rs){return rs.map((r,i)=>i?`[${fracHTML(rs[i-1])}; ${fracHTML(r)}]`:`]${MINUS}∞; ${fracHTML(r)}]`).concat(`[${fracHTML(rs[rs.length-1])}; ∞[`)}
+function tests(rs){const o=[];rs.forEach((r,i)=>{if(!i)o.push(isInt(r)?r-1:Math.floor(r));else{const a=rs[i-1],m=Math.ceil(a+1e-9);o.push(a<0&&r>0?0:isInt(m)&&m<r-1e-9?m:(a+r)/2)}});const l=rs[rs.length-1];o.push(isInt(l)?l+1:Math.ceil(l));return o}
+/* Vorzeichentabelle wie im Buch S. 111 */
+function vzTab(rs,g,name,zeile,sym){const h=[],a=[],b=[];const T=tests(rs);
+  rs.forEach((r,i)=>{h.push(i?`${fracHTML(rs[i-1])} &lt; ${X} &lt; ${fracHTML(r)}`:`${X} &lt; ${fracHTML(r)}`,`${X} = ${fracHTML(r)}`);const s=g(T[i])>0;a.push(s?"+":MINUS,"0");b.push(sym[s?0:1],sym[2])});
+  const s=g(T[rs.length])>0;h.push(`${X} &gt; ${fracHTML(rs[rs.length-1])}`);a.push(s?"+":MINUS);b.push(sym[s?0:1]);
+  return `<div class="tscroll"><table class="wt"><tr><th></th>${h.map(x=>`<th>${x}</th>`).join("")}</tr><tr><th>${M("$"+name+"(x)$")}</th>${a.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>${zeile}</th>${b.map(x=>`<td>${x}</td>`).join("")}</tr></table></div>`}
+const PF=["↗","↘","→"],BO=["links","rechts","–"];
+const monTab=(rs,g)=>vzTab(rs,g,"f'","Graph von <i>f</i>",PF),kruTab=(rs,g)=>vzTab(rs,g,"f''","Krümmung",BO);
+const testRech=(rs,c,n)=>tests(rs).map(x=>`${F(n,x,P.eval(c,x))} ${P.eval(c,x)>0?"&gt; 0":"&lt; 0"}`).join(", ");
+/* Bild mit passendem Ausschnitt */
+function bild(fns,xa,xb,o={}){let mn=0,mx=0;fns.forEach(q=>{for(let i=0;i<=200;i++){const y=q.f(xa+(xb-xa)*i/200);if(isFinite(y)){mn=Math.min(mn,y);mx=Math.max(mx,y)}}});
+  if(o.lo!==undefined)mn=Math.max(mn,o.lo);if(o.hi!==undefined)mx=Math.min(mx,o.hi);
+  const ys=[0.5,1,2,5,10,20,50,100].find(s=>(mx-mn)/s<=9)||200;const {f0,...r}=o;
+  return plot({xmin:xa,xmax:xb,ymin:Math.floor(mn/ys-.3)*ys,ymax:Math.ceil(mx/ys+.3)*ys,ystep:ys,w:320,h:220,fns,id:++plotId,...r})}
+function solBild(c,pts){const xs=pts.map(q=>q[1]);const a=Math.floor(Math.min(...xs,0)-1.2),b=Math.ceil(Math.max(...xs,0)+1.2),yy=pts.map(q=>q[2]),s=Math.max(3,(Math.max(...yy)-Math.min(...yy))*.7);
+  return bild([{f:x=>P.eval(c,x)}],a,b,{lo:Math.min(...yy,0)-s,hi:Math.max(...yy,0)+s,points:pts.map(q=>({x:q[1],y:q[2],label:q[0]}))})}
+/* Kubische Funktion mit f'(x) = k(x − p)(x − q), p < q */
+function kub(ks=[3,-3,1,-1,1.5,-1.5],lim=4,ym=30){for(let g=0;g<3000;g++){const k=R.pick(ks);let p=R.int(-lim,lim-1),q=R.int(p+1,lim);if((p+q)%2)continue;const d=[k*p*q,-k*(p+q),k],c=integ(d,R.int(-4,4));
+  if(Math.abs(P.eval(c,p))>ym||Math.abs(P.eval(c,q))>ym)continue;return {c,d,p,q,k,yp:P.eval(c,p),yq:P.eval(c,q)}}}
+function wf(list,n=4){const L=R.shuffle(list);const w=L.filter(a=>a[1]),f=L.filter(a=>!a[1]);const nw=Math.max(n-f.length,Math.min(w.length,R.int(1,n-1)));return R.shuffle([...w.slice(0,nw),...f.slice(0,n-nw)])}
+function wfTask(q,list,tip,n=4){const L=wf(list,n);return {q,fields:L.map((a,i)=>({type:"select",label:`<b>${"abcdef"[i]})</b> ${M(a[0])}`,options:TFO,ans:a[1]?0:1})),tip,
+  sol:"<br>"+L.map((a,i)=>`<b>${"abcdef"[i]})</b> ${a[1]?"Wahr":"Falsch"}. ${M(a[2])}`).join("<br>")}}
+const SR=(l)=>`Gegeben ist die Funktion <i>f</i> mit<div class="formel">${l}.</div>`;
+const inF=(x)=>[[0,M(`$y$ = 0 ist der Wert der Ableitung. Setze die Stelle in $f$ ein, nicht in $f'$.`)]];
+const pF=(label,x,y,extra=[])=>({type:"point",label,ans:[x,y],tol:0.006,alt:Math.abs(y)>1e-6?[...inF(x),...extra]:extra});
+
+/* 1 Monotonie */
+EX.mo={title:"Monotonie mit der ersten Ableitung untersuchen",gen(lv){
+  const tip=M(`1. $f'(x)$ bilden. 2. $f'(x)$ = 0 lösen: Nur dort kann sich das Monotonieverhalten ändern. 3. In jedem Abschnitt einen Testwert in $f'$ einsetzen. $f'(x)$ &gt; 0: streng monoton zunehmend, $f'(x)$ &lt; 0: streng monoton abnehmend. Die genaue Zahl ist egal, es zählt das <b>Vorzeichen</b>.`);
+  if(lv==="s"&&R.int(0,2)===0)return wfTask("Entscheide, ob die Aussage wahr oder falsch ist. Überlege dir bei falschen Aussagen ein Gegenbeispiel.",[
+    ["Wenn $f'(x)$ &gt; 0 für alle $x$ aus I gilt, dann ist $f$ in I streng monoton zunehmend.",1,"Das ist der Monotoniesatz."],
+    ["Wenn $f$ in I streng monoton zunehmend ist, dann gilt $f'(x)$ &gt; 0 für alle $x$ aus I.",0,"Die Umkehrung des Monotoniesatzes gilt nicht. Gegenbeispiel: $f(x)$ = $x^3$ ist auf ganz ℝ streng monoton zunehmend, aber $f'(0)$ = 0."],
+    ["Wenn der Graph von $f'$ in I oberhalb der $x$-Achse verläuft, dann ist $f$ in I streng monoton zunehmend.",1,"Oberhalb der $x$-Achse heißt $f'(x)$ &gt; 0. Dann gilt der Monotoniesatz."],
+    ["Wenn $f'$ in I streng monoton zunehmend ist, dann ist auch $f$ in I streng monoton zunehmend.",0,"Es kommt auf das Vorzeichen von $f'$ an. Gegenbeispiel: $f(x)$ = $x^2$. $f'(x)$ = 2$x$ nimmt überall zu, aber $f$ fällt für $x$ &lt; 0."],
+    ["Wenn $f(x)$ &gt; 0 für alle $x$ gilt, dann ist $f$ streng monoton zunehmend.",0,"Entscheidend ist das Vorzeichen von $f'$, nicht das von $f$. Gegenbeispiel: $f(x)$ = $x^2$ + 1."],
+    ["Wenn $f'(x)$ &lt; 0 für alle $x$ aus I gilt, dann werden die Funktionswerte in I von links nach rechts immer kleiner.",1,"Nach dem Monotoniesatz ist $f$ dort streng monoton abnehmend."],
+    ["Wenn $f'(2)$ = 0 ist, dann wechselt $f$ an der Stelle 2 das Monotonieverhalten.",0,"Das passiert nur, wenn $f'$ dort das Vorzeichen wechselt. Gegenbeispiel: $f(x)$ = ($x$ - 2)<sup>3</sup>."]],
+    M("Denke an einfache Funktionen wie $x^2$, $x^3$ oder $x^2$ + 1 und prüfe damit. Ein einziges Gegenbeispiel reicht, damit eine Aussage falsch ist."));
+  let c,rs;
+  if(lv==="l"){const a=R.pick([1,-1,2,-2,0.5,3]),s=R.int(-4,4);c=P.trim([R.int(-6,6),-2*a*s,a]);rs=[s]}
+  else if(lv==="m"){const k=kub();c=k.c;rs=[k.p,k.q]}
+  else if(R.int(0,1)){const s=R.int(1,3),a=R.pick([1,-1,0.5,0.25,-0.25]);c=P.trim([R.int(-3,3),0,-2*a*s*s,0,a]);rs=[-s,0,s]}
+  else{const q=3*R.nz(-1,1),a=R.pick([1,-1,0.5,0.25]);c=P.trim([R.int(-3,3),0,0,-4*a*q/3,a]);rs=[0,q].sort((x,y)=>x-y)}
+  const d=D(c),g=x=>P.eval(d,x),T=tests(rs),I=ivs(rs),zu=T.map(t=>g(t)>0?0:1);
+  const wo=rs.length===1?["links von dieser Stelle","rechts von dieser Stelle"]:rs.length===2?["links der kleineren Stelle","zwischen den beiden Stellen","rechts der größeren Stelle"]:["links von allen Stellen","zwischen der 1. und 2. Stelle","zwischen der 2. und 3. Stelle","rechts von allen Stellen"];
+  const fields=[{type:"term",label:M("$f'(x)$ ="),f:g},rs.length===1?{type:"num",label:M("$f'(x)$ = 0 für $x$ ="),ans:rs[0],tol:1e-6}:{type:"list",label:M("$f'(x)$ = 0 für $x$ ="),ans:rs,tol:1e-6},...wo.map((w,i)=>({type:"select",label:`<i>f</i> ist ${w}`,options:MON,ans:zu[i]}))];
+  const ohne=rs.filter((r,i)=>zu[i]===zu[i+1]);
+  return{q:SR(FX("f",c))+`Untersuche mithilfe der ersten Ableitung, in welchen Intervallen <i>f</i> streng monoton zunehmend bzw. abnehmend ist.`,fields,tip,
+    sol:`${FX("f′",d)}`+rech(nullLines(d))+`Testwerte: ${testRech(rs,d,"f'")}.`+monTab(rs,g)+`<i>f</i> ist ${I.map((iv,i)=>`in ${iv} ${MON[zu[i]]}`).join(", ")}.${ohne.length?` An der Stelle ${fracHTML(ohne[0])} wechselt ${M("$f'$")} das Vorzeichen <b>nicht</b>, dort hat der Graph nur eine waagerechte Tangente. Du darfst die beiden Intervalle deshalb zusammenfassen.`:""}<p class="hint">💻 Kontrolle in GeoGebra: <code>f(x)=${ggStr(c)}</code>, dann <code>Löse(f'(x)&gt;0)</code></p>`}}};
+
+/* 2 Extremstellen: Vorzeichenwechselkriterium */
+function artAn(d,r){const e=0.01,a=P.eval(d,r-e)>0,b=P.eval(d,r+e)>0;return a===b?2:a?0:1}
+const NM=["H","T","S"];
+function vzSatz(d,r,i){const a=artAn(d,r);return `${M("$x_"+i+"$")} = ${fracHTML(r)}: ${a===2?`kein Vorzeichenwechsel, also ${ART[a]} (keine Extremstelle)`:`Vorzeichenwechsel ${VZ[a]}, also lokales ${a?"Minimum":"Maximum"}`}`}
+EX.vz={title:"Extremstellen mit dem Vorzeichenwechselkriterium",gen(lv){
+  if(lv==="l"){let p,q,h,s,yp,yq;do{p=R.int(-3,1);q=p+R.pick([2,3,4]);h=R.pick([2,3,4,5]);s=R.sign();yp=R.int(-3,3);yq=yp-s*h}while(q>3||Math.abs(yq)>4);
+    const c=cubicExt(p,q,yp,h,s),f=x=>P.eval(c,x);const H=s>0?[p,yp]:[q,yq],T=s>0?[q,yq]:[p,yp];
+    const svg=plot({xmin:-5,xmax:5,ymin:-6,ymax:6,w:360,h:360,fns:[{f,label:"f",lx:s>0?q+(q-p)*.35:p-(q-p)*.35}],id:++plotId});
+    return{q:`Lies die Koordinaten des Hoch- und des Tiefpunkts ab. Gib an, wie sich das Vorzeichen von ${M("$f'$")} an den Extremstellen ändert (von links nach rechts).`+svg,
+      fields:[{type:"point",label:"Hochpunkt H",ans:H,tol:0.11},{type:"point",label:"Tiefpunkt T",ans:T,tol:0.11},{type:"select",label:M("Vorzeichenwechsel von $f'$ beim Hochpunkt:"),options:VZ,ans:0},{type:"select",label:M("Vorzeichenwechsel von $f'$ beim Tiefpunkt:"),options:VZ,ans:1}],
+      tip:M("$f'$ gibt die Steigung an. Geh auf dem Graphen von links nach rechts: Vor einem Hochpunkt geht es bergauf ($f'(x)$ &gt; 0), danach bergab ($f'(x)$ &lt; 0). Beim Tiefpunkt ist es umgekehrt."),
+      sol:`${pt("H",...H)}, ${pt("T",...T)}. ${M("Vor dem Hochpunkt steigt der Graph, danach fällt er: $f'$ wechselt von + nach −. Vor dem Tiefpunkt fällt der Graph, danach steigt er: $f'$ wechselt von − nach +. An den Extremstellen selbst ist $f'(x)$ = 0.")}`}}
+  const tip=M("<b>Notwendige Bedingung:</b> $f'(x)$ = 0 lösen, das ergibt nur <b>mögliche</b> Extremstellen. <b>Hinreichende Bedingung:</b> Testwerte links und rechts jeder Stelle in $f'$ einsetzen. Wechsel von + nach −: Hochpunkt, von − nach +: Tiefpunkt, kein Wechsel: Sattelpunkt. Die $y$-Koordinate berechnest du mit $f$, nicht mit $f'$.");
+  if(lv==="s"&&R.int(0,1)){/* globale Extrema auf einem Intervall */
+    let k,a,b,cand,mx,mn,ok;for(let g=0;g<2000;g++){k=kub([3,-3,1,-1],3,25);a=k.p-R.int(0,3);b=k.q+R.int(0,3);if(R.int(0,3)===0)a=k.p+1;if(a>=k.q||b-a<3||(a===k.p&&b===k.q))continue;
+      cand=[a,...[k.p,k.q].filter(r=>r>a&&r<b),b].map(x=>[x,P.eval(k.c,x)]);const ys=cand.map(z=>z[1]);mx=Math.max(...ys);mn=Math.min(...ys);if(ys.filter(y=>mx-y<.02).length===1&&ys.filter(y=>y-mn<.02).length===1&&Math.abs(mx)<60&&Math.abs(mn)<60)break}
+    const H=cand.find(z=>z[1]===mx),T=cand.find(z=>z[1]===mn);const rand=x=>x===a||x===b;
+    return{q:SR(FX("f",k.c))+`Bestimme das globale Maximum und das globale Minimum von <i>f</i> auf dem Intervall [${fmt(a)}; ${fmt(b)}].`,
+      fields:[{type:"num",label:"globales Maximum an der Stelle <i>x</i> =",ans:H[0],tol:1e-6},{type:"num",label:"Wert des globalen Maximums:",ans:H[1],tol:.006},{type:"num",label:"globales Minimum an der Stelle <i>x</i> =",ans:T[0],tol:1e-6},{type:"num",label:"Wert des globalen Minimums:",ans:T[1],tol:.006}],
+      tip:tip+" <b>Global</b> heißt: Vergleiche die Funktionswerte an den inneren Extremstellen mit den Werten an den <b>Rändern</b> des Intervalls. Randextrema findest du nicht mit der Ableitung. Stellen außerhalb des Intervalls zählen nicht.",
+      sol:FX("f′",k.d)+rech(nullLines(k.d))+`${[k.p,k.q].map((r,i)=>vzSatz(k.d,r,i+1)+(r<=a||r>=b?" (liegt nicht im Inneren des Intervalls)":"")).join("; ")}.<br>Funktionswerte an den inneren Extremstellen und an den Rändern vergleichen:<table class="wt"><tr><th>${X}</th>${cand.map(z=>`<td>${fracHTML(z[0])}${rand(z[0])?" (Rand)":""}</td>`).join("")}</tr><tr><th>${f_()}</th>${cand.map(z=>`<td>${numBoth(z[1])}</td>`).join("")}</tr></table>Globales Maximum: ${F("f",H[0],H[1])}${rand(H[0])?" (Randmaximum)":""}. Globales Minimum: ${F("f",T[0],T[1])}${rand(T[0])?" (Randminimum)":""}.`}}
+  let c,rs;
+  if(lv==="s"){const q=3*R.nz(-1,1),a=R.pick([1,-1,0.5,-0.5,0.25]);c=P.trim([R.int(-4,4),0,0,-4*a*q/3,a]);rs=[0,q].sort((x,y)=>x-y)}
+  else if(R.int(0,3)===0){const p=R.nz(-3,3),a=R.pick([1,-1]);c=P.add(P.scale(P.pow([-p,1],3),a),[R.int(-4,4)]);rs=[p]}
+  else{const k=kub();c=k.c;rs=[k.p,k.q]}
+  const d=D(c),ar=rs.map(r=>artAn(d,r)),ys=rs.map(r=>P.eval(c,r));
+  const fields=[{type:"list",label:M("mögliche Extremstellen ($f'(x)$ = 0): $x$ ="),ans:rs,tol:1e-6}];
+  rs.forEach((r,i)=>{const w=rs.length===1?"Punkt an dieser Stelle":i?"Punkt an der größeren Stelle":"Punkt an der kleineren Stelle";fields.push({type:"select",label:w+": Art",options:ART,ans:ar[i]},pF("Koordinaten",r,ys[i]))});
+  return{q:SR(FX("f",c))+"Untersuche den Graphen von <i>f</i> mithilfe des Vorzeichenwechselkriteriums auf Hoch-, Tief- und Sattelpunkte.",fields,tip,
+    sol:`<b>Notwendige Bedingung:</b> ${M("$f'(x)$ = 0")}, ${FX("f′",d)}`+rech(nullLines(d))+`<b>Hinreichende Bedingung</b> (Vorzeichenwechsel): ${testRech(rs,d,"f'")}.`+monTab(rs,x=>P.eval(d,x))+rs.map((r,i)=>vzSatz(d,r,i+1)+`. ${F("f",r,ys[i])}, also ${ART[ar[i]]} ${ptF(NM[ar[i]],r,ys[i])}`).join("<br>")+"."+solBild(c,rs.map((r,i)=>[NM[ar[i]],r,ys[i]]))}}};
+
+/* 3 Extremstellen mit der zweiten Ableitung */
+EX.za={title:"Extrempunkte mit der zweiten Ableitung",gen(lv){
+  const tip=M("<b>Notwendige Bedingung:</b> $f'(x)$ = 0 lösen. <b>Hinreichende Bedingung:</b> Lösungen in $f''$ einsetzen. $f''(x_0)$ &lt; 0: Hochpunkt, $f''(x_0)$ &gt; 0: Tiefpunkt (Merkhilfe: negativ = 🙁 = rechtsgekrümmt = oben ein Hochpunkt). Bei $f''(x_0)$ = 0 ist keine Aussage möglich, dann hilft das Vorzeichenwechselkriterium. Zum Schluss die Stelle in $f$ einsetzen.");
+  if(lv==="s"&&R.int(0,2)===0)return wfTask(M("Entscheide, ob die Aussage für eine ganzrationale Funktion $f$ wahr oder falsch ist."),[
+    ["Wenn $f'(1)$ = 0 und $f''(1)$ &gt; 0 ist, dann hat der Graph von $f$ an der Stelle 1 einen Tiefpunkt.",1,"Das ist die hinreichende Bedingung mit der zweiten Ableitung."],
+    ["Wenn $f'(1)$ = 0 und $f''(1)$ = 0 ist, dann hat der Graph von $f$ an der Stelle 1 einen Sattelpunkt.",0,"Dann ist noch keine Aussage möglich. Gegenbeispiel: $f(x)$ = ($x$ - 1)<sup>4</sup> hat dort einen Tiefpunkt."],
+    ["Wenn $f$ an der Stelle $x_0$ eine lokale Extremstelle hat, dann ist $f'(x_0)$ = 0.",1,"Das ist die notwendige Bedingung: An jeder (inneren) Extremstelle ist die Tangente waagerecht."],
+    ["An jeder Nullstelle von $f'$ hat der Graph von $f$ einen Hoch- oder Tiefpunkt.",0,"Nullstellen von $f'$ sind nur Kandidaten. Bei $f(x)$ = $x^3$ ist $f'(0)$ = 0, dort liegt aber ein Sattelpunkt."],
+    ["Wenn der Graph von $f$ an der Stelle 3 einen Hochpunkt hat, dann ist $f''(3)$ &gt; 0.",0,"Bei einem Hochpunkt kann $f''(3)$ nicht positiv sein. Mit $f''(3)$ &gt; 0 wäre es ein Tiefpunkt."],
+    ["Wenn $f'(x_0)$ = 0 ist und $f'$ dort von + nach − wechselt, dann hat $f$ an der Stelle $x_0$ ein lokales Maximum.",1,"Das ist das Vorzeichenwechselkriterium."],
+    ["Aus $f''(2)$ &lt; 0 allein folgt, dass $f$ an der Stelle 2 ein lokales Maximum hat.",0,"Es fehlt die notwendige Bedingung $f'(2)$ = 0. Gegenbeispiel: $f(x)$ = −$x^2$ hat an der Stelle 2 kein Maximum."]],
+    M("Unterscheide: <b>notwendig</b> heißt „muss auf jeden Fall gelten“, <b>hinreichend</b> heißt „reicht aus, um sicher zu sein“. Teste mit $x^3$, $x^4$ und −$x^2$."));
+  if(lv==="l"){const a=R.pick([1,-1,2,-2,0.5,-0.5,3]),s=R.nz(-4,4),c=P.trim([R.int(-6,8),-2*a*s,a]),d=D(c),y=P.eval(c,s),ar=a>0?1:0;
+    return{q:SR(FX("f",c))+"Bestimme den Extrempunkt des Graphen mithilfe der ersten und zweiten Ableitung.",
+      fields:[{type:"term",label:M("$f'(x)$ ="),f:x=>P.eval(d,x)},{type:"num",label:M("$f''(x)$ ="),ans:2*a,tol:1e-6},{type:"select",label:"Art des Extrempunkts:",options:["Hochpunkt","Tiefpunkt"],ans:ar},pF("Koordinaten",s,y)],tip,
+      sol:`${FX("f′",d)}, ${M("$f''(x)$")} = ${fmt(2*a)}.<br><b>Notwendige Bedingung:</b> ${M("$f'(x)$ = 0")}`+rech(nullLines(d))+`<b>Hinreichende Bedingung:</b> ${M("$f''$")}(${fmt(s)}) = ${fmt(2*a)} ${a>0?"&gt; 0, also lokales Minimum":"&lt; 0, also lokales Maximum"}.<br>${F("f",s,y)}, also ${ART[ar]} ${ptF(NM[ar],s,y)}.`}}
+  if(lv==="m"){const k=kub(),dd=D(k.d);const H=k.k>0?[k.p,k.yp]:[k.q,k.yq],T=k.k>0?[k.q,k.yq]:[k.p,k.yp];const e=r=>P.eval(dd,r);
+    return{q:SR(FX("f",k.c))+"Berechne die Koordinaten des Hoch- und des Tiefpunkts mithilfe der ersten und zweiten Ableitung.",
+      fields:[{type:"term",label:M("$f'(x)$ ="),f:x=>P.eval(k.d,x)},{type:"term",label:M("$f''(x)$ ="),f:e},pF("Hochpunkt H",...H),pF("Tiefpunkt T",...T)],tip,
+      sol:`${FX("f′",k.d)}, ${FX("f″",dd)}.<br><b>Notwendige Bedingung:</b> ${M("$f'(x)$ = 0")}`+rech(nullLines(k.d))+`<b>Hinreichende Bedingung:</b> ${F("f''",H[0],e(H[0]))} &lt; 0, also lokales Maximum. ${F("f''",T[0],e(T[0]))} &gt; 0, also lokales Minimum.<br><b><i>y</i>-Koordinaten:</b> ${F("f",...H)}, ${F("f",...T)}. Hochpunkt ${ptF("H",...H)}, Tiefpunkt ${ptF("T",...T)}.`+solBild(k.c,[["H",...H],["T",...T]])+`<p class="hint">💻 Kontrolle in GeoGebra: <code>Extremum(f(x))</code></p>`}}
+  if(R.int(0,1)){/* drei Extrempunkte */const s=R.int(1,3),a=R.pick([1,-1,0.5,-0.5,0.25,-0.25]),e0=R.int(-3,4),c=P.trim([e0,0,-2*a*s*s,0,a]),d=D(c),dd=D(d),y=P.eval(c,s),A0=a>0?0:1,A1=1-A0;
+    return{q:SR(FX("f",c))+"Berechne alle Extrempunkte des Graphen mithilfe der ersten und zweiten Ableitung.",
+      fields:[{type:"list",label:M("mögliche Extremstellen: $x$ ="),ans:[-s,0,s],tol:1e-6},{type:"select",label:"Art an der Stelle 0:",options:ART,ans:A0},{type:"select",label:"Art an den beiden anderen Stellen:",options:ART,ans:A1},{type:"num",label:"<i>y</i>-Koordinate an der Stelle 0:",ans:e0,tol:1e-6},{type:"num",label:"<i>y</i>-Koordinate an den beiden anderen Stellen:",ans:y,tol:.006}],tip:tip+" Hier klammerst du zuerst <i>x</i> aus. Der Graph ist achsensymmetrisch zur <i>y</i>-Achse, das spart Rechenarbeit.",
+      sol:`${FX("f′",d)}, ${FX("f″",dd)}.<br><b>Notwendige Bedingung:</b> ${M("$f'(x)$ = 0")}`+rech(nullLines(d))+`<b>Hinreichende Bedingung:</b> ${F("f''",0,dd[0])} ${dd[0]>0?"&gt;":"&lt;"} 0: ${ART[A0]}. ${M("$f''$")}(${fmt(-s)}) = ${M("$f''$")}(${s}) = ${fmt(P.eval(dd,s))} ${P.eval(dd,s)>0?"&gt;":"&lt;"} 0: ${ART[A1]}e.<br>${ART[A0]} ${ptF(NM[A0],0,e0)}, ${ART[A1]}e ${ptF(NM[A1]+"<sub>1</sub>",-s,y)} und ${ptF(NM[A1]+"<sub>2</sub>",s,y)}.`+solBild(c,[[NM[A1],-s,y],[NM[A0],0,e0],[NM[A1],s,y]])}}
+  const q=3*R.nz(-1,1),a=R.pick([1,-1,0.5,0.25,-0.25]),c=P.trim([R.int(-4,4),0,0,-4*a*q/3,a]),d=D(c),dd=D(d),y=P.eval(c,q),A=P.eval(dd,q)>0?1:0;
+  return{q:SR(FX("f",c))+"Untersuche rechnerisch, ob der Graph von <i>f</i> Hoch-, Tief- bzw. Sattelpunkte besitzt. Beginne mit der zweiten Ableitung.",
+    fields:[{type:"list",label:M("mögliche Extremstellen: $x$ ="),ans:[0,q].sort((u,v)=>u-v),tol:1e-6},{type:"num",label:M("$f''(0)$ ="),ans:0,tol:1e-6},{type:"select",label:"Das bedeutet für die Stelle 0:",options:["Hochpunkt","Tiefpunkt","sicher ein Sattelpunkt","noch keine Aussage möglich"],ans:3},{type:"select",label:"Art an der Stelle 0 nach Prüfung des Vorzeichenwechsels:",options:ART,ans:2},{type:"select",label:"Art an der anderen Stelle:",options:ART,ans:A},pF("Koordinaten des Extrempunkts",q,y)],tip,
+    sol:`${FX("f′",d)}, ${FX("f″",dd)}.<br><b>Notwendige Bedingung:</b>`+rech(nullLines(d))+`<b>Hinreichende Bedingung:</b> ${F("f''",q,P.eval(dd,q))} ${A?"&gt;":"&lt;"} 0: ${ART[A]} ${ptF(NM[A],q,y)}.<br>${M("$f''(0)$ = 0: keine Aussage möglich. Deshalb Vorzeichenwechsel von $f'$ prüfen: ")}${F("f'",-1,P.eval(d,-1))}, ${F("f'",1,P.eval(d,1))}. Kein Vorzeichenwechsel, also ${ART[2]} ${ptF("S",0,c[0]||0)}.`+solBild(c,[["S",0,c[0]||0],[NM[A],q,y]])}}};
+
+/* 4 Krümmungsverhalten */
+EX.kr={title:"Krümmungsverhalten mit der zweiten Ableitung",gen(lv){
+  const tip=M("1. $f''(x)$ bilden. 2. $f''(x)$ = 0 lösen: Nur dort kann sich das Krümmungsverhalten ändern. 3. In jedem Abschnitt einen Testwert in $f''$ einsetzen. $f''(x)$ &gt; 0: linksgekrümmt 🙂, $f''(x)$ &lt; 0: rechtsgekrümmt 🙁.");
+  if(lv==="s"&&R.int(0,1))return wfTask("Entscheide, ob die Aussage wahr oder falsch ist. Überlege dir bei falschen Aussagen ein Gegenbeispiel.",[
+    ["Wenn $f''(x)$ &gt; 0 für alle $x$ aus I gilt, dann ist der Graph von $f$ in I linksgekrümmt.",1,"So schließt man vom Vorzeichen der zweiten Ableitung auf die Krümmung."],
+    ["Wenn der Graph von $f$ in I linksgekrümmt ist, dann gilt $f''(x)$ &gt; 0 für alle $x$ aus I.",0,"Die Umkehrung gilt nicht. Gegenbeispiel: $f(x)$ = $x^4$ ist überall linksgekrümmt, aber $f''(0)$ = 0."],
+    ["Wenn $f'$ in I streng monoton zunehmend ist, dann ist der Graph von $f$ in I linksgekrümmt.",1,"Linksgekrümmt heißt genau: Die Steigung wird von links nach rechts immer größer."],
+    ["Wenn der Graph von $f$ in I rechtsgekrümmt ist, dann fällt der Graph in I.",0,"Krümmung und Monotonie sind verschiedene Dinge. Gegenbeispiel: $f(x)$ = −$x^2$ steigt für $x$ &lt; 0 und ist trotzdem rechtsgekrümmt."],
+    ["Der Graph einer quadratischen Funktion wechselt nie sein Krümmungsverhalten.",1,"$f''(x)$ = 2$a$ ist konstant, das Vorzeichen bleibt also immer gleich."],
+    ["Wenn $f''(x_0)$ = 0 ist, dann wechselt der Graph an der Stelle $x_0$ sein Krümmungsverhalten.",0,"Nur wenn $f''$ dort das Vorzeichen wechselt. Gegenbeispiel: $f(x)$ = $x^4$ an der Stelle 0."],
+    ["Wenn $f''(x)$ &lt; 0 für alle $x$ aus I gilt, dann ist $f'$ in I streng monoton abnehmend.",1,"$f''$ ist die Ableitung von $f'$. Das ist der Monotoniesatz, angewendet auf $f'$."]],
+    M("Stell dir vor, du fährst auf dem Graphen von links nach rechts: Lenkst du nach links oder nach rechts? Teste mit $x^4$, −$x^2$ und $x^3$."));
+  let c,rs;
+  if(lv==="l"){const a=R.pick([1,-1,2,-2,0.5]),w=R.int(-3,3);c=P.trim([R.int(-5,5),R.int(-5,5),-3*a*w,a]);rs=[w]}
+  else if(lv==="m"){let p,q,k;do{p=R.int(-3,2);q=R.int(p+1,3)}while((p+q)%2);k=R.pick([12,-12,6,3,-3]);c=integ(integ([k*p*q,-k*(p+q),k]),0);c=P.add(c,[R.int(-5,5),R.int(-3,3)]);rs=[p,q]}
+  else{const q=R.pick([-3,3]),k=R.pick([1,-1,.1,-.1,.2,-.2,.4]);/* f'' = 20k x²(x−q) : bei 0 kein Wechsel */c=P.trim([R.int(-3,3),0,0,0,-5*k*q/3,k]);rs=[0,q].sort((u,v)=>u-v)}
+  const d=D(c),dd=D(d),g=x=>P.eval(dd,x),T=tests(rs),I=ivs(rs),kk=T.map(t=>g(t)>0?0:1);
+  const wo=rs.length===1?["links von dieser Stelle","rechts von dieser Stelle"]:["links der kleineren Stelle","zwischen den beiden Stellen","rechts der größeren Stelle"];
+  const ohne=rs.filter((r,i)=>kk[i]===kk[i+1]);
+  return{q:SR(FX("f",c))+"Bestimme mithilfe der zweiten Ableitung die Intervalle, in denen der Graph von <i>f</i> links- bzw. rechtsgekrümmt ist.",
+    fields:[{type:"term",label:M("$f''(x)$ ="),f:g},rs.length===1?{type:"num",label:M("$f''(x)$ = 0 für $x$ ="),ans:rs[0],tol:1e-6}:{type:"list",label:M("$f''(x)$ = 0 für $x$ ="),ans:rs,tol:1e-6},...wo.map((w,i)=>({type:"select",label:`Der Graph ist ${w}`,options:KRO,ans:kk[i]}))],tip,
+    sol:`${FX("f′",d)}, ${FX("f″",dd)}.`+rech(nullLines(dd))+`Testwerte: ${testRech(rs,dd,"f''")}.`+kruTab(rs,g)+`Der Graph von <i>f</i> ist ${I.map((iv,i)=>`in ${iv} ${KRO[kk[i]]}`).join(", ")}.${ohne.length?` An der Stelle 0 ist zwar ${M("$f''(0)$ = 0")}, aber es gibt keinen Vorzeichenwechsel. Die Krümmung ändert sich dort nicht.`:""}<p class="hint">💻 Kontrolle in GeoGebra: <code>f(x)=${ggStr(c)}</code>, dann <code>Löse(f''(x)&gt;0)</code></p>`}}};
+
+/* 5 Vom Graphen der Ableitung auf f schließen */
+const OR="#e07b00",VI="#8e44ad";
+EX.gf={title:"Vom Graphen der Ableitung auf f schließen",gen(lv){
+  if(lv!=="s"){let p,q,h,sg;do{p=R.int(-3,1);q=p+R.pick([2,4]);}while(q>3);h=R.pick([1,2,3]);sg=R.sign();const k=sg*4*h/((q-p)**2);const g=P.scale(P.mul([-p,1],[-q,1]),k),G=x=>P.eval(g,x),v=(p+q)/2;
+    const svg=plot({xmin:-4,xmax:4,ymin:-4,ymax:4,w:320,h:320,fns:[{f:G,color:OR,label:"f ′",lx:q+.35,ly:sg*1.2}],id:++plotId});
+    const A=[sg>0?0:1,sg>0?1:0];
+    const tip=M("Du siehst $f'$, nicht $f$! Lies ab: $f'$ oberhalb der $x$-Achse → $f$ steigt, unterhalb → $f$ fällt. Nullstelle von $f'$ mit Vorzeichenwechsel → Extremstelle von $f$. $f'$ steigt → $f$ linksgekrümmt, $f'$ fällt → $f$ rechtsgekrümmt. Extremstelle von $f'$ → Wendestelle von $f$.");
+    const basis=`${M("$f'$")} hat Nullstellen bei ${fmt(p)} (Vorzeichenwechsel ${VZ[A[0]]}) und ${fmt(q)} (Vorzeichenwechsel ${VZ[A[1]]}).`;
+    if(lv==="l")return{q:`Die Abbildung zeigt den Graphen der <b>Ableitungsfunktion</b> ${M("$f'$")} einer Funktion <i>f</i>. Gib die Extremstellen von <i>f</i> und ihre Art an.`+svg,
+      fields:[{type:"list",label:"Extremstellen von <i>f</i>: <i>x</i> =",ans:[p,q],tol:.05},{type:"select",label:"Der Graph von <i>f</i> hat an der kleineren Stelle einen",options:ART,ans:A[0]},{type:"select",label:"Der Graph von <i>f</i> hat an der größeren Stelle einen",options:ART,ans:A[1]},{type:"select",label:"Zwischen den beiden Stellen ist <i>f</i>",options:MON,ans:sg>0?1:0}],tip,
+      sol:`${basis} Also hat der Graph von <i>f</i> bei ${fmt(p)} einen ${ART[A[0]]} und bei ${fmt(q)} einen ${ART[A[1]]}. Dazwischen verläuft ${M("$f'$")} ${sg>0?"unterhalb":"oberhalb"} der <i>x</i>-Achse, <i>f</i> ist dort ${MON[sg>0?1:0]}.`};
+    const L=[],S=(t,w,b)=>L.push([t,w?1:0,b]);let r=R.int(0,1);const x=[p,q][r],a=A[r],b=R.int(0,1);
+    S(`Der Graph von $f$ hat an der Stelle ${fmt(x)} einen ${ART[b]}.`,b===a,`$f'$ hat dort eine Nullstelle mit Vorzeichenwechsel ${VZ[a]}, das ist ein ${ART[a]}.`);
+    const m=R.int(0,1);S(`$f$ ist im Intervall [${fmt(p)}; ${fmt(q)}] ${MON[m]}.`,m===(sg>0?1:0),`$f'$ verläuft zwischen ${fmt(p)} und ${fmt(q)} ${sg>0?"unterhalb":"oberhalb"} der $x$-Achse, also ist $f$ dort ${MON[sg>0?1:0]}.`);
+    const kr=R.int(0,1);S(`Der Graph von $f$ ist für $x$ &gt; ${fmt(v)} ${KRO[kr]}.`,kr===(sg>0?0:1),`$f'$ ${sg>0?"steigt":"fällt"} für $x$ &gt; ${fmt(v)}, also ist $f''(x)$ ${sg>0?"&gt;":"&lt;"} 0 und der Graph von $f$ ${KRO[sg>0?0:1]}.`);
+    const wv=R.pick([v,p]);S(`$f$ hat an der Stelle ${fmt(wv)} eine Wendestelle.`,wv===v,wv===v?`$f'$ hat dort eine Extremstelle. Extremstellen von $f'$ sind Wendestellen von $f$.`:`Dort hat $f'$ eine Nullstelle, also hat $f$ eine Extremstelle. Die Wendestelle liegt bei ${fmt(v)} (Scheitelpunkt von $f'$).`);
+    const gr=R.int(0,1);S(`$f$(${fmt(p)}) ${gr?"&gt;":"&lt;"} $f$(${fmt(q)})`,gr===(sg>0?1:0),`$f$ ist zwischen den beiden Stellen ${MON[sg>0?1:0]}, also ist der Funktionswert bei ${fmt(p)} ${sg>0?"größer":"kleiner"}.`);
+    S(`$f''$ hat keine Nullstelle.`,0,`An der Extremstelle ${fmt(v)} von $f'$ hat $f''$ eine Nullstelle.`);
+    S(`Der Graph von $f$ hat einen Sattelpunkt.`,0,`$f'$ wechselt an beiden Nullstellen das Vorzeichen. Ein Sattelpunkt läge nur bei einer Nullstelle ohne Vorzeichenwechsel vor.`);
+    const t=wfTask(`Die Abbildung zeigt den Graphen der <b>Ableitungsfunktion</b> ${M("$f'$")} einer ganzrationalen Funktion <i>f</i>. Entscheide, ob die Aussage wahr oder falsch ist.`+svg,L,tip);return t}
+  if(R.int(0,1)){/* f'' gegeben */const s=R.sign();let p=R.int(-3,0),q=p+R.int(2,3);const h=s*8/((q-p)**2);const g=P.scale(P.mul([-p,1],[-q,1]),h),v=(p+q)/2;
+    const svg=plot({xmin:-4,xmax:4,ymin:-4,ymax:4,w:320,h:320,fns:[{f:x=>P.eval(g,x),color:VI,label:"f ″",lx:q+.3,ly:s*1.4}],id:++plotId});const L=[];const S=(t,ww,b)=>L.push([t,ww?1:0,b]);
+    const kr=R.int(0,1),in_=s>0?1:0;S(`Der Graph von $f$ ist im Intervall [${fmt(p)}; ${fmt(q)}] ${KRO[kr]}.`,kr===in_,`$f''$ verläuft dort ${s>0?"unterhalb":"oberhalb"} der $x$-Achse, also ist der Graph ${KRO[in_]}.`);
+    const m=R.int(0,1);S(`$f'$ ist im Intervall [${fmt(p)}; ${fmt(q)}] ${MON[m]}.`,m===in_,`$f''$ ist die Ableitung von $f'$ und dort ${s>0?"negativ":"positiv"}, also ist $f'$ ${MON[in_]}.`);
+    const x=R.pick([p,q]);S(`Der Graph von $f$ hat an der Stelle ${fmt(x)} einen Wendepunkt.`,1,`$f''$ hat dort eine Nullstelle mit Vorzeichenwechsel.`);
+    S(`$f$ hat an der Stelle ${fmt(v)} eine Wendestelle.`,0,`Dort hat $f''$ eine Extremstelle, aber keine Nullstelle. Wendestellen von $f$ sind nur Nullstellen von $f''$ mit Vorzeichenwechsel.`);
+    const e=R.int(0,1),ist=s>0?0:1;S(`$f'$ hat an der Stelle ${fmt(p)} ein lokales ${e?"Minimum":"Maximum"}.`,e===ist,`$f''$ wechselt dort von ${s>0?"+ nach −":"− nach +"}, also hat $f'$ ein lokales ${ist?"Minimum":"Maximum"}.`);
+    S(`An der Stelle ${fmt(q)} hat der Graph von $f$ sicher einen Extrempunkt.`,0,`Eine Nullstelle von $f''$ sagt nichts über Extremstellen von $f$. Dafür brauchst du $f'$.`);
+    return wfTask(`Die Abbildung zeigt den Graphen der <b>zweiten</b> Ableitung ${M("$f''$")} einer ganzrationalen Funktion <i>f</i>. Entscheide, ob die Aussage wahr oder falsch ist.`+svg,L,M("$f''$ oberhalb der $x$-Achse → $f$ linksgekrümmt und $f'$ steigt. $f''$ unterhalb → $f$ rechtsgekrümmt und $f'$ fällt. Nullstelle von $f''$ mit Vorzeichenwechsel → Wendestelle von $f$ und Extremstelle von $f'$."))}
+  /* f' mit doppelter Nullstelle, passenden Graphen von f wählen */
+  let r,q;do{r=R.int(-2,2);q=R.int(-2,2)}while(Math.abs(r-q)<2);const base=P.mul(P.pow([-r,1],2),[-q,1]);const xm=(r+2*q)/3;const k=R.sign()*2/Math.abs(P.eval(base,xm))*1;const g=P.scale(base,k),G=x=>P.eval(g,x),A=artAn(g,q);
+  let Fk=integ(g);Fk=P.add(Fk,[-P.eval(Fk,q)+(A?-1:1)]);const f=x=>P.eval(Fk,x);
+  const cands=R.shuffle([{f,ok:1},{f:x=>-f(x)},{f:x=>f(r+q-x)},{f:G}]);const AB="ABCD",ai=cands.findIndex(o=>o.ok);
+  const svg=plot({xmin:-4,xmax:4,ymin:-4,ymax:4,w:320,h:320,fns:[{f:G,color:OR,label:"f ′",lx:(r+q)/2,ly:G((r+q)/2)>0?2.4:-2.9}],id:++plotId});
+  return{q:`Die Abbildung zeigt den Graphen der <b>Ableitungsfunktion</b> ${M("$f'$")} einer Funktion <i>f</i>. Untersuche, wo der Graph von <i>f</i> Hoch-, Tief- oder Sattelpunkte hat, und wähle einen möglichen Graphen von <i>f</i> aus.`+svg,
+    fields:[{type:"list",label:"Stellen, an denen der Graph von <i>f</i> eine waagerechte Tangente hat: <i>x</i> =",ans:[r,q].sort((u,v)=>u-v),tol:.05},{type:"select",label:"An der kleineren Stelle hat der Graph von <i>f</i> einen",options:ART,ans:r<q?2:A},{type:"select",label:"An der größeren Stelle hat der Graph von <i>f</i> einen",options:ART,ans:r<q?A:2},{type:"choice",grid:true,label:"Welche Abbildung zeigt einen möglichen Graphen von <i>f</i>?",options:cands.map((o,i)=>`<b>(${AB[i]})</b>`+plot({xmin:-4,xmax:4,ymin:-5,ymax:5,w:190,h:200,xlabEvery:2,ylabEvery:2,fns:[{f:o.f}],id:++plotId})),ans:ai}],
+    tip:M("Nullstellen von $f'$ sind Stellen mit waagerechter Tangente. <b>Berührt</b> $f'$ die $x$-Achse nur (kein Vorzeichenwechsel), liegt ein Sattelpunkt vor. <b>Schneidet</b> $f'$ die $x$-Achse, liegt ein Extrempunkt vor. Prüfe dann, wo $f$ steigen und wo $f$ fallen muss."),
+    sol:M(`$f'$ berührt die $x$-Achse bei ${fmt(r)} (kein Vorzeichenwechsel): Sattelpunkt. $f'$ schneidet sie bei ${fmt(q)} (Vorzeichenwechsel ${VZ[A]}): ${ART[A]}. `)+`<i>f</i> ${G(q-5)>0?"steigt":"fällt"} links von ${fmt(q)} und ${G(q+5)>0?"steigt":"fällt"} rechts davon. Das passt nur zu Abbildung <b>(${AB[ai]})</b>. Der Graph könnte auch nach oben oder unten verschoben sein, denn das ändert ${M("$f'$")} nicht.`}}};
+
+/* 6 Wendepunkte und Wendetangente */
+function wKub(ks){for(let g=0;g<3000;g++){const a=R.pick(ks),w=R.nz(-3,3),b=-3*a*w,c1=R.int(-6,6);if(!isInt(b*2))continue;const c=P.trim([R.int(-5,5),c1,b,a]);const y=P.eval(c,w),m=P.eval(D(c),w);if(Math.abs(y)>40||Math.abs(m)>30)continue;return {c,w,y,m,a}}}
+const lrT=["von links- nach rechtsgekrümmt","von rechts- nach linksgekrümmt"];
+EX.we={title:"Wendepunkte und Wendetangente berechnen",gen(lv){
+  const tip=M("<b>Notwendige Bedingung:</b> $f''(x)$ = 0 lösen. <b>Hinreichende Bedingung:</b> $f'''(x_0)$ ≠ 0 (oder Vorzeichenwechsel von $f''$). $y$-Koordinate mit $f$ berechnen.")+(lv==="l"?"":M(" <b>Wendetangente:</b> Steigung $m$ = $f'(x_0)$, dann den Wendepunkt in $t(x)$ = $mx$ + $b$ einsetzen und nach $b$ auflösen."));
+  const wsol=(k)=>{const d=D(k.c),dd=D(d),e=D(dd);return `${FX("f′",d)}, ${FX("f″",dd)}, ${M("$f'''(x)$")} = ${fmt(e[0])}.<br><b>Notwendige Bedingung:</b> ${M("$f''(x)$ = 0")}`+rech(nullLines(dd))+`<b>Hinreichende Bedingung:</b> ${M("$f'''$")}(${fmt(k.w)}) = ${fmt(e[0])} ≠ 0, also Wendestelle.<br>${F("f",k.w,k.y)}, also Wendepunkt ${ptF("W",k.w,k.y)}.`};
+  const tsol=(k,b)=>`<br><b>Wendetangente:</b> <i>m</i> = ${F("f'",k.w,k.m)}. W einsetzen: ${fracHTML(k.y)} = ${fracHTML(k.m)} · ${par(k.w)} + <i>b</i> ⇒ <i>b</i> = ${fracHTML(b)}. Also <i>t</i>(<i>x</i>) = ${linMB(k.m,b)}.`;
+  if(lv==="l"){const k=wKub([1,-1,2,-2,0.5]),dd=D(k.c,2),e=D(dd)[0];
+    return{q:SR(FX("f",k.c))+"Bestimme rechnerisch den Wendepunkt des Graphen.",fields:[{type:"term",label:M("$f''(x)$ ="),f:x=>P.eval(dd,x)},{type:"num",label:M("$f'''(x)$ ="),ans:e,tol:1e-6},pF("Wendepunkt W",k.w,k.y)],tip,sol:wsol(k)+`<p class="hint">💻 Kontrolle in GeoGebra: <code>Wendepunkt(f(x))</code></p>`}}
+  if(lv==="m"){const k=wKub([1,-1,2,0.5,-0.5,1/3,-1/3]),b=k.y-k.m*k.w,e=6*k.a;
+    return{q:SR(FX("f",k.c))+"Berechne den Wendepunkt des Graphen, gib an, wie sich die Krümmung dort ändert, und bestimme die Gleichung der Wendetangente.",
+      fields:[pF("Wendepunkt W",k.w,k.y,[[k.m,M("Das ist $f'$ an dieser Stelle, also die Steigung. Für die $y$-Koordinate setzt du in $f$ ein.")]]),{type:"select",label:"Die Krümmung ändert sich dort",options:lrT,ans:e<0?0:1},{type:"term",ph:"z. B. -3x + 5",label:"Wendetangente: <i>t</i>(<i>x</i>) =",f:x=>k.m*x+b}],tip,
+      sol:wsol(k)+`<br>${M("$f'''$")} ist ${e>0?"positiv, also wechselt "+M("$f''$")+" von − nach +":"negativ, also wechselt "+M("$f''$")+" von + nach −"}: Die Krümmung ändert sich ${lrT[e<0?0:1]}.`+tsol(k,b)}}
+  if(R.int(0,1)){/* Dreieck mit den Koordinatenachsen */let k,b,z,A;for(let g=0;g<3000;g++){k=wKub([1,-1,0.5,-0.5]);b=k.y-k.m*k.w;if(!k.m||!b)continue;z=-b/k.m;A=Math.abs(b*z/2);if(isInt(z*2)&&A<=60)break}
+    return{q:SR(FX("f",k.c))+"Bestimme die Gleichung der Wendetangente. Berechne den Flächeninhalt des Dreiecks, das die Wendetangente mit den beiden Koordinatenachsen einschließt.",
+      fields:[pF("Wendepunkt W",k.w,k.y),{type:"term",ph:"z. B. -3x + 5",label:"Wendetangente: <i>t</i>(<i>x</i>) =",f:x=>k.m*x+b},{type:"num",label:"Flächeninhalt A =",ans:A,tol:.006,unit:"FE"}],
+      tip:tip+" Das Dreieck ist rechtwinklig mit der Ecke im Ursprung. Du brauchst den <i>y</i>-Achsenabschnitt und die Nullstelle von <i>t</i>: A = "+fh(1,2)+" · Grundseite · Höhe. Längen sind immer positiv.",
+      sol:wsol(k)+tsol(k,b)+`<br><b>Dreieck:</b> <i>y</i>-Achsenabschnitt ${fracHTML(b)}, Nullstelle: ${linMB(k.m,b)} = 0 ⇔ <i>x</i> = ${fracHTML(z)}. A = ${fh(1,2)} · ${fracHTML(Math.abs(z))} · ${fracHTML(Math.abs(b))} = ${numBoth(A)} FE.`}}
+  const w=2*R.nz(-1,1),a=R.pick([1,-1,0.5,0.25,-0.25]),e0=R.int(-3,3),c=P.trim([e0,0,0,-2*a*w,a]),d=D(c),dd=D(d),e=D(dd),y=P.eval(c,w),m=P.eval(d,w);
+  return{q:SR(FX("f",c))+"Berechne die Wendestellen von <i>f</i>. Untersuche, an welcher Wendestelle ein Sattelpunkt vorliegt, und bestimme die Steigung der Wendetangente im anderen Wendepunkt.",
+    fields:[{type:"list",label:"Wendestellen: <i>x</i> =",ans:[0,w].sort((u,v)=>u-v),tol:1e-6},pF("Sattelpunkt S",0,e0),pF("anderer Wendepunkt W",w,y,[[m,M("Das ist $f'$ an dieser Stelle, also die Steigung. Für die $y$-Koordinate setzt du in $f$ ein.")]]),{type:"num",label:"Steigung der Wendetangente in W:",ans:m,tol:1e-6}],
+    tip:tip+M(" Ein <b>Sattelpunkt</b> ist ein Wendepunkt mit waagerechter Tangente: Prüfe also, an welcher Wendestelle auch $f'(x)$ = 0 gilt."),
+    sol:`${FX("f′",d)}, ${FX("f″",dd)}, ${FX("f‴",e)}.<br><b>Notwendige Bedingung:</b> ${M("$f''(x)$ = 0")}`+rech(nullLines(dd))+`<b>Hinreichende Bedingung:</b> ${F("f'''",0,e[0])} ≠ 0, ${F("f'''",w,P.eval(e,w))} ≠ 0, also sind beides Wendestellen.<br>${M("$f'(0)$ = 0")}: waagerechte Tangente, also Sattelpunkt ${ptF("S",0,e0)}. ${F("f'",w,m)} ≠ 0: kein Sattelpunkt. ${F("f",w,y)}, also ${ptF("W",w,y)} mit Steigung ${fmt(m)}.`+solBild(c,[["S",0,e0],["W",w,y]])}}};
+
+/* 7 Funktionen in Sachzusammenhängen */
+const SK=[
+ {intro:"Die Funktion $f$ beschreibt die Höhe eines Heißluftballons in Metern in Abhängigkeit von der Zeit $t$ in Minuten.",G:"der Ballon",ist:(v)=>`ist der Ballon ${v} m hoch`,wert:[80,90,120,150,200],um:v=>`steigt der Ballon um insgesamt ${v} m`,rate:v=>`steigt der Ballon mit einer Geschwindigkeit von ${v} Metern pro Minute`,av:v=>`steigt der Ballon durchschnittlich ${v} Meter pro Minute`,mx:"erreicht der Ballon seine größte Höhe",mr:"steigt der Ballon am schnellsten",ab:"sinkt der Ballon",T:"Minuten"},
+ {intro:"Die Funktion $f$ beschreibt den Wasserstand eines Flusses in Zentimetern in Abhängigkeit von der Zeit $t$ in Stunden.",ist:v=>`beträgt der Wasserstand ${v} cm`,wert:[80,95,110,130,145],um:v=>`steigt der Wasserstand um insgesamt ${v} cm`,rate:v=>`steigt der Wasserstand mit ${v} cm pro Stunde`,av:v=>`steigt der Wasserstand durchschnittlich um ${v} cm pro Stunde`,mx:"ist der Wasserstand am höchsten",mr:"steigt der Wasserstand am schnellsten",ab:"sinkt der Wasserstand",T:"Stunden"},
+ {intro:"Die Funktion $f$ beschreibt die Temperatur in einem Gewächshaus in °C in Abhängigkeit von der Zeit $t$ in Stunden.",ist:v=>`beträgt die Temperatur ${v} °C`,wert:[18,21,23,26,29],um:v=>`steigt die Temperatur um insgesamt ${v} °C`,rate:v=>`steigt die Temperatur mit ${v} °C pro Stunde`,av:v=>`steigt die Temperatur durchschnittlich um ${v} °C pro Stunde`,mx:"ist die Temperatur am höchsten",mr:"steigt die Temperatur am schnellsten",ab:"sinkt die Temperatur",T:"Stunden"}];
+const SM=[
+ {k:-1,intro:"Die Temperatur an einem Sommertag wird modelliert durch",u:"°C",t:"$t$: Zeit in Stunden nach 6 Uhr, $f(t)$: Temperatur in °C",G:"die Temperatur",base:[11,16],hi:"höchste Temperatur",amp:[4,14],T:"h"},
+ {k:-1,intro:"Die Anzahl der Personen in einem Freibad wird modelliert durch",u:"Personen",t:"$t$: Zeit in Stunden seit der Öffnung, $f(t)$: Anzahl der Personen",G:"die Besucherzahl",base:[60,120],hi:"größte Besucherzahl",amp:[80,400],T:"h",ganz:1},
+ {k:1,intro:"Der Wasserstand eines Flusses nach starkem Regen wird modelliert durch",u:"cm",t:"$t$: Zeit in Stunden seit Beobachtungsbeginn, $f(t)$: Wasserstand in cm",G:"der Wasserstand",base:[60,120],hi:"höchster Wasserstand",amp:[15,120],T:"h"},
+ {k:1,intro:"Die Größe einer Mückenpopulation an einem See wird modelliert durch",u:"Tausend",t:"$t$: Zeit in Wochen, $f(t)$: Anzahl der Mücken in Tausend",G:"die Population",base:[20,50],hi:"größte Population",amp:[10,90],T:"Wochen"}];
+EX.sz={title:"Funktionen im Sachzusammenhang",gen(lv){const t="<i>t</i>";
+  if(lv==="l"){const S=R.pick(SK);const [a,b,c1]=R.shuffle([2,3,4,5,6,8]).slice(0,3),d=R.pick([10,12,15]);const v=R.pick(S.wert),r=R.int(2,6),u=a*R.int(2,5);
+    const all=[[`Nach ${b} ${S.T} ${S.ist(v)}.`,`f(${b}) = ${v}`,`f(${v}) = ${b}`],[`In den ersten ${a} ${S.T} ${S.um(u)}.`,`f(${a}) − f(0) = ${u}`,`f(${a}) = ${u}`],[`Nach genau ${c1} ${S.T} ${S.rate(r)}.`,`f′(${c1}) = ${r}`,`f(${c1}) = ${r}`],
+      [`In den ersten ${a} ${S.T} ${S.av(u/a)}.`,`(f(${a}) − f(0)) / ${a} = ${fmt(u/a)}`,`f′(${a}) = ${fmt(u/a)}`],[`Nach ${d} ${S.T} ${S.mx}.`,`f hat an der Stelle ${d} ein globales Maximum.`,`f′ hat an der Stelle ${d} eine Extremstelle.`],[`Nach ${b} ${S.T} ${S.mr}.`,`f′ hat an der Stelle ${b} ein globales Maximum.`,`f hat an der Stelle ${b} ein globales Maximum.`],
+      [`Zwischen der ${d}. und der ${d+3}. ${S.T==="Minuten"?"Minute":"Stunde"} ${S.ab} die ganze Zeit.`,`f′(t) < 0 für ${d} < t < ${d+3}`,`f(t) < 0 für ${d} < t < ${d+3}`]];
+    const L=R.shuffle(all).slice(0,4);const opts=R.shuffle([...new Set([...L.map(x=>x[1]),...L.map(x=>x[2])])]);
+    return{q:M(S.intro)+" Übersetze jede Aussage in die mathematische Fachsprache.",fields:L.map(x=>({type:"select",label:x[0],options:opts.map(esc),ansText:esc(x[1])})),
+      tip:M("Überlege zuerst: Geht es um den <b>Bestand</b> (Höhe, Wasserstand, Temperatur) oder um seine <b>Änderung</b> (Geschwindigkeit, „pro Stunde“)? Bestand zu einem Zeitpunkt: $f$. Änderung zu einem Zeitpunkt: $f'$. Durchschnittliche Änderung in einem Zeitraum: Differenzenquotient. „Am schnellsten“ bedeutet: $f'$ ist maximal."),
+      sol:"<br>"+L.map(x=>`${x[0]} → <b>${esc(x[1])}</b>`).join("<br>")}}
+  if(lv==="m"){const S=R.pick(SM);let p,q,E,k,d0,c,A,B,C;
+    for(let g=0;g<5000;g++){p=R.int(1,4);q=p+R.pick([4,6,8,10]);if((p+q)%2)continue;E=q+R.int(1,3);k=S.k*R.pick([.03,.06,.12,.3,.6,1.2,1.5,3,6]);A=Math.abs(k)*(q-p)**3/6;if(A<S.amp[0]||A>S.amp[1]||E>14)continue;
+      const d=[k*p*q,-k*(p+q),k];c=integ(d,0);const lo=Math.min(...[0,p,q,E].map(x=>P.eval(c,x)));c[0]=Math.ceil(R.int(...S.base)-lo);if(S.T==="h"&&S.k<0&&S.u==="°C"&&c[0]>22)continue;
+      C=[0,p,q,E].map(x=>[x,P.eval(c,x)]);if(S.ganz&&C.some(z=>!isInt(z[1])))continue;const m=C.slice().sort((u,v)=>v[1]-u[1]);if(m[0][1]-m[1][1]<A*.04+.05)continue;B=m[0];break}
+    c=P.trim(c.map(v=>rnd(v,6)));const w=(p+q)/2,dd=D(c,2),d=D(c),st=S.k>0?"ab":"zu",ns=S.k>0?"zu":"ab";const corr=`Zu diesem Zeitpunkt nimmt ${S.G} am stärksten ${st}.`;const ri=B[0]===0||B[0]===E,xe=S.k>0?p:q;
+    return{q:`${S.intro}<div class="formel">${FX("f",c,t)} &nbsp; für 0 ≤ ${t} ≤ ${E}</div><span class="hint">(${M(S.t)})</span><br>Bestimme den Zeitpunkt, zu dem die Funktion auf dem Intervall [0; ${E}] ihren größten Wert annimmt, und diesen Wert. Bestimme außerdem die Wendestelle und deute sie. GeoGebra ist erlaubt, runde auf zwei Nachkommastellen.`,
+      fields:[{type:"num",label:`${S.hi} bei ${t} =`,ans:B[0],tol:.006},{type:"num",label:"Wert:",ans:B[1],tol:.006,unit:S.u},{type:"num",label:`Wendestelle: ${t} =`,ans:w,tol:.006},{type:"choice",label:"Was bedeutet die Wendestelle hier?",options:R.shuffle([corr,`Zu diesem Zeitpunkt nimmt ${S.G} am stärksten ${ns}.`,`Zu diesem Zeitpunkt ist ${S.G} am kleinsten.`,`Zu diesem Zeitpunkt ändert sich ${S.G} nicht.`]),ansText:corr}],
+      tip:M("Größter Wert: Extremstellen mit $f'(t)$ = 0 bestimmen, dann mit den <b>Randwerten</b> $f(0)$ und ")+`<i>f</i>(${E}) vergleichen. Wendestelle: ${M("$f''(t)$ = 0")}. An einer Wendestelle ist ${M("$f'$")} (die Änderungsrate) am größten oder am kleinsten. 💻 In GeoGebra: <code>Extremum(f(x))</code>, <code>Wendepunkt(f(x))</code>, Randwerte mit <code>f(0)</code> und <code>f(${E})</code>. Schreib dort x statt t.`,
+      sol:FX("f′",d,t)+rech(dez(d,t))+`${M("$f''$")}(${p}) = ${fmt(P.eval(dd,p))}, ${M("$f''$")}(${q}) = ${fmt(P.eval(dd,q))}: lokales Maximum bei ${t} = ${xe}, lokales Minimum bei ${t} = ${S.k>0?q:p}.<br>Vergleich mit den Rändern: ${C.filter(z=>z[0]!==(S.k>0?q:p)).map(z=>`<i>f</i>(${z[0]}) = ${fmt(z[1],2)}`).join(", ")}. Der größte Wert ist ${fmt(B[1],2)} ${S.u} bei ${t} = ${B[0]}${ri?" (Randmaximum!)":""}.<br><b>Wendestelle:</b> ${FX("f″",dd,t)}`+rech(dez(dd,t))+`${M("$f'''$")}(${fmt(w)}) = ${fmt(D(dd)[0])} ≠ 0. ${corr} ${M("Dort hat $f'$ ein "+(S.k>0?"Minimum":"Maximum")+".")}`+bild([{f:x=>x<0||x>E?NaN:P.eval(c,x)}],-1,E+1,{xlab:"t",ylab:"f(t)",points:[{x:B[0],y:B[1],label:"max",dy:B[0]===E?-8:-8,dx:B[0]===E?-14:-10},{x:w,y:P.eval(c,w),label:"W"}]})}}
+  if(R.int(0,1)){/* Gewinn */const [a,M_,r1]=R.pick([[.01,40,-20],[.01,40,-10],[.01,30,-10],[.02,30,-10],[.02,40,-20],[.01,50,-10],[.02,20,-10]]);const b=1.5*a*(M_+r1),pc=-3*a*M_*r1;const cmin=Math.ceil(b*b/(3*a))+1;const ck=cmin+R.int(1,6),pr=rnd(ck+pc,4);
+    const Gm=pc*M_+b*M_*M_-a*M_**3;const fix=10*Math.max(1,Math.round(Gm*R.pick([.1,.2,.3])/10));const Kc=[fix,ck,rnd(-b,6),a],Gc=[-fix,pc,rnd(b,6),-a].map(v=>rnd(v,6));const E=M_+R.pick([10,20]),gm=P.eval(Gc,M_),w=(M_+r1)/2,dG=D(Gc),ddG=D(dG);
+    return{q:`Ein Betrieb stellt <i>x</i> Fahrradtaschen pro Tag her. Die Kosten in Euro werden für 0 ≤ <i>x</i> ≤ ${E} modelliert durch<div class="formel">${FX("K",Kc)}.</div>Jede Tasche wird für ${fmt(pr)} € verkauft. Stelle die Gewinnfunktion <i>G</i> auf. Untersuche, bei welcher Stückzahl der Gewinn am größten ist und bei welcher Stückzahl er am stärksten steigt. GeoGebra ist erlaubt.`,
+      fields:[{type:"term",label:"<i>G</i>(<i>x</i>) =",ph:"z. B. -0,01x^3 + 2x^2 + 5x - 100",f:x=>P.eval(Gc,x)},{type:"num",label:"größter Gewinn bei <i>x</i> =",ans:M_,tol:.006,unit:"Taschen"},{type:"num",label:"größter Gewinn:",ans:gm,tol:.01,unit:"€"},{type:"num",label:"stärkster Anstieg des Gewinns bei <i>x</i> =",ans:w,tol:.006,unit:"Taschen"}],
+      tip:M("Gewinn = Einnahmen − Kosten: $G(x)$ = Preis · $x$ - $K(x)$. Setze $K(x)$ in Klammern, dann drehen sich beim Auflösen alle Vorzeichen um. Größter Gewinn: globales Maximum von $G$ (Ränder prüfen!). Stärkster Anstieg: Maximum von $G'$, also Wendestelle von $G$."),
+      sol:`<i>G</i>(<i>x</i>) = ${fmt(pr)}<i>x</i> ${MINUS} (${P.html(Kc)}) = ${P.html(Gc)}.<br>${FX("G′",dG)}`+rech(dez(dG))+`${fmt(r1)} liegt nicht im Definitionsbereich. ${M("$G''$")}(${M_}) = ${fmt(P.eval(ddG,M_))} &lt; 0: Maximum. <i>G</i>(${M_}) = ${fmt(gm,2)}. Ränder: <i>G</i>(0) = ${fmt(-fix)}, <i>G</i>(${E}) = ${fmt(P.eval(Gc,E),2)}. Beide sind kleiner. Der größte Gewinn beträgt ${fmt(gm,2)} € bei ${M_} Taschen.<br><b>Stärkster Anstieg:</b> ${FX("G″",ddG)}`+rech(dez(ddG))+`${M("$G'''(x)$")} = ${fmt(D(ddG)[0])} &lt; 0, also hat ${M("$G'$")} dort ein Maximum. Der Gewinn steigt bei ${fmt(w)} Taschen am stärksten.`}}
+  const [T,Dm]=R.pick([[200,2000],[100,1000],[100,1500],[100,800],[200,1600],[100,1200]]);const c=[0,0,rnd(3*Dm/T**2,6),rnd(-2*Dm/T**3,6)],d=D(c),dd=D(d),t1=T/R.pick([4,5,10]),v1=P.eval(d,t1);const wer=R.pick(["einer Straßenbahn zwischen zwei Haltestellen","einer S-Bahn zwischen zwei Stationen"]);
+  return{q:`Die zurückgelegte Strecke ${wer} wird modelliert durch<div class="formel">${FX("s",c,t)} &nbsp; für 0 ≤ ${t} ≤ ${T}</div><span class="hint">(${t}: Zeit in Sekunden, <i>s</i>(${t}): Strecke in Metern)</span><br>Bestimme die Durchschnittsgeschwindigkeit der ganzen Fahrt, die Geschwindigkeit nach ${fmt(t1)} Sekunden und die Höchstgeschwindigkeit. GeoGebra ist erlaubt.`,
+    fields:[{type:"num",label:"Durchschnittsgeschwindigkeit:",ans:Dm/T,tol:.006,unit:"m/s"},{type:"num",label:`Geschwindigkeit nach ${fmt(t1)} s:`,ans:v1,tol:.006,unit:"m/s"},{type:"num",label:`Höchstgeschwindigkeit bei ${t} =`,ans:T/2,tol:.006,unit:"s"},{type:"num",label:"Höchstgeschwindigkeit:",ans:1.5*Dm/T,tol:.006,unit:"m/s"}],
+    tip:M("Die Geschwindigkeit ist die Ableitung der Strecke: $v(t)$ = $s'(t)$. Durchschnittsgeschwindigkeit: Differenzenquotient über die ganze Fahrt. Höchstgeschwindigkeit: Maximum von $s'$, also Wendestelle von $s$. Den Wert berechnest du mit $s'$, nicht mit $s$."),
+    sol:`<b>Durchschnitt:</b> ${fh(`<i>s</i>(${T}) ${MINUS} <i>s</i>(0)`,`${T} ${MINUS} 0`)} = ${fh(fmt(Dm),T)} = ${fmt(Dm/T)} m/s.<br><b>Momentan:</b> ${FX("s′",d,t)}, <i>s</i>′(${fmt(t1)}) = ${fmt(v1)} m/s.<br><b>Höchstgeschwindigkeit:</b> ${FX("s″",dd,t)}`+rech(dez(dd,t).slice(0,1).concat(`⇔ ${t} = ${T/2}`))+`${M("$s'''(t)$")} = ${fmt(D(dd)[0])} &lt; 0, also ist ${M("$s'$")} dort maximal: <i>s</i>′(${T/2}) = ${fmt(1.5*Dm/T)} m/s. An den Rändern ist <i>s</i>′(0) = <i>s</i>′(${T}) = 0, die Bahn steht.`}}};
+
+/* ================= Checkliste & Kurz erklärt ================= */
+const TH={i:["untersuchen"],t:{ganz:"lms"}};
+const ITEMS=[
+ {id:"mo",themen:TH,txt:"Ich kann das Monotonieverhalten einer Funktion anhand des Funktionsterms ihrer ersten Ableitung bestimmen.",buch:"Merkkasten und Beispiel 2 S. 107",ueb:"S. 108 Nr. 3, 4 und 6 (Test 1), S. 109 Nr. 11 (Test 2), Klausurtraining S. 130 Nr. 1",blatt:"Einstieg IV.1 · Trainingsblätter IV.1 · Check-out Nr. 1",
+  kurz:M(`<p><b>Streng monoton zunehmend</b> heißt: Von links nach rechts werden die Funktionswerte immer größer. Bei <b>streng monoton abnehmend</b> werden sie immer kleiner.</p>
+  <p><b>Monotoniesatz:</b> Gilt $f'(x)$ &gt; 0 für alle $x$ aus einem Intervall I, so ist $f$ in I streng monoton zunehmend. Gilt $f'(x)$ &lt; 0 für alle $x$ aus I, so ist $f$ in I streng monoton abnehmend.</p>
+  <p><b>Vorgehen:</b> 1. $f'(x)$ bilden. 2. $f'(x)$ = 0 lösen. 3. Testwerte zwischen den Nullstellen in $f'$ einsetzen. 4. Intervalle angeben.</p>
+  <p><b>Beispiel:</b> $f(x)$ = $x^3$ - 3$x^2$ + 1</p>`)+rech([M("$f'(x)$ = 3$x^2$ - 6$x$"),M("3$x^2$ - 6$x$ = 0 <span>| $x$ ausklammern</span>"),M("⇔ $x$ · (3$x$ - 6) = 0"),M("⇔ $x$ = 0 ∨ $x$ = 2"),M("$f'(-1)$ = 9 &gt; 0, $f'(1)$ = −3 &lt; 0, $f'(3)$ = 9 &gt; 0")])+monTab([0,2],x=>3*x*x-6*x)+M(`<p>$f$ ist in ]−∞; 0] und in [2; ∞[ streng monoton zunehmend und in [0; 2] streng monoton abnehmend. Die Ränder darf man zu beiden Intervallen dazunehmen.</p>
+  <p><b>Achtung:</b> Die Umkehrung gilt nicht. $f(x)$ = $x^3$ ist überall streng monoton zunehmend, obwohl $f'(0)$ = 0 ist.</p>`)},
+ {id:"vz",themen:TH,txt:"Ich kann eine Funktion auf mögliche Extremstellen untersuchen und Hoch-, Tief- und Sattelpunkte eines Funktionsgraphen mithilfe des Vorzeichenwechselkriteriums bestimmen.",buch:"Merkkasten und Beispiel S. 111",ueb:"S. 112 Nr. 1, 3 und 4 (Test 1), globale Extrema: S. 113 Nr. 8, Klausurtraining S. 130 Nr. 3",blatt:"Einstieg IV.2 · Trainingsblätter IV.2 · EXTRA Bergspitze oder Talgrund · EXTRA Funktionentandem · Check-out Nr. 2",
+  kurz:M(`<p><b>Notwendige Bedingung:</b> Hat $f$ an der Stelle $x_0$ ein lokales Extremum, dann ist $f'(x_0)$ = 0 (waagerechte Tangente). Die Lösungen von $f'(x)$ = 0 sind also <b>mögliche</b> Extremstellen.</p>
+  <p><b>Hinreichende Bedingung (Vorzeichenwechsel):</b> Ist $f'(x_0)$ = 0 und wechselt $f'$ dort das Vorzeichen</p><ul><li>von + nach −, dann hat $f$ ein lokales Maximum (Graph: <b>Hochpunkt</b>),</li><li>von − nach +, dann hat $f$ ein lokales Minimum (Graph: <b>Tiefpunkt</b>),</li><li>gar nicht, dann hat der Graph einen <b>Sattelpunkt</b>. Das ist keine Extremstelle.</li></ul>
+  <div class="tscroll"><table class="wt"><tr><th>Begriff</th><td>Extrem<b>stelle</b></td><td>Extrem<b>wert</b></td><td>Extrem<b>punkt</b></td></tr><tr><th>Gemeint ist</th><td>$x_0$</td><td>$f(x_0)$</td><td>($x_0$ | $f(x_0)$)</td></tr></table></div>
+  <p><b>Beispiel:</b> $f(x)$ = $x^3$ - 3$x^2$ + 1 hat die möglichen Extremstellen 0 und 2 (siehe Nr. 1). Bei 0 wechselt $f'$ von + nach −, $f(0)$ = 1: Hochpunkt H(0 | 1). Bei 2 wechselt $f'$ von − nach +, $f(2)$ = −3: Tiefpunkt T(2 | −3).</p>
+  <p><b>Globale Extrema auf einem Intervall [$a$; $b$]:</b> Vergleiche $f$ an den inneren Extremstellen mit $f(a)$ und $f(b)$. <b>Randextrema</b> findest du nicht mit der Ableitung.</p>
+  <p><b>Typischer Fehler:</b> Die $y$-Koordinate mit $f'$ berechnen. Dann kommt immer 0 heraus.</p>`)},
+ {id:"za",themen:TH,txt:"Ich kann eine Funktion auf mögliche Extremstellen untersuchen und Hoch- und Tiefpunkte eines Funktionsgraphen rechnerisch mithilfe des Kriteriums der zweiten Ableitung bestimmen.",buch:"Merkkasten S. 114, Beispiel 1 und 2 S. 115",ueb:"S. 116 Nr. 2, 4 und 6 (Test 1), S. 117 Nr. 7, 9 und 12 (Test 2), Klausurtraining S. 130 Nr. 6",blatt:"Einstieg IV.3 · Trainingsblätter IV.3 · Check-out Nr. 3",
+  kurz:M(`<p><b>Hinreichende Bedingung mit der zweiten Ableitung:</b></p><ul><li>$f'(x_0)$ = 0 und $f''(x_0)$ &lt; 0: lokales Maximum, <b>Hochpunkt</b></li><li>$f'(x_0)$ = 0 und $f''(x_0)$ &gt; 0: lokales Minimum, <b>Tiefpunkt</b></li><li>$f'(x_0)$ = 0 und $f''(x_0)$ = 0: <b>keine Aussage möglich</b>, prüfe den Vorzeichenwechsel von $f'$.</li></ul>
+  <p><b>Beispiel:</b> $f(x)$ = 2$x^3$ - 24$x$ + 5</p>`)+rech([M("$f'(x)$ = 6$x^2$ - 24, $f''(x)$ = 12$x$"),M("<b>Notwendige Bedingung:</b> $f'(x)$ = 0"),M("6$x^2$ - 24 = 0 <span>| + 24</span>"),M("⇔ 6$x^2$ = 24 <span>| : 6</span>"),M("⇔ $x^2$ = 4 <span>| √</span>"),M("⇔ $x$ = −2 ∨ $x$ = 2"),M("<b>Hinreichende Bedingung:</b>"),M("$f''(-2)$ = −24 &lt; 0: lokales Maximum, $f(-2)$ = 37 ⇒ H(−2 | 37)"),M("$f''(2)$ = 24 &gt; 0: lokales Minimum, $f(2)$ = −27 ⇒ T(2 | −27)")])+M(`<p><b>Notwendig oder hinreichend?</b> Notwendig: Ohne $f'(x_0)$ = 0 geht es nicht. Hinreichend: Ist die Bedingung erfüllt, liegt sicher eine Extremstelle vor.</p>
+  <p><b>Achtung:</b> Bei $f(x)$ = $x^4$ ist $f'(0)$ = 0 und $f''(0)$ = 0, trotzdem liegt ein Tiefpunkt vor. Bei $f(x)$ = $x^3$ gilt dasselbe, dort ist es aber ein Sattelpunkt.</p>`)},
+ {id:"kr",themen:TH,txt:"Ich kann mithilfe der zweiten Ableitung auf das Krümmungsverhalten des Graphen einer Funktion schließen.",buch:"Merkkasten S. 118, Beispiel 1 S. 119",ueb:"S. 119 Nr. 1, S. 120 Nr. 3 und 5 (Test 1), S. 121 Nr. 11, Klausurtraining S. 131 Nr. 9",blatt:"Einstieg IV.4 · Trainingsblätter IV.4 · Check-out Nr. 4",
+  kurz:M(`<p>Stell dir vor, du fährst auf dem Graphen von links nach rechts. Lenkst du nach links, ist der Graph <b>linksgekrümmt</b>. Lenkst du nach rechts, ist er <b>rechtsgekrümmt</b>.</p>
+  <ul><li>$f''(x)$ &gt; 0 für alle $x$ aus I: Der Graph ist in I <b>linksgekrümmt</b> 🙂 ($f'$ nimmt zu).</li><li>$f''(x)$ &lt; 0 für alle $x$ aus I: Der Graph ist in I <b>rechtsgekrümmt</b> 🙁 ($f'$ nimmt ab).</li></ul>
+  <p><b>Vorgehen:</b> wie bei der Monotonie, nur mit $f''$ statt $f'$.</p>
+  <p><b>Beispiel:</b> $f(x)$ = $x^3$ - 3$x^2$ + 1</p>`)+rech([M("$f'(x)$ = 3$x^2$ - 6$x$, $f''(x)$ = 6$x$ - 6"),M("6$x$ - 6 = 0 <span>| + 6</span>"),M("⇔ 6$x$ = 6 <span>| : 6</span>"),M("⇔ $x$ = 1"),M("$f''(0)$ = −6 &lt; 0, $f''(2)$ = 6 &gt; 0")])+kruTab([1],x=>6*x-6)+M(`<p>Der Graph ist in ]−∞; 1] rechtsgekrümmt und in [1; ∞[ linksgekrümmt.</p>
+  <p><b>Achtung:</b> Krümmung und Monotonie sind verschiedene Dinge. Ein Graph kann steigen und dabei rechtsgekrümmt sein: Er steigt dann immer langsamer.</p>`)},
+ {id:"gf",themen:TH,txt:"Ich kann dem Graphen einer Ableitungsfunktion Informationen über den Graphen der zugehörigen Funktion entnehmen.",buch:"Beispiel 2 S. 119",ueb:"S. 109 Nr. 10, S. 113 Nr. 6 und 10 (Test 2), S. 121 Nr. 12 (Test 2), S. 125 Nr. 14 (Test 2), Klausurtraining S. 130 Nr. 2, 4 und 5",blatt:"Trainingsblätter IV.1, IV.2 und IV.4 (mittel/schwer) · Check-out Nr. 5",
+  kurz:M(`<p>Schau zuerst nach: Ist der Graph von $f$, von $f'$ oder von $f''$ abgebildet?</p>
+  <div class="tscroll"><table class="wt li"><tr><th>Graph von $f'$ …</th><th>Graph von $f$ …</th></tr><tr><td>oberhalb der $x$-Achse</td><td>steigt</td></tr><tr><td>unterhalb der $x$-Achse</td><td>fällt</td></tr><tr><td>Nullstelle, Wechsel von + nach −</td><td>Hochpunkt</td></tr><tr><td>Nullstelle, Wechsel von − nach +</td><td>Tiefpunkt</td></tr><tr><td>Nullstelle ohne Vorzeichenwechsel (berührt die Achse)</td><td>Sattelpunkt</td></tr><tr><td>steigt</td><td>linksgekrümmt</td></tr><tr><td>fällt</td><td>rechtsgekrümmt</td></tr><tr><td>Hoch- oder Tiefpunkt</td><td>Wendepunkt</td></tr></table></div>
+  <p>Ist $f''$ abgebildet: oberhalb der $x$-Achse ist $f$ linksgekrümmt, unterhalb rechtsgekrümmt, eine Nullstelle mit Vorzeichenwechsel ist eine Wendestelle von $f$.</p>
+  <p><b>Was man nicht ablesen kann:</b> wie hoch der Graph von $f$ liegt. Verschiebt man $f$ nach oben oder unten, bleibt $f'$ gleich. Deshalb gibt es immer mehrere mögliche Graphen von $f$.</p>`)},
+ {id:"we",themen:TH,txt:"Ich kann eine Funktion auf mögliche Wendestellen untersuchen und nachweisen, dass der Graph dort einen Wendepunkt oder Sattelpunkt besitzt, sowie die Gleichung der Wendetangente bestimmen.",buch:"Merkkasten und Beispiel S. 123",ueb:"S. 124 Nr. 3, 4, 5 und 7 (Test 1), Nr. 8 und 9, S. 125 Nr. 11, Klausurtraining S. 131 Nr. 10 und 11",blatt:"Einstieg IV.5 · Trainingsblätter IV.5 · EXTRA Funktionsuntersuchungen bunt gemischt · Check-out Nr. 6",
+  kurz:M(`<p>An einer <b>Wendestelle</b> wechselt der Graph zwischen Links- und Rechtskrümmung. Dort ist der Graph am steilsten bzw. am wenigsten steil: Wendestellen von $f$ sind Extremstellen von $f'$.</p>
+  <p><b>Notwendige Bedingung:</b> $f''(x_0)$ = 0.<br><b>Hinreichende Bedingung:</b> $f''(x_0)$ = 0 und $f'''(x_0)$ ≠ 0 <b>oder</b> $f''(x_0)$ = 0 und $f''$ wechselt dort das Vorzeichen.</p>
+  <p><b>Sattelpunkt:</b> ein Wendepunkt mit waagerechter Tangente, also zusätzlich $f'(x_0)$ = 0.</p>
+  <p><b>Wendetangente:</b> die Tangente im Wendepunkt, $t(x)$ = $mx$ + $b$ mit $m$ = $f'(x_0)$.</p>
+  <p><b>Beispiel:</b> $f(x)$ = $x^3$ - 3$x^2$ + 1</p>`)+rech([M("$f'(x)$ = 3$x^2$ - 6$x$, $f''(x)$ = 6$x$ - 6, $f'''(x)$ = 6"),M("<b>Notwendige Bedingung:</b> 6$x$ - 6 = 0 ⇔ $x$ = 1"),M("<b>Hinreichende Bedingung:</b> $f'''(1)$ = 6 ≠ 0"),M("$f(1)$ = −1 ⇒ W(1 | −1)"),M("<b>Wendetangente:</b> $m$ = $f'(1)$ = −3"),M("−1 = −3 · 1 + $b$ <span>| + 3</span>"),M("⇔ 2 = $b$ ⇒ $t(x)$ = −3$x$ + 2")])+M(`<p><b>Achtung:</b> Ist $f'''(x_0)$ = 0, darfst du nicht folgern, dass keine Wendestelle vorliegt. Prüfe dann den Vorzeichenwechsel von $f''$. Beispiel: $f(x)$ = $x^5$ hat bei 0 eine Wendestelle, obwohl $f'''(0)$ = 0 ist.</p>`)},
+ {id:"sz",themen:TH,txt:"Ich kann Sachzusammenhänge in mathematische Fachbegriffe übersetzen, mathematische Lösungen bestimmen und diese im Sachzusammenhang interpretieren und überprüfen.",buch:"Lehrtext und Tabelle S. 126, Beispiel 1 und 2 S. 127",ueb:"S. 127 Nr. 1, S. 128 Nr. 2, 4, 5 und 6 (Test 1), S. 129 Nr. 10 und 11 (Test 2), Klausurtraining S. 131 Nr. 13",blatt:"Einstieg IV.6 · Trainingsblätter IV.6 · Check-out Nr. 7",
+  kurz:M(`<p><b>In drei Schritten:</b> 1. Frage in die Mathematik übersetzen. 2. Rechnen (oder GeoGebra nutzen). 3. Ergebnis im Sachzusammenhang deuten und prüfen, ob es sinnvoll ist.</p>
+  <div class="tscroll"><table class="wt li"><tr><th>Frage (Beispiel: Wasserstand $f(t)$)</th><th>Mathematik</th></tr><tr><td>Wie hoch steht das Wasser nach 5 Stunden?</td><td>$f(5)$</td></tr><tr><td>Wann steht es 80 cm hoch?</td><td>$f(t)$ = 80 lösen</td></tr><tr><td>Wie schnell steigt es nach genau 5 Stunden?</td><td>$f'(5)$</td></tr><tr><td>Wie schnell steigt es im Durchschnitt in den ersten 5 Stunden?</td><td>${fh("$f(5) - f(0)$","5 - 0")}</td></tr><tr><td>Wann steigt oder sinkt das Wasser?</td><td>Vorzeichen von $f'$</td></tr><tr><td>Wann steht es am höchsten?</td><td>globales Maximum von $f$ (Ränder prüfen)</td></tr><tr><td>Wann steigt es am schnellsten?</td><td>globales Maximum von $f'$: Wendestelle oder Rand</td></tr></table></div>
+  <p><b>Einheiten:</b> $f(t)$ in cm, $t$ in Stunden, dann hat $f'(t)$ die Einheit cm pro Stunde.</p>
+  <p><b>Antwortsatz nicht vergessen:</b> „Nach 4 Stunden ist der Wasserstand mit 95 cm am höchsten.“</p>`)}
+];
+const EMO=["😰","🙁","🙂","😄"];
+
+/* ================= Arbeitsblätter ================= */
+const SHEETS=[
+ {title:"Pflicht: Einstiegsblätter",hint:"Diese Blätter bearbeiten alle. Hake ab, was du erledigt hast.",items:[
+  {id:"e1",name:"IV.1 Einstieg: Monotonie"},
+  {id:"e2",name:"IV.2 Einstieg: Extremstellen – Vorzeichenwechselkriterium"},
+  {id:"e3",name:"IV.3 Einstieg: Extremstellen und zweite Ableitung"},
+  {id:"e4",name:"IV.4 Einstieg: Krümmungsverhalten"},
+  {id:"e5",name:"IV.5 Einstieg: Wendestellen"},
+  {id:"e6",name:"IV.6 Einstieg: Funktionen in Sachzusammenhängen"}]},
+ {title:"Freiwillig: Trainingsblätter, Extras und Check-out",hint:"Zum Weiterüben. Die Aufgaben auf dieser Seite sind ähnlich aufgebaut.",items:[
+  {id:"t1",name:"IV.1 Trainingsblätter (leicht, mittel/schwer)"},
+  {id:"t2",name:"IV.2 Trainingsblätter (leicht, mittel/schwer)"},
+  {id:"x1",name:"IV.2 EXTRA: Bergspitze oder Talgrund"},{id:"x2",name:"IV.2 EXTRA: Funktionentandem"},
+  {id:"t3",name:"IV.3 Trainingsblätter (leicht, mittel/schwer)"},
+  {id:"t4",name:"IV.4 Trainingsblätter (leicht, mittel/schwer)"},
+  {id:"t5",name:"IV.5 Trainingsblatt (leicht)"},{id:"x3",name:"IV.5 EXTRA: Funktionsuntersuchungen bunt gemischt"},
+  {id:"t6",name:"IV.6 Trainingsblätter (leicht, mittel/schwer)"},
+  {id:"co",name:"Check-out Kapitel IV",info:"Gute Klausurvorbereitung, mit Lösungen"},
+  {id:"kt",name:"Buch: Klausurtraining S. 130–133 und Probeklausur S. 135",info:"Lösungen im Buch ab S. 254 und S. 261, Rückblick zum Nachlesen S. 134"}]}
+];
+
+/* ================= Labor: f, f′ und f″ ================= */
+const LABF=[{c:[1,0,-1.5,0.5],t:"0,5x³ − 1,5x² + 1"},{c:[-1,0,0,-0.5,0.125],t:"0,125x⁴ − 0,5x³ − 1 (mit Sattelpunkt)"},{c:[1,2,-0.5],t:"−0,5x² + 2x + 1"},{c:[-2,0,0,0,0.25],t:"0,25x⁴ − 2 (Sonderfall)"}];
+function initLabor(){const g=id=>document.getElementById(id);if(!g("labor"))return;g("lf").innerHTML=LABF.map((F,i)=>`<option value="${i}">f(x) = ${F.t}</option>`).join("");
+  const upd=()=>{const c=LABF[+g("lf").value].c,d=D(c),dd=D(d),ddd=D(dd);const x0=+g("lx").value,col=g("lc").value;g("vx").textContent=fmt(x0);
+    const e=(q,x)=>P.eval(q,x),y=e(c,x0),m=e(d,x0),k=e(dd,x0);const GR="#2e8b57",RO="#c0392b";
+    const farb=(h,pos,neg)=>[{f:x=>h(x)>=-1e-9?e(c,x):NaN,color:pos},{f:x=>h(x)<=1e-9?e(c,x):NaN,color:neg}];
+    const fns=col==="m"?farb(x=>e(d,x),GR,RO):col==="k"?farb(x=>e(dd,x),"#1f6fd1","#d35400"):[{f:x=>e(c,x)}];
+    const W={xmin:-3,xmax:5,w:330,h:190};const pl=(o,id)=>plot({...W,...o,id:"lab"+id});const v=[x0,-30,x0,30,"#b9c2d0"];
+    g("labPlot").innerHTML=`<b style="color:#1f6fd1">${M("$f$")}</b> mit Tangente`+pl({ymin:-4,ymax:4,fns,lines:[v,[x0-30,y-30*m,x0+30,y+30*m,"#7f8c9b"]],points:[{x:x0,y}]},1)+`<b style="color:${OR}">${M("$f'$")}</b> (Steigung)`+pl({ymin:-4,ymax:4,fns:[{f:x=>e(d,x),color:OR}],lines:[v],points:Math.abs(m)<=4.2?[{x:x0,y:m}]:[]},2)+`<b style="color:${VI}">${M("$f''$")}</b> (Krümmung)`+pl({ymin:-4,ymax:4,fns:[{f:x=>e(dd,x),color:VI}],lines:[v],points:Math.abs(k)<=4.2?[{x:x0,y:k}]:[]},3);
+    const s=z=>Math.abs(z)<1e-9?0:Math.sign(z),vm=s(m),vk=s(k);const w=q=>{const a=s(e(q,x0-.01)),b=s(e(q,x0+.01));return a===b?2:a>0?0:1};
+    let f="";if(!vm){const a=w(d);f=vk?`${M("$f'(x)$ = 0 und $f''(x)$")} ${vk>0?"&gt;":"&lt;"} 0: <b>${ART[a]}</b>.`:`${M("$f'(x)$ = 0 und $f''(x)$ = 0: Die zweite Ableitung hilft hier nicht. Vorzeichenwechsel von $f'$: ")}${VZ[a]}, also <b>${ART[a]}</b>.`}
+    else if(!vk)f=w(dd)===2?"":`${M("$f''(x)$ = 0 mit Vorzeichenwechsel")}: <b>Wendepunkt</b>, der Graph ist hier besonders steil.`;
+    else f="Keine besondere Stelle. Suche eine, an der "+M("$f'(x)$ = 0 oder $f''(x)$ = 0 ist.");
+    g("labInfo").innerHTML=`<table class="wt"><tr><th>${M("$f$")}(${fmt(x0)})</th><td>${fmt(y,3)}</td><td></td></tr><tr><th>${M("$f'$")}(${fmt(x0)})</th><td>${fmt(m,3)}</td><td>${["fällt","waagerechte Tangente","steigt"][vm+1]}</td></tr><tr><th>${M("$f''$")}(${fmt(x0)})</th><td>${fmt(k,3)}</td><td>${["rechtsgekrümmt 🙁","Krümmung 0","linksgekrümmt 🙂"][vk+1]}</td></tr></table><p>${f}</p>`+(col==="m"?`<p class="hint"><span style="color:${GR}">grün</span>: steigt, <span style="color:${RO}">rot</span>: fällt</p>`:col==="k"?`<p class="hint"><span style="color:#1f6fd1">blau</span>: linksgekrümmt, <span style="color:#d35400">orange</span>: rechtsgekrümmt</p>`:"")};
+  ["lf","lx","lc"].forEach(id=>g(id).addEventListener("input",upd));upd()}
+
+/* ================= Rendering ================= */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function standIdx(){if(typeof STAND==="undefined"||!STAND.bis)return -1;return ITEMS.findIndex(it=>it.id===STAND.bis)}
+function standHTML(t){return `<div class="stand">📍 Bis hier sind wir im Unterricht${STAND.datum?` (Stand: ${STAND.datum})`:""}<span>${t||"Die Themen darunter kommen noch. Du darfst aber gern schon hineinschauen."}</span></div>`}
+function later(i){const k=standIdx();return k>=0&&i>k}
+function startHTML(){return typeof STAND!=="undefined"&&STAND.bis==="start"?`<div class="stand">📍 Kapitel IV beginnt im Unterricht erst noch${STAND.datum?` (Stand: ${STAND.datum})`:""}<span>Der gelbe Balken wandert mit, sobald wir loslegen. Du darfst aber gern schon hineinschauen.</span></div>`:""}
+function renderChecklist(){const box=document.getElementById("cklist");const st=store.get("ck",{});
+  box.innerHTML=startHTML()+ITEMS.map((it,i)=>`${later(i)&&!later(i-1)?standHTML():""}<div class="ck${later(i)?" spaeter":""}"><div><div class="txt">${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</div><div class="meta">📘 Buch: ${it.buch} · Üben im Buch: ${it.ueb}${it.blatt?`<br>📄 ${it.blatt}`:""}<br>Übung auf dieser Seite: <a href="#blk-${it.id}">${EX[it.id].title}</a></div></div>
+   <div class="rate">${["vorher","nachher"].map(w=>`<div><span class="l">${w}</span>${EMO.map((e,k)=>`<button data-id="${it.id}" data-w="${w}" data-k="${k}" class="${(st[it.id]||{})[w]===k?"on":""}" title="${["unsicher","eher unsicher","eher sicher","sicher"][k]}">${e}</button>`).join("")}</div>`).join("")}</div></div>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=store.get("ck",{});s[b.dataset.id]=s[b.dataset.id]||{};const k=+b.dataset.k;s[b.dataset.id][b.dataset.w]=s[b.dataset.id][b.dataset.w]===k?null:k;store.set("ck",s);renderChecklist();renderLS()})}
+
+function fieldHTML(f,i,pre){const id=pre+"-"+i;
+  if(f.type==="num")return `<div class="field"><span class="lab">${f.label}</span><input class="in" id="${id}" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="point")return `<div class="field"><span class="lab">${f.label} (</span><input class="in" id="${id}-x" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span class="lab">|</span><input class="in" id="${id}-y" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span class="lab">)</span></div>`;
+  if(f.type==="term")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${f.ph||(f.v?"z. B. 6 + 2h":"z. B. 2x^3 - 4x + 1")}"><div class="keys">${[f.v||"x","^","(",")","/"].map(k=>`<button type="button" data-ins="${k}" data-for="${id}">${k==="^"?"x<sup>n</sup>":k}</button>`).join("")}</div></div>`;
+  if(f.type==="list")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" placeholder="z. B. -2; 0; 3"><span class="hint">Mehrere Zahlen mit Semikolon ; trennen. Gibt es keine, schreibe „keine“.</span></div>`;
+  if(f.type==="select")return `<div class="field"><span class="lab">${f.label}</span><select id="${id}"><option value="">– wählen –</option>${f.options.map((o,k)=>`<option value="${k}">${o}</option>`).join("")}</select>${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="choice")return `<div class="field"><span class="lab" style="width:100%">${f.label}</span><div class="radios${f.grid?" grid":""}">${f.options.map((o,k)=>`<label id="${id}-l${k}"><input type="radio" name="${id}" value="${k}"> <span>${o}</span></label>`).join("")}</div></div>`}
+/* Terme in h: h wird intern wie x gelesen; ein x im h-Term ist ein Fehler */
+function tv(f,s){s=String(s);if(!f.v)return s;if(/x/i.test(s))return "§";return s.replace(new RegExp(f.v,"gi"),"x")}
+function ansIndex(f){return f.ansText!==undefined?f.options.indexOf(f.ansText):f.ans}
+function mark(el,ok){if(!el)return;el.classList.remove("ok","bad");el.classList.add(ok?"ok":"bad")}
+function checkField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementById(s);
+  try{
+  if(f.type==="num"){const el=$(id);let ok=false;try{ok=Math.abs(parseNum(el.value)-f.ans)<=f.tol+1e-9}catch(e){}mark(el,ok);return ok}
+  if(f.type==="point"){const ex=$(id+"-x"),ey=$(id+"-y");let ox=false,oy=false;try{ox=Math.abs(parseNum(ex.value)-f.ans[0])<=f.tol+1e-9}catch(e){}try{oy=Math.abs(parseNum(ey.value)-f.ans[1])<=f.tol+1e-9}catch(e){}mark(ex,ox);mark(ey,oy);return ox&&oy}
+  if(f.type==="term"){const el=$(id);let ok=false;try{const r=parseTerm(tv(f,el.value));ok=sameFn(r.f,f.f)}catch(e){}mark(el,ok);return ok}
+  if(f.type==="list"){const el=$(id);let ok=false;try{const v=parseList(el.value).sort((a,b)=>a-b);const u=v.filter((x,k)=>k===0||Math.abs(x-v[k-1])>f.tol);ok=u.length===f.ans.length&&u.every((x,k)=>Math.abs(x-f.ans[k])<=f.tol+1e-9)}catch(e){}mark(el,ok);return ok}
+  if(f.type==="select"){const el=$(id);const ok=el.value!==""&&+el.value===ansIndex(f);mark(el,ok);return ok}
+  if(f.type==="choice"){const sel=document.querySelector(`input[name="${id}"]:checked`);f.options.forEach((o,k)=>$(id+"-l"+k).classList.remove("ok","bad"));if(!sel)return false;const ok=+sel.value===ansIndex(f);$(id+"-l"+sel.value).classList.add(ok?"ok":"bad");return ok}
+  }catch(e){return false}return false}
+function bindKeys(root){if(!root._fx){root._fx=1;root.addEventListener("focusin",e=>{if(e.target.matches("input.in"))root._last=e.target})}root.querySelectorAll("button[data-ins]").forEach(b=>b.onclick=()=>{const el=b.dataset.for?document.getElementById(b.dataset.for):(root._last&&root.contains(root._last)?root._last:root.querySelector("input.in"));if(!el)return;const k=b.dataset.ins;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;el.value=el.value.slice(0,s)+k+el.value.slice(e);el.focus();el.setSelectionRange(s+k.length,s+k.length)})}
+function inputHint(f,i,pre){/* prüft, ob Eingabe lesbar ist */const id=pre+"-"+i;const el=document.getElementById(id);if(!el||!el.value)return "";try{if(f.type==="term")parseTerm(tv(f,el.value));else if(f.type==="num")parseNum(el.value);else if(f.type==="list")parseList(el.value)}catch(e){return "Eine Eingabe konnte nicht gelesen werden. Prüfe Klammern und Zeichen. "}return ""}
+
+/* ================= Fehleranalyse ("Zeige meinen Fehler") ================= */
+const SUP={0:"⁰",1:"¹",2:"²",3:"³",4:"⁴",5:"⁵",6:"⁶",7:"⁷",8:"⁸"};
+function pw(n){return n===0?"der Zahl ohne x":n===1?"x":"x"+SUP[n]}
+function polyFit(fn){const xs=[-4,-3,-2,-1,0,1,2,3,4];const n=xs.length;const A=xs.map(x=>xs.map((_,j)=>x**j));const b=xs.map(x=>fn(x));
+  if(b.some(v=>!isFinite(v)))return null;
+  for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
+    for(let r=0;r<n;r++){if(r===i)continue;const m=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=m*A[i][c];b[r]-=m*b[i]}}
+  const c=b.map((v,i)=>{const w=v/A[i][i];return Math.abs(w-rnd(w,6))<1e-7?rnd(w,6):w});
+  for(const x of [0.5,1.7,-2.3,2.9,-0.8]){const v=fn(x),w=P.eval(c,x);if(!isFinite(v)||Math.abs(v-w)>1e-6*Math.max(1,Math.abs(v)))return null}
+  return c}
+function syntaxMsg(s){s=String(s);const o=(s.match(/\(/g)||[]).length,c=(s.match(/\)/g)||[]).length;
+  if(o!==c)return `Deine Eingabe hat ${o} öffnende, aber ${c} schließende Klammer${c===1?"":"n"}.`;
+  const bad=s.replace(/[0-9xX.,+\-−–*·⋅×/:^()\s²³⁴⁵]/g,"");if(bad)return `Das Zeichen „${bad[0]}“ kann ich nicht lesen. Erlaubt sind Zahlen, x, + − · / ^ und Klammern.`;
+  if(/[+\-−*/^]\s*$/.test(s))return "Deine Eingabe endet mit einem Rechenzeichen. Da fehlt noch etwas.";
+  if(/[+\-−*/^]\s*[+*/^]/.test(s))return "Zwei Rechenzeichen stehen direkt hintereinander.";
+  return "Deine Eingabe kann ich nicht lesen. Prüfe Klammern und Rechenzeichen."}
+function near(a,b,t){return Math.abs(a-b)<=t+1e-9}
+function diagValue(v,ans,tol,what){const w=what?what+": ":"";
+  if(ans!==0&&near(v,-ans,tol))return w+"Das Vorzeichen stimmt nicht.";
+  if(ans!==0&&v!==0&&near(1/v,ans,Math.max(tol,1e-6))&&!near(v,ans,tol))return w+"Das ist der Kehrwert. Hast du Zähler und Nenner vertauscht?";
+  if(near(v,ans,Math.max(0.1,0.05*Math.abs(ans))))return w+"Fast richtig. Prüfe die Rundung bzw. lies genauer ab.";
+  if(ans!==0&&(near(v,ans*10,tol)||near(v,ans/10,tol)))return w+"Die Ziffern stimmen, aber das Komma sitzt an der falschen Stelle.";
+  return w+"Der Wert stimmt nicht."}
+function diagTerm(f,val){let r;try{r=parseTerm(val)}catch(e){return [syntaxMsg(val)]}
+  const s=r.f,t=f.f;
+  if(sameFn(x=>-s(x),t))return ["Dein Term hat überall genau das falsche Vorzeichen. Wahrscheinlich fehlt ein Minuszeichen, zum Beispiel vor einer Klammer: −(a − b) = −a + b."];
+  if(!sameFn(s,x=>s(-x))&&sameFn(x=>s(-x),t))return ["Bei deinem Term sind x und −x vertauscht. Prüfe, ob du jedes x richtig durch (−x) ersetzt hast bzw. ob die Verschiebungsrichtung stimmt."];
+  const d=s(0.37)-t(0.37);if(isFinite(d)&&Math.abs(d)>1e-9&&sameFn(x=>s(x)-d,t))return [`Dein Term ist überall um ${fmt(Math.abs(d))} zu ${d>0?"groß":"klein"}. Prüfe die Zahl ohne x bzw. die Verschiebung in y-Richtung.`];
+  for(let h=-6;h<=6;h++){if(!h)continue;if(sameFn(s,x=>t(x+h)))return [`Dein Graph liegt um ${Math.abs(h)} nach ${h>0?"links":"rechts"} verschoben gegenüber dem richtigen. Denk dran: f(x − c) verschiebt nach rechts, f(x + c) nach links.`]}
+  const tv=t(1.3);if(Math.abs(tv)>1e-9){const k=s(1.3)/tv;if(Math.abs(k-1)>1e-9&&Math.abs(k+1)>1e-9&&sameFn(s,x=>k*t(x)))return [`Dein Term ist das ${fmt(rnd(k,3))}-Fache des richtigen. Prüfe den Streckfaktor bzw. den Vorfaktor.`]}
+  const ps=polyFit(s),pt=polyFit(t);
+  if(ps&&pt){const out=[];let oddSign=false;const n=Math.max(ps.length,pt.length);
+    for(let i=n-1;i>=0;i--){const a=ps[i]||0,b=pt[i]||0;if(Math.abs(a-b)<1e-6)continue;
+      if(Math.abs(b)<1e-9)out.push(`Dein Term enthält einen Summanden mit ${pw(i)}, den es im richtigen Ergebnis nicht gibt.`);
+      else if(Math.abs(a)<1e-9)out.push(`Bei dir fehlt der Summand mit ${pw(i)}.`);
+      else if(Math.abs(a+b)<1e-6){out.push(`Beim Summanden mit ${pw(i)} stimmt das Vorzeichen nicht.`);if(i%2)oddSign=true}
+      else out.push(`Beim Summanden mit ${pw(i)} stimmt die Zahl davor nicht.`)}
+    if(oddSign)out.push("Tipp: Bei ungeraden Hochzahlen bleibt das Minus erhalten, z. B. (−x)³ = −x³. Bei geraden fällt es weg: (−x)² = x². Und ein Minus vor einer Klammer ändert alle Vorzeichen in der Klammer.");
+    if(out.length)return out}
+  return ["Dein Term stimmt nicht mit dem richtigen überein. Geh deine Rechnung Schritt für Schritt durch."]}
+function diagList(f,val){let v;try{v=parseList(val)}catch(e){return [syntaxMsg(val)+" Trenne mehrere Zahlen mit Semikolon ;"]}
+  v=v.filter((x,i)=>v.findIndex(y=>near(x,y,f.tol))===i);
+  let miss=f.ans.filter(a=>!v.some(x=>near(x,a,f.tol))),extra=v.filter(x=>!f.ans.some(a=>near(x,a,f.tol)));const out=[];
+  extra=extra.filter(e=>{const j=miss.findIndex(m=>near(m,-e,f.tol));if(j>=0&&Math.abs(e)>1e-9){out.push(`Bei ${fmt(e)} stimmt das Vorzeichen nicht. Denk dran: Aus (x + a) = 0 folgt x = −a.`);miss.splice(j,1);return false}return true});
+  if(miss.some(m=>Math.abs(m)<1e-9)){out.push("Die Stelle x = 0 fehlt. Wenn du x (oder x²) ausklammerst, gilt x = 0 ∨ …");miss=miss.filter(m=>Math.abs(m)>1e-9)}
+  if(miss.length)out.push(`Es fehl${miss.length===1?"t noch eine Stelle":"en noch "+miss.length+" Stellen"}.`);
+  extra.forEach(e=>out.push(`${fmt(e)} gehört nicht dazu. Mach die Probe durch Einsetzen bzw. lies noch einmal genau ab.`));
+  if(!v.length&&f.ans.length)out.push("Es gibt solche Stellen. Rechne bzw. lies noch einmal nach.");
+  return out.length?out:["Prüfe deine Stellen noch einmal."]}
+function diagnoseField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementById(s);const lab=String(f.label).replace(/<[^>]+>/g,"").replace(/[:=(|]\s*$/,"").trim();
+  let msgs=[];
+  try{
+  if(f.type==="term"){const raw=$(id).value,v=tv(f,raw);msgs=f.v&&/x/i.test(raw)?["Gesucht ist ein Term mit h, nicht mit x."]:v.trim()?diagTerm(f,v):["Hier fehlt noch deine Eingabe."]}
+  else if(f.type==="list"){const v=$(id).value;msgs=v.trim()?diagList(f,v):["Hier fehlt noch deine Eingabe."]}
+  else if(f.type==="num"){const v=$(id).value;if(!v.trim())msgs=["Hier fehlt noch deine Eingabe."];else{let x;try{x=parseNum(v)}catch(e){msgs=[syntaxMsg(v)]}if(x!==undefined)msgs=[diagValue(x,f.ans,f.tol)]}}
+  else if(f.type==="point"){const vx=$(id+"-x").value,vy=$(id+"-y").value;if(!vx.trim()||!vy.trim())msgs=["Trage x- und y-Koordinate ein."];else{let x,y;try{x=parseNum(vx);y=parseNum(vy)}catch(e){msgs=[syntaxMsg(vx+" "+vy)]}
+      if(x!==undefined&&y!==undefined){if(near(x,f.ans[1],f.tol)&&near(y,f.ans[0],f.tol)&&!near(x,f.ans[0],f.tol))msgs=["Du hast x- und y-Koordinate vertauscht. Schreibweise: (x | y)."];
+        else{if(!near(x,f.ans[0],f.tol))msgs.push(diagValue(x,f.ans[0],f.tol,"x-Koordinate"));if(!near(y,f.ans[1],f.tol)){const al=near(x,f.ans[0],f.tol)&&(f.alt||[]).find(q=>near(y,q[0],1e-3));msgs.push(al?"y-Koordinate: "+al[1]:diagValue(y,f.ans[1],f.tol,"y-Koordinate"))}}}}}
+  else if(f.type==="select"||f.type==="choice"){const sel=f.type==="select"?$(id).value:(document.querySelector(`input[name="${id}"]:checked`)||{}).value;msgs=[sel===""||sel===undefined?"Du hast noch nichts ausgewählt.":"Diese Auswahl stimmt nicht. Lies den Tipp und überlege noch einmal."]}
+  }catch(e){msgs=["Deine Eingabe kann ich nicht auswerten."]}
+  return `<li><b>${lab||"Eingabe"}</b>: ${msgs.join(" ")}</li>`}
+
+let uid=0;
+function renderTaskInto(box,exId,lv,opts={}){
+  const t=EX[exId].gen(lv);const pre="t"+(++uid);box._task=t;box._pre=pre;
+  box.innerHTML=`<div class="q">${t.q}</div>${t.fields.map((f,i)=>fieldHTML(f,i,pre)).join("")}${t.fields.some(f=>/num|point|list/.test(f.type))?`<div class="field"><div class="keys">${["−",",","/"].map(k=>`<button type="button" data-ins="${k}">${k}</button>`).join("")}<span class="hint">Tippe zuerst in ein Eingabefeld und dann auf eine Taste.</span></div></div>`:""}
+   <div class="btns"><button class="btn pri" data-a="check">Prüfen</button><button class="btn" data-a="diag" hidden>🔍 Zeige meinen Fehler</button>${opts.test?"":`<button class="btn" data-a="tip">Tipp</button><button class="btn" data-a="sol">Lösung zeigen</button><button class="btn" data-a="new">Neue Aufgabe</button>`}</div>
+   <div class="fb"></div><div class="diag"></div><div class="tip">💡 ${t.tip}</div><div class="sol"><b>Lösung:</b> ${t.sol}</div>`;
+  bindKeys(box);
+  const fb=box.querySelector(".fb"),dg=box.querySelector(".diag"),db=box.querySelector('[data-a="diag"]');
+  box.querySelector('[data-a="check"]').onclick=e=>{
+    if(opts.test&&box._done)return;
+    let hint="";t.fields.forEach((f,i)=>hint+=inputHint(f,i,pre));
+    const res=t.fields.map((f,i)=>checkField(f,i,pre));const all=res.every(Boolean);const n=res.filter(Boolean).length;box._res=res;
+    fb.className="fb "+(all?"ok":"bad");dg.classList.remove("show");db.hidden=all;
+    fb.innerHTML=all?"✔ Richtig, sehr gut!":(hint||"")+(n?`Teilweise richtig (${n} von ${res.length}). Die rot markierten Eingaben stimmen noch nicht.`:"Das stimmt leider noch nicht. Schau dir den Tipp an oder versuche es noch einmal.");
+    if(opts.onResult)opts.onResult(all,box);
+    if(all&&!opts.test&&!box._counted){box._counted=true;const s=store.get("solved",{});s[exId]=s[exId]||{l:0,m:0,s:0};s[exId][lv]++;store.set("solved",s);updateCounts();renderLS()}
+    if(opts.test){box._done=true;e.target.disabled=true;box.querySelector(".sol").classList.add("show")}
+  };
+  db.onclick=()=>{const res=box._res||[];dg.innerHTML="🔍 <b>Das ist mir aufgefallen:</b><ul>"+t.fields.map((f,i)=>res[i]?"":diagnoseField(f,i,pre)).join("")+"</ul>";dg.classList.add("show")};
+  if(!opts.test){box.querySelector('[data-a="tip"]').onclick=()=>box.querySelector(".tip").classList.toggle("show");
+    box.querySelector('[data-a="sol"]').onclick=()=>box.querySelector(".sol").classList.toggle("show");
+    box.querySelector('[data-a="new"]').onclick=()=>renderTaskInto(box,exId,lv,opts)}
+}
+function renderBlocks(){const wrap=document.getElementById("bloecke");
+  wrap.innerHTML=startHTML()+ITEMS.map((it,i)=>`${later(i)&&!later(i-1)?standHTML():""}<section class="card block${later(i)?" spaeter":""}" id="blk-${it.id}"><h3><span class="num">${i+1}</span><span>${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</span></h3>
+   <details class="kurz"><summary>📖 Kurz erklärt</summary><div class="inner">${it.kurz}</div></details>
+   <div class="ex" data-ex="${it.id}"><div class="head"><span class="badge">ÜBUNG</span><span>${EX[it.id].title}</span><span class="count"></span></div><div class="body" hidden>
+     <div class="levels">Schwierigkeit: <button data-lv="l" class="on"><span class="dot l"></span>leicht</button><button data-lv="m" class="m"><span class="dot m"></span>mittel</button><button data-lv="s" class="s"><span class="dot s"></span>schwierig</button></div>
+     <div class="task"></div></div></div></section>`).join("");
+  wrap.querySelectorAll(".ex").forEach(ex=>{const id=ex.dataset.ex,body=ex.querySelector(".body"),task=ex.querySelector(".task");let lv="l";
+    const open=()=>{if(body.hidden){body.hidden=false;if(!task._task)renderTaskInto(task,id,lv)}else body.hidden=true};
+    ex.querySelector(".head").onclick=open;
+    ex.querySelectorAll(".levels button").forEach(b=>b.onclick=()=>{lv=b.dataset.lv;ex.querySelectorAll(".levels button").forEach(x=>x.classList.toggle("on",x===b));renderTaskInto(task,id,lv)})});
+  updateCounts()}
+function updateCounts(){const s=store.get("solved",{});document.querySelectorAll(".ex").forEach(ex=>{const c=s[ex.dataset.ex];const n=c?c.l+c.m+c.s:0;ex.querySelector(".count").textContent=n?`✔ ${n}× richtig`:""})}
+
+/* Arbeitsblätter */
+function renderSheets(){const box=document.getElementById("sheets");if(!box||typeof SHEETS==="undefined")return;const st=store.get("sheets",{});
+  box.innerHTML=SHEETS.map(g=>`<h3 class="sh">${g.title}</h3><p class="hint" style="margin:.2em 0 .5em">${g.hint}</p>${g.items.map(s=>`<label class="sheet"><input type="checkbox" data-s="${s.id}" ${st[s.id]?"checked":""}><span><b>${s.name}</b>${s.info?`<br><span class="hint">${s.info}</span>`:""}</span></label>`).join("")}`).join("");
+  box.querySelectorAll("input[data-s]").forEach(c=>c.onchange=()=>{const s=store.get("sheets",{});s[c.dataset.s]=c.checked;store.set("sheets",s)})}
+/* Abschlusstest */
+function startTest(){const box=document.getElementById("testBox");box.innerHTML="";const res={};store.set("test",{});
+  ITEMS.forEach((it,i)=>{if(later(i)&&!later(i-1)){const m=document.createElement("div");m.innerHTML=standHTML("Die Aufgaben darunter kannst du überspringen oder schon ausprobieren.");box.appendChild(m.firstChild)}const d=document.createElement("div");d.className="testitem"+(later(i)?" spaeter":"");d.innerHTML=`<h4>Aufgabe ${i+1} <span style="font-weight:400;color:var(--grau)">(${EX[it.id].title})</span></h4><div></div>`;box.appendChild(d);
+    renderTaskInto(d.lastChild,it.id,"m",{test:true,onResult:(ok)=>{const t=store.get("test",{});t[it.id]=ok;store.set("test",t);showTestSum();renderLS()}})});
+  showTestSum()}
+function showTestSum(){const t=store.get("test",{});const done=Object.keys(t).length;const ok=Object.values(t).filter(Boolean).length;const el=document.getElementById("testSum");
+  if(!done){el.textContent="";return}
+  const wrong=ITEMS.filter(it=>t[it.id]===false);
+  el.innerHTML=`Bisher: ${ok} von ${done} bearbeiteten Aufgaben richtig${done===ITEMS.length?" (Test vollständig)":""}.`+(wrong.length?`<br><span style="font-weight:400">Übe noch einmal: ${wrong.map(it=>`<a href="#blk-${it.id}">${EX[it.id].title}</a>`).join(", ")}</span>`:"")}
+
+/* Lernstand */
+function renderLS(){const ck=store.get("ck",{}),s=store.get("solved",{}),t=store.get("test",{});
+  document.getElementById("lsDate").textContent=new Date().toLocaleDateString("de-DE");
+  document.getElementById("lsTable").innerHTML=`<table class="ls"><tr><th>Das muss ich können</th><th>vorher</th><th>nachher</th><th>Übungen richtig</th><th>Test</th></tr>${ITEMS.map(it=>{const c=ck[it.id]||{};const so=s[it.id];const n=so?`${so.l+so.m+so.s} <span class="hint">(${so.l}/${so.m}/${so.s})</span>`:"–";
+    return `<tr><td>${it.txt}</td><td class="c">${c.vorher!=null?EMO[c.vorher]:"–"}</td><td class="c">${c.nachher!=null?EMO[c.nachher]:"–"}</td><td>${n}</td><td class="c">${t[it.id]===true?"✔":t[it.id]===false?"✘":"–"}</td></tr>`}).join("")}</table><p class="hint">Übungen richtig: gesamt (leicht/mittel/schwierig)</p>`}
+
+document.getElementById("testStart").onclick=()=>{document.getElementById("testStart").textContent="Neuen Test starten";startTest()};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Wirklich alle Einschätzungen, Zähler, Arbeitsblatt-Haken und Testergebnisse auf diesem Gerät löschen?")){store.clear();renderChecklist();renderSheets();updateCounts();renderLS();document.getElementById("testBox").innerHTML="";showTestSum()}};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#blk-"]');if(!a)return;const ex=document.querySelector(a.getAttribute("href")+" .ex");if(ex&&ex.querySelector(".body").hidden)ex.querySelector(".head").click()});
+renderChecklist();renderSheets();renderBlocks();renderLS();showTestSum();initLabor();
+</script>
+</body>
+</html>
