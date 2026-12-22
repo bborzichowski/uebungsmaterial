@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mein Mathe-Training – Übungsmaterial</title>
+<style>
+:root{--blau:#1f4e8c;--blau-hell:#eaf1fb;--gelb:#fff8e1;--gelb-rand:#f2d98a;--gruen:#2e8b57;--rot:#c0392b;--orange:#e0a100;--grau:#5b6573;--rand:#d8dee8;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#1d2330;line-height:1.5;font-size:16px}
+main{max-width:920px;margin:0 auto;padding:16px}
+a{color:var(--blau)}
+.crumb{font-size:.85rem;color:var(--grau)}
+h1{color:var(--blau);margin:.2em 0 .1em;font-size:1.9rem}
+.sub{color:var(--grau);margin:0 0 1em}
+.card{background:#fff;border:1px solid var(--rand);border-radius:10px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{margin:0 0 .6em;font-size:1.3rem}
+.hinweis{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.intro ol{padding-left:1.3em}.intro li{margin:.35em 0}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:.2em}
+.dot.l{background:var(--gruen)}.dot.m{background:var(--orange)}.dot.s{background:var(--rot)}
+details.kurz{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+details.kurz summary{cursor:pointer;font-weight:600}
+details.kurz .inner{padding-top:6px}
+.badge{background:var(--blau);color:#fff;font-size:.7rem;border-radius:4px;padding:2px 6px;letter-spacing:.05em}
+.levels{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--grau);margin-bottom:10px}
+.levels button{border:1px solid var(--rand);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.levels button.on{background:#e8f5ee;border-color:var(--gruen)}
+.levels button.on.m{background:#fff6dc;border-color:var(--orange)}
+.levels button.on.s{background:#fdecea;border-color:var(--rot)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--rand);background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:.95rem}
+.btn.pri{background:var(--blau);color:#fff;border-color:var(--blau)}
+table.ls{width:100%;border-collapse:collapse;font-size:.92rem}
+table.ls td,table.ls th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+.hint{font-size:.85rem;color:var(--grau)}
+
+/* Themenknöpfe */
+h3.gr{font-size:1rem;margin:16px 0 8px;color:var(--grau)}
+.themen{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.thema{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--rand);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:64px}
+.thema:hover:not(:disabled){border-color:var(--blau)}
+.thema:focus-visible{outline:3px solid #8db4e8;outline-offset:1px}
+.thema.on{border-color:var(--blau);background:var(--blau-hell)}
+.thema:disabled{opacity:.55;cursor:default;border-style:dashed}
+.thema .ic{flex:none;width:42px;height:42px;border-radius:9px;background:var(--blau);color:#fff;display:flex;align-items:center;justify-content:center;font:italic 1.1rem "Times New Roman",Georgia,serif}
+.thema b{display:block;line-height:1.25;color:var(--blau)}
+.thema small{color:var(--grau)}
+details.mehr{margin-top:16px}details.mehr summary{cursor:pointer;font-weight:600;color:var(--grau)}details.mehr .themen{margin-top:10px}
+/* Übungsbereich */
+.levels button.on.g{background:var(--blau-hell);border-color:var(--blau)}
+.wahl .grp{margin:10px 0 2px;font-weight:600;font-size:.92rem}
+.wahl .z{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+.wahl .z label{display:flex;gap:8px;flex:1;cursor:pointer}
+.wahl .z button{flex:none;border:0;background:none;color:var(--blau);text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;padding:2px 4px}
+.akopf{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:9px 12px;font-weight:600;border:1px solid var(--rand);border-radius:8px 8px 0 0;background:#fafbfd}
+.akopf .aus{margin-left:auto;font-weight:400;font-size:.85rem}
+.rahmen{border:1px solid var(--rand);border-top:0;border-radius:0 0 8px 8px;padding:12px;min-height:120px}
+.rahmen iframe{display:none;width:100%;border:0}
+.rahmen iframe.an{display:block}
+.serie{display:inline-flex;gap:4px;vertical-align:middle}
+.serie i{width:.8em;height:.8em;border-radius:50%;background:var(--rot);display:inline-block}.serie i.r{background:var(--gruen)}
+.seiten{padding-left:1.2em}.seiten li{margin:.35em 0}
+footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
+[hidden]{display:none!important}
+@media print{body{background:#fff}main>*:not(#lernstand){display:none!important}#lernstand{border:0;box-shadow:none}#lernstand .btns{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../../">Übersicht</a> › Mathematik › Mein Training</div>
+  <h1>Mein Mathe-Training</h1>
+  <p class="sub">Thema antippen und losüben. Die Aufgaben kommen gemischt aus allen passenden Lernseiten.</p>
+  <noscript><div class="hinweis">Für die Übungen muss JavaScript eingeschaltet sein.</div></noscript>
+
+  <section class="card" id="themen">
+    <h2>Was möchtest du üben?</h2>
+    <div id="laden" class="hinweis">Die Übungen werden geladen …</div>
+    <div id="knoepfe"></div>
+  </section>
+
+  <section class="card" id="ueben" hidden>
+    <h2 id="uTitel"></h2>
+    <div class="levels" id="stufen">Schwierigkeit:
+      <button data-lv="l"><span class="dot l"></span>leicht</button>
+      <button data-lv="m" class="m"><span class="dot m"></span>mittel</button>
+      <button data-lv="s" class="s"><span class="dot s"></span>schwierig</button>
+      <button data-lv="g" class="g">🎲 gemischt</button>
+    </div>
+    <details class="kurz wahl"><summary id="wahlTitel"></summary><div class="inner" id="wahl"></div></details>
+    <div id="leer" class="hinweis" hidden></div>
+    <div id="aufgabe">
+      <div class="akopf"><span class="badge">ÜBUNG</span><span id="aTitel"></span><span class="aus" id="aAus"></span></div>
+      <div class="rahmen" id="rahmen"></div>
+      <p class="hint" id="runde" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="card" id="lernstand">
+    <h2>Mein Lernstand</h2>
+    <div id="ls"></div>
+    <div class="btns"><button class="btn pri" onclick="window.print()">Als PDF speichern / drucken</button><button class="btn" id="reset">Alles zurücksetzen</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Alle Lernseiten</h2>
+    <p>Hier findest du zu jedem Kapitel die vollständige Seite mit Checkliste, Erklärungen und Abschlusstest.</p>
+    <ul class="seiten" id="seiten"></ul>
+  </section>
+
+  <section class="card">
+    <h2>So funktioniert die Seite</h2>
+    <ul class="seiten">
+      <li>Was du öfter falsch hast, kommt automatisch häufiger dran.</li>
+      <li>Unter „Was ist in der Mischung?“ kannst du Übungen abwählen oder mit „nur das“ gezielt eine einzige üben.</li>
+      <li>Als „auf Anhieb richtig“ zählt eine Aufgabe, wenn schon dein erster Prüfversuch stimmt und du die Lösung vorher nicht angesehen hast.</li>
+      <li>Potenzen schreibst du mit <b>^</b>, Dezimalzahlen mit Komma, mehrere Zahlen trennst du mit Semikolon.</li>
+    </ul>
+    <div class="hinweis">🔒 Nichts, was du hier eingibst, wird übertragen. Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert.</div>
+  </section>
+  <footer>Aufgaben werden zufällig erzeugt</footer>
+</main>
+<script>
+"use strict";
+/* =====================================================================
+   Sammelseite: hat keine eigenen Aufgaben, sondern holt sie aus den Lernseiten.
+
+   NEUE LERNSEITEN kommen von selbst dazu, wenn sie auf der Startseite ihrer Stufe
+   (mathematik/<stufe>/index.html) verlinkt sind und die Stufe in der Übersicht steht.
+   Seiten, die nirgends verlinkt sind, hier eintragen:                                */
+const ZUSATZSEITEN=["mathematik/q1-lk/integralrechnung/"];
+/* Stufen, die auch dann durchsucht werden, wenn sie in der Übersicht fehlen */
+const STUFEN=["mathematik/ef/"];
+/* Klasse 5 bis 9 steht unter „Grundlagen“ und wird erst beim Antippen geladen */
+const istGrundlage=pfad=>/\/klasse-[5-9]\//.test(pfad);
+
+/* Themen. „regel“ ordnet neue Übungen anhand ihres Titels zu. */
+const INHALT={
+ untersuchen:{name:"Funktionen untersuchen",ic:"f(x)",regel:/nullstelle|extrem|wendepunkt|wendestelle|symmetrie|grenzverhalten|verhalten für|monoton|krümm|charakteristisch|verschieben|strecken|hochpunkt/i},
+ ableitungen:{name:"Ableitungen",ic:"f ′",regel:/ableit|änderungsrate|differenzenquotient|tangente|normale\b|steigungswinkel|kettenregel|produktregel/i},
+ stamm:{name:"Stammfunktionen",ic:"F",regel:/stammfunktion/i},
+ integrale:{name:"Integrale",ic:"∫",regel:/integral|hauptsatz|flächeninhalt|fläche zwischen|rotationskörper/i}};
+const TYP={
+ ganz:{name:"Ganzrationale Funktionen",ic:"xⁿ",regel:/ganzrational|polynom/i},
+ potenz:{name:"Potenz- und Wurzelfunktionen",ic:"√x",regel:/potenzfunktion|wurzelfunktion/i,nur:/\\sqrt|\}\{[^{}]*[xt]|\^\{-/},
+ exp:{name:"Exponentialfunktionen",ic:"eˣ",regel:/exponentialfunktion|exponentiell|e-funktion|logarithm/i,platzhalter:true},
+ trig:{name:"Sinus- und Kosinusfunktionen",ic:"sin",regel:/sinus|kosinus|trigonometri/i}};
+/* Feste Zuordnung der vorhandenen Übungen: i = Inhalt, t = Funktionstyp mit den Stufen, in denen er vorkommt.
+   Eine neue Seite kann dasselbe selbst angeben: Feld themen:{i:[…],t:{…}} in ITEMS bzw. in der Kompetenz. */
+const G={ganz:"lms"};
+const FEST={
+ "ganzrationale-funktionen":{cp:{i:["untersuchen"],t:G},gg:{i:["untersuchen"],t:G},tr:{i:["untersuchen"],t:G},gv:{i:["untersuchen"],t:G},sa:{i:["untersuchen"],t:G},sr:{i:["untersuchen"],t:G},ns:{i:["untersuchen"],t:G},dq:{i:["ableitungen"],t:G},kx:{i:["ableitungen"],t:{}}},
+ "ableitung":{dq:{i:["ableitungen"],t:G},kx:{i:["ableitungen"],t:{}},tg:{i:["ableitungen"],t:G},hq:{i:["ableitungen"],t:G},af:{i:["ableitungen"],t:G},ar:{i:["ableitungen"],t:G},tn:{i:["ableitungen"],t:G}},
+ "integralrechnung":{"ir-rekonstruktion":{i:["integrale"],t:{}},"ir-orientiert":{i:["integrale"],t:{ganz:"lm"}},"ir-stammfunktion":{i:["stamm"],t:{ganz:"lms",potenz:"s"}},"ir-nachweis":{i:["stamm"],t:{ganz:"lms",potenz:"m"}},"ir-hdi":{i:["integrale"],t:{ganz:"lm",potenz:"s"}},"ir-flaeche-x":{i:["integrale"],t:G},"ir-flaeche-zwei":{i:["integrale"],t:G},"ir-sach":{i:["integrale"],t:G},"ir-graph-F":{i:["stamm"],t:{}},"ir-fehler":{i:["integrale","stamm"],t:G},"uf-umkehr":{i:["untersuchen"],t:{potenz:"lms"}},"pf-ableiten":{i:["ableitungen"],t:{potenz:"lms"}}}};
+
+/* ================= Hilfen ================= */
+const $=id=>document.getElementById(id);
+const PREFIX="mein-training-";
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}},
+ clear(){try{Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const WURZEL=new URL("../../",location.href).href;
+const LVN={l:"leicht",m:"mittel",s:"schwierig"},LV123={l:1,m:2,s:3};
+const stufenName=p=>{const s=p.split("/")[1];return s.startsWith("klasse-")?"Klasse "+s.slice(7):s.split("-").map(w=>w.toUpperCase()).join(" ")};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ================= Lernseiten finden ================= */
+async function holeSeite(pfad){const r=await fetch(WURZEL+pfad,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);return new DOMParser().parseFromString(await r.text(),"text/html")}
+function links(doc,basis){return [...doc.querySelectorAll("a[href]")].map(a=>{let u;try{u=new URL(a.getAttribute("href"),WURZEL+basis)}catch(e){return null}
+  if(!u.href.startsWith(WURZEL))return null;const m=u.pathname.slice(new URL(WURZEL).pathname.length).replace(/index\.html$/,"");return {pfad:m,titel:a.textContent.trim()}}).filter(Boolean)}
+async function findeSeiten(){
+  const stufen=new Set(STUFEN),seiten=new Map();
+  const nimm=l=>{const t=l.pfad.split("/").filter(Boolean);if(t[0]!=="mathematik"||t[1]==="mein-training")return;
+    if(t.length===2)stufen.add(l.pfad);if(t.length===3){stufen.add(t[0]+"/"+t[1]+"/");seiten.set(l.pfad,{pfad:l.pfad,titel:l.titel})}};
+  try{links(await holeSeite(""),"").forEach(nimm)}catch(e){}
+  await Promise.all([...stufen].map(async s=>{try{links(await holeSeite(s),s).forEach(nimm)}catch(e){}}));
+  ZUSATZSEITEN.forEach(p=>{if(!seiten.has(p))seiten.set(p,{pfad:p,titel:""})});
+  const rang=p=>istGrundlage(p)?2:0;
+  return [...seiten.values()].sort((a,b)=>rang(a.pfad)-rang(b.pfad)||(rang(a.pfad)?b.pfad.localeCompare(a.pfad):0))}
+
+/* Eine Lernseite unsichtbar laden und ihre Übungen auslesen. Zwei Bauarten: ITEMS/EX und UM.thema */
+const BUEHNE="body>*:not(#mt-buehne){display:none!important}body{background:#fff!important;padding:0!important;margin:0!important}#mt-buehne{padding:0 1px 2px;overflow:hidden}";
+function ladeSeite(s){return s.laedt||(s.laedt=new Promise((ok,nein)=>{
+  const f=document.createElement("iframe");f.title="Aufgabe";f.src=WURZEL+s.pfad;const uhr=setTimeout(()=>nein(new Error("Zeit")),20000);
+  f.onload=()=>{clearTimeout(uhr);try{
+    const w=f.contentWindow,d=f.contentDocument;s.f=f;s.w=w;s.d=d;
+    if(w.UM&&w.UM.thema){s.art="UM";s.titel=s.titel||w.UM.thema.titel;
+      s.ex=w.UM.thema.kompetenzen.flatMap(k=>k.uebungen.map(u=>({id:u.gen,titel:u.titel,txt:k.zeilen.join(" "),kurz:k.erklaerung||"",themen:u.themen||k.themen})))}
+    else if(w.eval("typeof ITEMS!=='undefined'&&typeof EX!=='undefined'&&typeof renderTaskInto==='function'")){s.art="EX";const EX=w.eval("EX");
+      s.titel=s.titel||d.querySelector("h1").textContent;
+      s.ex=w.eval("ITEMS").filter(it=>EX[it.id]).map(it=>({id:it.id,titel:EX[it.id].title.replace(/^💻\s*/,""),txt:it.txt.replace(/<[^>]+>/g,""),kurz:it.kurz||"",themen:it.themen}))}
+    else throw new Error("keine Übungen");
+    const st=d.createElement("style");st.textContent=BUEHNE;d.head.append(st);
+    const b=s.buehne=d.createElement("div");b.id="mt-buehne";d.body.append(b);
+    new ResizeObserver(()=>{if(b.offsetHeight)f.style.height=b.offsetHeight+4+"px"}).observe(b);
+    b.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(a){if(a.getAttribute("href").startsWith("#"))e.preventDefault();else a.target="_top"}
+      const k=e.target.closest("button");if(!k)return;
+      if(k.dataset.a==="new"){e.stopPropagation();e.preventDefault();naechste();zeigeOben()}
+      if(k.dataset.a==="sol"||k.textContent==="Lösung zeigen")loesungGesehen()},true);
+    s.ex.forEach(x=>{x.seite=s;x.key=s.pfad+"#"+x.id;ordneZu(x)});
+    ok(s)}catch(e){f.remove();nein(e)}};
+  $("rahmen").append(f)}))}
+function ordneZu(x){const ordner=x.seite.pfad.split("/")[2],fest=x.themen||(FEST[ordner]||{})[x.id];
+  if(fest){x.i=fest.i||[];x.t=fest.t||{};return}
+  const treffer=(tab,s)=>Object.keys(tab).filter(k=>tab[k].regel.test(s));
+  x.i=treffer(INHALT,x.titel);if(!x.i.length)x.i=treffer(INHALT,x.txt);if(!x.i.length)x.i=treffer(INHALT,x.seite.titel);
+  let t=treffer(TYP,x.titel);if(!t.length)t=treffer(TYP,x.seite.titel);if(!t.length)t=treffer(TYP,x.txt);x.t={};t.forEach(k=>x.t[k]="lms")}
+
+/* ================= Themen → Übungen =================
+   Ein „Posten“ ist eine Übung in einer Gruppe. Beim Mischen wird zuerst die Gruppe gelost,
+   damit z. B. bei „Ableitungen“ jeder Funktionstyp gleich oft drankommt. */
+let SEITEN=[],UEB=[];
+const LEVEL="lms";
+function ohneDoppelte(l){const da=new Set();return l.filter(x=>{const k=[x.id,x.titel,...Object.keys(x.t)].join("|");if(da.has(k))return false;da.add(k);return true})}
+function posten(th){const [art,id]=th.split(":");const out=[];
+  const inhaltName=x=>{const k=x.i.find(k=>INHALT[k]);return k?INHALT[k].name:"Weitere Übungen"};
+  if(art==="seite"){const s=SEITEN.find(s=>s.pfad===id);return (s.ex||[]).map(x=>({x,gruppe:s.titel,lv:LEVEL}))}
+  if(art==="alles")return ohneDoppelte(UEB).map(x=>({x,gruppe:inhaltName(x),lv:LEVEL}));
+  if(art==="typ")return ohneDoppelte(UEB.filter(x=>x.t[id])).map(x=>({x,gruppe:inhaltName(x),lv:x.t[id],typ:id}));
+  for(const x of ohneDoppelte(UEB.filter(x=>x.i.includes(id)))){const ts=Object.keys(x.t);
+    if(ts.length)ts.forEach(t=>out.push({x,gruppe:TYP[t].name,lv:x.t[t],typ:t}));else out.push({x,gruppe:"Graphen und Sachzusammenhang",lv:LEVEL})}
+  return out}
+const pKey=p=>p.x.key+"@"+(p.typ||"");
+function nachGruppen(ps){const m=new Map();ps.forEach(p=>{if(!m.has(p.gruppe))m.set(p.gruppe,[]);m.get(p.gruppe).push(p)});return m}
+
+/* ================= Knöpfe ================= */
+let thema=null,stufe=store.get("stufe","l"),jetzt=null,runde={n:0,r:0};
+function knopf(th,name,ic,anz){return `<button type="button" class="thema${thema===th?" on":""}" data-th="${esc(th)}" aria-pressed="${thema===th}"><span class="ic" aria-hidden="true">${ic}</span><span><b>${esc(name)}</b><small>${anz}</small></span></button>`}
+function anzahl(th){const n=new Set(posten(th).map(p=>p.x.key)).size;return n?n+(n===1?" Übung":" Übungen"):""}
+function zeichneKnoepfe(){
+  const reihe=(tab,art)=>Object.keys(tab).map(k=>{const th=art+":"+k,n=anzahl(th);
+    return n?knopf(th,tab[k].name,tab[k].ic,n):tab[k].platzhalter?`<button type="button" class="thema" disabled><span class="ic" aria-hidden="true">${tab[k].ic}</span><span><b>${tab[k].name}</b><small>kommt noch</small></span></button>`:""}).join("");
+  const seite=s=>knopf("seite:"+s.pfad,s.titel,"📖",stufenName(s.pfad)+(s.ex?" · "+anzahl("seite:"+s.pfad):""));
+  const haupt=SEITEN.filter(s=>!istGrundlage(s.pfad)),grund=SEITEN.filter(s=>istGrundlage(s.pfad));
+  const offen=[...$("knoepfe").querySelectorAll("details.mehr")].map(d=>d.open);
+  $("knoepfe").innerHTML=`<h3 class="gr">Nach Inhalt (alle Funktionstypen gemischt)</h3><div class="themen">${reihe(INHALT,"inhalt")}</div>
+   <h3 class="gr">Nach Funktionstyp (alle Bereiche gemischt)</h3><div class="themen">${reihe(TYP,"typ")}</div>
+   <h3 class="gr">Alles auf einmal</h3><div class="themen">${knopf("alles:","Bunte Mischung","🎲",anzahl("alles:"))}</div>
+   <details class="mehr"><summary>Nach Kapitel üben</summary><div class="themen">${haupt.map(seite).join("")}</div></details>
+   ${grund.length?`<details class="mehr"><summary>Grundlagen aus früheren Klassen</summary><div class="themen">${grund.map(seite).join("")}</div></details>`:""}`;
+  $("knoepfe").querySelectorAll("details.mehr").forEach((d,i)=>d.open=!!offen[i]);
+  $("knoepfe").querySelectorAll("button[data-th]").forEach(b=>b.onclick=()=>waehle(b.dataset.th));
+  $("seiten").innerHTML=SEITEN.map(s=>`<li><a href="${WURZEL+esc(s.pfad)}">${esc(s.titel)}</a> <span class="hint">${stufenName(s.pfad)}</span></li>`).join("")}
+function themaName(th){const [a,id]=th.split(":");return a==="inhalt"?INHALT[id].name:a==="typ"?TYP[id].name:a==="alles"?"Bunte Mischung":SEITEN.find(s=>s.pfad===id).titel}
+async function waehle(th){
+  if(th.startsWith("seite:")){const s=SEITEN.find(s=>s.pfad===th.slice(6));try{await ladeSeite(s)}catch(e){alert("Diese Seite lässt sich gerade nicht laden.");return}}
+  thema=th;runde={n:0,r:0};zeichneKnoepfe();$("ueben").hidden=false;$("uTitel").textContent=themaName(th);
+  zeichneStufen();zeichneRunde();zeichneWahl();naechste();$("ueben").scrollIntoView({behavior:"smooth",block:"start"})}
+
+/* ================= Auswahl ================= */
+const aus=()=>store.get("aus",{})[thema]||[];
+function setzeAus(l){const a=store.get("aus",{});a[thema]=l;store.set("aus",a);zeichneWahl()}
+function zeichneWahl(){const ps=posten(thema),a=aus(),an=ps.filter(p=>!a.includes(pKey(p)));
+  $("wahlTitel").textContent=`Was ist in der Mischung? (${an.length} von ${ps.length})`;
+  $("wahl").innerHTML=[...nachGruppen(ps)].map(([g,l])=>`<div class="grp">${esc(g)}</div>`+l.map(p=>`<div class="z"><label><input type="checkbox" data-k="${esc(pKey(p))}"${a.includes(pKey(p))?"":" checked"}><span>${esc(p.x.titel)}${p.lv.length<3?` <span class="hint">(${[...p.lv].map(c=>LVN[c]).join(", ")})</span>`:""}</span></label><button type="button" data-nur="${esc(pKey(p))}">nur das</button></div>`).join("")).join("")+`<div class="btns"><button type="button" class="btn" id="alleAn">Alle auswählen</button></div>`;
+  $("wahl").querySelectorAll("input").forEach(c=>c.onchange=()=>{const l=new Set(aus());c.checked?l.delete(c.dataset.k):l.add(c.dataset.k);setzeAus([...l]);if(!jetzt||(!c.checked&&pKey(jetzt.p)===c.dataset.k))naechste()});
+  $("wahl").querySelectorAll("[data-nur]").forEach(b=>b.onclick=()=>{setzeAus(ps.map(pKey).filter(k=>k!==b.dataset.nur));naechste()});
+  $("alleAn").onclick=()=>{setzeAus([]);if(!jetzt)naechste()}}
+function zeichneStufen(){$("stufen").querySelectorAll("button").forEach(b=>{const an=b.dataset.lv===stufe;b.classList.toggle("on",an);b.setAttribute("aria-pressed",an)})}
+$("stufen").querySelectorAll("button").forEach(b=>b.onclick=()=>{stufe=b.dataset.lv;store.set("stufe",stufe);zeichneStufen();naechste()});
+
+/* ================= Aufgabe losen und zeigen ================= */
+function gewicht(p){const s=store.get("stat",{})[p.x.key];if(!s)return 1.5;const f=s.letzte.filter(v=>!v).length/s.letzte.length;return 1+2*f}
+function lose(ps){const g=[...nachGruppen(ps).values()];let l=pick(g);
+  if(jetzt&&ps.length>1){const alt=pKey(jetzt.p);if(l.length===1&&pKey(l[0])===alt)l=pick(g.filter(x=>x!==l));l=l.filter(p=>pKey(p)!==alt)}
+  let r=Math.random()*l.reduce((s,p)=>s+gewicht(p),0);for(const p of l){r-=gewicht(p);if(r<=0)return p}return l[l.length-1]}
+function naechste(){
+  const a=aus(),an=posten(thema).filter(p=>!a.includes(pKey(p))),ps=stufe==="g"?an:an.filter(p=>p.lv.includes(stufe));
+  document.querySelectorAll("#rahmen iframe").forEach(f=>f.classList.remove("an"));
+  $("aufgabe").hidden=!ps.length;$("leer").hidden=!!ps.length;
+  if(!ps.length){jetzt=null;$("leer").textContent=an.length?"Zu deiner Auswahl gibt es in dieser Schwierigkeit keine Aufgaben. Wähle eine andere Schwierigkeit oder „gemischt“.":"Du hast alle Übungen abgewählt. Wähle unter „Was ist in der Mischung?“ mindestens eine aus.";return}
+  const p=lose(ps),lv=stufe==="g"?pick([...p.lv]):stufe;zeige(p,lv)}
+function zeige(p,lv){const x=p.x,s=x.seite,d=s.d;jetzt={p,lv,gewertet:false};const dies=jetzt;
+  $("aTitel").innerHTML=`${esc(x.titel)} <span class="dot ${lv}" title="${LVN[lv]}"></span><span class="hint" style="font-weight:400">${LVN[lv]}</span>`;
+  $("aAus").innerHTML=`aus: <a href="${WURZEL+esc(s.pfad)}">${esc(s.titel)}</a> (${stufenName(s.pfad)})`;
+  s.f.classList.add("an");s.buehne.innerHTML="";
+  if(x.kurz){const k=d.createElement("details");k.className=s.art==="UM"?"erklaerung":"kurz";k.innerHTML=s.art==="UM"?`<summary><span class="titel">📖 Kurz erklärt</span></summary><div class="erkl-inhalt">${x.kurz}</div>`:`<summary>📖 Kurz erklärt</summary><div class="inner">${x.kurz}</div>`;s.buehne.append(k);if(s.art==="UM")s.w.UM.mathe(k)}
+  const box=d.createElement("div");s.buehne.append(box);const melde=ok=>{if(jetzt===dies)werte(ok)};
+  if(s.art==="UM"){const nur=p.typ&&TYP[p.typ].nur;let a,n=0;do a=s.w.UM.generatoren[x.id](LV123[lv]);while(nur&&!nur.test(a.frage+" "+(a.term||""))&&++n<80);
+    s.w.UM.zeigeAufgabe(box,a,{modus:"uebung",neu:()=>{naechste();zeigeOben()},beiPruefung:melde})}
+  else s.w.renderTaskInto(box,x.id,lv,{onResult:melde})}
+function zeigeOben(){const r=$("aufgabe").getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)$("aufgabe").scrollIntoView({behavior:"smooth",block:"start"})}
+function werte(ok){if(!jetzt||jetzt.gewertet)return;jetzt.gewertet=true;runde.n++;if(ok)runde.r++;
+  const st=store.get("stat",{}),k=jetzt.p.x.key,s=st[k]||(st[k]={n:0,r:0,letzte:[]});s.titel=jetzt.p.x.titel;s.n++;if(ok)s.r++;s.letzte=[...s.letzte,ok?1:0].slice(-5);store.set("stat",st);zeichneRunde();zeichneLS()}
+function loesungGesehen(){werte(false)}
+function zeichneRunde(){$("runde").textContent=runde.n?`In dieser Runde: ${runde.r} von ${runde.n} auf Anhieb richtig`:""}
+
+/* ================= Lernstand ================= */
+function zeichneLS(){const st=store.get("stat",{}),l=Object.entries(st);
+  $("ls").innerHTML=l.length?`<table class="ls"><tr><th>Übung</th><th>auf Anhieb richtig</th><th>zuletzt</th></tr>${l.map(([k,s])=>{const p=k.split("#")[0],se=SEITEN.find(x=>x.pfad===p);return `<tr><td>${esc(s.titel)}<br><span class="hint">${esc(se?se.titel:"")} (${stufenName(p)})</span></td><td>${s.r} von ${s.n}</td><td><span class="serie" role="img" aria-label="${s.letzte.map(v=>v?"richtig":"falsch").join(", ")}">${s.letzte.map(v=>`<i class="${v?"r":""}"></i>`).join("")}</span></td></tr>`}).join("")}</table>`:`<p class="hint">Hier siehst du, was schon gut klappt, sobald du die erste Aufgabe geprüft hast.</p>`}
+$("reset").onclick=()=>{if(confirm("Wirklich den ganzen Lernstand dieser Trainingsseite auf diesem Gerät löschen?")){store.clear();runde={n:0,r:0};zeichneRunde();zeichneLS();if(thema)zeichneWahl()}};
+
+/* ================= Start ================= */
+(async()=>{
+  SEITEN=await findeSeiten();
+  const erg=await Promise.allSettled(SEITEN.filter(s=>!istGrundlage(s.pfad)).map(ladeSeite));
+  const fehlt=SEITEN.filter(s=>!istGrundlage(s.pfad)).filter((s,i)=>erg[i].status==="rejected");
+  SEITEN=SEITEN.filter(s=>!fehlt.includes(s));UEB=SEITEN.flatMap(s=>istGrundlage(s.pfad)?[]:s.ex);
+  if(!UEB.length){$("laden").textContent="Die Übungen konnten nicht geladen werden. Prüfe deine Internetverbindung und lade die Seite neu.";return}
+  if(fehlt.length)$("laden").textContent="Nicht geladen: "+fehlt.map(s=>s.titel||s.pfad).join(", ")+". Alles andere kannst du üben.";else $("laden").hidden=true;
+  zeichneKnoepfe();zeichneLS();document.body.dataset.bereit="1"})();
+</script>
+</body>
+</html>
