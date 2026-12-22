@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ganzrationale Funktionen &amp; Änderungsrate (EF) – Übungsmaterial</title>
+<title>Kapitel II: Ganzrationale Funktionen (EF) – Übungsmaterial</title>
 <style>
 :root{--blau:#1f4e8c;--blau-hell:#eaf1fb;--gelb:#fff8e1;--gelb-rand:#f2d98a;--gruen:#2e8b57;--rot:#c0392b;--orange:#e0a100;--grau:#5b6573;--rand:#d8dee8;--bg:#f4f6fa}
 *{box-sizing:border-box}
@@ -104,8 +104,8 @@ footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
 <body>
 <main>
   <div class="crumb"><a href="../../../">Übersicht</a> › Mathematik › <a href="../">EF</a></div>
-  <h1>Ganzrationale Funktionen &amp; mittlere Änderungsrate</h1>
-  <p class="sub">Klausurvorbereitung EF: Kapitel II (charakteristische Punkte, Grenzverhalten, Symmetrie, Nullstellen) und Kapitel III.1 (Differenzenquotient)</p>
+  <h1>Kapitel II: Ganzrationale Funktionen</h1>
+  <p class="sub">Klausurvorbereitung EF: charakteristische Punkte, Verschieben und Strecken, Grenzverhalten, Symmetrie und Nullstellen. Die mittlere Änderungsrate (Kapitel III.1) übst du auf der Lernseite <a href="../ableitung/">Ableitung (Kapitel III)</a>.</p>
   <noscript><div class="hinweis">Für die Übungen muss JavaScript eingeschaltet sein.</div></noscript>
 
   <section class="card intro">
@@ -132,14 +132,14 @@ footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
 
   <section class="card" id="test">
     <h2>Abschlusstest</h2>
-    <p>Neun Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
+    <p>Sieben Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
     <div class="btns"><button class="btn pri" id="testStart">Test starten</button></div>
     <div id="testBox"></div>
     <div id="testSum" class="testres"></div>
   </section>
 
   <section class="card" id="lernstand">
-    <div class="printhead"><b>Mein Lernstand</b> – Ganzrationale Funktionen &amp; mittlere Änderungsrate (EF), Stand: <span id="lsDate"></span></div>
+    <div class="printhead"><b>Mein Lernstand</b> – Kapitel II: Ganzrationale Funktionen (EF), Stand: <span id="lsDate"></span></div>
     <h2>Mein Lernstand</h2>
     <div id="lsTable"></div>
     <div class="btns">
@@ -502,10 +502,6 @@ const ITEMS=[
   kurz:`<p>Ersetze jedes <i>x</i> durch (−<i>x</i>) und vereinfache. Dabei gilt (−<i>x</i>)<sup>2</sup> = <i>x</i><sup>2</sup> und (−<i>x</i>)<sup>3</sup> = −<i>x</i><sup>3</sup>.</p><ul><li><i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>) für alle <i>x</i> → achsensymmetrisch zur y-Achse</li><li><i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>) für alle <i>x</i> → punktsymmetrisch zum Ursprung</li></ul><p>Beispiel: <i>f</i>(<i>x</i>) = <i>x</i> · (<i>x</i><sup>2</sup> + 2), <i>f</i>(−<i>x</i>) = −<i>x</i> · ((−<i>x</i>)<sup>2</sup> + 2) = −<i>x</i> · (<i>x</i><sup>2</sup> + 2) = −<i>f</i>(<i>x</i>).</p>`},
  {id:"ns",txt:"Ich kann die Nullstellen ganzrationaler Funktionen bestimmen (Ablesen aus Linearfaktoren, Ausklammern, Satz von Vieta, pq-Formel).",buch:"Lehrtext S. 58, Beispiel S. 59",ueb:"S. 59 Nr. 4, S. 60 Nr. 5 und 6",
   kurz:`<p><b>Vorgehen:</b> Immer die <b>kleinste vorkommende Potenz</b> von <i>x</i> ausklammern. Dann den <b>Satz vom Nullprodukt (SvN)</b> anwenden: Ein Produkt ist null, wenn einer der Faktoren null ist.</p><p><b>Satz von Vieta</b> für <i>x</i><sup>2</sup> + <i>px</i> + <i>q</i> = 0: Suche zwei Zahlen <i>a</i> und <i>b</i> mit <i>a</i> · <i>b</i> = <i>q</i> und <i>a</i> + <i>b</i> = <i>p</i>. Dann gilt (<i>x</i> + <i>a</i>)(<i>x</i> + <i>b</i>) = 0. Tipp: Schreib alle Zerlegungen von <i>q</i> auf und prüfe, welche die Summe <i>p</i> ergibt.</p><div class="rech"><i>g</i>(<i>x</i>) = <i>x</i><sup>4</sup> + 5<i>x</i><sup>3</sup> + 6<i>x</i><sup>2</sup> <span>| <i>g</i>(<i>x</i>) = 0</span><br><i>x</i><sup>4</sup> + 5<i>x</i><sup>3</sup> + 6<i>x</i><sup>2</sup> = 0 <span>| <i>x</i><sup>2</sup> auskl.</span><br>⇔ <i>x</i><sup>2</sup>(<i>x</i><sup>2</sup> + 5<i>x</i> + 6) = 0 <span>| SvN</span><br>⇔ <i>x</i><sup>2</sup> = 0 ∨ <i>x</i><sup>2</sup> + 5<i>x</i> + 6 = 0 <span>| Vieta: 2 · 3 = 6 und 2 + 3 = 5</span><br>⇔ <i>x</i> = 0 (doppelt) ∨ (<i>x</i> + 2)(<i>x</i> + 3) = 0 <span>| SvN</span><br>⇔ <i>x</i> = 0 ∨ <i>x</i> = −2 ∨ <i>x</i> = −3</div><p>Klappt Vieta nicht mit ganzen Zahlen, nimm die <b>pq-Formel</b>: <i>x</i> = −<i>p</i>/2 ± √((<i>p</i>/2)<sup>2</sup> − <i>q</i>). Steht vor <i>x</i><sup>2</sup> keine 1, teile zuerst durch diese Zahl (normieren).</p><p>Eine Funktion vom Grad <i>n</i> hat höchstens <i>n</i> Nullstellen.</p>`},
- {id:"dq",txt:"Ich kann den Differenzenquotienten (die mittlere Änderungsrate) einer Funktion in einem Intervall berechnen und als Sekantensteigung deuten.",buch:"Merkkasten und Beispiel 1 S. 75",ueb:"S. 75 Nr. 2, S. 76 Nr. 3 und 5",
-  kurz:`<p>Der <b>Differenzenquotient</b> <span class="m"><span class="frac"><span><i>f</i>(<i>x</i><sub>2</sub>) − <i>f</i>(<i>x</i><sub>1</sub>)</span><span><i>x</i><sub>2</sub> − <i>x</i><sub>1</sub></span></span></span> ist die <b>mittlere Änderungsrate</b> von <i>f</i> im Intervall [<i>x</i><sub>1</sub>; <i>x</i><sub>2</sub>].</p><p>Geometrisch ist er die <b>Steigung der Sekante</b> durch P(<i>x</i><sub>1</sub> | <i>f</i>(<i>x</i><sub>1</sub>)) und Q(<i>x</i><sub>2</sub> | <i>f</i>(<i>x</i><sub>2</sub>)).</p><p>Beispiel: <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup>, [1; 3]: (9 − 1)/(3 − 1) = 4.</p>`},
- {id:"kx",txt:"Ich kann mittlere Änderungsraten aus Tabellen bestimmen und im Sachzusammenhang mit Einheit deuten.",buch:"Beispiel 2 S. 75",ueb:"S. 76 Nr. 4 und 6, S. 77 Nr. 9 und 10",
-  kurz:`<p>Mittlere Änderungsrate = (Endwert − Anfangswert) / (Endzeit − Anfangszeit).</p><p><b>Einheit:</b> Einheit der Größe <b>pro</b> Einheit der Zeit, z. B. °C pro Minute.</p><p><b>Deutung:</b> „Im Zeitraum von … bis … steigt (sinkt) die Temperatur <b>durchschnittlich</b> um … °C pro Minute.“ Bei negativer Rate nimmt die Größe ab. Die mittlere Änderungsrate sagt nichts über einen einzelnen Zeitpunkt und nicht, dass die Änderung gleichmäßig war.</p>`}
 ];
 const EMO=["😰","🙁","🙂","😄"];
 
