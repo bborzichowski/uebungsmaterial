@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ZP 10 Mathematik: Prüfungstraining – Übungsmaterial</title>
+<style>
+:root{--blau:#1f4e8c;--blau-hell:#eaf1fb;--gelb:#fff8e1;--gelb-rand:#f2d98a;--gruen:#2e8b57;--rot:#c0392b;--orange:#e0a100;--grau:#5b6573;--rand:#d8dee8;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#1d2330;line-height:1.5;font-size:16px}
+main{max-width:920px;margin:0 auto;padding:16px}
+a{color:var(--blau)}
+.crumb{font-size:.85rem;color:var(--grau)}
+h1{color:var(--blau);margin:.2em 0 .1em;font-size:1.9rem}
+.sub{color:var(--grau);margin:0 0 1em}
+.card{background:#fff;border:1px solid var(--rand);border-radius:10px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{margin:0 0 .6em;font-size:1.3rem}
+.hinweis{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.intro ol{padding-left:1.3em}.intro li{margin:.35em 0}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:.2em}
+.dot.l{background:var(--gruen)}.dot.m{background:var(--orange)}.dot.s{background:var(--rot)}
+/* Checkliste */
+.ck{border-top:1px solid var(--rand);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:start}
+.ck:first-of-type{border-top:none}
+.ck .txt{font-weight:500}
+.ck .meta{font-size:.85rem;color:var(--grau);margin-top:4px}
+.ck .meta a{font-weight:500}
+.rate{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--grau)}
+.rate div{display:flex;align-items:center;gap:3px}
+.rate span.l{width:52px;text-align:right;margin-right:4px}
+.rate button{border:1px solid var(--rand);background:#fff;border-radius:6px;font-size:1.15rem;padding:1px 5px;cursor:pointer;filter:grayscale(1);opacity:.55}
+.rate button.on{filter:none;opacity:1;border-color:var(--blau);background:var(--blau-hell)}
+@media (max-width:640px){.ck{grid-template-columns:1fr}.rate span.l{text-align:left}}
+/* Übungsblöcke */
+.block h3{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:1.05rem}
+.num{flex:none;background:var(--blau);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+details.kurz{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+details.kurz summary{cursor:pointer;font-weight:600}
+details.kurz .inner{padding-top:6px}
+.ex{border:1px solid var(--rand);border-radius:8px}
+.ex>.head{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;font-weight:600}
+.badge{background:var(--blau);color:#fff;font-size:.7rem;border-radius:4px;padding:2px 6px;letter-spacing:.05em}
+.ex .count{margin-left:auto;font-size:.8rem;color:var(--gruen);font-weight:500}
+.ex .body{border-top:1px solid var(--rand);padding:12px}
+.levels{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--grau);margin-bottom:10px}
+.levels button{border:1px solid var(--rand);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.levels button.on{background:#e8f5ee;border-color:var(--gruen)}
+.levels button.on.m{background:#fff6dc;border-color:var(--orange)}
+.levels button.on.s{background:#fdecea;border-color:var(--rot)}
+.q{margin:6px 0 10px}
+.formel{text-align:center;font-size:1.2rem;margin:10px 0;font-family:"Times New Roman",Georgia,serif}
+span.m,.formel{font-family:"Times New Roman",Georgia,serif}
+span.m i,.formel i{font-style:italic}
+.field{margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.field .lab{font-size:1rem}
+input.in{font-size:1rem;padding:6px 8px;border:1px solid #b9c2d0;border-radius:6px;width:90px}
+input.in.wide{width:min(340px,100%)}
+input.in.ok,select.ok{border-color:var(--gruen);background:#eef9f2}
+input.in.bad,select.bad{border-color:var(--rot);background:#fdf0ee}
+select{font-size:1rem;padding:5px;border:1px solid #b9c2d0;border-radius:6px}
+.radios{display:flex;flex-direction:column;gap:4px;width:100%}
+.radios label{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:1px solid transparent;border-radius:6px;cursor:pointer}
+.radios label.ok{border-color:var(--gruen);background:#eef9f2}
+.radios label.bad{border-color:var(--rot);background:#fdf0ee}
+.keys{display:flex;gap:4px;flex-wrap:wrap;width:100%}
+.keys button{min-width:36px;padding:4px 8px;border:1px solid var(--rand);background:#f7f8fb;border-radius:6px;cursor:pointer;font-size:.95rem}
+.hint{font-size:.8rem;color:var(--grau);width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--rand);background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:.95rem}
+.btn.pri{background:var(--blau);color:#fff;border-color:var(--blau)}
+.fb{margin-top:10px;padding:8px 12px;border-radius:6px;display:none}
+.fb.ok{display:block;background:#eef9f2;border:1px solid #9fd8b6}
+.fb.bad{display:block;background:#fdf0ee;border:1px solid #efb3ab}
+.tip,.sol{margin-top:10px;padding:8px 12px;border-radius:6px;background:var(--blau-hell);border:1px solid #c5d6ef;display:none}
+.tip.show,.sol.show{display:block}
+svg.plot{display:block;margin:8px auto;max-width:100%;height:auto;background:#fff}
+table.wt{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+table.wt td,table.wt th{border:1px solid #b9c2d0;padding:4px 9px;text-align:center}
+table.wt th{background:#f1f4f9;font-weight:600;text-align:left}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+.tscroll{overflow-x:auto;max-width:100%}
+table.fill td{min-width:46px}
+input.in.cell{width:64px;padding:4px 5px;text-align:center}
+.radios.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.radios.grid label{flex-direction:column;align-items:center;border-color:var(--rand)}
+.radios.grid svg.plot{margin:2px auto}
+h3.sh{font-size:1.02rem;margin:14px 0 2px}
+label.sheet{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-top:1px solid var(--rand);cursor:pointer}
+label.sheet input{margin-top:4px;transform:scale(1.25)}
+/* Test & Lernstand */
+.testitem{border:1px solid var(--rand);border-radius:8px;padding:12px;margin:12px 0}
+.testitem h4{margin:0 0 6px;font-size:1rem}
+.testres{font-weight:600;margin-top:8px}
+table.ls{width:100%;border-collapse:collapse;font-size:.92rem}
+table.ls td,table.ls th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.ls td.c{text-align:center;font-size:1.15rem}
+.printhead{display:none}
+footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
+@media print{
+  body{background:#fff}
+  main>*:not(#lernstand){display:none!important}
+  #lernstand{border:none;box-shadow:none}
+  #lernstand .btns{display:none}
+  .printhead{display:block}
+}
+/* Parabel-Labor & GeoGebra */
+.labgrid{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:start}
+@media (max-width:700px){.labgrid{grid-template-columns:1fr}}
+.labctrl label{display:block;margin:6px 0 10px;font-size:.95rem}
+.labctrl input[type=range]{width:100%;max-width:320px;display:block}
+table.gg{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+table.gg td,table.gg th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.gg code{background:#f1f4f9;padding:1px 5px;border-radius:4px;white-space:nowrap}
+code{font-size:.92em}
+/* Unterrichtsstand */
+.stand{margin:18px 0;padding:10px 14px;border:2px dashed var(--orange);border-radius:10px;background:#fff6dc;font-weight:600;color:#7a5a00}
+.stand span{font-weight:400;display:block;font-size:.88rem;color:#6b5a2a}
+.spaeter{opacity:.6;transition:opacity .2s}.spaeter:hover,.spaeter:focus-within{opacity:1}
+.spaeter-tag{display:inline-block;font-size:.72rem;font-weight:600;background:#eef1f6;color:var(--grau);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.backlink{font-size:.95rem}
+h2.teil,h3.teil{color:var(--blau);margin:22px 0 6px}h2.teil{font-size:1.35rem}
+.diag{display:none;margin-top:10px;padding:10px 14px;border-radius:6px;background:#fff8e6;border:1px solid #f0cf7a}.diag.show{display:block}.diag ul{margin:6px 0 6px 18px;padding:0}.diag li{margin:6px 0}.btn.diagbtn{border-color:#e0a800;background:#fff8e6}
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../../../">Übersicht</a> › Mathematik › <a href="../">Klasse 10</a></div>
+  <h1>ZP 10: Prüfungstraining Mathematik</h1>
+  <p class="sub">Übungen nach dem Vorbild der Zentralen Prüfungen am Gymnasium in NRW aus den Jahren 2023 bis 2026</p>
+  <noscript><div class="hinweis">Für die Übungen muss JavaScript eingeschaltet sein.</div></noscript>
+  <section class="card intro">
+    <h2>So übst du mit dieser Seite</h2>
+    <div class="hinweis">🔒 Diese Seite ist nur für dich zum Üben. <b>Nichts von dem, was du hier eingibst, löst oder einschätzt, wird übertragen</b> – weder an deine Lehrkraft noch an jemand anderen. Es wird nichts benotet. Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert.</div>
+    <ol>
+      <li><b>Vorher einschätzen:</b> Geh die Checkliste durch. Bei jedem Punkt steht, in welcher Prüfung er vorkam.</li>
+      <li><b>Üben:</b> Fang mit den Punkten an, bei denen du unsicher bist. Alle Aufgaben haben jedes Mal neue Zahlen.</li>
+      <li><b>Generalprobe:</b> Löse zu jedem Punkt eine Aufgabe, erst Teil 1 ohne Hilfsmittel, dann Teil 2.</li>
+      <li><b>Original-Prüfung schreiben:</b> Bearbeite die alten Prüfungen auf Papier und trage unten deine Punkte ein.</li>
+    </ol>
+    <p>Jede Übung gibt es in drei Stufen: <span class="dot l"></span>leicht, <span class="dot m"></span>mittel, <span class="dot s"></span>schwierig. Fang mit Grün an und steigere dich.</p>
+    <p>✏️ Schreib Nebenrechnungen ins Heft oder aufs iPad, so wie in der Prüfung. Dort zählt auch der Rechenweg.</p>
+    <p class="hint">Eingabe-Tipps: Dezimalzahlen mit Komma (<code>0,5</code>), Brüche mit <b>/</b> (<code>3/4</code>), mehrere Zahlen mit Semikolon trennen (<code>-2; 2</code>).</p>
+  </section>
+  <section class="card">
+    <h2>So ist die Prüfung aufgebaut</h2>
+    <table class="gg">
+      <tr><th>Teil</th><th>Was kommt dran?</th><th>Punkte</th></tr>
+      <tr><td><b>Teil 1</b> ohne Hilfsmittel</td><td>5 bis 6 kurze Aufgaben quer durch alle Themen (Punkte 1 bis 8 der Checkliste)</td><td>18</td></tr>
+      <tr><td><b>Teil 2</b> mit Hilfsmitteln</td><td>3 große Aufgaben mit vielen Teilaufgaben, oft in einem Sachzusammenhang (Punkte 9 bis 16)</td><td>54</td></tr>
+      <tr><td><b>Einheiten</b></td><td>Passende Maßeinheiten bei den Ergebnissen</td><td>3</td></tr>
+      <tr><td><b>Darstellung</b></td><td>Nachvollziehbarer Rechenweg, genaue Zeichnungen</td><td>6</td></tr>
+      <tr><td></td><td><b>Zusammen</b></td><td><b>81</b></td></tr>
+    </table>
+    <p class="hint">So war es in allen fünf Prüfungen von 2023 bis 2026. Für deine eigene Prüfung gelten die Angaben deiner Schule.</p>
+  </section>
+
+  <section class="card" id="checkliste">
+    <h2>Checkliste: Das muss ich können</h2>
+    <div class="hinweis">🔒 Deine Einschätzung ist nur für dich. Sie wird nicht übertragen, deine Lehrkraft sieht sie nicht. Sei also ruhig ehrlich zu dir selbst.</div>
+    <div id="cklist"></div>
+  </section>
+
+  <div id="bloecke"></div>
+
+  <section class="card" id="test">
+    <h2>Generalprobe</h2>
+    <p>Sechzehn Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Leg für Teil 1 Taschenrechner und iPad weg. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
+    <div class="btns"><button class="btn pri" id="testStart">Test starten</button></div>
+    <div id="testBox"></div>
+    <div id="testSum" class="testres"></div>
+  </section>
+
+  <section class="card" id="originale">
+    <h2>Original-Prüfungen auswerten</h2>
+    <p>Schreib eine alte Prüfung am Stück auf Papier. Vergleiche danach mit den Lösungen und trage deine Punkte ein. Die Seite rechnet die Summe und die Note nach der Notentabelle der jeweiligen Prüfung aus.</p>
+    <div id="orig"></div>
+    <p class="hint">Diese Aufgabenarten übst du am besten mit den Originalen, weil man dafür zeichnen, messen oder schätzen muss: Figur zeichnen (2023), Längen mit dem Maßstab bestimmen (2023), Dreieck mit dem Satz des Thales konstruieren (2024), Viereck zeichnen und spiegeln (2024 Nachschreibtermin), Entfernung auf der Karte schätzen (2025), Netz beschriften und Durchmesser am Foto schätzen (2026).</p>
+  </section>
+
+  <section class="card" id="lernstand">
+    <div class="printhead"><b>Mein Lernstand</b> – ZP 10 Prüfungstraining, Stand: <span id="lsDate"></span></div>
+    <h2>Mein Lernstand</h2>
+    <div id="lsTable" class="tscroll"></div>
+    <div class="btns">
+      <button class="btn pri" onclick="window.print()">Als PDF speichern / drucken</button>
+      <button class="btn" id="resetAll">Alles zurücksetzen</button>
+    </div>
+    <p class="hint">Tipp: Im Druckdialog „Als PDF speichern“ wählen und die Datei in deinem Notizbuch ablegen.</p>
+  </section>
+
+  <footer>Übungsmaterial zum privaten Lernen · Aufgaben werden zufällig erzeugt und sind den Prüfungen nachempfunden, sie sind keine Originalaufgaben</footer>
+</main>
+
+<script>
+"use strict";
+const PREFIX="k10-zp-";
+/* ================= Speicher ================= */
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}},
+  clear(){try{Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+
+/* ================= Zufall & Zahlen ================= */
+const R={int:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+  pick:a=>a[Math.floor(Math.random()*a.length)],
+  nz(a,b){let v;do{v=R.int(a,b)}while(v===0);return v},
+  sign:()=>Math.random()<.5?-1:1,
+  shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+  distinct(n,a,b,ex=[]){const s=new Set(ex),r=[];let g=0;while(r.length<n&&g++<500){const v=R.int(a,b);if(!s.has(v)){s.add(v);r.push(v)}}return r}};
+const MINUS="−";
+function rnd(x,d=6){const f=10**d;return Math.round(x*f)/f}
+function fmt(x,d=4){x=rnd(x,d);if(Object.is(x,-0))x=0;let s=String(Math.abs(x));if(s.includes("e"))s=Math.abs(x).toFixed(d);return (x<0?MINUS:"")+s.replace(".",",")}
+function toFrac(x){for(let den=1;den<=40;den++){const n=x*den;if(Math.abs(n-Math.round(n))<1e-9)return [Math.round(n),den]}return null}
+function fracHTML(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);const [n,d]=fr;return (n<0?MINUS:"")+`<span class="frac"><span>${Math.abs(n)}</span><span>${d}</span></span>`}
+function fracText(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);return (fr[0]<0?MINUS:"")+Math.abs(fr[0])+"/"+fr[1]}
+function numBoth(x){const fr=toFrac(x);if(fr&&fr[1]!==1&&fr[1]<=12){const dec=fmt(x,3);return fracHTML(x)+(String(dec).length<8?" = "+dec:" ≈ "+fmt(x,2))}return Math.abs(x-rnd(x,2))<1e-9?fmt(x):"≈ "+fmt(x,2)}
+const X="<i>x</i>";
+function f_(name="f",arg=X){return `<i>${name}</i>(${arg})`}
+function pt(name,x,y){return `${name}(${fmt(x)}&nbsp;|&nbsp;${fmt(y)})`}
+
+/* ================= Polynome ================= */
+const P={
+  trim(c){c=c.map(v=>Math.abs(v)<1e-12?0:v);while(c.length>1&&c[c.length-1]===0)c.pop();return c},
+  add(a,b){const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r[i]=(a[i]||0)+(b[i]||0);return P.trim(r)},
+  scale(a,k){return P.trim(a.map(v=>v*k))},
+  mul(a,b){const r=new Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return P.trim(r)},
+  pow(a,n){let r=[1];for(let i=0;i<n;i++)r=P.mul(r,a);return r},
+  eval(c,x){let s=0;for(let i=c.length-1;i>=0;i--)s=s*x+c[i];return s},
+  deriv(c){return P.trim(c.slice(1).map((v,i)=>v*(i+1)))},
+  mono(k,n){const c=new Array(n+1).fill(0);c[n]=k;return c},
+  neg(c){return P.scale(c,-1)},
+  compNeg(c){return P.trim(c.map((v,i)=>i%2?-v:v))},
+  shift(c,h){/* c(x-h) */let r=[0];c.forEach((v,i)=>{r=P.add(r,P.scale(P.pow([-h,1],i),v))});return r},
+  deg(c){c=P.trim(c);return c.length-1},
+  parity(c){c=P.trim(c);let ev=true,od=true;c.forEach((v,i)=>{if(v!==0){if(i%2)ev=false;else od=false}});if(ev)return "gerade";if(od)return "ungerade";return "keine"},
+  /* HTML eines Polynoms; order: Array von Exponenten (für ungeordnete Darstellung) */
+  html(c,order,v=X){c=P.trim(c);let ex=order||[...c.keys()].reverse();ex=ex.filter(i=>(c[i]||0)!==0);if(!ex.length)return "0";
+    return ex.map((i,j)=>termHTML(c[i],i,j===0,v)).join("")}
+};
+function termHTML(k,n,first,v=X){const s=k<0?(first?MINUS:" "+MINUS+" "):(first?"":" + ");const a=Math.abs(k);
+  let co=(a===1&&n>0)?"":fmt(a);let xs=n===0?"":(n===1?v:`${v}<sup>${n}</sup>`);return s+co+xs}
+/* Faktor-Darstellung */
+function linHTML(r,v=X){/* (x - r) */if(r===0)return v;return `(${v} ${r>0?MINUS:"+"} ${fmt(Math.abs(r))})`}
+
+/* ================= Term-Parser ================= */
+function parseTerm(src){
+  let s=String(src).trim().replace(/[−–]/g,"-").replace(/[·⋅×]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4").replace(/⁵/g,"^5").replace(/,/g,".").replace(/\s+/g,"").replace(/X/g,"x").replace(/:/g,"/");
+  if(!s)throw new Error("leer");
+  const toks=[];let i=0;
+  while(i<s.length){const ch=s[i];
+    if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);if((t.match(/\./g)||[]).length>1||t===".")throw new Error("Zahl");toks.push({t:"n",v:parseFloat(t)});i=j;continue}
+    if(ch==="x"){toks.push({t:"x"});i++;continue}
+    if("+-*/^()".includes(ch)){toks.push({t:ch});i++;continue}
+    throw new Error("Zeichen "+ch)}
+  let p=0;let usesX=false;
+  const peek=()=>toks[p],eat=t=>{if(!toks[p]||toks[p].t!==t)throw new Error("erwartet "+t);p++};
+  function expr(){let n=term();while(peek()&&(peek().t==="+"||peek().t==="-")){const op=toks[p++].t;const m=term();const a=n;n=op==="+"?x=>a(x)+m(x):x=>a(x)-m(x)}return n}
+  function term(){let n=unary();while(peek()){const t=peek().t;if(t==="*"||t==="/"){p++;const m=unary();const a=n;n=t==="*"?x=>a(x)*m(x):x=>a(x)/m(x)}else if(t==="n"||t==="x"||t==="("){const m=power();const a=n;n=x=>a(x)*m(x)}else break}return n}
+  function unary(){const t=peek();if(t&&t.t==="-"){p++;const m=unary();return x=>-m(x)}if(t&&t.t==="+"){p++;return unary()}return power()}
+  function power(){const b=atom();if(peek()&&peek().t==="^"){p++;const e=unary();return x=>Math.pow(b(x),e(x))}return b}
+  function atom(){const t=peek();if(!t)throw new Error("Ende");p++;
+    if(t.t==="n"){const v=t.v;return ()=>v}
+    if(t.t==="x"){usesX=true;return x=>x}
+    if(t.t==="("){const n=expr();eat(")");return n}
+    throw new Error("unerwartet "+t.t)}
+  const f=expr();if(p<toks.length)throw new Error("Rest");
+  return {f,usesX}}
+function parseNum(s){const r=parseTerm(s);if(r.usesX)throw new Error("x");const v=r.f(0);if(!isFinite(v))throw new Error("nan");return v}
+function sameFn(f,g){const xs=[-2.3,-1.1,-0.4,0,0.7,1.3,2.9,3.7];for(const x of xs){const a=f(x),b=g(x);if(!isFinite(a)||!isFinite(b))return false;if(Math.abs(a-b)>1e-6*Math.max(1,Math.abs(b)))return false}return true}
+function parseList(s){s=String(s).trim();if(/^(keine|-|—)$/i.test(s))return [];return s.split(/;|\bund\b|\|/).map(t=>t.trim()).filter(t=>t).map(parseNum)}
+
+/* ================= Graph (SVG) ================= */
+function plot(o){
+  const {xmin,xmax,ymin,ymax}=o;const W=o.w||420;const xs=o.xstep||1,ys=o.ystep||1;
+  const ux=W/(xmax-xmin);const H=Math.round(o.h||Math.min(420,Math.max(220,ux*(ymax-ymin)*(o.yscale||1))));const uy=H/(ymax-ymin);
+  const X_=x=>(x-xmin)*ux,Y_=y=>H-(y-ymin)*uy;const _ly=o.ylabEvery||o.ystep||1;const PL=Math.max(14,8+6.5*Math.max(...[ymin,ymax].map(v=>fmt(Math.round(v/_ly)*_ly).length)));const PT=o.ylab&&o.ylab.length>2?20:12;let s=`<svg class="plot" viewBox="${-PL} ${-PT} ${W+PL+16} ${H+PT+12}" width="${W+PL+16}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">`;
+  for(let x=Math.ceil(xmin/xs)*xs;x<=xmax+1e-9;x+=xs)s+=`<line x1="${X_(x)}" y1="0" x2="${X_(x)}" y2="${H}" stroke="#e3e8f0"/>`;
+  for(let y=Math.ceil(ymin/ys)*ys;y<=ymax+1e-9;y+=ys)s+=`<line x1="0" y1="${Y_(y)}" x2="${W}" y2="${Y_(y)}" stroke="#e3e8f0"/>`;
+  const x0=X_(0),y0=Y_(0);
+  s+=`<line x1="0" y1="${y0}" x2="${W+8}" y2="${y0}" stroke="#333"/><polygon points="${W+10},${y0} ${W+2},${y0-4} ${W+2},${y0+4}" fill="#333"/><text x="${(o.xlab||"x").length>2?W:W+6}" y="${y0-7}" text-anchor="${(o.xlab||"x").length>2?"end":"start"}" font-style="italic">${o.xlab||"x"}</text>`;
+  s+=`<line x1="${x0}" y1="${H}" x2="${x0}" y2="-8" stroke="#333"/><polygon points="${x0},-10 ${x0-4},-2 ${x0+4},-2" fill="#333"/><text x="${x0+6}" y="-2" font-style="italic">${o.ylab||"y"}</text>`;
+  const lx=o.xlabEvery||xs,ly=o.ylabEvery||ys;
+  for(let x=Math.ceil(xmin/lx)*lx;x<=xmax+1e-9;x+=lx){if(Math.abs(x)<1e-9)continue;s+=`<line x1="${X_(x)}" y1="${y0-3}" x2="${X_(x)}" y2="${y0+3}" stroke="#333"/><text x="${X_(x)}" y="${y0+14}" text-anchor="middle">${fmt(x)}</text>`}
+  for(let y=Math.ceil(ymin/ly)*ly;y<=ymax+1e-9;y+=ly){if(Math.abs(y)<1e-9)continue;s+=`<line x1="${x0-3}" y1="${Y_(y)}" x2="${x0+3}" y2="${Y_(y)}" stroke="#333"/><text x="${x0-5}" y="${Y_(y)+4}" text-anchor="end">${fmt(y)}</text>`}
+  s+=`<text x="${x0-5}" y="${y0+14}" text-anchor="end">0</text>`;
+  s+=`<defs><clipPath id="cp${o.id||""}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+  (o.fns||[]).forEach(fn=>{let d="";let pen=false;const N=400;for(let i=0;i<=N;i++){const x=xmin+(xmax-xmin)*i/N;const y=fn.f(x);if(!isFinite(y)||y>ymax+50||y<ymin-50){pen=false;continue}d+=(pen?"L":"M")+X_(x).toFixed(1)+","+Y_(y).toFixed(1);pen=true}
+    s+=`<path d="${d}" fill="none" stroke="${fn.color||"#1f6fd1"}" stroke-width="2.2" clip-path="url(#cp${o.id||""})"/>`;
+    if(fn.label){const lxp=fn.lx??xmax-0.4;s+=`<text x="${X_(lxp)}" y="${Y_(fn.ly??fn.f(lxp))-6}" fill="${fn.color||"#1f6fd1"}" font-style="italic" font-size="13">${fn.label}</text>`}});
+  (o.lines||[]).forEach(l=>{s+=`<line x1="${X_(l[0])}" y1="${Y_(l[1])}" x2="${X_(l[2])}" y2="${Y_(l[3])}" stroke="${l[4]||"#e07b00"}" stroke-width="1.8" clip-path="url(#cp${o.id||""})"/>`});
+  (o.points||[]).forEach(q=>{s+=`<circle cx="${X_(q.x)}" cy="${Y_(q.y)}" r="3.5" fill="${q.color||"#c0392b"}"/>`;if(q.label)s+=`<text x="${X_(q.x)+(q.dx??6)}" y="${Y_(q.y)+(q.dy??-6)}" fill="${q.color||"#c0392b"}" font-size="12">${q.label}</text>`});
+  return s+"</svg>"}
+let plotId=0;
+
+/* ================= Hilfen für quadratische Funktionen (Klasse 9) ================= */
+function aHTML(a){if(a===1)return "";if(a===-1)return MINUS;return fmt(a)}
+/* Scheitelpunktform a · (x − d)² + e */
+function spfHTML(a,d,e,v=X){let s;
+  if(d===0)s=aHTML(a)+v+"<sup>2</sup>";
+  else{const inner=`(${v} ${d>0?MINUS:"+"} ${fmt(Math.abs(d))})<sup>2</sup>`;s=(a===1?"":a===-1?MINUS:fmt(a)+" · ")+inner}
+  if(e>0)s+=" + "+fmt(e);else if(e<0)s+=" "+MINUS+" "+fmt(-e);return s}
+function spfEq(a,d,e,name="f"){return `${f_(name)} = ${spfHTML(a,d,e)}`}
+function normHTML(a,b,c,v=X){return P.html([c,b,a],null,v)}
+function normEq(a,b,c,name="f"){return `${f_(name)} = ${normHTML(a,b,c)}`}
+function spfFn(a,d,e){return x=>a*(x-d)*(x-d)+e}
+function spfToNorm(a,d,e){return [a,rnd(-2*a*d),rnd(a*d*d+e)]}
+function par(x){return x<0?"("+fmt(x)+")":fmt(x)}
+/* Parabeln zeichnen */
+function parPlot(list,opt={}){const w=opt.win||{xmin:-6,xmax:6,ymin:-6,ymax:6};
+  const cols=["#1f6fd1","#c0392b","#2e8b57"];const fns=[];
+  if(opt.normal)fns.push({f:x=>x*x,color:"#a7b1c2"});
+  list.forEach((p,i)=>fns.push({f:spfFn(p.a,p.d,p.e),color:p.color||cols[i],label:p.label,lx:p.lx,ly:p.ly}));
+  return plot({...w,w:opt.w||330,h:opt.h||330,fns,points:opt.points||[],lines:opt.segs||[],id:++plotId})}
+/* Quadratische Ergänzung als Rechenweg (Normalform -> Scheitelpunktform) */
+function qeSteps1(d,e){const [,b,c]=spfToNorm(1,d,e);const h=rnd(b/2);const H=fmt(Math.abs(h)),Q=fmt(h*h);
+  const cTxt=c===0?"":(c>0?" + "+fmt(c):" "+MINUS+" "+fmt(-c));const bx=`${b<0?MINUS:"+"} ${fmt(Math.abs(b))}${X}`;
+  return `${normEq(1,b,c)}<br>`
+   +`= (${X}<sup>2</sup> ${bx} + ${Q}) ${MINUS} ${Q}${cTxt} &nbsp;(halbieren und quadrieren: ${fmt(Math.abs(b))} : 2 = ${H}, ${H}<sup>2</sup> = ${Q}; + ${Q} ${MINUS} ${Q} ist „Null“)<br>`
+   +`= (${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${MINUS} ${Q}${cTxt} &nbsp;(faktorisieren mit der binomischen Formel)<br>`
+   +`= ${spfHTML(1,d,e)}. &nbsp;Scheitelpunkt ${pt("S",d,e)}.`}
+function qeSteps(a,d,e){if(a===1)return qeSteps1(d,e);const [,b,c]=spfToNorm(a,d,e);const p=rnd(b/a);const h=rnd(p/2);const H=fmt(Math.abs(h)),Q=fmt(h*h);
+  const cTxt=c===0?"":(c>0?" + "+fmt(c):" "+MINUS+" "+fmt(-c));const L=`${aHTML(a)}${a===-1?"":" · "}`;
+  const inner=`${X}<sup>2</sup> ${p<0?MINUS:"+"} ${fmt(Math.abs(p))}${X}`;const k=rnd(-a*h*h);
+  return `${normEq(a,b,c)}<br>`
+   +`= ${L}[${inner}]${cTxt} &nbsp;(${fmt(a)} ausklammern)<br>`
+   +`= ${L}[(${inner} + ${Q}) ${MINUS} ${Q}]${cTxt} &nbsp;(halbieren und quadrieren: ${H}<sup>2</sup> = ${Q})<br>`
+   +`= ${L}[(${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${MINUS} ${Q}]${cTxt} &nbsp;(faktorisieren)<br>`
+   +`= ${L}(${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${k<0?MINUS:"+"} ${fmt(Math.abs(k))}${cTxt} &nbsp;(äußere Klammer auflösen: ${fmt(a)} · (${MINUS}${Q}) = ${fmt(k)})<br>`
+   +`= ${spfHTML(a,d,e)}. &nbsp;Scheitelpunkt ${pt("S",d,e)}.`}
+/* Normalform aus Scheitelpunktform: Rechenweg */
+function ausmultSteps(a,d,e){const [,b,c]=spfToNorm(a,d,e);
+  const L=a===1?"":(a===-1?MINUS:fmt(a)+" · ");const eTxt=e===0?"":(e>0?" + "+fmt(e):" "+MINUS+" "+fmt(-e));
+  return `${spfEq(a,d,e)}<br>= ${L}(${X}<sup>2</sup> ${d>0?MINUS:"+"} ${fmt(Math.abs(2*d))}${X} + ${fmt(d*d)})${eTxt} &nbsp;(binomische Formel)<br>= ${normHTML(a,b,rnd(a*d*d))}${eTxt} &nbsp;(ausmultiplizieren)<br>= ${normHTML(a,b,c)}.`}
+const GG="💻 <b>GeoGebra:</b> ";
+function ggNum(x){return String(rnd(x))}
+function ggSPF(a,d,e){let s=(a===1?"":a===-1?"-":ggNum(a))+(d===0?"x^2":`(x${d>0?"-":"+"}${ggNum(Math.abs(d))})^2`);if(e)s+=(e>0?"+":"-")+ggNum(Math.abs(e));return s}
+
+/* ================= Aufgaben: Quadratische Funktionen (Klasse 9) ================= */
+/* ================= Hilfen für die ZP-Übungen ================= */
+const FR=(n,d)=>`<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const eur=x=>rnd(x,2).toFixed(2).replace(".",",");
+const V=s=>`<i>${s}</i>`;
+const SQ=s=>`√<span style="border-top:1px solid currentColor;padding:0 2px">${s}</span>`;
+const mc=(label,right,wrongs)=>({type:"choice",label,options:R.shuffle([right,...new Set(wrongs.filter(w=>w!==right))]),ansText:right});
+const num=(label,ans,unit,tol=1e-6)=>({type:"num",label,ans,unit,tol});
+const ggT=n=>n<0?ggT(-n):n; const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const kz=(n,d)=>{const g=gcd(n,d);return d/g===1?String(n/g):FR(n/g,d/g)};
+/* lineare Terme wie 3x − 4y */
+const li=(teile)=>{let s="";teile.forEach(([k,v])=>{if(!k)return;const a=Math.abs(k);s+=(s?(k<0?` ${MINUS} `:" + "):(k<0?MINUS:""))+(a===1&&v?"":fmt(a))+(v?V(v):"")});return s||"0"};
+const svg=(w,h,inner)=>`<svg class="plot" viewBox="0 0 ${w} ${h}" width="${w}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13">${inner}</svg>`;
+const T=(x,y,t,a="middle",c="#1d2330")=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}">${String(t).replace(/<i>/g,'<tspan font-style="italic">').replace(/<\/i>/g,"</tspan>")}</text>`;
+/* rechtwinkliges Dreieck, rechter Winkel bei C, Grundseite c */
+function dreieckSVG(la,lb,lc,lh,wa){const A=[20,162],B=[300,162],C=[120,27.8];
+  return svg(320,195,`<path d="M${A} L${B} L${C} Z" fill="#eaf1fb" stroke="#1f4e8c" stroke-width="2"/>${lh?`<line x1="120" y1="27.8" x2="120" y2="162" stroke="#e07b00" stroke-width="1.8" stroke-dasharray="5 4"/>`+T(126,118,lh,"start","#b35f00"):""}<path d="M110.4 40.6 L123.3 50.2 L132.8 37.4" fill="none" stroke="#333"/><circle cx="121.6" cy="39.5" r="1.7" fill="#333"/>${wa?`<path d="M50 162 A30 30 0 0 0 37.9 137.9" fill="none" stroke="#c0392b"/>`+T(33,157,wa,"middle","#c0392b"):""}${T(10,175,"A")}${T(310,175,"B")}${T(120,20,"C")}${T(222,84,la,"start")}${T(62,88,lb,"end")}${T(165,181,lc)}`)}
+/* Baumdiagramm mit zwei Stufen; p = 6 Beschriftungen */
+function baumSVG(a,b,p){const k=(x,y,t)=>`<rect x="${x-34}" y="${y-13}" width="68" height="26" rx="6" fill="#eaf1fb" stroke="#1f4e8c"/>`+T(x,y+5,t);
+  const l=(x1,y1,x2,y2,t,o)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#333"/>`+T((x1+x2)/2+o,(y1+y2)/2+2,t,o<0?"end":"start","#b35f00");
+  return svg(400,215,l(200,10,105,82,p[0],-10)+l(200,10,295,82,p[1],10)+l(105,108,58,177,p[2],-8)+l(105,108,152,177,p[3],8)+l(295,108,248,177,p[4],-8)+l(295,108,342,177,p[5],8)+k(105,95,a)+k(295,95,b)+k(58,190,a)+k(152,190,b)+k(248,190,a)+k(342,190,b))}
+const tabelle=rows=>`<div class="tscroll"><table class="wt">${rows.map((r,i)=>`<tr>${r.map((c,j)=>i===0||j===0?`<th>${c}</th>`:`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+
+const EX={};
+
+/* ---------- Teil 1: ohne Hilfsmittel ---------- */
+EX.zahl={title:"Zahlen vergleichen, ordnen und berechnen",gen(lv){
+  if(lv==="l"){const a=R.pick([.3,.4,.7,.9,1.2,2.5]),k=R.int(3,5),n=R.pick([4,5,6,8,9,11,12]),b=R.pick([2,3,4,5]),e=b>3?R.pick([2,3]):R.pick([2,3,4]);const w=Math.pow(-b,e);
+    return{q:"Schreibe als ganze Zahl.",fields:[num(`${fmt(a)} · 10<sup>${k}</sup> =`,rnd(a*10**k)),num(`${SQ(n*n)} =`,n),num(`(${MINUS}${b})<sup>${e}</sup> =`,w)],
+      tip:`Mal 10<sup>${k}</sup> heißt: Komma um ${k} Stellen nach rechts. Bei einer negativen Zahl entscheidet die Hochzahl über das Vorzeichen: gerade → plus, ungerade → minus.`,
+      sol:`${fmt(a)} · 10<sup>${k}</sup> = ${fmt(a*10**k)}; ${SQ(n*n)} = ${n}, denn ${n} · ${n} = ${n*n}; (${MINUS}${b})<sup>${e}</sup> = ${fmt(w)}.`}}
+  if(lv==="m"){const neg=R.shuffle([[-3,8],[-2,5],[-5,4],[-3,4],[-7,10]]).slice(0,1).map(([n,d])=>({v:n/d,h:MINUS+FR(-n,d)}));const g=R.int(1,3),mm=R.pick([[1,6],[1,3],[1,2]]);neg.push({v:-(g+mm[0]/mm[1]),h:`${MINUS}${g} ${FR(...mm)}`});
+    const pf=R.pick([[2,5],[3,8],[1,4],[3,5]]),pd=R.pick([.2,.3,.45,.7]);const pos=[{v:pf[0]/pf[1],h:FR(...pf)},{v:pd,h:fmt(pd)}];
+    const z=R.shuffle([...neg,...pos]).map((x,i)=>({...x,b:"ABCD"[i]}));const s=[...z].sort((a,b)=>a.v-b.v);
+    if(s.some((x,i)=>i&&Math.abs(x.v-s[i-1].v)<1e-9))return EX.zahl.gen(lv);
+    return{q:`Ordne die Zahlen der Größe nach. Beginne mit der kleinsten Zahl.<br><br>${z.map(x=>`<b>${x.b}:</b> ${x.h}`).join(" &emsp; ")}`,
+      fields:s.map((x,i)=>({type:"select",label:["kleinste Zahl:","zweite Zahl:","dritte Zahl:","größte Zahl:"][i],options:["A","B","C","D"],ansText:x.b})),
+      tip:"Wandle die Brüche in Dezimalzahlen um. Bei negativen Zahlen ist die Zahl mit dem größeren Betrag die kleinere.",
+      sol:s.map(x=>`${x.h} (${rnd(x.v,3)===x.v?"=":"≈"} ${fmt(x.v,3)})`).join(" &lt; ")+"."}}
+  let n;do n=R.int(11,139);while(Number.isInteger(Math.sqrt(n)));const u=Math.floor(Math.sqrt(n));
+  const z=R.int(2,9),e=R.int(3,4),st=R.pick([-1,0,1]),links=z*10**(-e-st);const txt=x=>x.toFixed(8).replace(/0+$/,"").replace(".",",");
+  const f1=R.pick([[3,5,3,7],[4,9,4,11],[2,3,3,4],[5,6,7,8],[5,8,3,5],[3,4,5,7]]);const v=f1[0]/f1[1]-f1[2]/f1[3];
+  return{q:"Setze ein und vergleiche.",fields:[num(`${SQ(n)} liegt zwischen den ganzen Zahlen`,u),num("und",u+1),
+      {type:"select",label:`${txt(links)} &nbsp;▢&nbsp; ${z} · 10<sup>${MINUS}${e}</sup>`,options:["<","=",">"],ans:st>0?0:st===0?1:2},
+      {type:"select",label:`${FR(f1[0],f1[1])} &nbsp;▢&nbsp; ${FR(f1[2],f1[3])}`,options:["<","=",">"],ans:v<0?0:2}],
+    tip:`Suche die Quadratzahlen direkt unter und über ${n}. 10<sup>${MINUS}${e}</sup> heißt: Komma um ${e} Stellen nach links. Brüche vergleichst du mit gleichem Nenner oder gleichem Zähler.`,
+    sol:`${u}<sup>2</sup> = ${u*u} &lt; ${n} &lt; ${(u+1)**2} = ${u+1}<sup>2</sup>, also liegt ${SQ(n)} zwischen ${u} und ${u+1}. ${z} · 10<sup>${MINUS}${e}</sup> = ${txt(z*10**-e)}, also „${["<","=",">"][st>0?0:st===0?1:2]}“. ${FR(f1[0]*f1[3],f1[1]*f1[3])} ${v<0?"&lt;":"&gt;"} ${FR(f1[2]*f1[1],f1[1]*f1[3])}.`}}};
+
+/* Größen: [Text links, Einheit rechts, Faktor, mögliche Werte] */
+const GR={l:[["t","kg",1000,[1.25,.8,2.4,3.05]],["kg","g",1000,[.35,1.2,2.75]],["mm","cm",.1,[112,85,240,7]],["cm","m",.01,[250,85,1240]],["km","m",1000,[1.8,.45,3.25]],["h","min",60,[3.5,1.25,2.75,.5]],["min","s",60,[1.5,4,2.25]]],
+ m:[["cm²","dm²",.01,[450,80,1200]],["m²","cm²",1e4,[.5,2,1.2]],["Liter","cm³",1000,[.75,1.5,2.2]],["dm³","Liter",1,[4.5,12]],["m³","Liter",1000,[.3,1.6,2]],["cm³","Liter",.001,[350,2400,60000]],["m²","dm²",100,[3.4,.6]]],
+ s:[["km/h","m/s",1/3.6,[36,54,72,90,108]],["m/s","km/h",3.6,[5,10,15,20]],["ha","m²",1e4,[1.5,.25,3]],["g/cm³","kg/m³",1000,[1.2,.9,7.8]],["mm³","cm³",.001,[500,2500]],["Tage","min",1440,[.5,2,.25]]]};
+EX.ein={title:"Größen umrechnen, Umfang und Fläche",gen(lv){const w=R.shuffle(GR[lv]).slice(0,3).map(([a,b,f,v])=>{const x=R.pick(v);return[x,a,b,rnd(x*f,6),f]});
+  const F=w.map(([x,a,b,y])=>num(`${fmt(x)} ${a} =`,y,b)),S=w.map(([x,a,b,y])=>`${fmt(x)} ${a} = ${fmt(y)} ${b}`).join("; ");
+  const tip={l:"Zeit rechnet man mit 60, nicht mit 100. Beim Umrechnen in eine kleinere Einheit wird die Zahl größer.",m:"Bei Flächen ist der Umrechnungsfaktor 100, bei Volumen 1000. 1 Liter = 1 dm³.",s:"1 m/s = 3,6 km/h. 1 ha = 100 m · 100 m. 1 m³ = 1 000 000 cm³."}[lv];
+  if(lv==="s")return{q:"Rechne in die angegebene Einheit um.",fields:F,tip,sol:S+"."};
+  const a=R.pick([2.5,3.5,4.5,6,1.5]),b=R.pick([4,6,8,12]),A=a*b,u=2*(a+b);
+  return{q:`Rechne in die angegebene Einheit um. Bestimme danach Umfang und Flächeninhalt eines Rechtecks, das ${fmt(a)} cm lang und ${b} cm breit ist.`,fields:[...F,num("Umfang:",u,"cm"),mc("Flächeninhalt:",`${fmt(A)} cm²`,[`${fmt(A)} cm`,`${fmt(a+b)} cm²`,`${fmt(u)} cm²`,`${fmt(b*b)} cm²`])],tip:tip+" Beim Flächeninhalt gehört cm² dazu.",sol:`${S}. <i>u</i> = 2 · ${fmt(a)} + 2 · ${b} = ${fmt(u)} cm. <i>A</i> = ${fmt(a)} · ${b} = ${fmt(A)} cm².`}}};
+
+const WA=[["Mia legt jede Woche 4 € zurück.",1,"jede Woche kommt gleich viel dazu"],["Eine Kerze wird pro Stunde 2 cm kürzer.",1,"jede Stunde nimmt die Länge um den gleichen Betrag ab"],["Ein Taxi kostet 5 € Grundpreis und 2,50 € pro Kilometer.",1,"pro Kilometer kommt gleich viel dazu"],["Aus einem Hahn fließen jede Minute 8 Liter in ein Becken.",1,"jede Minute kommt gleich viel dazu"],["Die Zahl der Aufrufe eines Videos verdreifacht sich jeden Tag.",0,"es wird vervielfacht (exponentiell)"],["Ein Auto verliert jedes Jahr 15 % seines Wertes.",0,"15 % sind jedes Jahr ein anderer Betrag (exponentiell)"],["Je mehr Personen sich die Miete teilen, desto weniger zahlt jede.",0,"das ist antiproportional"],["Die Fläche eines Quadrats, wenn die Seite länger wird.",0,"die Fläche wächst quadratisch"],["Ein Guthaben wird jedes Jahr mit 3 % verzinst (Zinsen bleiben auf dem Konto).",0,"mit Zinseszins wächst es exponentiell"]];
+EX.wac={title:"Lineares Wachstum erkennen",gen(lv){
+  if(lv==="l"){let w;do w=R.shuffle(WA).slice(0,3);while(new Set(w.map(x=>x[1])).size<2);return{q:"Handelt es sich um eine <b>lineare</b> Zu- oder Abnahme?",fields:w.map(x=>({type:"select",label:x[0],options:["linear","nicht linear"],ans:x[1]?0:1})),tip:"Linear heißt: In gleichen Schritten ändert sich der Wert immer um den gleichen <b>Betrag</b>.",sol:w.map(x=>`„${x[0]}“ ${x[1]?"linear":"nicht linear"}: ${x[2]}`).join(". ")+"."}}
+  const lin=Math.random()<.5,a=R.pick([4,5,8,10,16]),d=R.int(2,7),q=R.pick([2,3,1.5]);const f=x=>lin?a+d*x:a*q**x;
+  if(!lin&&!Number.isInteger(f(3)*8))return EX.wac.gen(lv);
+  const T4=[{h:X,cells:[0,1,2,3].map(v=>({v}))},{h:f_(),cells:[0,1,2,3].map(v=>({v:rnd(f(v),4)}))}];
+  const tab=tabelle(T4.map(r=>[r.h,...r.cells.map(c=>fmt(c.v))]));const art={type:"select",label:"Das Wachstum ist",options:["linear","exponentiell"],ans:lin?0:1};
+  const er=lin?`Es kommt immer ${d} dazu.`:`Es wird immer mit ${fmt(q)} multipliziert.`,gl=lin?`${f_()} = ${d}${X} + ${a}`:`${f_()} = ${a} · ${fmt(q)}<sup>${X}</sup>`;
+  if(lv==="m")return{q:"Untersuche die Wertetabelle."+tab,fields:[art,num(`${f_("f",4)} =`,rnd(f(4),4),"",.006)],tip:"Bilde die Differenzen und die Quotienten benachbarter Werte. Was bleibt gleich?",sol:`${er} Also ${lin?"linear":"exponentiell"}, ${f_("f",4)} = ${fmt(f(4))}.`};
+  const alle=[`${f_()} = ${d}${X} + ${a}`,`${f_()} = ${a} · ${fmt(q)}<sup>${X}</sup>`,`${f_()} = ${a}${X} + ${d}`,`${f_()} = ${fmt(q)} · ${a}<sup>${X}</sup>`];
+  return{q:"Untersuche die Wertetabelle."+tab,fields:[art,mc("Passende Funktionsgleichung:",gl,alle),num(`${f_("f",6)} =`,rnd(f(6),4),"",.006)],tip:"Der Wert bei <i>x</i> = 0 ist der Anfangswert. Prüfe die Gleichung mit <i>x</i> = 1.",sol:`${er} ${gl}. ${f_("f",6)} = ${fmt(f(6))}.`}}};
+
+EX.bgl={title:"Bruchgleichungen lösen",gen(lv){
+  if(lv==="l"){let c,x,b;do{c=R.int(2,8);b=R.nz(-6,6);x=R.nz(-6,9)}while(x+b===0);const a=c*(x+b);
+    return{q:`Löse die Gleichung.<div class="formel">${a<0?MINUS:""}${FR(Math.abs(a),li([[1,"x"],[b,""]]))} = ${c}</div>`,fields:[num(`${X} =`,x)],
+      tip:`Multipliziere beide Seiten mit dem Nenner (${li([[1,"x"],[b,""]])}).`,
+      sol:`${fmt(a)} = ${c} · (${li([[1,"x"],[b,""]])}) ⇔ ${fmt(a)} = ${li([[c,"x"],[c*b,""]])} ⇔ ${fmt(a-c*b)} = ${c}${X} ⇔ ${X} = ${fmt(x)}.`}}
+  let a,b,c,d,k,x;const xs=lv==="m"?[-4,-3,-2,-1,1,2,3,4,5]:[-1.5,-.5,.5,1.5,-.25,.25,2.5];
+  do{x=R.pick(xs);const s=Math.abs(x*4)%4===0?1:(Math.abs(x*2)%1===0?2:4);c=s*R.pick(lv==="m"?[1,2,3]:[1,2]);a=s*R.nz(-4,8);d=R.nz(-6,6);k=R.pick([-3,-2,2,3,4]);b=k*(c*x+d)-a*x}while(a===k*c||c*x+d===0||b===0||Math.abs(b)>40||a*d===b*c);
+  const Z=li([[a,"x"],[b,""]]),N=li([[c,"x"],[d,""]]),q=-d/c;
+  const f=[num(`${X} =`,x)];if(lv!=="l")f.unshift(num(`Diese Zahl darf man nicht einsetzen: ${X} ≠`,q,"",.006));
+  return{q:`Löse die Bruchgleichung und notiere deinen Lösungsweg im Heft.<div class="formel">${FR(Z,N)} = ${fmt(k)}</div>${lv!=="l"?'<p class="hint">Brüche kannst du als 3/2 oder 1,5 eingeben.</p>':""}`,fields:f,
+    tip:`${lv!=="l"?"Der Nenner darf nicht 0 werden. ":""}Multipliziere beide Seiten mit dem ganzen Nenner. Klammern nicht vergessen!`,
+    sol:`${lv!=="l"?`Nenner null setzen: ${N} = 0 ⇔ ${X} = ${fracHTML(q)}. `:""}${Z} = ${fmt(k)} · (${N}) ⇔ ${Z} = ${li([[k*c,"x"],[k*d,""]])} ⇔ ${li([[a-k*c,"x"]])} = ${fmt(k*d-b)} ⇔ ${X} = ${fracHTML(x)}.`}}};
+
+EX.lgs={title:"Lineare Gleichungssysteme lösen",gen(lv){
+  if(lv==="s"){const s=R.pick([["Kinokarten","Erwachsene","Kinder",[9,10,11,12],[5,6,7]],["Eintrittskarten fürs Schwimmbad","Erwachsene","Kinder",[5,6,7],[2,3,4]],["Fahrkarten","Erwachsene","Kinder",[4,5,6],[2,3]]]);
+    const x=R.pick(s[3]),y=R.pick(s[4]);let a,b,c,d;do{a=R.int(1,4);b=R.int(2,5);c=R.int(1,5);d=R.int(1,5)}while(a*d===b*c||a===c&&b===d||a*d-b*c===0);
+    const e1=a*x+b*y,e2=c*x+d*y;
+    const p=(n,w)=>`${n} ${n===1?(w==="Kinder"?"Kind":"Erwachsener"):w}`;
+    return{q:`${s[0]}: ${p(a,s[1])} und ${p(b,s[2])} zahlen zusammen ${e1} €. ${p(c,s[1])} und ${p(d,s[2])} zahlen zusammen ${e2} €. Stelle ein Gleichungssystem auf und berechne die Preise.`,
+      fields:[num("Preis für einen Erwachsenen:",x,"€"),num("Preis für ein Kind:",y,"€")],tip:`Nenne den Preis für Erwachsene ${X} und den für Kinder <i>y</i>. Jeder Satz ergibt eine Gleichung.`,
+      sol:`I: ${li([[a,"x"],[b,"y"]])} = ${e1}; II: ${li([[c,"x"],[d,"y"]])} = ${e2}. ${c>1?c+" · ":""}I ${MINUS} ${a>1?a+" · ":""}II: ${li([[b*c-a*d,"y"]])} = ${fmt(c*e1-a*e2)}${b*c-a*d===1?"":`, also <i>y</i> = ${y}`}. Einsetzen in I: ${X} = ${x}.`}}
+  let x,y,a,b,c,d;do{x=R.nz(-5,6);y=R.nz(-5,6);a=R.int(2,7)*(lv==="l"?1:R.sign());b=R.nz(-8,8);if(lv==="l"){c=R.sign()*a;d=R.nz(-8,8)}else{const m=R.pick([2,3]);c=a*m*R.sign();d=R.nz(-9,9);if(Math.random()<.5)[a,b,c,d]=[c,d,a,b]}}while(a*d===b*c||Math.abs(a*x+b*y)>70||Math.abs(c*x+d*y)>90);
+  const e1=a*x+b*y,e2=c*x+d*y;let k1=1,k2=1;if(Math.abs(a)>Math.abs(c))k2=Math.abs(a/c);else k1=Math.abs(c/a);const op=a*k1===c*k2?-1:1;
+  const by=k1*b+op*k2*d,be=k1*e1+op*k2*e2;
+  return{q:`Löse das lineare Gleichungssystem und notiere deinen Lösungsweg im Heft.<div class="formel">I:&ensp;${li([[a,"x"],[b,"y"]])} = ${fmt(e1)}<br>II:&ensp;${li([[c,"x"],[d,"y"]])} = ${fmt(e2)}</div>`,fields:[num(`${X} =`,x),num("<i>y</i> =",y)],
+    tip:k1===1&&k2===1?`Vor dem ${X} steht schon die gleiche Zahl${op>0?" mit verschiedenem Vorzeichen: addiere":": subtrahiere"} die Gleichungen.`:`Multipliziere eine Gleichung so, dass vor dem ${X} der gleiche Betrag steht. Dann addieren oder subtrahieren.`,
+    sol:`${k1>1?k1+" · ":""}I ${op>0?"+":MINUS} ${k2>1?k2+" · ":""}II: ${li([[by,"y"]])} = ${fmt(be)} ⇔ <i>y</i> = ${fmt(y)}. Einsetzen in I: ${li([[a,"x"]])} ${b*y<0?MINUS:"+"} ${Math.abs(b*y)} = ${fmt(e1)} ⇔ ${X} = ${fmt(x)}.`}}};
+
+EX.proz={title:"Prozente, Diagramme und Tabellenkalkulation",gen(lv){
+  if(lv==="l"){const w=R.pick(["Rucksack","Kopfhörer","Pullover","Fußball","Helm"]);const p=R.pick([10,20,25,30,40,50]),g=R.pick([24,36,48,60,72,80,84,96,120]);const n=g*(1-p/100);
+    return{q:`Preisschild: <b>${w}, bisher ${g} €, jetzt ${p} % Rabatt.</b> Berechne ohne Taschenrechner den neuen Preis.`,fields:[num("Rabatt:",rnd(g*p/100),"€",.005),num("neuer Preis:",rnd(n),"€",.005)],
+      tip:`Berechne zuerst 10 % von ${g} €${p===25?" oder direkt ein Viertel":""}.`,sol:`${p} % von ${g} € = ${eur(g*p/100)} €. ${g} € ${MINUS} ${eur(g*p/100)} € = ${eur(n)} €.`}}
+  if(lv==="m"&&Math.random()<.33){const p=[R.pick([10,20,25]),R.pick([5,15,30])],k=[R.pick([120,240,360]),R.pick([600,800,1200,1400])],z=R.pick([["Zugfahrt","Jugendherberge"],["Bus","Zeltplatz"]]);
+    return{q:`Eine Klasse plant eine Fahrt mit einer Tabellenkalkulation. Der Wert in D3 fehlt.${tabelle([["","A","B","C","D"],["1","","Preis in €","Rabatt in %","Rabatt in €"],["2",z[0],eur(k[0]),p[0],eur(k[0]*p[0]/100)],["3",z[1],eur(k[1]),p[1],"?"]])}`,fields:[num("Wert in D3:",k[1]*p[1]/100,"€",.005),mc("Formel für Zelle D2:","= B2 * C2 / 100",["= B2 / C2 * 100","= B2 * C2","= B2 − C2 / 100"])],tip:"Prozentwert = Grundwert · Prozentsatz : 100.",sol:`${k[1]} · ${p[1]} : 100 = ${fmt(k[1]*p[1]/100)} €. Formel: = B2 * C2 / 100.`}}
+  if(lv==="m"){if(Math.random()<.5){const n=[R.int(20,60),R.int(20,60)],pr=[R.pick([1.5,2,2.5]),R.pick([1,1.2,1.8])],k=[R.pick([.6,.8]),R.pick([.4,.5])];const na=R.pick([["Waffeln","Muffins"],["Limonade","Brezeln"],["Karten","Sticker"]]);
+      const g=i=>rnd(n[i]*(pr[i]-k[i]),2);const r=R.int(2,3);
+      return{q:`Eine Klasse wertet ihren Verkaufsstand mit einer Tabellenkalkulation aus.${tabelle([["","A","B","C","D","E"],["1","","Anzahl","Verkaufspreis in €","Kosten pro Stück in €","Gewinn in €"],["2",na[0],n[0],eur(pr[0]),eur(k[0]),eur(g(0))],["3",na[1],n[1],eur(pr[1]),eur(k[1]),eur(g(1))],["4","","","","Summe:",eur(g(0)+g(1))]])}`,
+        fields:[mc(`Welche Formel steht in Zelle E${r}?`,`= B${r} * (C${r} ${MINUS} D${r})`,[`= B${r} * C${r} ${MINUS} D${r}`,`= B${r} + C${r} ${MINUS} D${r}`,`= (C${r} ${MINUS} D${r}) / B${r}`]),mc(`Der Verkaufspreis in C${r} wird erhöht. Welche anderen Zellen ändern sich?`,`E${r} und E4`,[`nur E${r}`,`D${r}, E${r} und E4`,"E2, E3 und E4"])],
+        tip:"Der Gewinn ist Anzahl mal Gewinn pro Stück. Überlege, welche Zellen mit der geänderten Zelle weiterrechnen.",sol:`Gewinn pro Stück ist C${r} ${MINUS} D${r}, mal Anzahl: = B${r} * (C${r} ${MINUS} D${r}). Davon hängen nur E${r} und die Summe in E4 ab.`}}
+    const s=R.pick([[14,36,30,15,5],[22,38,25,10,5],[8,42,30,12,8],[18,34,28,16,4]]),n=R.pick([200,300,400,500,600]);const na=["sehr gut","gut","mittel","schlecht","sehr schlecht"];const i=R.int(0,4);
+    const q=s[0]+s[1]>50,vi=s[3]+s[4]===25;
+    return{q:`${n} Jugendliche wurden gefragt, wie sie den neuen Schulhof finden.${svg(400,190,[0,10,20,30,40].map(v=>`<line x1="40" x2="390" y1="${155-v*3.2}" y2="${155-v*3.2}" stroke="#d8dee8"/>`+T(34,159-v*3.2,v+" %","end")).join("")+s.map((v,j)=>`<rect x="${52+j*69}" y="${155-v*3.2}" width="42" height="${v*3.2}" fill="#1f6fd1"/>`+T(73+j*69,150-v*3.2,v+" %")+T(73+j*69,174,na[j])).join(""))}`,
+      fields:[num(`Anzahl der Jugendlichen, die „${na[i]}“ gewählt haben:`,n*s[i]/100),{type:"select",label:"Die Mehrheit findet den Schulhof „gut“ oder „sehr gut“.",options:["trifft zu","trifft nicht zu"],ans:q?0:1},{type:"select",label:"Genau ein Viertel findet ihn „schlecht“ oder „sehr schlecht“.",options:["trifft zu","trifft nicht zu"],ans:vi?0:1}],
+      tip:"Mehrheit bedeutet: mehr als 50 %. Ein Viertel sind 25 %.",sol:`${s[i]} % von ${n} = ${n*s[i]/100}. „Gut“ oder „sehr gut“: ${s[0]+s[1]} %, das ist ${q?"die":"keine"} Mehrheit. „Schlecht“ oder „sehr schlecht“: ${s[3]+s[4]} %, das ist ${vi?"genau":"kein"} Viertel.`}}
+  if(Math.random()<.5){const p=R.pick([15,20,25,30,35,40]),g=R.pick([40,60,80,120,140,160]),n=rnd(g*(1-p/100),2);
+    return{q:`Nach einem Rabatt von ${p} % kostet eine Jacke noch ${eur(n)} €. Berechne den ursprünglichen Preis.`,fields:[num("ursprünglicher Preis:",g,"€",.005)],tip:`${eur(n)} € sind nicht ${p} %, sondern ${100-p} % des alten Preises.`,sol:`${100-p} % ≙ ${eur(n)} €, also ${eur(n)} € : ${fmt((100-p)/100)} = ${eur(g)} €.`}}
+  const a=R.int(20,60)*50,b=a+R.int(1,8)*R.pick([10,20,30]);const p=(1-a/b)*100;
+  return{q:`Das Volumen eines Balls wurde auf zwei Arten bestimmt: geschätzt ${fmt(a)} cm³, gemessen ${fmt(b)} cm³. Berechne, um wie viel Prozent der geschätzte Wert <b>kleiner</b> ist als der gemessene. Runde auf eine Nachkommastelle.`,fields:[num("Abweichung:",rnd(p,1),"%",.051)],
+    tip:"Der Vergleichswert (100 %) ist der gemessene Wert, denn mit ihm wird verglichen.",sol:`${fmt(a)} : ${fmt(b)} ≈ ${fmt(a/b,4)}, das sind ${fmt(a/b*100,1)} %. 100 % ${MINUS} ${fmt(a/b*100,1)} % ≈ ${fmt(p,1)} %.`}}};
+
+EX.dat={title:"Median, Mittelwert und Spannweite",gen(lv){
+  const c=R.pick([["Anzahl der Besucher in Hundert","Tag"],["Anzahl der verkauften Bücher","Tag"],["Punkte im Spiel","Runde"],["Fahrzeit in Minuten","Fahrt"]]);const n=lv==="l"?5:lv==="m"?6:5;let v,s,m;
+  do{v=Array.from({length:n},()=>R.int(3,29));s=v.reduce((a,b)=>a+b,0);m=s/n}while((m*2)%1!==0||new Set(v).size<n||lv==="s"&&m%1!==0);
+  const o=[...v].sort((a,b)=>a-b),med=n%2?o[(n-1)/2]:(o[n/2-1]+o[n/2])/2,sp=o[n-1]-o[0];
+  const tab=w=>tabelle([[c[1],...v.map((_,i)=>i+1)],[c[0],...w]]);
+  if(lv==="l")return{q:"Bestimme Median und Spannweite."+tab(v),fields:[num("Median:",med),num("Spannweite:",sp)],tip:"Sortiere die Werte zuerst. Der Median steht in der Mitte.",sol:`Sortiert: ${o.join(", ")}. Median ${med}. Spannweite ${o[n-1]} ${MINUS} ${o[0]} = ${sp}.`};
+  if(lv==="m")return{q:"Bestimme Median und arithmetisches Mittel."+tab(v),fields:[num("Median:",med),num("arithmetisches Mittel:",m)],tip:"Bei einer geraden Anzahl von Werten liegt der Median genau zwischen den beiden mittleren Werten.",sol:`Sortiert: ${o.join(", ")}. Median (${o[n/2-1]} + ${o[n/2]}) : 2 = ${fmt(med)}. Mittel ${s} : ${n} = ${fmt(m)}.`};
+  const i=R.int(0,4),neu=o[0]>3?R.int(1,o[0]-1):1;
+  return{q:`Ein Wert ist unlesbar. Das arithmetische Mittel aller ${n} Werte beträgt ${fmt(m)}.${tab(v.map((x,j)=>j===i?"?":x))}Danach kommt noch ein sechster Wert dazu: ${neu}. Er ist kleiner als alle anderen.`,
+    fields:[num("fehlender Wert:",v[i]),mc("Wie verändert sich die Spannweite durch den sechsten Wert?","Sie wird größer, weil der kleinste Wert sinkt und der größte gleich bleibt.",["Sie wird kleiner, weil ein kleiner Wert dazukommt.","Sie bleibt gleich, weil der größte Wert gleich bleibt.","Sie wird kleiner, weil es jetzt mehr Werte sind."])],
+    tip:`Mittel mal Anzahl ergibt die Summe aller Werte.`,sol:`Summe: ${fmt(m)} · ${n} = ${s}. Fehlender Wert: ${s} ${MINUS} ${s-v[i]} = ${v[i]}. Spannweite = größter ${MINUS} kleinster Wert: Der kleinste Wert sinkt von ${o[0]} auf ${neu}, also wird sie größer.`}}};
+
+EX.fkt={title:"Geraden und Parabeln ohne Hilfsmittel",gen(lv){
+  if(lv==="m"&&Math.random()<.4){const l=R.pick([4,5,8,10,12,15]),h=R.pick([2,3,4,6,10].filter(v=>v!==l)),x=-R.pick([1,2,3]),ok=h*(l+x)/l;return{q:`Eine Gerade <i>g</i> verläuft durch ${pt("A",0,h)} und ${pt("B",-l,0)}. Bestimme <i>m</i> und <i>b</i> in <i>y</i> = <i>mx</i> + <i>b</i> und berechne ${f_("g",fmt(x))}.<p class="hint">Brüche sind erlaubt, z. B. 2/3.</p>`,fields:[num("<i>m</i> =",h/l,"",.004),num("<i>b</i> =",h),num(`${f_("g",fmt(x))} =`,ok,"",.02)],tip:"A liegt auf der y-Achse. Steigung = Höhenunterschied : Längenunterschied.",sol:`<i>b</i> = ${h}. <i>m</i> = (${h} ${MINUS} 0) : (0 ${MINUS} (${MINUS}${l})) = ${fracHTML(h/l)}. ${f_("g",fmt(x))} = ${fracHTML(h/l)} · (${fmt(x)}) + ${h} = ${fracHTML(ok)}.`}}
+  if(lv==="l"){const m=R.pick([.5,1.5,2,-.5,-1.5,-2,2.5]),b=R.nz(-4,4),x=R.pick([2,4,6,-2]),ok=Math.random()<.5;const w=m*x+b,y=ok?w:w+R.pick([-2,-1,1,2]);
+    return{q:`Gegeben ist die Gerade ${f_()} = ${li([[m,"x"],[b,""]])}. Prüfe, ob der Punkt ${pt("P",x,y)} auf der Geraden liegt.`,fields:[num(`${f_("f",fmt(x))} =`,w),{type:"select",label:"Der Punkt P liegt",options:["auf der Geraden","nicht auf der Geraden"],ans:ok?0:1}],
+      tip:`Setze ${fmt(x)} für ${X} ein und vergleiche mit der y-Koordinate von P.`,sol:`${f_("f",fmt(x))} = ${fmt(m)} · ${par(x)} ${b<0?MINUS:"+"} ${Math.abs(b)} = ${fmt(w)}. Die y-Koordinate von P ist ${fmt(y)}, also liegt P ${ok?"":"nicht "}auf der Geraden.`}}
+  if(lv==="m"){const d=R.nz(-3,3),e=R.nz(-3,3),a=R.sign();const r=spfEq(a,d,e);
+    return{q:`Welche Funktionsgleichung passt zum Graphen?`+parPlot([{a,d,e}],{w:280,h:280}),fields:[mc("Kreuze an:",r,[spfEq(a,-d,e),spfEq(-a,d,e),spfEq(a,d,-e)]),{type:"point",label:"Scheitelpunkt S",ans:[d,e],tol:1e-6}],
+      tip:"Lies zuerst den Scheitelpunkt ab. Achtung beim Vorzeichen in der Klammer. Dann: nach oben oder nach unten geöffnet?",sol:`${pt("S",d,e)}, nach ${a>0?"oben":"unten"} geöffnet. Also ${r}.`}}
+  const a=-R.int(2,5),k=R.int(1,4),b=-a*k*k,x=R.pick([1,2,3,-1,-2].filter(v=>Math.abs(v)!==k));const w=a*x*x+b;
+  return{q:`Gegeben ist die Funktion ${normEq(a,0,b)}.`,fields:[num(`${f_("f",fmt(x))} =`,w),{type:"list",label:`Lösungen von ${normHTML(a,0,b)} = 0:`,ans:[-k,k],tol:1e-6}],tip:`Bringe die ${b} auf die andere Seite, teile durch ${fmt(a)} und ziehe dann die Wurzel. Es gibt zwei Lösungen.`,
+    sol:`${f_("f",fmt(x))} = ${fmt(a)} · ${par(x)}<sup>2</sup> + ${b} = ${fmt(w)}. ${normHTML(a,0,b)} = 0 ⇔ ${X}<sup>2</sup> = ${k*k} ⇔ ${X} = ${k} oder ${X} = ${MINUS}${k}.`}}};
+
+/* ---------- Teil 2: mit Hilfsmitteln ---------- */
+const rahmen=(a,b,c)=>svg(250,170,`<rect x="20" y="15" width="170" height="125" fill="#c9d8ee" stroke="#1f4e8c" stroke-width="2"/><rect x="45" y="40" width="120" height="75" fill="#fff" stroke="#1f4e8c"/>${T(105,158,a)}${T(197,82,b,"start")}<line x1="20" x2="45" y1="78" y2="78" stroke="#c0392b"/>${T(33,72,c,"middle","#c0392b")}`);
+EX.fla={title:"Flächen berechnen und Terme aufstellen",gen(lv){
+  if(lv==="l"){const c=R.int(1,4),a=R.int(8,20)+2*c,b=R.int(5,12)+2*c;const i=(a-2*c)*(b-2*c);
+    return{q:`Ein rechteckiger Bilderrahmen ist außen ${a} cm lang und ${b} cm breit. Der Rand ist überall ${c} cm breit.${rahmen(a+" cm",b+" cm",c)}`,fields:[num("innere, weiße Fläche:",i,"cm²"),num("Fläche des Randes:",a*b-i,"cm²")],tip:"Innen fehlt die Randbreite auf <b>beiden</b> Seiten. Rand = außen minus innen.",sol:`Innen: (${a} ${MINUS} 2 · ${c}) · (${b} ${MINUS} 2 · ${c}) = ${a-2*c} · ${b-2*c} = ${i} cm². Rand: ${a*b} ${MINUS} ${i} = ${a*b-i} cm².`}}
+  if(lv==="m"){const r=R.int(2,6),l=R.int(2*r+1,20),g=R.pick([45,60,80,117,150]);const A=l*2*r+Math.PI*r*r,G=A/100*g;
+    return{q:`Ein Metallschild besteht aus einem Rechteck und zwei angesetzten Halbkreisen. 1 dm² des Blechs wiegt ${g} g.${svg(300,120,`<path d="M75 20 H225 A40 40 0 0 1 225 100 H75 A40 40 0 0 1 75 20 Z" fill="#eaf1fb" stroke="#1f4e8c" stroke-width="2"/><path d="M75 20 V100 M225 20 V100" stroke="#1f4e8c" stroke-dasharray="5 4"/><line x1="225" y1="60" x2="265" y2="60" stroke="#c0392b"/>${T(150,115,l+" cm")}${T(244,54,r+" cm","middle","#c0392b")}`)}`,
+      fields:[num("Flächeninhalt (auf eine Nachkommastelle):",rnd(A,1),"cm²",.11),num("Gewicht (auf ganze Gramm):",Math.round(G),"g",1.01)],tip:"Zwei Halbkreise ergeben einen ganzen Kreis. 1 dm² = 100 cm².",sol:`<i>A</i> = ${l} · ${2*r} + π · ${r}<sup>2</sup> ≈ ${fmt(A,1)} cm² ≈ ${fmt(A/100,3)} dm². Gewicht: ${fmt(A/100,3)} · ${g} g ≈ ${Math.round(G)} g.`}}
+  if(Math.random()<.5)return{q:`Ein Rechteck ist außen <i>a</i> lang und <i>b</i> breit. Der Rand ist überall <i>c</i> breit.${rahmen(V("a"),V("b"),V("c"))}`,
+    fields:[mc("Term für die innere, weiße Fläche:","(a − 2c) · (b − 2c)",["(a − c) · (b − c)","a · b − 2c","a · b − 4c²"]),mc("Term für die Fläche des Randes:","2ac + 2bc − 4c²",["2ac + 2bc","2a + 2b − 4c","4c² − ab"])],
+    tip:"Prüfe deinen Term mit Zahlen, z. B. a = 10, b = 8, c = 1. Innen sind es dann 8 · 6 = 48.",sol:"Innen: (a − 2c) · (b − 2c). Rand: a · b − (a − 2c) · (b − 2c) = ab − (ab − 2ac − 2bc + 4c²) = 2ac + 2bc − 4c²."};
+  const a=R.int(3,14),h=Math.sqrt(3)/2*a,A=3*a*h;const P=[0,1,2,3,4,5].map(i=>[110+75*Math.cos(i*Math.PI/3),85+75*Math.sin(i*Math.PI/3)]);
+  return{q:`Ein regelmäßiges Sechseck hat die Seitenlänge <i>a</i> = ${a} cm. Es lässt sich in sechs gleichseitige Dreiecke zerlegen.${svg(220,170,`<path d="M${P.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join(" L")} Z" fill="#eaf1fb" stroke="#1f4e8c" stroke-width="2"/>${P.map(p=>`<line x1="110" y1="85" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#1f4e8c" stroke-dasharray="4 3"/>`).join("")}<line x1="110" y1="85" x2="110" y2="150" stroke="#c0392b" stroke-width="2"/>${T(116,128,V("h"),"start","#c0392b")}${T(110,166,V("a"))}`)}Runde auf eine Nachkommastelle.`,
+    fields:[num("Höhe <i>h</i> eines Dreiecks:",rnd(h,1),"cm",.06),num("Flächeninhalt des Sechsecks:",rnd(A,1),"cm²",Math.max(.11,3*a*.051))],tip:"Die Höhe teilt die Grundseite in zwei Hälften. Dann hilft der Satz des Pythagoras.",
+    sol:`<i>h</i> = ${SQ(`${a}² ${MINUS} ${fmt(a/2)}²`)} ≈ ${fmt(h,2)} cm. <i>A</i> = 6 · ${FR(1,2)} · ${a} · <i>h</i> ≈ ${fmt(A,1)} cm².`}}};
+
+EX.kor={title:"Volumen und Oberfläche von Körpern",gen(lv){
+  if(lv==="l"){if(Math.random()<.5){const [a,b,c]=[R.pick([20,30,40,50]),R.pick([20,30,40]),R.pick([10,25,30,50])];return{q:`Ein Karton ist ${a} cm lang, ${b} cm breit und ${c} cm hoch. Berechne das Volumen in Litern.`,fields:[num("<i>V</i> =",a*b*c/1000,"Liter")],tip:"1 Liter = 1 dm³ = 1000 cm³.",sol:`${a} · ${b} · ${c} = ${fmt(a*b*c)} cm³ = ${fmt(a*b*c/1000)} Liter.`}}
+    const d=R.pick([6,8,10,12,20]),h=R.int(8,40),v=Math.PI*d*d/4*h;return{q:`Eine zylinderförmige Dose hat einen <b>Durchmesser</b> von ${d} cm und eine Höhe von ${h} cm. Berechne das Volumen. Runde auf ganze cm³.`,fields:[num("<i>V</i> =",Math.round(v),"cm³",1.01)],tip:"Halbiere zuerst den Durchmesser. <i>V</i> = π · <i>r</i>² · <i>h</i>.",sol:`<i>r</i> = ${d/2} cm. <i>V</i> = π · ${d/2}<sup>2</sup> · ${h} ≈ ${Math.round(v)} cm³.`}}
+  if(lv==="m"){if(Math.random()<.5){const d=R.pick([7,8,8.4,9,10,11]),h0=R.int(9,20),V0=Math.round(Math.PI*d*d/4*h0),h=V0/(Math.PI*d*d/4);return{q:`Ein zylinderförmiger Becher hat einen Durchmesser von ${fmt(d)} cm und ein Volumen von ${V0} cm³. Berechne seine Höhe. Runde auf eine Nachkommastelle.`,fields:[num("<i>h</i> =",rnd(h,1),"cm",.051)],tip:"Stelle <i>V</i> = π · <i>r</i>² · <i>h</i> nach <i>h</i> um.",sol:`<i>h</i> = <i>V</i> : (π · <i>r</i>²) = ${V0} : (π · ${fmt(d/2)}<sup>2</sup>) ≈ ${fmt(h,1)} cm.`}}
+    const G=R.pick([250,320,400,450,600]),l=R.int(2,7),s=R.pick([2.5,3.2,4.5,5.4,6.1]);return{q:`In einem Glaszylinder mit der Grundfläche ${G} cm² befinden sich ${l} Liter Wasser. Dann wird ein Stein ganz untergetaucht. Der Wasserspiegel steigt dadurch um ${fmt(s)} cm.`,fields:[num("Höhe des Wassers vorher (auf eine Nachkommastelle):",rnd(l*1000/G,1),"cm",.051),num("Volumen des Steins:",rnd(G*s),"cm³",.5)],tip:"1 Liter = 1000 cm³. Der Stein verdrängt genau so viel Wasser, wie er selbst Volumen hat.",sol:`${l*1000} : ${G} ≈ ${fmt(l*1000/G,1)} cm. Volumen: ${G} · ${fmt(s)} = ${fmt(G*s)} cm³.`}}
+  if(Math.random()<.4){const d=R.int(20,60)/10,w=R.pick([4,5,6,8,10]),ro=R.pick([1.1,1.2,2.5,2.7]),ra=d/2,ri=ra-w/100,K=x=>4/3*Math.PI*x**3,O=4*Math.PI*ra*ra,m=(K(ra)-K(ri))*ro;
+    return{q:`Eine hohle Kugel hat außen einen Durchmesser von ${fmt(d)} m. Ihre Wand ist ${w} cm dick. 1 m³ des Materials wiegt ${fmt(ro)} t.`,fields:[num("äußere Oberfläche (auf eine Nachkommastelle):",rnd(O,1),"m²",.11),num("Volumen des Hohlraums (auf eine Nachkommastelle):",rnd(K(ri),1),"m³",.11),num("Masse der Kugel (auf eine Nachkommastelle):",rnd(m,1),"t",.051+.11*ro)],tip:"Innenradius = Außenradius minus Wanddicke. Achte auf die Einheiten: cm in m umrechnen! Volumen der Wand = außen minus innen.",
+      sol:`<i>O</i> = 4 · π · ${fmt(ra)}<sup>2</sup> ≈ ${fmt(O,1)} m². Innenradius ${fmt(ra)} ${MINUS} ${fmt(w/100)} = ${fmt(ri)} m, Hohlraum ${FR(4,3)} · π · ${fmt(ri)}<sup>3</sup> ≈ ${fmt(K(ri),2)} m³. Wand: ${fmt(K(ra),2)} ${MINUS} ${fmt(K(ri),2)} ≈ ${fmt(K(ra)-K(ri),2)} m³, mal ${fmt(ro)} ≈ ${fmt(m,1)} t.`}}
+  if(Math.random()<.5){const u=R.int(300,900)/10,r=u/(2*Math.PI),v=4/3*Math.PI*r**3;return{q:`Ein Ball hat einen Umfang von ${fmt(u)} cm. Berechne Radius und Volumen der Kugel.`,fields:[num("Radius (auf zwei Nachkommastellen):",rnd(r,2),"cm",.011),num("Volumen (auf ganze cm³):",Math.round(v),"cm³",Math.max(2,v*.004))],tip:"Aus <i>u</i> = 2 · π · <i>r</i> bekommst du den Radius. <i>V</i> = 4/3 · π · <i>r</i>³. Rechne mit dem ungerundeten Radius weiter.",sol:`<i>r</i> = ${fmt(u)} : (2π) ≈ ${fmt(r,2)} cm. <i>V</i> = ${FR(4,3)} · π · <i>r</i><sup>3</sup> ≈ ${Math.round(v)} cm³.`}}
+  const d=R.pick([10,16,24,30,40]),h=R.int(4,12)*10,r=d/2,A=2*Math.PI*r*h+Math.PI*r*r,k=R.pick([["Durchmesser",4],["Höhe",2],["Radius",4]]);
+  return{q:`Ein Behälter hat die Form eines Zylinders (Durchmesser ${d} cm, Höhe ${h} cm). Er ist oben geschlossen und <b>unten offen</b>.`,fields:[num("benötigtes Material (auf ganze cm²):",Math.round(A),"cm²",Math.max(1.01,A*.001)),mc(`Man verdoppelt ${k[0]==="Höhe"?"die Höhe":"den "+k[0]}. Dann wird das Volumen`,k[1]+"-mal so groß.",["2-mal so groß.","4-mal so groß.","8-mal so groß.","6-mal so groß."])],
+    tip:"Material: Mantel + nur ein Kreis. Der Radius geht im Volumen quadratisch ein, die Höhe nur einfach.",sol:`<i>A</i> = π · ${d} · ${h} + π · ${r}<sup>2</sup> ≈ ${Math.round(A)} cm². In <i>V</i> = π · <i>r</i>² · <i>h</i> ergibt eine Verdopplung ${k[0]==="Höhe"?"der Höhe den Faktor 2":"von Radius oder Durchmesser den Faktor 2² = 4"}.`}}};
+
+const TRIP=[[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],[7,24,25],[3,4,5]];
+EX.dre={title:"Dreiecke: Pythagoras, Höhe und Winkel",gen(lv){
+  if(lv==="s"){const p=R.int(2,8),h=R.int(3,12)+R.pick([0,.5]);const s=Math.hypot(p,h),al=Math.atan(h/p)*180/Math.PI;
+    return{q:`Die Punkte ${pt("A",-p,0)}, ${pt("B",p,0)} und ${pt("C",0,h)} bilden ein gleichschenkliges Dreieck. Eine Einheit entspricht 1 cm.`,fields:[num("Flächeninhalt:",p*h,"cm²",.05),num("Umfang (auf eine Nachkommastelle):",rnd(2*p+2*s,1),"cm",.11),num("Winkel α bei A (auf eine Nachkommastelle):",rnd(al,1),"°",.11)],tip:"Skizziere das Dreieck. Der Ursprung teilt es in zwei rechtwinklige Dreiecke. Taschenrechner auf Gradmaß (DEG) stellen!",
+      sol:`<i>A</i> = ${FR(1,2)} · ${2*p} · ${fmt(h)} = ${fmt(p*h)} cm². Schenkel: ${SQ(`${p}² + ${fmt(h)}²`)} ≈ ${fmt(s,2)} cm, Umfang ≈ ${2*p} + 2 · ${fmt(s,2)} ≈ ${fmt(2*p+2*s,1)} cm. tan(α) = ${fmt(h)} : ${p}, also α ≈ ${fmt(al,1)}°.`}}
+  if(lv==="m"&&Math.random()<.4){const g=R.int(12,35)/10,h=R.int(50,140)/10,s=Math.hypot(g,h),al=Math.atan(h/g)*180/Math.PI;return{q:`Ein schräger Mast endet ${fmt(h)} m über dem Boden. Seine Spitze liegt waagerecht gemessen ${fmt(g)} m neben dem Fußpunkt.${svg(200,190,`<line x1="20" y1="165" x2="180" y2="165" stroke="#5b6573"/><path d="M70 165 L115 20 L115 165" fill="none" stroke="#1f4e8c" stroke-width="2"/><path d="M105 165 V155 H115" fill="none" stroke="#333"/><path d="M90 165 A20 20 0 0 0 76 146" fill="none" stroke="#c0392b"/>${T(82,161,"α","middle","#c0392b")}${T(84,90,V("s"),"end")}${T(122,95,fmt(h)+" m","start")}${T(93,182,fmt(g)+" m")}`)}`,fields:[num("Länge <i>s</i> des Mastes (auf eine Nachkommastelle):",rnd(s,1),"m",.051),num("Winkel α (auf eine Nachkommastelle):",rnd(al,1),"°",.11)],tip:"Rechtwinkliges Dreieck suchen. Gegeben sind die beiden Katheten.",sol:`<i>s</i> = ${SQ(`${fmt(g)}² + ${fmt(h)}²`)} ≈ ${fmt(s,1)} m. tan(α) = ${fmt(h)} : ${fmt(g)}, also α ≈ ${fmt(al,1)}°.`}}
+  let [a,b,c]=R.pick(TRIP);if(Math.random()<.5)[a,b]=[b,a];
+  const bild=(h,w)=>dreieckSVG("a = "+a+" cm","b = "+b+" cm",h||w?"c = "+c+" cm":"c",h,w)+'<p class="hint">(Skizze nicht maßstabsgetreu, rechter Winkel bei C)</p>';
+  if(lv==="l")return{q:"Berechne den Flächeninhalt und die Länge der Seite <i>c</i>."+bild(),fields:[num("Flächeninhalt:",a*b/2,"cm²"),num("<i>c</i> =",c,"cm")],tip:"Die beiden Katheten stehen senkrecht aufeinander, also ist eine die Grundseite und die andere die Höhe.",sol:`<i>A</i> = ${a} · ${b} : 2 = ${fmt(a*b/2)} cm². <i>c</i> = ${SQ(`${a}² + ${b}²`)} = ${SQ(c*c)} = ${c} cm.`};
+  const h=a*b/c,al=Math.atan(a/b)*180/Math.PI;
+  return{q:"Berechne die Höhe <i>h</i> auf der Seite <i>c</i> und den Winkel α. Runde auf eine Nachkommastelle."+bild("h","α"),fields:[num("<i>h</i> =",rnd(h,1),"cm",.051),num("α =",rnd(al,1),"°",.11)],tip:"Berechne den Flächeninhalt auf zwei Arten: <i>a</i> · <i>b</i> : 2 = <i>c</i> · <i>h</i> : 2.",sol:`<i>h</i> = ${a} · ${b} : ${c} ≈ ${fmt(h,2)} cm. sin(α) = ${a} : ${c}, also α ≈ ${fmt(al,1)}°.`}}};
+
+EX.wsk={title:"Wahrscheinlichkeiten und Baumdiagramme",gen(lv){
+  const K=R.pick([["rote","blaue","Kugeln","einem Beutel","rot","blau"],["weiße","schwarze","Socken","einer Schublade","weiß","schwarz"],["grüne","gelbe","Bonbons","einer Dose","grün","gelb"]]);const a=R.int(3,7),b=R.int(2,6),n=a+b;const H='<p class="hint">Gib Wahrscheinlichkeiten als Bruch (3/10) oder als Dezimalzahl mit drei Nachkommastellen (0,333) an.</p>';const t=.0006;
+  const txt=`In ${K[3]} sind ${a} ${K[0]} und ${b} ${K[1]} ${K[2]}.`;
+  if(lv==="l"&&Math.random()<.4){const N=R.pick([20,25,50]),v=Array.from({length:5},()=>Math.round(N*(.5+Math.random()*.25))),S=v.reduce((x,y)=>x+y,0),i=R.int(0,4);return{q:`Fünf Gruppen werfen je ${N} Kronkorken und zählen, wie oft die Öffnung nach oben zeigt.${tabelle([["Gruppe","A","B","C","D","E"],["„oben“",...v]])}`,fields:[num(`relative Häufigkeit in Gruppe ${"ABCDE"[i]}:`,rnd(v[i]/N*100,2),"%"),num("Summe aller Treffer:",S),num("Schätzwert für die Wahrscheinlichkeit (Dezimalzahl, zwei Nachkommastellen):",rnd(S/(5*N),2),"",.0051)],tip:"Relative Häufigkeit = Treffer : Anzahl der Versuche. Der beste Schätzwert kommt aus allen Versuchen zusammen.",sol:`${v[i]} : ${N} = ${fmt(v[i]/N*100)} %. Summe ${S} von ${5*N} Würfen, ${S} : ${5*N} ≈ ${fmt(S/(5*N),2)}.`}}
+  if(lv==="m"&&Math.random()<.4){const [f,g]=R.pick([[8,2],[8,3],[6,1],[6,2],[10,3],[12,3],[20,4]]),k=R.pick([2,2,3]),p=1-((f-g)/f)**k;return{q:`Ein Spielwürfel hat ${f} gleich große Flächen. Auf ${g===1?"einer":g} davon steht eine 2, auf allen anderen eine 1. Er wird ${k===2?"zweimal":"dreimal"} geworfen.${H}`,fields:[num("P(2 bei einem Wurf) =",g/f,"",t),num("P(mindestens eine 2) =",p,"",t)],tip:"„Mindestens eine“ geht am schnellsten über das Gegenereignis „keine einzige 2“.",sol:`P(2) = ${kz(g,f)}. P(mindestens eine 2) = 1 ${MINUS} P(keine 2) = 1 ${MINUS} (${kz(f-g,f)})<sup>${k}</sup> = ${kz(f**k-(f-g)**k,f**k)} ≈ ${fmt(p,3)}.`}}
+  if(lv==="l")return{q:`${txt} Es wird zweimal ohne Hinsehen und <b>ohne Zurücklegen</b> gezogen.${H}`,fields:[num(`P(erster Zug ${K[4]}) =`,a/n,"",t),num(`P(beide ${K[4]}) =`,a*(a-1)/(n*(n-1)),"",t)],tip:"Nach dem ersten Zug fehlt eine. Entlang des Pfades wird multipliziert.",sol:`P(${K[4]}) = ${kz(a,n)}. P(beide ${K[4]}) = ${FR(a,n)} · ${FR(a-1,n-1)} = ${kz(a*(a-1),n*(n-1))} ≈ ${fmt(a*(a-1)/(n*(n-1)),3)}.`};
+  if(lv==="m"){const p=2*a*b/(n*(n-1));return{q:`${txt} Es wird zweimal <b>ohne Zurücklegen</b> gezogen.${baumSVG(K[4],K[5],[`${a}/${n}`,`${b}/${n}`,"(1)","(2)","(3)","(4)"])}${H}`,fields:[num("(1) =",(a-1)/(n-1),"",t),num("(2) =",b/(n-1),"",t),num("(3) =",a/(n-1),"",t),num("(4) =",(b-1)/(n-1),"",t),num("P(zwei verschiedene Farben) =",p,"",t)],tip:"Jede Verzweigung ergibt zusammen 1. Zu „verschiedene Farben“ gehören zwei Pfade.",
+    sol:`(1) ${FR(a-1,n-1)}, (2) ${FR(b,n-1)}, (3) ${FR(a,n-1)}, (4) ${FR(b-1,n-1)}. P = ${FR(a,n)} · ${FR(b,n-1)} + ${FR(b,n)} · ${FR(a,n-1)} = ${kz(2*a*b,n*(n-1))} ≈ ${fmt(p,3)}.`}}
+  if(Math.random()<.5){const p=(a*(a-1)*(a-2)+b*(b-1)*(b-2))/(n*(n-1)*(n-2));return{q:`${txt} Es wird <b>dreimal</b> ohne Zurücklegen gezogen. Berechne die Wahrscheinlichkeit, dass alle drei die gleiche Farbe haben.${H}`,fields:[num("P(alle gleich) =",p,"",t)],tip:`Entweder dreimal ${K[4]} oder dreimal ${K[5]}. ${b<3?`Geht dreimal ${K[5]} überhaupt?`:"Beide Pfade addieren."}`,
+    sol:`${FR(a,n)} · ${FR(a-1,n-1)} · ${FR(a-2,n-2)} + ${b<3?`0 (es gibt nur ${b} ${K[1]} ${K[2]})`:`${FR(b,n)} · ${FR(b-1,n-1)} · ${FR(b-2,n-2)}`} = ${kz(a*(a-1)*(a-2)+b*(b-1)*(b-2),n*(n-1)*(n-2))} ≈ ${fmt(p,3)}.`}}
+  const p=R.int(3,8),q=R.int(1,4),z=(100-p)*(100-q)/1e4,g=R.pick([400,500,800,1000]),x=Math.ceil(g/z-1e-9),ziel=R.pick([95,96,97]),yy=ziel/(100-q)*100;
+  if(yy>=100||yy<=100-p)return EX.wsk.gen(lv);
+  return{q:`Trinkflaschen werden zweimal geprüft. ${p} % haben Kratzer und werden aussortiert. Von den übrigen sind ${100-q} % dicht und kommen in den Verkauf, der Rest wird aussortiert.`,fields:[num("Anteil, der in den Verkauf kommt (auf eine Nachkommastelle):",rnd(z*100,1),"%",.06),num(`So viele Flaschen muss man mindestens herstellen, damit ${g} in den Verkauf kommen:`,x,"",1.01),num(`Es sollen ${ziel} % in den Verkauf kommen, der Anteil der dichten Flaschen bleibt gleich. So viel Prozent müssten dann ohne Kratzer sein (auf eine Nachkommastelle):`,rnd(yy,1),"%",.06)],
+    tip:"Zeichne ein Baumdiagramm. Pfadregel vorwärts: multiplizieren. Rückwärts: teilen.",sol:`${fmt((100-p)/100)} · ${fmt((100-q)/100)} = ${fmt(z)}, also ${fmt(z*100,1)} %. ${g} : ${fmt(z)} ≈ ${fmt(g/z,1)}, also ${x} Flaschen. ${fmt(ziel/100)} : ${fmt((100-q)/100)} ≈ ${fmt(yy/100,3)}, also ${fmt(yy,1)} %.`}}};
+
+EX.exp={title:"Exponentielles Wachstum",gen(lv){
+  const K=R.pick([["Bakterien","Stunde","Stunden"],["Algen","Tag","Tagen"],["Blattläuse","Tag","Tagen"],["Follower eines Kanals","Woche","Wochen"]]);const p=R.pick([8,12,15,18,20,25,30,40]),q=1+p/100,a=R.pick([20,40,50,80,120,200,300]);const fn=`${f_()} = ${a} · ${fmt(q)}<sup>${X}</sup>`;
+  if(lv==="l"){const v=R.pick([2,3,4,5]);if(Math.random()<.5){const z=R.pick([-1,1]),Q=1+z*p/100;return{q:`Die Anzahl der ${K[0]} wird mit ${f_()} = ${a} · ${fmt(Q)}<sup>${X}</sup> beschrieben (${X}: Zeit in ${K[2]}).`,fields:[num("Anzahl zu Beginn:",a),{type:"select",label:`Die Anzahl`,options:["nimmt zu","nimmt ab"],ans:z>0?0:1},num(`pro ${K[1]} um`,p,"%")],tip:"Vor dem Malzeichen steht der Anfangswert. Vergleiche den Wachstumsfaktor mit 1 (= 100 %).",sol:`Anfangswert ${a}. ${fmt(Q)} = ${fmt(Q*100)} %, also ${z>0?"Zunahme":"Abnahme"} um ${p} %.`}}
+    return{q:`Zu Beginn gibt es ${a} ${K[0]}. Die Anzahl verdoppelt sich alle ${v} ${K[2]}. Ergänze die Tabelle.`,fields:[{type:"table",rows:[{h:`Zeit in ${K[2]}`,cells:[0,v,2*v,3*v].map(x=>({v:x}))},{h:"Anzahl",cells:[{v:a},{ans:2*a},{ans:4*a},{ans:8*a}]}]}],tip:"Verdoppeln heißt: jedes Mal mal 2, nicht immer die gleiche Zahl addieren.",sol:`${a}, ${2*a}, ${4*a}, ${8*a}.`}}
+  if(lv==="m"){const x=R.int(6,14),w=a*q**x,b=Math.round(a*q);return{q:`Zu Beginn werden ${a} ${K[0]} gezählt, die Anzahl wächst pro ${K[1]} um ${p} %.`,fields:[mc("Welche Funktionsgleichung passt?",fn,[`${f_()} = ${a} · ${fmt(p/100)}<sup>${X}</sup>`,`${f_()} = ${fmt(q)} · ${a}<sup>${X}</sup>`,`${f_()} = ${a} + ${fmt(q)}${X}`]),num(`Anzahl nach ${x} ${K[2]} (auf Ganze gerundet):`,Math.round(w),"",Math.max(1.01,w*.002))],tip:`Wachstumsfaktor: 100 % + ${p} % = ${fmt(q)}. Die Hochzahl ist die Zeit.`,sol:`${fn}. ${f_("f",x)} = ${a} · ${fmt(q)}<sup>${x}</sup> ≈ ${Math.round(w)}.`}}
+  if(Math.random()<.45){let A,Q,x,g;do{A=R.pick([100,150,200,300,400,500]);Q=R.pick([.4,.5,.6,.7,.8]);g=Math.log(1/A)/Math.log(Q);x=Math.ceil(g)}while(x-g<.04||x-g>.96);const k=R.int(3,6),y=A*Q**k;
+    return{q:`${A} Kronkorken werden geworfen. In jeder Runde werden alle aussortiert, die auf der falschen Seite landen. Ein Anteil von ${fmt(Q*100)} % bleibt jeweils übrig und wird erneut geworfen. Modell: ${f_()} = ${A} · ${fmt(Q)}<sup>${X}</sup> (${X}: Anzahl der Runden).`,fields:[num(`${f_("f",k)} (auf eine Nachkommastelle):`,rnd(y,1),"",.051),num(`Löse ${A} · ${fmt(Q)}<sup>${X}</sup> &lt; 1. Die kleinste ganze Zahl, die passt:`,x),mc("Was bedeutet das?",`Nach ${x} Runden ist laut Modell kein Kronkorken mehr übrig.`,[`Nach ${x} Runden ist noch genau ein Kronkorken übrig.`,`Nach ${x} Runden sind alle ${A} Kronkorken noch im Spiel.`,`In jeder Runde werden ${x} Kronkorken aussortiert.`])],
+      tip:"Mit dem Logarithmus oder durch Probieren. Achtung: Beim Teilen durch log einer Zahl kleiner als 1 dreht sich das Ungleichheitszeichen um.",sol:`${f_("f",k)} ≈ ${fmt(y,1)}. ${fmt(Q)}<sup>${X}</sup> &lt; ${FR(1,A)} ⇔ ${X} &gt; log(${FR(1,A)}) : log(${fmt(Q)}) ≈ ${fmt(g,2)}, also ab ${x} Runden. Weniger als ein Kronkorken heißt: keiner mehr übrig.`}}
+  let G,n,m;do{G=a*R.pick([10,15,20,25,50,100]);n=Math.ceil(Math.log(G/a)/Math.log(q))}while(a*q**n<G*1.01||a*q**(n-1)>G*.99);
+  m=R.int(5,9);const red=R.pick([60,70,80,90]),rest=G*(1-red/100),e=rest*q**m;
+  return{q:`Die Anzahl der ${K[0]} wird durch ${fn} beschrieben (${X} in ${K[2]}).`,fields:[num(`Nach so vielen ${K[2]} sind es erstmals mehr als ${fmt(G)}:`,n),num(`Später wird eine Anzahl von ${fmt(G)} einmalig um ${red} % verringert. Danach wächst sie wie vorher weiter. Anzahl, wenn danach ${m} ${K[2].replace("Tagen","Tage")} vergangen sind (auf Ganze):`,Math.round(e),"",Math.max(1.01,e*.002))],
+    tip:"Probiere systematisch größere Zahlen aus oder rechne mit dem Logarithmus. Nach der Verringerung beginnt ein neues Wachstum mit neuem Anfangswert.",sol:`${f_("f",n-1)} ≈ ${Math.round(a*q**(n-1))} und ${f_("f",n)} ≈ ${Math.round(a*q**n)}, also nach ${n} ${K[2]}. Verringerung: ${fmt(G)} · ${fmt(1-red/100)} = ${fmt(rest)}. Danach ${fmt(rest)} · ${fmt(q)}<sup>${m}</sup> ≈ ${Math.round(e)}.`}}};
+
+EX.par={title:"Parabeln in Teil 2: aufstellen, schneiden, anwenden",gen(lv){
+  if(lv==="l"){let p,a,h;do{p=R.int(1,5);a=R.pick([-.5,-1,-2,.5,1,.25,-.25]);h=rnd(-a*p*p)}while(Math.abs(h)>12);const lim=Math.max(6,p+1),yl=Math.max(6,Math.ceil(Math.abs(h))+1);
+    return{q:`Die Parabel hat die Nullstellen ${MINUS}${p} und ${p} und verläuft durch ${pt("C",0,h)}. Ihre Gleichung hat die Form ${f_()} = <i>a</i> · (${X} + ${p}) · (${X} ${MINUS} ${p}).${yl<=14?plot({xmin:-lim,xmax:lim,ymin:-yl,ymax:yl,w:300,h:280,ystep:yl>8?2:1,fns:[{f:x=>a*(x*x-p*p)}],points:[{x:0,y:h,label:"C"}],id:++plotId}):""}`,
+      fields:[{type:"select",label:"Das Vorzeichen von <i>a</i> ist",options:["positiv (nach oben geöffnet)","negativ (nach unten geöffnet)"],ans:a>0?0:1},num("<i>a</i> =",a,"",.001)],tip:"Setze die Koordinaten von C ein: Für <i>x</i> kommt 0, für <i>f</i>(<i>x</i>) die y-Koordinate.",sol:`${fmt(h)} = <i>a</i> · (0 + ${p}) · (0 ${MINUS} ${p}) = ${MINUS}${p*p}<i>a</i>, also <i>a</i> = ${fracHTML(a)}.`}}
+  if(lv==="m"){const a=R.pick([.5,.25,.75,-1]),k=R.pick([1,2,3,4]),c=(1-a)*k*k,ap=R.pick([1,2,-2,3]);
+    return{q:`Gegeben sind die Parabeln ${f_()} = ${X}<sup>2</sup> und ${normEq(a,0,c,"g")}.`,fields:[{type:"list",label:"x-Koordinaten der Schnittpunkte:",ans:[-k,k],tol:1e-6},num("y-Koordinate der Schnittpunkte:",k*k),num(`Punktprobe: ${f_("g",fmt(ap))} =`,rnd(a*ap*ap+c))],tip:`Setze gleich: ${X}<sup>2</sup> = ${normHTML(a,0,c)}. Bringe alle ${X}<sup>2</sup> auf eine Seite. Kontrolle in GeoGebra: Schnittpunkt(f,g).`,
+      sol:`${X}<sup>2</sup> = ${normHTML(a,0,c)} ⇔ ${fmt(1-a)}${X}<sup>2</sup> = ${fmt(c)} ⇔ ${X}<sup>2</sup> = ${k*k} ⇔ ${X} = ±${k}. y = ${k*k}. ${f_("g",fmt(ap))} = ${fmt(a*ap*ap+c)}.`}}
+  if(Math.random()<.4){const p=R.pick([4,5,6,8,10]),a=R.pick([.1,.2,.25,.5]),h=rnd(a*p*p),j=R.int(1,p-1),y=rnd(a*(p-j)**2,4);return{q:`Eine Murmelbahn hat im Querschnitt die Form einer Parabel. Sie beginnt oben bei ${pt("A",0,h)} und endet im Scheitelpunkt ${pt("P",p,0)}. Einheit: dm.`,fields:[num(`<i>a</i> in ${f_()} = <i>a</i> · (${X} ${MINUS} ${p})<sup>2</sup>:`,a,"",.001),mc("Für welche <i>x</i> beschreibt <i>f</i> die Bahn?",`0 ≤ x ≤ ${p}`,[`0 ≤ x ≤ ${fmt(h)}`,"für alle x",`x ≥ ${p}`].filter(o=>o!==`0 ≤ x ≤ ${p}`)),num(`An dieser Stelle <i>x</i> ist die Bahn ${fmt(y)} dm hoch:`,j,"dm",.006)],tip:"A in die Gleichung einsetzen. Die Gleichung für die Höhe hat zwei Lösungen, aber nur eine liegt auf der Bahn.",
+    sol:`${fmt(h)} = <i>a</i> · (0 ${MINUS} ${p})<sup>2</sup> = ${p*p}<i>a</i>, also <i>a</i> = ${fmt(a)}. Die Bahn geht von ${X} = 0 bis ${X} = ${p}. ${fmt(y)} = ${fmt(a)} · (${X} ${MINUS} ${p})<sup>2</sup> ⇔ (${X} ${MINUS} ${p})<sup>2</sup> = ${(p-j)**2} ⇔ ${X} = ${j} oder ${X} = ${2*p-j}. Nur ${X} = ${j} liegt auf der Bahn.`}}
+  if(Math.random()<.5){const h=R.pick([2,3,4,5,2.5,8]);return{q:`Ein Dreieck hat die Spitze ${pt("C",0,h)}, die Punkte A und B liegen auf der x-Achse. A und B sollen so gewählt werden, dass das Dreieck symmetrisch zur y-Achse ist und bei C einen <b>rechten Winkel</b> hat. Durch A, B und C verläuft außerdem eine Parabel ${f_()} = <i>a</i> · (${X} ${MINUS} <i>x</i><sub>A</sub>) · (${X} ${MINUS} <i>x</i><sub>B</sub>).`,
+      fields:[num("x-Koordinate von A (links):",-h),num("x-Koordinate von B (rechts):",h),num("<i>a</i> =",-1/h,"",.006)],tip:"Rechter Winkel oben und gleichschenklig: Wie groß sind dann die beiden Winkel unten? Was bedeutet das für die Höhe?",sol:`Die Basiswinkel sind 45°. Deshalb ist der Abstand von A und B zur y-Achse so groß wie die Höhe: A(${MINUS}${fmt(h)} | 0), B(${fmt(h)} | 0). C einsetzen: ${fmt(h)} = <i>a</i> · ${fmt(h)} · (${MINUS}${fmt(h)}), also <i>a</i> = ${MINUS}${h%1?fmt(1/h):FR(1,h)}.`}}
+  let w,h,b,t,y;do{w=R.pick([6,8,10,12,20]);h=R.pick([4,5,6,8,10]);b=R.pick([2,3,4,5,6]);y=h*(1-(b*b)/(w*w));t=R.int(20,95)/10}while(b>=w||Math.abs(y-t)<.15||t>h);const a=-4*h/(w*w);
+  return{q:`Ein Tunnel hat die Form einer Parabel. Er ist am Boden ${w} m breit und in der Mitte ${h} m hoch. Der Ursprung liegt am Boden genau in der Mitte. Ein Transporter ist ${b} m breit und ${fmt(t)} m hoch und fährt genau in der Mitte.`,fields:[num(`<i>a</i> in ${f_()} = <i>a</i>${X}<sup>2</sup> + ${h}:`,a,"",.0011),num(`Höhe des Tunnels ${fmt(b/2)} m neben der Mitte (auf zwei Nachkommastellen):`,rnd(y,2),"m",.021),{type:"select",label:"Der Transporter",options:["passt durch","passt nicht durch"],ans:t<y?0:1}],
+    tip:`Der Tunnel endet bei ${X} = ${w/2}, dort ist die Höhe 0. Der Transporter reicht von der Mitte ${fmt(b/2)} m nach rechts und links.`,sol:`0 = <i>a</i> · ${w/2}<sup>2</sup> + ${h}, also <i>a</i> = ${fracHTML(a)}${fmt(a,3)===fmt(a,9)?"":" ≈ "+fmt(a,3)}. ${f_("f",fmt(b/2))} ≈ ${fmt(y,2)} m. Das ist ${t<y?"mehr":"weniger"} als ${fmt(t)} m, der Transporter passt ${t<y?"":"nicht "}durch.`}}};
+
+function musterSVG(){let s="";[1,2,3].forEach((n,i)=>{const x0=[10,85,180][i],g=15;for(let r=0;r<n+2;r++)for(let c=0;c<n+3;c++){const d=r>0&&r<=n&&c>0&&c<=n+1;s+=`<rect x="${x0+c*g}" y="${100-(n+2-r)*g}" width="13" height="13" fill="${d?"#1f4e8c":"#fff"}" stroke="#1f4e8c"/>`}s+=T(x0+(n+3)*g/2,120,"Muster "+n)});return svg(290,130,s)}
+EX.mus={title:"Muster, Terme und quadratische Gleichungen",gen(lv){
+  if(lv==="l"){const n=R.int(4,8);return{q:`Aus dunklen und hellen Platten werden Muster gelegt. Die dunklen Platten bilden ein Rechteck, die hellen liegen als Rand außen herum.${musterSVG()}`,fields:[num(`dunkle Platten in Muster ${n}:`,n*(n+1)),num(`helle Platten in Muster ${n}:`,4*n+6),mc("Term für die dunklen Platten in Muster <i>n</i>:","n · (n + 1)",["2n","n²","n² + 1"])],
+      tip:"Wie viele Reihen und wie viele Spalten hat das dunkle Rechteck? Hell = alle minus dunkel.",sol:`Dunkel: ${n} · ${n+1} = ${n*(n+1)}. Alle: ${n+2} · ${n+3} = ${(n+2)*(n+3)}. Hell: ${(n+2)*(n+3)} ${MINUS} ${n*(n+1)} = ${4*n+6}. Term: n · (n + 1).`}}
+  if(lv==="m"){const n=R.int(12,60),S=n*(n+1)/2,m=R.pick([20,30,50,60,80]);return{q:`Für die Summe der Zahlen von 1 bis <i>n</i> gilt: 1 + 2 + … + <i>n</i> = ${FR(1,2)}<i>n</i> · (<i>n</i> + 1).`,fields:[num(`Summe der Zahlen von 1 bis ${m}:`,m*(m+1)/2),{type:"list",label:`Lösungen der Gleichung ${FR(1,2)}<i>n</i><sup>2</sup> + ${FR(1,2)}<i>n</i> = ${S}:`,ans:[-n-1,n],tol:1e-6},mc("Warum passt nur eine der beiden Lösungen?","n ist eine Anzahl, sie kann nicht negativ sein.",["Eine quadratische Gleichung hat immer nur eine Lösung.","Die größere Zahl ist immer die richtige.","Die Wurzel aus einer Zahl ist nie negativ, daher gibt es keine zweite Lösung."])],
+      tip:"Multipliziere die Gleichung mit 2 und bringe alles auf eine Seite. Dann pq-Formel.",sol:`${FR(1,2)} · ${m} · ${m+1} = ${m*(m+1)/2}. <i>n</i><sup>2</sup> + <i>n</i> ${MINUS} ${2*S} = 0, pq-Formel: <i>n</i><sub>1</sub> = ${n}, <i>n</i><sub>2</sub> = ${MINUS}${n+1}. Eine Anzahl ist nicht negativ, also <i>n</i> = ${n}.`}}
+  const a=R.int(2,5),b=R.int(1,6),c=R.int(1,4),n=R.int(4,9);const s=x=>a*x*x+b*x+c;const lz=(k,d)=>`${k}n + ${d}`;
+  return{q:`Die Anzahl der Steine in einem Muster mit <i>n</i> Ringen ist <i>s</i>(<i>n</i>) = ${a}<i>n</i><sup>2</sup> + ${b===1?"":b}<i>n</i> + ${c}.`,fields:[num(`<i>s</i>(${n}) =`,s(n)),num(`So viele Steine kommen von ${n} zu ${n+1} Ringen dazu:`,s(n+1)-s(n)),mc("Term für den Zuwachs von <i>n</i> zu <i>n</i> + 1 Ringen:",lz(2*a,a+b),[lz(a,a+b),lz(2*a,b),lz(2*a,a+b+c),lz(2*a+b,a)])],
+    tip:"Zuwachs = s(n + 1) − s(n). Löse (n + 1)² mit der binomischen Formel auf. Prüfe deinen Term mit den Zahlen von vorher.",sol:`<i>s</i>(${n}) = ${s(n)}, <i>s</i>(${n+1}) = ${s(n+1)}, Zuwachs ${s(n+1)-s(n)}. Allgemein: ${a}(n + 1)² + ${b===1?"":b}(n + 1) + ${c} − (${a}n² + ${b===1?"":b}n + ${c}) = ${a}n² + ${2*a}n + ${a} + ${b===1?"":b}n + ${b} + ${c} − ${a}n² − ${b===1?"":b}n − ${c} = ${lz(2*a,a+b)}.`}}};
+
+/* Begründen: Welche Begründung ist mathematisch vollständig? */
+const BEG={l:[
+  ["Ein Parallelogramm hat die Seiten 7 cm und 5 cm und einen spitzen Winkel von 60°. Lena sagt: „Der Flächeninhalt ist 35 cm².“","Falsch, denn man rechnet Grundseite mal Höhe, und die Höhe ist kürzer als die schräge Seite von 5 cm.",["Richtig, denn 7 · 5 = 35.","Falsch, denn man muss 7 · 5 noch durch 2 teilen.","Falsch, denn man muss alle vier Seiten addieren."],"<i>A</i> = Grundseite · Höhe. Die Höhe steht senkrecht auf der Grundseite und ist kürzer als die schräge Seite."],
+  ["In einer Kiste sind 12 rote Kugeln. Die Wahrscheinlichkeit für „rot“ beträgt 3/5. Wie viele Kugeln sind es insgesamt?","20 Kugeln, denn 12/20 = 3/5.",["15 Kugeln, denn 12 + 3 = 15.","60 Kugeln, denn 12 · 5 = 60.","17 Kugeln, denn 12 + 5 = 17."],"3/5 erweitert mit 4 ergibt 12/20."],
+  ["Kann der Punkt P(2 | 9) auf dem Graphen von f(x) = 2x² + 1 liegen?","Ja, denn f(2) = 2 · 4 + 1 = 9.",["Nein, denn f(2) = 4² + 1 = 17.","Ja, denn der Graph geht durch alle Punkte mit positivem x.","Nein, denn 2 + 9 = 11."],"Erst quadrieren, dann mit 2 multiplizieren, dann 1 addieren."],
+  ["Die drei Winkel eines Dreiecks sind gleich groß. Kann es einen rechten Winkel haben?","Nein, denn jeder Winkel ist 180° : 3 = 60° groß.",["Ja, denn jedes Dreieck kann einen rechten Winkel haben.","Ja, denn 90° + 90° = 180°.","Nein, denn jeder Winkel ist 90° groß."],"Die Winkelsumme im Dreieck beträgt 180°."]],
+ m:[
+  ["Vier Gruppen werfen je 25-mal einen Kronkorken und bekommen verschiedene Ergebnisse. Warum ist das zu erwarten?","Es ist ein Zufallsexperiment, deshalb schwanken die Häufigkeiten von Gruppe zu Gruppe.",["Mindestens drei Gruppen haben falsch gezählt.","Die Wahrscheinlichkeit ändert sich bei jedem Wurf.","Bei 25 Würfen müssten eigentlich alle gleich viele Treffer haben."],"Bei wenigen Versuchen sind die Schwankungen besonders groß."],
+  ["Die Anzahlen in einem Muster sind 1, 6, 15, 28. Wächst das Muster linear?","Nein, denn es kommen erst 5, dann 9, dann 13 dazu, also nicht immer gleich viele.",["Ja, denn die Zahlen werden immer größer.","Nein, denn die Zahlen werden immer verdoppelt.","Ja, denn es kommen immer 5 dazu."],"Linear heißt: In jedem Schritt kommt gleich viel dazu."],
+  ["Der Durchmesser eines Zylinders wird verdoppelt, die Höhe bleibt gleich. Tom sagt: „Dann verdoppelt sich das Volumen.“","Falsch, denn der Radius wird quadriert, also wird das Volumen 4-mal so groß.",["Richtig, denn doppelt so breit heißt doppelt so viel Platz.","Falsch, denn das Volumen wird 8-mal so groß.","Falsch, denn das Volumen hängt nur von der Höhe ab."],"<i>V</i> = π · <i>r</i>² · <i>h</i> und (2<i>r</i>)² = 4<i>r</i>²."],
+  ["Eine Schachtel soll mit Tennisbällen gefüllt werden. Man teilt das Volumen der Schachtel durch das Volumen eines Balls. Was gilt für das Ergebnis?","Es ist zu groß, denn zwischen den Bällen bleiben Lücken.",["Es ist genau richtig, denn man vergleicht die Volumen.","Es ist zu klein, denn die Bälle passen in die Lücken.","Es ist zu klein, denn Bälle sind rund."],"Die Lücken verbrauchen Platz, also passen weniger Bälle hinein als berechnet."],
+  ["Eine Parabel hat die Nullstellen −4 und 4 und den höchsten Punkt (0 | 8). Welche Aussage über f(x) = a · (x + 4) · (x − 4) stimmt?","a ist negativ, denn die Parabel ist nach unten geöffnet.",["a ist positiv, denn der höchste Punkt liegt über der x-Achse.","a ist 8, denn das ist die Höhe.","a ist 0, denn die x-Koordinate des Scheitelpunkts ist 0."],"Ein höchster Punkt bedeutet: nach unten geöffnet, also <i>a</i> &lt; 0. Hier ist <i>a</i> = −0,5."]],
+ s:[
+  ["Bei einer Rampe hängt der gebogene Teil nach unten durch. Paul berechnet das Volumen, als wäre die Oberkante gerade. Was gilt für sein Ergebnis?","Es ist zu groß, denn die gebogene Kante liegt unter der geraden Strecke.",["Es ist zu klein, denn eine Kurve ist länger als eine gerade Strecke.","Es ist genau, denn Anfangs- und Endpunkt stimmen überein.","Das kann man nur entscheiden, wenn man das genaue Volumen kennt."],"Zwischen der geraden Strecke und der Kurve ist Luft, die Paul als Material mitrechnet."],
+  ["Eine Parabel f(x) = a · (x − d)² + e soll bestimmt werden. Bekannt sind der Scheitelpunkt und ein weiterer Punkt. Reicht das?","Ja, der Scheitelpunkt liefert d und e, der andere Punkt liefert a.",["Nein, für eine Parabel braucht man immer drei Punkte.","Ja, denn durch zwei Punkte geht immer genau eine Parabel.","Nein, denn a kann man nur am Graphen ablesen."],"Durch zwei <b>beliebige</b> Punkte gehen viele Parabeln. Es reicht nur, weil einer der beiden der Scheitelpunkt ist."],
+  ["Für die Summe 1 + 2 + … + n gilt ½ · n · (n + 1). Ben rechnet 15 · 30 = 450. Kann das zu dieser Formel passen?","Nein, denn zu ½ · n = 15 gehört n = 30, der andere Faktor müsste 31 sein.",["Ja, denn 15 ist die Hälfte von 30.","Nein, denn 15 · 30 ist nicht 450.","Ja, denn beide Faktoren sind durch 15 teilbar."],"Ist der erste Faktor <i>n</i> : 2, dann ist der zweite <i>n</i> + 1. Zu 15 gehört 31."],
+  ["In einem Muster gibt es n² dunkle und 4n + 4 helle Steine. Gibt es ein Muster mit gleich vielen dunklen und hellen Steinen?","Nein, denn n² = 4n + 4 hat keine natürliche Zahl als Lösung.",["Ja, denn die dunklen Steine holen die hellen irgendwann ein.","Nein, denn n² ist immer größer als 4n + 4.","Ja, für n = 4, denn 4² = 16."],"<i>n</i>² − 4<i>n</i> − 4 = 0 ergibt <i>n</i> = 2 ± √8. Das ist keine natürliche Zahl."],
+  ["Warum gilt im rechtwinkligen Dreieck (rechter Winkel bei C) a · b = c · h, wenn h die Höhe auf c ist?","Beide Seiten sind das Doppelte des Flächeninhalts: einmal mit den Katheten, einmal mit c und h berechnet.",["Das folgt aus dem Satz des Pythagoras, denn a² + b² = c².","Weil h immer genau die Mitte von c trifft.","Weil a und b zusammen so lang sind wie c und h."],"<i>A</i> = <i>a</i> · <i>b</i> : 2 und <i>A</i> = <i>c</i> · <i>h</i> : 2."],
+  ["Zwei Bestände wachsen: f(x) = 10 · 1,3ˣ und g(x) = 20 · 1,13ˣ. Mia sagt: „g bleibt immer größer, weil g größer startet.“","Falsch, denn f hat den größeren Wachstumsfaktor und überholt g irgendwann.",["Richtig, denn 20 ist doppelt so groß wie 10.","Falsch, denn f ist von Anfang an größer.","Richtig, denn beide wachsen exponentiell."],"Schon <i>f</i>(5) ≈ 37,1 und <i>g</i>(5) ≈ 36,8. Danach ist <i>f</i> größer."]]};
+let begAlt={};
+EX.beg={title:"Aussagen prüfen und begründen",gen(lv){let i;do i=R.int(0,BEG[lv].length-1);while(i===begAlt[lv]);begAlt[lv]=i;const [q,r,w,s]=BEG[lv][i];
+  return{q:`${q}<p class="hint">Formuliere zuerst selbst eine Begründung im Heft. Vergleiche dann.</p>`,fields:[mc("Welche Antwort ist richtig begründet?",r,w)],tip:"Eine gute Begründung nennt die Regel oder Rechnung, auf die es ankommt. Prüfe auch, ob die Rechnung in der Antwort überhaupt stimmt.",sol:`${r} ${s}`}}};
+
+const ITEMS=[
+ {id:"zahl",teil:1,themen:{i:["rechnen"],t:{zahlen:"lms"}},txt:"Ich kann Zahlen vergleichen, ordnen und ohne Taschenrechner berechnen (Brüche, Wurzeln, Potenzen).",zp:"2023 Nr. 1 · 2024 Nr. 1 und 3a · 2024 Nachschreibtermin Nr. 1 · 2025 Nr. 1",
+  kurz:`<p><b>Ordnen:</b> Alles in Dezimalzahlen umwandeln. Bei negativen Zahlen gilt: größerer Betrag → kleinere Zahl, z. B. −0,45 &lt; −0,4.</p><p><b>Potenzen:</b> (−2)<sup>3</sup> = −8, aber (−2)<sup>4</sup> = 16. 3 · 10<sup>4</sup> = 30 000, 3 · 10<sup>−4</sup> = 0,0003.</p><p><b>Wurzeln einschätzen:</b> 5<sup>2</sup> = 25 und 6<sup>2</sup> = 36, also liegt √30 zwischen 5 und 6.</p>`},
+ {id:"ein",teil:1,themen:{i:["rechnen"],t:{zahlen:"lms",geo:"lms"}},txt:"Ich kann Größen umrechnen und Umfang und Fläche mit den richtigen Einheiten angeben.",zp:"2023 Nr. 2 · 2026 Nr. 1 und 3",
+  kurz:`<p><b>Längen:</b> 1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm. <b>Flächen:</b> Faktor 100, 1 m<sup>2</sup> = 100 dm<sup>2</sup>. <b>Volumen:</b> Faktor 1000, 1 m<sup>3</sup> = 1000 dm<sup>3</sup> = 1000 Liter.</p><p><b>Masse:</b> 1 t = 1000 kg. <b>Zeit:</b> 1 h = 60 min, also 1,5 h = 90 min (nicht 150!).</p>`},
+ {id:"wac",teil:1,themen:{i:["sach"],t:{lin:"lms",exp:"lms"}},txt:"Ich kann entscheiden, ob ein Wachstum linear ist.",zp:"2025 Teil 2 Nr. 2d · 2026 Nr. 4",
+  kurz:`<p><b>Linear:</b> In gleichen Schritten kommt immer der gleiche <b>Betrag</b> dazu, z. B. jeden Monat 5 €.</p><p><b>Exponentiell:</b> In gleichen Schritten wird immer mit dem gleichen <b>Faktor</b> multipliziert, z. B. jede Woche doppelt so viel oder jedes Jahr 10 % weniger.</p><p>Tabelle prüfen: Differenzen gleich → linear, Quotienten gleich → exponentiell.</p>`},
+ {id:"bgl",teil:1,themen:{i:["loesen"],t:{terme:"lms"}},txt:"Ich kann Bruchgleichungen lösen.",zp:"2024 Nr. 3b · 2024 Nachschreibtermin Nr. 4 · 2025 Nr. 6 · 2026 Nr. 5",
+  kurz:`<p>1. Beide Seiten mit dem Nenner multiplizieren (Klammer setzen!). 2. Klammer auflösen. 3. Nach <i>x</i> umstellen. 4. Prüfen, dass der Nenner nicht 0 wird.</p><p>Beispiel: <span class="frac"><span>5x − 1</span><span>x + 2</span></span> = 3 ⇔ 5<i>x</i> − 1 = 3 · (<i>x</i> + 2) ⇔ 5<i>x</i> − 1 = 3<i>x</i> + 6 ⇔ 2<i>x</i> = 7 ⇔ <i>x</i> = 3,5.</p>`},
+ {id:"lgs",teil:1,themen:{i:["loesen"],t:{terme:"lms"}},txt:"Ich kann lineare Gleichungssysteme aufstellen und lösen.",zp:"2023 Nr. 3 · 2024 Nachschreibtermin Nr. 5",
+  kurz:`<p><b>Additionsverfahren:</b> Die Gleichungen so multiplizieren, dass vor einer Variablen der gleiche Betrag steht. Dann addieren oder subtrahieren, bis eine Variable wegfällt. Den gefundenen Wert in eine Gleichung einsetzen.</p><p>Beim Subtrahieren aufpassen: −3<i>y</i> − (−8<i>y</i>) = 5<i>y</i>.</p>`},
+ {id:"proz",teil:1,themen:{i:["rechnen", "sach"],t:{zahlen:"lms",daten:"lms"}},txt:"Ich kann mit Prozenten rechnen, Diagramme lesen und Formeln einer Tabellenkalkulation angeben.",zp:"2023 Nr. 5 · 2024 Nr. 2 · 2024 Nachschreibtermin Nr. 3 · 2025 Teil 2 Nr. 1e · 2026 Nr. 2",
+  kurz:`<p><b>Rabatt:</b> 25 % Rabatt heißt: Es bleiben 75 %. Neuer Preis = alter Preis · 0,75. Rückwärts: teilen.</p><p><b>Um wie viel Prozent kleiner?</b> Kleinerer Wert : Vergleichswert, dann von 100 % abziehen.</p><p><b>Tabellenkalkulation:</b> Formeln beginnen mit =. Für „mal“ schreibt man *, für „geteilt“ /.</p>`},
+ {id:"dat",teil:1,themen:{i:["rechnen"],t:{daten:"lms"}},txt:"Ich kann Median, Mittelwert und Spannweite bestimmen und Veränderungen erläutern.",zp:"2024 Nr. 4",
+  kurz:`<p><b>Median:</b> Werte sortieren, der mittlere zählt (bei gerader Anzahl die Mitte zwischen den beiden mittleren).</p><p><b>Arithmetisches Mittel:</b> Summe : Anzahl.</p><p><b>Spannweite:</b> größter minus kleinster Wert.</p>`},
+ {id:"fkt",teil:1,themen:{i:["graphen", "gleichung", "nullst"],t:{lin:"lms",quad:"lms"}},txt:"Ich kann ohne Hilfsmittel mit linearen und quadratischen Funktionen umgehen.",zp:"2023 Nr. 4 · 2024 Nr. 5 · 2025 Nr. 4 · 2026 Teil 2 Nr. 2a–c",
+  kurz:`<p><b>Punktprobe:</b> <i>x</i> einsetzen und das Ergebnis mit der y-Koordinate vergleichen.</p><p><b>Scheitelpunktform:</b> <i>f</i>(<i>x</i>) = <i>a</i> · (<i>x</i> − <i>d</i>)<sup>2</sup> + <i>e</i> hat den Scheitelpunkt S(<i>d</i> | <i>e</i>). (<i>x</i> − 2) bedeutet: nach <b>rechts</b>.</p><p><b>Nullstellen:</b> −3<i>x</i><sup>2</sup> + 27 = 0 ⇔ <i>x</i><sup>2</sup> = 9 ⇔ <i>x</i> = 3 oder <i>x</i> = −3.</p>`},
+ {id:"fla",teil:2,themen:{i:["rechnen"],t:{geo:"lms"}},txt:"Ich kann Flächeninhalte zusammengesetzter Figuren berechnen und Terme dafür aufstellen.",zp:"2023 Nr. 6 und Teil 2 Nr. 1b · 2025 Nr. 3 und Teil 2 Nr. 2c",
+  kurz:`<p>Zerlege die Figur in bekannte Teile oder ziehe eine Fläche von einer größeren ab. Kreis: <i>A</i> = π · <i>r</i><sup>2</sup>. Parallelogramm: Grundseite · Höhe. Dreieck: Grundseite · Höhe : 2.</p><p>1 dm<sup>2</sup> = 100 cm<sup>2</sup>. Terme prüfst du, indem du einfache Zahlen einsetzt.</p>`},
+ {id:"kor",teil:2,themen:{i:["rechnen", "sach"],t:{geo:"lms"}},txt:"Ich kann Volumen und Oberfläche von Quader, Zylinder und Kugel berechnen.",zp:"2023 Nr. 2 · 2024 Teil 2 Nr. 2a, b · 2024 Nachschreibtermin Teil 2 Nr. 1a–c · 2025 Teil 2 Nr. 1a–d · 2026 Teil 2 Nr. 1d–f und 2g",
+  kurz:`<p><b>Zylinder:</b> <i>V</i> = π · <i>r</i><sup>2</sup> · <i>h</i>, Mantel <i>M</i> = 2 · π · <i>r</i> · <i>h</i>. <b>Kugel:</b> <i>V</i> = <span class="frac"><span>4</span><span>3</span></span> · π · <i>r</i><sup>3</sup>. Oberfläche <i>O</i> = 4 · π · <i>r</i><sup>2</sup>. <b>Umfang Kreis:</b> <i>u</i> = 2 · π · <i>r</i>.</p><p>1 Liter = 1 dm<sup>3</sup> = 1000 cm<sup>3</sup>. Durchmesser oder Radius? Lies genau.</p>`},
+ {id:"dre",teil:2,themen:{i:["rechnen"],t:{geo:"lms",trig:"lms"}},txt:"Ich kann in Dreiecken Längen, Höhen, Flächen und Winkel berechnen.",zp:"2023 Teil 2 Nr. 1c, d · 2024 Teil 2 Nr. 3 · 2024 Nachschreibtermin Teil 2 Nr. 3e, f · 2025 Teil 2 Nr. 3a–c · 2026 Teil 2 Nr. 1a, b",
+  kurz:`<p><b>Satz des Pythagoras</b> (nur bei rechtem Winkel): Kathete² + Kathete² = Hypotenuse².</p><p><b>Winkel:</b> sin(α) = Gegenkathete : Hypotenuse, cos(α) = Ankathete : Hypotenuse, tan(α) = Gegenkathete : Ankathete. Zum Winkel kommst du mit sin<sup>−1</sup>, cos<sup>−1</sup>, tan<sup>−1</sup>.</p><p>Gleichschenklige Dreiecke zerlegt die Höhe in zwei rechtwinklige.</p>`},
+ {id:"wsk",teil:2,themen:{i:["rechnen", "sach"],t:{daten:"lms"}},txt:"Ich kann Wahrscheinlichkeiten mit Baumdiagrammen berechnen, auch ohne Zurücklegen und rückwärts.",zp:"2023 Teil 2 Nr. 1e, f · 2024 Teil 2 Nr. 2c–f · 2024 Nachschreibtermin Teil 2 Nr. 1d–f · 2025 Nr. 5 · 2026 Nr. 6 und Teil 2 Nr. 3a–c",
+  kurz:`<p><b>Pfadregel:</b> Entlang eines Pfades multiplizieren. <b>Summenregel:</b> Mehrere passende Pfade addieren.</p><p><b>Ohne Zurücklegen</b> ändern sich nach dem ersten Zug Zähler und Nenner. An jeder Verzweigung ist die Summe 1.</p><p><b>„Mindestens eine“:</b> 1 minus Wahrscheinlichkeit für „keine“.</p><p><b>Relative Häufigkeit</b> = Treffer : Versuche. Bei vielen Versuchen ist sie ein guter Schätzwert für die Wahrscheinlichkeit.</p>`},
+ {id:"exp",teil:2,themen:{i:["gleichung", "sach"],t:{exp:"lms"}},txt:"Ich kann exponentielles Wachstum beschreiben, berechnen und Zeitpunkte bestimmen.",zp:"2023 Teil 2 Nr. 2b–f · 2024 Teil 2 Nr. 1 · 2026 Teil 2 Nr. 3d–f",
+  kurz:`<p><i>f</i>(<i>x</i>) = <i>a</i> · <i>q</i><sup><i>x</i></sup> mit Anfangswert <i>a</i> und Wachstumsfaktor <i>q</i>. Zunahme um 19 % → <i>q</i> = 1,19; Abnahme um 10 % → <i>q</i> = 0,9.</p><p><b>Wann wird ein Wert überschritten?</b> Systematisch probieren und zwei Nachbarwerte angeben, oder mit dem Logarithmus.</p><p>💻 Zur Kontrolle in GeoGebra: <code>f(x)=200*1.15^x</code> und <code>Schnittpunkt(f,y=5000)</code>.</p>`},
+ {id:"par",teil:2,themen:{i:["gleichung", "nullst", "sach"],t:{quad:"lms"}},txt:"Ich kann Parabelgleichungen aufstellen, Schnittpunkte berechnen und Parabeln anwenden.",zp:"2024 Nachschreibtermin Teil 2 Nr. 3a–c · 2025 Teil 2 Nr. 3d–g · 2026 Teil 2 Nr. 2d–f",
+  kurz:`<p><b>Nullstellen bekannt:</b> <i>f</i>(<i>x</i>) = <i>a</i> · (<i>x</i> − <i>x</i><sub>1</sub>) · (<i>x</i> − <i>x</i><sub>2</sub>), dann einen weiteren Punkt einsetzen und <i>a</i> ausrechnen.</p><p><b>Scheitelpunkt S(<i>d</i> | <i>e</i>) bekannt:</b> <i>f</i>(<i>x</i>) = <i>a</i> · (<i>x</i> − <i>d</i>)<sup>2</sup> + <i>e</i>, dann einen weiteren Punkt einsetzen.</p><p><b>Schnittpunkte:</b> Gleichsetzen, lösen, x-Werte in eine der beiden Funktionen einsetzen.</p>`},
+ {id:"mus",teil:2,themen:{i:["loesen", "rechnen"],t:{terme:"lms",qgl:"lms"}},txt:"Ich kann Muster mit Termen beschreiben und dazu quadratische Gleichungen lösen.",zp:"2023 Teil 2 Nr. 3 · 2024 Nachschreibtermin Teil 2 Nr. 2 · 2025 Teil 2 Nr. 2d–g",
+  kurz:`<p>Suche, was in jedem Muster gleich gebaut ist (Reihen mal Spalten, Rand, Ring), und schreibe es mit <i>n</i>.</p><p><b>pq-Formel</b> für <i>n</i><sup>2</sup> + <i>pn</i> + <i>q</i> = 0: <i>n</i> = −<span class="frac"><span>p</span><span>2</span></span> ± √((<span class="frac"><span>p</span><span>2</span></span>)<sup>2</sup> − <i>q</i>). Danach prüfen, welche Lösung zur Situation passt.</p>`},
+ {id:"beg",teil:2,themen:{i:["begr"],t:{}},txt:"Ich kann Aussagen prüfen und meine Entscheidung mathematisch begründen.",zp:"in jeder Prüfung mehrfach, z. B. 2023 Nr. 6b · 2024 Teil 2 Nr. 3f · 2024 Nachschreibtermin Teil 2 Nr. 2f · 2025 Teil 2 Nr. 1f · 2026 Teil 2 Nr. 2g und 3b",
+  kurz:`<p><b>So gelingt eine Begründung:</b> 1. Entscheide dich klar (stimmt / stimmt nicht). 2. Nenne die passende Regel, Formel oder Rechnung. 3. Verbinde sie mit der Aufgabe: „…, denn …“ oder „…, weil …“.</p><p>Um eine Aussage zu widerlegen, reicht <b>ein</b> Gegenbeispiel. Für „gilt immer“ reichen Beispiele nicht, dann brauchst du ein allgemeines Argument.</p>`},
+];
+
+/* ================= Original-Prüfungen: Punkte und Notentabelle (in allen fünf Prüfungen gleich) ================= */
+const ORIG=[["2023","2023 Haupttermin",[["Teil 1",18],["Herzlich willkommen",19],["Varroa-Milbe",16],["Zahlenpaare",19]]],["2024","2024 Haupttermin",[["Teil 1",18],["Fruchtfliegen",18],["Lautsprecher",18],["Dreieck",18]]],["2024n","2024 Nachschreibtermin",[["Teil 1",18],["Fischturm",19],["Spielsteine",17],["Logo",18]]],["2025","2025 Haupttermin",[["Teil 1",18],["Aufgeblasen",16],["Bienen",18],["Dreieck und Parabel",20]]],["2026","2026 Haupttermin",[["Teil 1",18],["Kugel",18],["Miniaturrampe",20],["Reißzwecke",16]]]].map(o=>[o[0],o[1],[...o[2],["Maßeinheiten",3],["Darstellung",6]]]);
+const NOTEN=[[70,"sehr gut"],[59,"gut"],[48,"befriedigend"],[36,"ausreichend"],[15,"mangelhaft"],[0,"ungenügend"]];
+function renderOrig(){const st=store.get("orig",{});const box=document.getElementById("orig");
+  box.innerHTML=ORIG.map(([id,n,t])=>`<h3 class="sh">${n}</h3><div class="tscroll"><table class="wt"><tr>${t.map(x=>`<th>${x[0]}<br><span style="font-weight:400">max. ${x[1]}</span></th>`).join("")}<th>Summe</th></tr><tr>${t.map((x,i)=>`<td><input class="in cell" type="number" min="0" max="${x[1]}" data-o="${id}" data-i="${i}" aria-label="${n}: ${x[0]}" value="${(st[id]||[])[i]??""}"></td>`).join("")}<td id="os-${id}"></td></tr></table></div>`).join("");
+  const sum=()=>{const s=store.get("orig",{});ORIG.forEach(([id,n,t])=>{const v=t.map((x,i)=>(s[id]||[])[i]),el=document.getElementById("os-"+id),da=v.filter(x=>x!=null);if(!da.length){el.textContent="– / 81";return}
+    const g=da.reduce((a,b)=>a+b,0);el.innerHTML=`<b>${g} / 81</b>${da.length===t.length?"<br>"+NOTEN.find(z=>g>=z[0])[1]:""}`})};
+  box.querySelectorAll("input").forEach(e=>e.oninput=()=>{const s=store.get("orig",{}),m=+e.max;let v=e.value===""?null:Math.round(+e.value);if(v!==null){v=Math.min(m,Math.max(0,v||0));if(String(v)!==e.value)e.value=v}s[e.dataset.o]=s[e.dataset.o]||[];s[e.dataset.o][+e.dataset.i]=v;store.set("orig",s);sum()});sum()}
+
+const TEIL=(i,h)=>i===0||ITEMS[i-1].teil!==ITEMS[i].teil?`<${h} class="teil">${ITEMS[i].teil===1?"Teil 1: ohne Hilfsmittel":"Teil 2: mit Hilfsmitteln (Taschenrechner, Formelsammlung)"}</${h}>`:"";
+const EMO=["😰","🙁","🙂","😄"];
+
+/* ================= Rendering ================= */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function standIdx(){if(typeof STAND==="undefined"||!STAND.bis)return -1;return ITEMS.findIndex(it=>it.id===STAND.bis)}
+function standHTML(t){return `<div class="stand">📍 Bis hier sind wir im Unterricht${STAND.datum?` (Stand: ${STAND.datum})`:""}<span>${STAND.hinweis?`<b>${STAND.hinweis}</b><br>`:""}${t||"Die Themen darunter kommen noch. Du darfst aber gern schon hineinschauen."}</span></div>`}
+function later(i){const k=standIdx();return k>=0&&i>k}
+function renderChecklist(){const box=document.getElementById("cklist");const st=store.get("ck",{});
+  box.innerHTML=ITEMS.map((it,i)=>`${TEIL(i,"h3")}<div class="ck${later(i)?" spaeter":""}"><div><div class="txt">${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</div><div class="meta">📝 ZP: ${it.zp}<br>Übung auf dieser Seite: <a href="#blk-${it.id}">${EX[it.id].title}</a></div></div>
+   <div class="rate">${["vorher","nachher"].map(w=>`<div><span class="l">${w}</span>${EMO.map((e,k)=>`<button data-id="${it.id}" data-w="${w}" data-k="${k}" class="${(st[it.id]||{})[w]===k?"on":""}" title="${["unsicher","eher unsicher","eher sicher","sicher"][k]}">${e}</button>`).join("")}</div>`).join("")}</div></div>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=store.get("ck",{});s[b.dataset.id]=s[b.dataset.id]||{};const k=+b.dataset.k;s[b.dataset.id][b.dataset.w]=s[b.dataset.id][b.dataset.w]===k?null:k;store.set("ck",s);renderChecklist();renderLS()})}
+
+function fieldHTML(f,i,pre){const id=pre+"-"+i;
+  if(f.type==="num")return `<div class="field"><span class="lab">${f.label}</span><input class="in" id="${id}" inputmode="decimal" autocomplete="off">${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="point")return `<div class="field"><span class="lab">${f.label} (</span><input class="in" id="${id}-x" inputmode="decimal" autocomplete="off"><span class="lab">|</span><input class="in" id="${id}-y" inputmode="decimal" autocomplete="off"><span class="lab">)</span></div>`;
+  if(f.type==="term")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. 2(x-1)^2+3"><div class="keys">${["x","^2","(",")","/"].map(k=>`<button type="button" data-ins="${k}" data-for="${id}">${k==="^2"?"□<sup>2</sup>":k}</button>`).join("")}</div></div>`;
+  if(f.type==="list")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" placeholder="z. B. -2; 0; 3"><span class="hint">Mehrere Zahlen mit Semikolon ; trennen. Gibt es keine, schreibe „keine“.</span></div>`;
+  if(f.type==="select")return `<div class="field"><span class="lab">${f.label}</span><select id="${id}"><option value="">– wählen –</option>${f.options.map((o,k)=>`<option value="${k}">${o}</option>`).join("")}</select>${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="table")return `<div class="field">${f.label?`<span class="lab" style="width:100%">${f.label}</span>`:""}<div class="tscroll"><table class="wt fill">${f.rows.map((r,ri)=>`<tr><th>${r.h}</th>${r.cells.map((c,ci)=>c.ans===undefined?`<td>${typeof c.v==="number"?fmt(c.v):c.v}</td>`:`<td><input class="in cell" id="${id}-${ri}-${ci}" inputmode="decimal" autocomplete="off"></td>`).join("")}</tr>`).join("")}</table></div></div>`;
+  if(f.type==="choice")return `<div class="field"><span class="lab" style="width:100%">${f.label}</span><div class="radios${f.grid?" grid":""}">${f.options.map((o,k)=>`<label id="${id}-l${k}"><input type="radio" name="${id}" value="${k}"> <span>${o}</span></label>`).join("")}</div></div>`}
+function ansIndex(f){return f.ansText!==undefined?f.options.indexOf(f.ansText):f.ans}
+function mark(el,ok){if(!el)return;el.classList.remove("ok","bad");el.classList.add(ok?"ok":"bad")}
+function checkField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementById(s);
+  try{
+  if(f.type==="num"){const el=$(id);let ok=false;try{ok=Math.abs(parseNum(el.value)-f.ans)<=f.tol+1e-9}catch(e){}mark(el,ok);return ok}
+  if(f.type==="point"){const ex=$(id+"-x"),ey=$(id+"-y");let ox=false,oy=false;try{ox=Math.abs(parseNum(ex.value)-f.ans[0])<=f.tol+1e-9}catch(e){}try{oy=Math.abs(parseNum(ey.value)-f.ans[1])<=f.tol+1e-9}catch(e){}mark(ex,ox);mark(ey,oy);return ox&&oy}
+  if(f.type==="term"){const el=$(id);let ok=false;try{const r=parseTerm(el.value);ok=sameFn(r.f,f.f)}catch(e){}if(ok&&f.needParen)ok=/\)\s*(\^\s*2|²)/.test(el.value);mark(el,ok);if(!ok&&f.needParen&&el.value&&!/\)\s*(\^\s*2|²)/.test(el.value))el._needParen=true;return ok}
+  if(f.type==="list"){const el=$(id);let ok=false;try{const v=parseList(el.value).sort((a,b)=>a-b);const u=v.filter((x,k)=>k===0||Math.abs(x-v[k-1])>f.tol);ok=u.length===f.ans.length&&u.every((x,k)=>Math.abs(x-f.ans[k])<=f.tol+1e-9)}catch(e){}mark(el,ok);return ok}
+  if(f.type==="table"){let all=true;f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans===undefined)return;const el=$(id+"-"+ri+"-"+ci);let ok=false;try{ok=Math.abs(parseNum(el.value)-c.ans)<=(c.tol??1e-6)+1e-9}catch(e){}mark(el,ok);if(!ok)all=false}));return all}
+  if(f.type==="select"){const el=$(id);const ok=el.value!==""&&+el.value===ansIndex(f);mark(el,ok);return ok}
+  if(f.type==="choice"){const sel=document.querySelector(`input[name="${id}"]:checked`);f.options.forEach((o,k)=>$(id+"-l"+k).classList.remove("ok","bad"));if(!sel)return false;const ok=+sel.value===ansIndex(f);$(id+"-l"+sel.value).classList.add(ok?"ok":"bad");return ok}
+  }catch(e){return false}return false}
+function bindKeys(root){root.querySelectorAll("button[data-ins]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.for);const k=b.dataset.ins;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;el.value=el.value.slice(0,s)+k+el.value.slice(e);el.focus();el.setSelectionRange(s+k.length,s+k.length)})}
+function inputHint(f,i,pre){/* prüft, ob Eingabe lesbar ist */const id=pre+"-"+i;const el=document.getElementById(id);if(!el||!el.value)return "";try{if(f.type==="term")parseTerm(el.value);else if(f.type==="num")parseNum(el.value);else if(f.type==="list")parseList(el.value)}catch(e){return "Eine Eingabe konnte nicht gelesen werden. Prüfe Klammern und Zeichen. "}return ""}
+
+/* ================= „Zeig meinen Fehler“: Fehleranalyse ================= */
+const DZ=1e-6;
+function near(a,b,t){return Math.abs(a-b)<=(t??1e-6)+1e-9}
+/* Eingabe so anzeigen, wie das Programm sie gelesen hat */
+function showInput(s){let h=String(s).trim().replace(/[−–]/g,"-").replace(/</g,"&lt;");
+  h=h.replace(/\^\s*\(?\s*(\d+)\s*\)?/g,"<sup>$1</sup>").replace(/²/g,"<sup>2</sup>").replace(/\*/g," · ").replace(/-/g," − ").replace(/\+/g," + ").replace(/x/gi,"<i>x</i>").replace(/\s+/g," ").replace(/^ − /,"−").replace(/\( − /g,"(−");
+  return `<span class="formel" style="font-size:1.05em">${h}</span>`}
+function quadFit(f){const c=f(0),a=(f(1)+f(-1))/2-c,b=(f(1)-f(-1))/2;const ok=[2,-3,4.5].every(x=>Math.abs(f(x)-(a*x*x+b*x+c))<1e-6*Math.max(1,Math.abs(f(x))));return ok?{a,b,c}:null}
+function parenMsg(s){const o=(s.match(/\(/g)||[]).length,c=(s.match(/\)/g)||[]).length;
+  if(o>c)return "Es fehlt eine schließende Klammer ).";if(c>o)return "Es gibt eine schließende Klammer ) zu viel.";return ""}
+function diagTerm(f,val){const out=[];if(!val.trim())return ["Das Feld ist noch leer."];
+  let U;try{U=parseTerm(val).f}catch(e){const pm=parenMsg(val);return ["Deine Eingabe kann ich nicht lesen. "+(pm||"Prüfe Rechenzeichen und Klammern. Quadrat mit ^2 schreiben, z. B. (x-1)^2.")]}
+  out.push("So habe ich deine Eingabe gelesen: "+showInput(val));
+  const F=quadFit(f.f),Q=quadFit(U);
+  if(!Q){out.push("Dein Term ist kein quadratischer Term. Hast du irgendwo eine Hochzahl zu viel?");return out}
+  if(sameFn(U,f.f)){if(f.needParen)out.push("Dein Term ist richtig umgeformt, aber das ist noch keine <b>Scheitelpunktform</b>. Gesucht ist die Form <i>a</i> · (<i>x</i> − <i>d</i>)<sup>2</sup> + <i>e</i>.");return out}
+  if(!F){out.push("Dein Term stimmt nicht.");return out}
+  if(Math.abs(F.a)<DZ){/* lineare Funktion */
+    if(Math.abs(Q.a)>DZ){out.push("Dein Term enthält ein <i>x</i><sup>2</sup>, gesucht ist aber eine lineare Funktion.");return out}
+    if(near(Q.b,-F.b)&&Math.abs(F.b)>DZ)out.push("Die <b>Steigung</b> hat das falsche Vorzeichen. Steigt oder fällt die Gerade?");else if(!near(Q.b,F.b))out.push(`Die <b>Steigung</b> stimmt nicht (bei dir <i>m</i> = ${fmt(rnd(Q.b,3))}).`);
+    if(near(Q.c,-F.c)&&Math.abs(F.c)>DZ)out.push("Der <b>y-Achsenabschnitt</b> hat das falsche Vorzeichen.");else if(!near(Q.c,F.c))out.push(`Der <b>y-Achsenabschnitt</b> stimmt nicht (bei dir <i>b</i> = ${fmt(rnd(Q.c,3))}).`);
+    return out}
+  if(Math.abs(Q.a)<DZ){out.push("Dein Term ist linear, das <i>x</i><sup>2</sup> fehlt."+(/\d\s*\^/.test(val)?" Achtung: Bei 3^2 wird nur die 3 quadriert. Setze Klammern: (x+3)^2.":""));return out}
+  const dF=-F.b/(2*F.a),eF=F.c-F.b*F.b/(4*F.a),dU=-Q.b/(2*Q.a),eU=Q.c-Q.b*Q.b/(4*Q.a);
+  if(near(Q.a,-F.a))out.push("Das <b>Vorzeichen vor der Klammer</b> stimmt nicht: Ist die Parabel nach oben oder nach unten geöffnet?");
+  else if(!near(Q.a,F.a))out.push(`Der <b>Streckfaktor</b> stimmt nicht (bei dir <i>a</i> = ${fmt(rnd(Q.a,3))}).`);
+  if(!near(dU,dF,1e-5)){if(near(dU,-dF,1e-5))out.push("Die <b>Verschiebung nach links/rechts</b> hat das falsche Vorzeichen. Merke: (<i>x</i> − 2)<sup>2</sup> verschiebt nach <b>rechts</b>, (<i>x</i> + 2)<sup>2</sup> nach <b>links</b>. Setzt du die x-Koordinate des Scheitelpunkts ein, muss die Klammer 0 ergeben.");
+    else out.push(`Die <b>x-Koordinate des Scheitelpunkts</b> stimmt nicht (bei dir ${fmt(rnd(dU,3))}).`)}
+  if(!near(eU,eF,1e-5)){if(near(eU,-eF,1e-5))out.push("Die <b>Zahl am Ende</b> (Verschiebung nach oben/unten) hat das falsche Vorzeichen.");
+    else if(near(dU,dF,1e-5)&&near(Q.a,F.a))out.push(`Die <b>Verschiebung nach oben/unten</b> stimmt nicht (bei dir ${fmt(rnd(eU,3))}). Bei der quadratischen Ergänzung: Hast du die ergänzte Zahl wieder abgezogen${Math.abs(F.a-1)>DZ?" und mit dem ausgeklammerten Faktor malgenommen":""}?`);
+    else if(near(dU,dF,1e-5))out.push(`Die <b>y-Koordinate des Scheitelpunkts</b> stimmt nicht (bei dir ${fmt(rnd(eU,3))}).`)}
+  if(out.length===1)out.push("Dein Term stimmt nicht.");return out}
+function diagNum(ans,tol,val,what){if(!String(val).trim())return `${what}: Das Feld ist noch leer.`;let v;try{v=parseNum(val)}catch(e){return `${what}: Diese Eingabe kann ich nicht lesen. Schreibe Dezimalzahlen mit Komma, z. B. 2,5.`}
+  if(near(v,ans,tol))return "";
+  if(Math.abs(ans)>DZ&&near(v,-ans,tol))return `${what}: Das <b>Vorzeichen</b> ist falsch.`;
+  if(Math.abs(v-ans)<=Math.max(0.06,Math.abs(ans)*0.02))return `${what}: Knapp daneben. Prüfe das <b>Runden</b> oder einen kleinen Rechenfehler.`;
+  if(Math.abs(ans)>DZ&&(near(v,2*ans,tol)||near(2*v,ans,tol)))return `${what}: Dein Wert ist ${near(v,2*ans,tol)?"doppelt so groß":"halb so groß"} wie richtig. Hast du das Halbieren oder Verdoppeln vergessen?`;
+  if(ans>0&&(near(v*v,ans,tol)||near(v,ans*ans,tol)))return `${what}: Hast du das Quadrieren oder Wurzelziehen vergessen?`;
+  return `${what}: Dieser Wert stimmt nicht.`}
+function diagList(f,val){if(!String(val).trim())return ["Das Feld ist noch leer."];let v;try{v=parseList(val).sort((a,b)=>a-b)}catch(e){return ["Diese Eingabe kann ich nicht lesen. Trenne mehrere Zahlen mit Semikolon ;"]}
+  const out=[];if(v.length<f.ans.length)out.push(`Du hast ${v.length} Wert${v.length===1?"":"e"} angegeben, es gibt aber mehr Lösungen. Denk z. B. beim Wurzelziehen an <b>+ und −</b>.`);
+  else if(v.length>f.ans.length)out.push("Du hast zu viele Werte angegeben.");
+  const wrong=v.filter(x=>!f.ans.some(a=>near(x,a,f.tol)));if(wrong.length)out.push(`Diese Werte stimmen nicht: ${wrong.map(x=>fmt(x)).join("; ")}.`);
+  if(!out.length)out.push("Prüfe deine Werte noch einmal.");return out}
+function diagSelect(f,chosen){if(chosen===""||chosen==null)return ["Du hast noch nichts ausgewählt."];const a=f.options[ansIndex(f)],c=f.options[+chosen];
+  if(typeof a==="string"&&typeof c==="string"&&a.includes(" und ")&&c.includes(" und ")){const pa=a.split(" und "),pc=c.split(" und ");const bad=pc.filter((p,k)=>p!==pa[k]);if(bad.length<pc.length)return [`Teilweise richtig. Dieser Teil stimmt nicht: „${bad.join(" und ")}“.`]}
+  return ["Deine Auswahl stimmt nicht. Lies dir den Tipp durch."]}
+function diagnose(t,pre){const $=s=>document.getElementById(s);const msgs=[];
+  t.fields.forEach((f,i)=>{const id=pre+"-"+i;let m=[];
+    try{
+    if(f.type==="term"){if(!checkField(f,i,pre))m=diagTerm(f,$(id).value)}
+    else if(f.type==="num"){const r=diagNum(f.ans,f.tol,$(id).value,"Dein Wert");if(r)m=[r]}
+    else if(f.type==="point"){const vx=$(id+"-x").value,vy=$(id+"-y").value;let x,y;try{x=parseNum(vx);y=parseNum(vy)}catch(e){}
+      if(x!==undefined&&y!==undefined&&!near(x,f.ans[0],f.tol)&&near(x,f.ans[1],f.tol)&&near(y,f.ans[0],f.tol))m=["Du hast <b>x- und y-Koordinate vertauscht</b>. Erst kommt x, dann y."];
+      else{const rx=diagNum(f.ans[0],f.tol,vx,"x-Koordinate"),ry=diagNum(f.ans[1],f.tol,vy,"y-Koordinate");if(rx)m.push(rx+(rx.includes("Vorzeichen")&&f.label.includes("Scheitel")?" Bei (<i>x</i> − <i>d</i>)<sup>2</sup> ist die x-Koordinate +<i>d</i>, bei (<i>x</i> + <i>d</i>)<sup>2</sup> ist sie −<i>d</i>.":""));if(ry)m.push(ry)}}
+    else if(f.type==="list"){if(!checkField(f,i,pre))m=diagList(f,$(id).value)}
+    else if(f.type==="table"){const xs=f.rows[0].cells.map(c=>c.v);f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans===undefined)return;const r2=diagNum(c.ans,c.tol??1e-6,$(id+"-"+ri+"-"+ci).value,`Bei ${typeof xs[ci]==="number"?"<i>x</i> = "+fmt(xs[ci]):"Spalte "+(ci+1)}`);if(r2)m.push(r2+(r2.includes("Vorzeichen")?" Achtung: Eine negative Zahl zum Quadrat ist positiv.":""))}))}
+    else if(f.type==="select"){if(!checkField(f,i,pre))m=diagSelect(f,$(id).value)}
+    else if(f.type==="choice"){const sel=document.querySelector(`input[name="${id}"]:checked`);if(!checkField(f,i,pre))m=sel?["Das ist noch nicht die richtige Antwort. Prüfe jede Antwort Schritt für Schritt."]:["Du hast noch nichts ausgewählt."]}
+    }catch(e){m=["Diese Eingabe stimmt noch nicht."]}
+    if(m.length){const lab=String(f.label||"").replace(/<[^>]+>/g,"").replace(/[:=(]\s*$/,"").trim();msgs.push(`<li>${lab?`<b>${lab}</b><br>`:""}${m.join("<br>")}</li>`)}});
+  return msgs.length?`<b>🔍 Das ist mir aufgefallen:</b><ul>${msgs.join("")}</ul><span class="hint">Die Lösung verrate ich hier nicht. Korrigiere deine Eingabe und drücke noch einmal „Prüfen“.</span>`:"Ich finde keinen Fehler mehr. Drücke noch einmal „Prüfen“."}
+
+let uid=0;
+function renderTaskInto(box,exId,lv,opts={}){
+  const t=EX[exId].gen(lv);const pre="t"+(++uid);box._task=t;box._pre=pre;
+  box.innerHTML=`<div class="q">${t.q}</div>${t.fields.map((f,i)=>fieldHTML(f,i,pre)).join("")}
+   <div class="btns"><button class="btn pri" data-a="check">Prüfen</button>${opts.test?"":`<button class="btn diagbtn" data-a="diag" hidden>🔍 Zeig meinen Fehler</button><button class="btn" data-a="tip">Tipp</button><button class="btn" data-a="sol">Lösung zeigen</button><button class="btn" data-a="new">Neue Aufgabe</button>`}</div>
+   <div class="fb"></div><div class="diag"></div><div class="tip">💡 ${t.tip}</div><div class="sol"><b>Lösung:</b> ${t.sol}</div>`;
+  bindKeys(box);
+  const fb=box.querySelector(".fb");
+  t.fields.forEach((f,i)=>{if(f.type==="table")f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans!==undefined)c.id=pre+"-"+i+"-"+ri+"-"+ci}))});
+  box.querySelector('[data-a="check"]').onclick=e=>{
+    if(opts.test&&box._done)return;
+    let hint="";t.fields.forEach((f,i)=>hint+=inputHint(f,i,pre));
+    const res=t.fields.map((f,i)=>checkField(f,i,pre));const all=res.every(Boolean);const n=res.filter(Boolean).length;
+    fb.className="fb "+(all?"ok":"bad");
+    fb.innerHTML=all?"✔ Richtig, sehr gut!":(hint||"")+(n?`Teilweise richtig (${n} von ${res.length}). Die rot markierten Eingaben stimmen noch nicht.`:"Das stimmt leider noch nicht. Schau dir den Tipp an oder versuche es noch einmal.");
+    if(!opts.test){const db=box.querySelector('[data-a="diag"]'),dg=box.querySelector(".diag");db.hidden=all;dg.classList.remove("show");dg.innerHTML=""}
+    if(opts.onResult)opts.onResult(all,box);
+    if(all&&!opts.test&&!box._counted){box._counted=true;const s=store.get("solved",{});s[exId]=s[exId]||{l:0,m:0,s:0};s[exId][lv]++;store.set("solved",s);updateCounts();renderLS()}
+    if(opts.test){box._done=true;e.target.disabled=true;box.querySelector(".sol").classList.add("show")}
+  };
+  if(!opts.test){box.querySelector('[data-a="diag"]').onclick=()=>{const dg=box.querySelector(".diag");dg.innerHTML=diagnose(t,pre);dg.classList.add("show")};
+    box.querySelector('[data-a="tip"]').onclick=()=>box.querySelector(".tip").classList.toggle("show");
+    box.querySelector('[data-a="sol"]').onclick=()=>box.querySelector(".sol").classList.toggle("show");
+    box.querySelector('[data-a="new"]').onclick=()=>renderTaskInto(box,exId,lv,opts)}
+}
+function renderBlocks(){const wrap=document.getElementById("bloecke");
+  wrap.innerHTML=ITEMS.map((it,i)=>`${TEIL(i,"h2")}<section class="card block${later(i)?" spaeter":""}" id="blk-${it.id}"><h3><span class="num">${it.n??i+1}</span><span>${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</span></h3>
+   <details class="kurz"><summary>📖 Kurz erklärt</summary><div class="inner">${it.kurz}</div></details>
+   <div class="ex" data-ex="${it.id}"><div class="head"><span class="badge">ÜBUNG</span><span>${EX[it.id].title}</span><span class="count"></span></div><div class="body" hidden>
+     <div class="levels">Schwierigkeit: <button data-lv="l" class="on"><span class="dot l"></span>leicht</button><button data-lv="m" class="m"><span class="dot m"></span>mittel</button><button data-lv="s" class="s"><span class="dot s"></span>schwierig</button></div>
+     <div class="task"></div></div></div></section>`).join("");
+  wrap.querySelectorAll(".ex").forEach(ex=>{const id=ex.dataset.ex,body=ex.querySelector(".body"),task=ex.querySelector(".task");let lv="l";
+    const open=()=>{if(body.hidden){body.hidden=false;if(!task._task)renderTaskInto(task,id,lv)}else body.hidden=true};
+    ex.querySelector(".head").onclick=open;
+    ex.querySelectorAll(".levels button").forEach(b=>b.onclick=()=>{lv=b.dataset.lv;ex.querySelectorAll(".levels button").forEach(x=>x.classList.toggle("on",x===b));renderTaskInto(task,id,lv)})});
+  updateCounts()}
+function updateCounts(){const s=store.get("solved",{});document.querySelectorAll(".ex").forEach(ex=>{const c=s[ex.dataset.ex];const n=c?c.l+c.m+c.s:0;ex.querySelector(".count").textContent=n?`✔ ${n}× richtig`:""})}
+
+/* Arbeitsblätter */
+function renderSheets(){const box=document.getElementById("sheets");if(!box||typeof SHEETS==="undefined")return;const st=store.get("sheets",{});
+  box.innerHTML=SHEETS.map(g=>`<h3 class="sh">${g.title}</h3><p class="hint" style="margin:.2em 0 .5em">${g.hint}</p>${g.items.map(s=>`<label class="sheet"><input type="checkbox" data-s="${s.id}" ${st[s.id]?"checked":""}><span><b>${s.name}</b>${s.info?`<br><span class="hint">${s.info}</span>`:""}</span></label>`).join("")}`).join("");
+  box.querySelectorAll("input[data-s]").forEach(c=>c.onchange=()=>{const s=store.get("sheets",{});s[c.dataset.s]=c.checked;store.set("sheets",s)})}
+/* Abschlusstest */
+function startTest(){const box=document.getElementById("testBox");box.innerHTML="";const res={};store.set("test",{});
+  ITEMS.forEach((it,i)=>{if(later(i)&&!later(i-1)){const m=document.createElement("div");m.innerHTML=standHTML("Die Aufgaben darunter kannst du überspringen oder schon ausprobieren.");box.appendChild(m.firstChild)}const d=document.createElement("div");d.className="testitem"+(later(i)?" spaeter":"");d.innerHTML=`${TEIL(i,"h3")}<h4>Aufgabe ${it.n??i+1} <span style="font-weight:400;color:var(--grau)">(${EX[it.id].title})</span></h4><div></div>`;box.appendChild(d);
+    renderTaskInto(d.lastChild,it.id,"m",{test:true,onResult:(ok)=>{const t=store.get("test",{});t[it.id]=ok;store.set("test",t);showTestSum();renderLS()}})});
+  showTestSum()}
+function showTestSum(){const t=store.get("test",{});const done=Object.keys(t).length;const ok=Object.values(t).filter(Boolean).length;const el=document.getElementById("testSum");
+  if(!done){el.textContent="";return}
+  const wrong=ITEMS.filter(it=>t[it.id]===false);
+  el.innerHTML=`Bisher: ${ok} von ${done} bearbeiteten Aufgaben richtig${done===ITEMS.length?" (Test vollständig)":""}.`+(wrong.length?`<br><span style="font-weight:400">Übe noch einmal: ${wrong.map(it=>`<a href="#blk-${it.id}">${EX[it.id].title}</a>`).join(", ")}</span>`:"")}
+
+/* Lernstand */
+function renderLS(){const ck=store.get("ck",{}),s=store.get("solved",{}),t=store.get("test",{});
+  document.getElementById("lsDate").textContent=new Date().toLocaleDateString("de-DE");
+  document.getElementById("lsTable").innerHTML=`<table class="ls"><tr><th>Das muss ich können</th><th>vorher</th><th>nachher</th><th>Übungen richtig</th><th>Test</th></tr>${ITEMS.map(it=>{const c=ck[it.id]||{};const so=s[it.id];const n=so?`${so.l+so.m+so.s} <span class="hint">(${so.l}/${so.m}/${so.s})</span>`:"–";
+    return `<tr><td>${it.txt}</td><td class="c">${c.vorher!=null?EMO[c.vorher]:"–"}</td><td class="c">${c.nachher!=null?EMO[c.nachher]:"–"}</td><td>${n}</td><td class="c">${t[it.id]===true?"✔":t[it.id]===false?"✘":"–"}</td></tr>`}).join("")}</table><p class="hint">Übungen richtig: gesamt (leicht/mittel/schwierig)</p>`}
+
+document.getElementById("testStart").onclick=()=>{document.getElementById("testStart").textContent="Neuen Test starten";startTest()};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Wirklich alle Einschätzungen, Zähler, Punkte und Testergebnisse auf diesem Gerät löschen?")){store.clear();renderChecklist();renderOrig();updateCounts();renderLS();document.getElementById("testBox").innerHTML="";showTestSum()}};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#blk-"]');if(!a)return;const ex=document.querySelector(a.getAttribute("href")+" .ex");if(ex&&ex.querySelector(".body").hidden)ex.querySelector(".head").click()});
+renderChecklist();renderOrig();renderBlocks();renderLS();showTestSum();
+
+</script>
+</body>
+</html>
