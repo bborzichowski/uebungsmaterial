@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kapitel III: Ähnlichkeit (Klasse 10) – Übungsmaterial</title>
+<style>
+:root{--blau:#1f4e8c;--blau-hell:#eaf1fb;--gelb:#fff8e1;--gelb-rand:#f2d98a;--gruen:#2e8b57;--rot:#c0392b;--orange:#e0a100;--grau:#5b6573;--rand:#d8dee8;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#1d2330;line-height:1.5;font-size:16px}
+main{max-width:920px;margin:0 auto;padding:16px}
+a{color:var(--blau)}
+.crumb{font-size:.85rem;color:var(--grau)}
+h1{color:var(--blau);margin:.2em 0 .1em;font-size:1.9rem}
+.sub{color:var(--grau);margin:0 0 1em}
+.card{background:#fff;border:1px solid var(--rand);border-radius:10px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{margin:0 0 .6em;font-size:1.3rem}
+.hinweis{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.intro ol{padding-left:1.3em}.intro li{margin:.35em 0}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:.2em}
+.dot.l{background:var(--gruen)}.dot.m{background:var(--orange)}.dot.s{background:var(--rot)}
+/* Checkliste */
+.ck{border-top:1px solid var(--rand);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:start}
+.ck:first-of-type{border-top:none}
+.ck .txt{font-weight:500}
+.ck .meta{font-size:.85rem;color:var(--grau);margin-top:4px}
+.ck .meta a{font-weight:500}
+.rate{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--grau)}
+.rate div{display:flex;align-items:center;gap:3px}
+.rate span.l{width:52px;text-align:right;margin-right:4px}
+.rate button{border:1px solid var(--rand);background:#fff;border-radius:6px;font-size:1.15rem;padding:1px 5px;cursor:pointer;filter:grayscale(1);opacity:.55}
+.rate button.on{filter:none;opacity:1;border-color:var(--blau);background:var(--blau-hell)}
+@media (max-width:640px){.ck{grid-template-columns:1fr}.rate span.l{text-align:left}}
+/* Übungsblöcke */
+.block h3{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:1.05rem}
+.num{flex:none;background:var(--blau);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+details.kurz{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+details.kurz summary{cursor:pointer;font-weight:600}
+details.kurz .inner{padding-top:6px}
+.ex{border:1px solid var(--rand);border-radius:8px}
+.ex>.head{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;font-weight:600}
+.badge{background:var(--blau);color:#fff;font-size:.7rem;border-radius:4px;padding:2px 6px;letter-spacing:.05em}
+.ex .count{margin-left:auto;font-size:.8rem;color:var(--gruen);font-weight:500}
+.ex .body{border-top:1px solid var(--rand);padding:12px}
+.levels{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--grau);margin-bottom:10px}
+.levels button{border:1px solid var(--rand);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.levels button.on{background:#e8f5ee;border-color:var(--gruen)}
+.levels button.on.m{background:#fff6dc;border-color:var(--orange)}
+.levels button.on.s{background:#fdecea;border-color:var(--rot)}
+.q{margin:6px 0 10px}
+.formel{text-align:center;font-size:1.2rem;margin:10px 0;font-family:"Times New Roman",Georgia,serif}
+span.m,.formel{font-family:"Times New Roman",Georgia,serif}
+span.m i,.formel i{font-style:italic}
+.field{margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.field .lab{font-size:1rem}
+input.in{font-size:1rem;padding:6px 8px;border:1px solid #b9c2d0;border-radius:6px;width:90px}
+input.in.wide{width:min(340px,100%)}
+input.in.ok,select.ok{border-color:var(--gruen);background:#eef9f2}
+input.in.bad,select.bad{border-color:var(--rot);background:#fdf0ee}
+select{font-size:1rem;padding:5px;border:1px solid #b9c2d0;border-radius:6px}
+.radios{display:flex;flex-direction:column;gap:4px;width:100%}
+.radios label{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:1px solid transparent;border-radius:6px;cursor:pointer}
+.radios label.ok{border-color:var(--gruen);background:#eef9f2}
+.radios label.bad{border-color:var(--rot);background:#fdf0ee}
+.keys{display:flex;gap:4px;flex-wrap:wrap;width:100%}
+.keys button{min-width:36px;padding:4px 8px;border:1px solid var(--rand);background:#f7f8fb;border-radius:6px;cursor:pointer;font-size:.95rem}
+.hint{font-size:.8rem;color:var(--grau);width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--rand);background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:.95rem}
+.btn.pri{background:var(--blau);color:#fff;border-color:var(--blau)}
+.fb{margin-top:10px;padding:8px 12px;border-radius:6px;display:none}
+.fb.ok{display:block;background:#eef9f2;border:1px solid #9fd8b6}
+.fb.bad{display:block;background:#fdf0ee;border:1px solid #efb3ab}
+.tip,.sol{margin-top:10px;padding:8px 12px;border-radius:6px;background:var(--blau-hell);border:1px solid #c5d6ef;display:none}
+.tip.show,.sol.show{display:block}
+svg.plot{display:block;margin:8px auto;max-width:100%;height:auto;background:#fff}
+table.wt{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+table.wt td,table.wt th{border:1px solid #b9c2d0;padding:4px 9px;text-align:center}
+table.wt th{background:#f1f4f9;font-weight:600;text-align:left}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+.tscroll{overflow-x:auto;max-width:100%}
+table.fill td{min-width:46px}
+input.in.cell{width:64px;padding:4px 5px;text-align:center}
+.radios.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.radios.grid label{flex-direction:column;align-items:center;border-color:var(--rand)}
+.radios.grid svg.plot{margin:2px auto}
+h3.sh{font-size:1.02rem;margin:14px 0 2px}
+label.sheet{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-top:1px solid var(--rand);cursor:pointer}
+label.sheet input{margin-top:4px;transform:scale(1.25)}
+/* Test & Lernstand */
+.testitem{border:1px solid var(--rand);border-radius:8px;padding:12px;margin:12px 0}
+.testitem h4{margin:0 0 6px;font-size:1rem}
+.testres{font-weight:600;margin-top:8px}
+table.ls{width:100%;border-collapse:collapse;font-size:.92rem}
+table.ls td,table.ls th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.ls td.c{text-align:center;font-size:1.15rem}
+.printhead{display:none}
+footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
+@media print{
+  body{background:#fff}
+  main>*:not(#lernstand){display:none!important}
+  #lernstand{border:none;box-shadow:none}
+  #lernstand .btns{display:none}
+  .printhead{display:block}
+}
+/* Parabel-Labor & GeoGebra */
+.labgrid{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:start}
+@media (max-width:700px){.labgrid{grid-template-columns:1fr}}
+.labctrl label{display:block;margin:6px 0 10px;font-size:.95rem}
+.labctrl input[type=range]{width:100%;max-width:320px;display:block}
+table.gg{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+table.gg td,table.gg th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.gg code{background:#f1f4f9;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+code{font-size:.92em}
+/* Unterrichtsstand */
+.stand{margin:18px 0;padding:10px 14px;border:2px dashed var(--orange);border-radius:10px;background:#fff6dc;font-weight:600;color:#7a5a00}
+.stand span{font-weight:400;display:block;font-size:.88rem;color:#6b5a2a}
+.spaeter{opacity:.6;transition:opacity .2s}.spaeter:hover,.spaeter:focus-within{opacity:1}
+.spaeter-tag{display:inline-block;font-size:.72rem;font-weight:600;background:#eef1f6;color:var(--grau);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.backlink{font-size:.95rem}
+.diag{display:none;margin-top:10px;padding:10px 14px;border-radius:6px;background:#fff8e6;border:1px solid #f0cf7a}.diag.show{display:block}.diag ul{margin:6px 0 6px 18px;padding:0}.diag li{margin:6px 0}.btn.diagbtn{border-color:#e0a800;background:#fff8e6}
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../../../">Übersicht</a> › Mathematik › <a href="../">Klasse 10</a></div>
+  <h1>Kapitel III: Ähnlichkeit</h1>
+  <p class="sub">Zentrische Streckung, ähnliche Figuren, ähnliche Dreiecke und Strahlensätze</p>
+  <noscript><div class="hinweis">Für die Übungen muss JavaScript eingeschaltet sein.</div></noscript>
+  <section class="card intro">
+    <h2>So übst du mit dieser Seite</h2>
+    <div class="hinweis">🔒 Diese Seite ist nur für dich zum Üben. <b>Nichts von dem, was du hier eingibst, löst oder einschätzt, wird übertragen</b> – weder an deine Lehrkraft noch an jemand anderen. Es wird nichts benotet. Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert.</div>
+    <ol>
+      <li><b>Vorher einschätzen:</b> Geh die Checkliste durch und schätze dich bei jeder Zeile ehrlich ein (Zeile „vorher“). Dort steht auch, wo du im Buch nachlesen kannst.</li>
+      <li><b>Üben:</b> Übe vor allem die Punkte, bei denen du unsicher bist. Die Aufgaben werden jedes Mal neu erzeugt, du kannst also beliebig oft üben.</li>
+      <li><b>Testen:</b> Mach den Abschlusstest. Er zeigt dir, was du noch einmal üben solltest.</li>
+      <li><b>Nachher einschätzen und sichern:</b> Schätze dich noch einmal ein (Zeile „nachher“). Unter „Mein Lernstand“ siehst du alles auf einen Blick und kannst es als PDF speichern.</li>
+    </ol>
+    <p>Jede Übung gibt es in drei Stufen: <span class="dot l"></span>leicht, <span class="dot m"></span>mittel, <span class="dot s"></span>schwierig. Fang mit Grün an und steigere dich.</p>
+    <p>✏️ Zeichne Figuren und schreib Nebenrechnungen ins Heft oder aufs iPad, so wie in der Klassenarbeit.</p>
+    <p class="hint">Eingabe-Tipps: Dezimalzahlen mit Komma (<code>0,5</code>), Brüche mit <b>/</b> (<code>3/4</code>), Minus mit dem normalen Bindestrich (<code>-1,5</code>). Runde erst am Ende.</p>
+  </section>
+  <section class="card" id="checkliste">
+    <h2>Checkliste: Das muss ich können</h2>
+    <div class="hinweis">🔒 Deine Einschätzung ist nur für dich. Sie wird nicht übertragen, deine Lehrkraft sieht sie nicht. Sei also ruhig ehrlich zu dir selbst.</div>
+    <div id="cklist"></div>
+  </section>
+
+  <section class="card" id="arbeitsblaetter">
+    <h2>Meine Arbeitsblätter</h2>
+    <div id="sheets"></div>
+  </section>
+
+  <section class="card" id="labor">
+    <h2>🔬 Streckungs-Labor</h2>
+    <p>Verändere den Streckfaktor <i>k</i> und verschiebe das Streckzentrum S. Beobachte, was mit dem Bilddreieck passiert. Achte besonders auf <i>k</i> zwischen 0 und 1 und auf negative Werte.</p>
+    <div class="labgrid">
+      <div id="labPlot"></div>
+      <div class="labctrl">
+        <label>Streckfaktor <i>k</i> = <b id="vk"></b><input type="range" id="sk" min="-2" max="3" step="0.25" value="2"></label>
+        <label>Zentrum S nach rechts/links: <b id="vx"></b><input type="range" id="sx" min="-3" max="5" step="1" value="0"></label>
+        <label>Zentrum S nach oben/unten: <b id="vy"></b><input type="range" id="sy" min="-3" max="4" step="1" value="0"></label>
+        <button class="btn" id="labReset">Zurück zum Anfang</button>
+        <div id="labInfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="geogebra">
+    <h2>💻 Mit GeoGebra kontrollieren</h2>
+    <p>So kannst du deine Zeichnung überprüfen. <b>Rechnen und zeichnen musst du trotzdem selbst.</b></p>
+    <table class="gg">
+      <tr><th>Was?</th><th>So geht es</th></tr>
+      <tr><td>Punkte und Dreieck</td><td><code>A=(1,1)</code>, <code>B=(5,1)</code>, <code>C=(4,3)</code>, dann <code>Vieleck(A,B,C)</code></td></tr>
+      <tr><td>Zentrum festlegen</td><td><code>S=(2,6)</code></td></tr>
+      <tr><td>Bildpunkt berechnen lassen</td><td><code>A'=S+0.5(A-S)</code>, genauso für B und C. Das ist genau die Regel: Weg von S nach A mal <i>k</i>, wieder von S aus.</td></tr>
+      <tr><td>Ganze Figur strecken</td><td>Werkzeug „Strecke zentrisch von Punkt aus“: erst die Figur anklicken, dann S, dann <i>k</i> eingeben.</td></tr>
+      <tr><td>Länge messen</td><td><code>Abstand(A,B)</code></td></tr>
+      <tr><td>Streckzentrum finden</td><td><code>Schneide(Gerade(A,A'),Gerade(B,B'))</code></td></tr>
+    </table>
+    <p class="hint">Achtung: In GeoGebra schreibst du Dezimalzahlen mit <b>Punkt</b> (<code>0.5</code>) und trennst Koordinaten mit Komma. Auf dieser Seite gibst du dagegen Kommas ein (<code>0,5</code>).</p>
+  </section>
+
+  <div id="bloecke"></div>
+
+  <section class="card" id="test">
+    <h2>Abschlusstest</h2>
+    <p>Sechs Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
+    <div class="btns"><button class="btn pri" id="testStart">Test starten</button></div>
+    <div id="testBox"></div>
+    <div id="testSum" class="testres"></div>
+  </section>
+
+  <section class="card" id="lernstand">
+    <div class="printhead"><b>Mein Lernstand</b> – Kapitel III: Ähnlichkeit (Klasse 10), Stand: <span id="lsDate"></span></div>
+    <h2>Mein Lernstand</h2>
+    <div id="lsTable" class="tscroll"></div>
+    <div class="btns">
+      <button class="btn pri" onclick="window.print()">Als PDF speichern / drucken</button>
+      <button class="btn" id="resetAll">Alles zurücksetzen</button>
+    </div>
+    <p class="hint">Tipp: Im Druckdialog „Als PDF speichern“ wählen und die Datei in deinem Notizbuch ablegen.</p>
+  </section>
+
+  <footer>Übungsmaterial für den eigenen Unterricht · Aufgaben werden zufällig erzeugt · Buchseiten beziehen sich auf Lambacher Schweizer 10 (NRW, G9)</footer>
+</main>
+
+<script>
+"use strict";
+const PREFIX="k10-aehnlich-";
+/* ================= Speicher ================= */
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}},
+  clear(){try{Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+
+/* ================= Zufall & Zahlen ================= */
+const R={int:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+  pick:a=>a[Math.floor(Math.random()*a.length)],
+  nz(a,b){let v;do{v=R.int(a,b)}while(v===0);return v},
+  sign:()=>Math.random()<.5?-1:1,
+  shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+  distinct(n,a,b,ex=[]){const s=new Set(ex),r=[];let g=0;while(r.length<n&&g++<500){const v=R.int(a,b);if(!s.has(v)){s.add(v);r.push(v)}}return r}};
+const MINUS="−";
+function rnd(x,d=6){const f=10**d;return Math.round(x*f)/f}
+function fmt(x,d=4){x=rnd(x,d);if(Object.is(x,-0))x=0;let s=String(Math.abs(x));if(s.includes("e"))s=Math.abs(x).toFixed(d);return (x<0?MINUS:"")+s.replace(".",",")}
+function toFrac(x){for(let den=1;den<=40;den++){const n=x*den;if(Math.abs(n-Math.round(n))<1e-9)return [Math.round(n),den]}return null}
+function fracHTML(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);const [n,d]=fr;return (n<0?MINUS:"")+`<span class="frac"><span>${Math.abs(n)}</span><span>${d}</span></span>`}
+function fracText(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);return (fr[0]<0?MINUS:"")+Math.abs(fr[0])+"/"+fr[1]}
+function numBoth(x){const fr=toFrac(x);if(fr&&fr[1]!==1&&fr[1]<=12){const dec=fmt(x,3);return fracHTML(x)+(String(dec).length<8?" = "+dec:" ≈ "+fmt(x,2))}return Math.abs(x-rnd(x,2))<1e-9?fmt(x):"≈ "+fmt(x,2)}
+const X="<i>x</i>";
+function f_(name="f",arg=X){return `<i>${name}</i>(${arg})`}
+function pt(name,x,y){return `${name}(${fmt(x)}&nbsp;|&nbsp;${fmt(y)})`}
+
+/* ================= Polynome ================= */
+const P={
+  trim(c){c=c.map(v=>Math.abs(v)<1e-12?0:v);while(c.length>1&&c[c.length-1]===0)c.pop();return c},
+  add(a,b){const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r[i]=(a[i]||0)+(b[i]||0);return P.trim(r)},
+  scale(a,k){return P.trim(a.map(v=>v*k))},
+  mul(a,b){const r=new Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return P.trim(r)},
+  pow(a,n){let r=[1];for(let i=0;i<n;i++)r=P.mul(r,a);return r},
+  eval(c,x){let s=0;for(let i=c.length-1;i>=0;i--)s=s*x+c[i];return s},
+  deriv(c){return P.trim(c.slice(1).map((v,i)=>v*(i+1)))},
+  mono(k,n){const c=new Array(n+1).fill(0);c[n]=k;return c},
+  neg(c){return P.scale(c,-1)},
+  compNeg(c){return P.trim(c.map((v,i)=>i%2?-v:v))},
+  shift(c,h){/* c(x-h) */let r=[0];c.forEach((v,i)=>{r=P.add(r,P.scale(P.pow([-h,1],i),v))});return r},
+  deg(c){c=P.trim(c);return c.length-1},
+  parity(c){c=P.trim(c);let ev=true,od=true;c.forEach((v,i)=>{if(v!==0){if(i%2)ev=false;else od=false}});if(ev)return "gerade";if(od)return "ungerade";return "keine"},
+  /* HTML eines Polynoms; order: Array von Exponenten (für ungeordnete Darstellung) */
+  html(c,order,v=X){c=P.trim(c);let ex=order||[...c.keys()].reverse();ex=ex.filter(i=>(c[i]||0)!==0);if(!ex.length)return "0";
+    return ex.map((i,j)=>termHTML(c[i],i,j===0,v)).join("")}
+};
+function termHTML(k,n,first,v=X){const s=k<0?(first?MINUS:" "+MINUS+" "):(first?"":" + ");const a=Math.abs(k);
+  let co=(a===1&&n>0)?"":fmt(a);let xs=n===0?"":(n===1?v:`${v}<sup>${n}</sup>`);return s+co+xs}
+/* Faktor-Darstellung */
+function linHTML(r,v=X){/* (x - r) */if(r===0)return v;return `(${v} ${r>0?MINUS:"+"} ${fmt(Math.abs(r))})`}
+
+/* ================= Term-Parser ================= */
+function parseTerm(src){
+  let s=String(src).trim().replace(/[−–]/g,"-").replace(/[·⋅×]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4").replace(/⁵/g,"^5").replace(/,/g,".").replace(/\s+/g,"").replace(/X/g,"x").replace(/:/g,"/");
+  if(!s)throw new Error("leer");
+  const toks=[];let i=0;
+  while(i<s.length){const ch=s[i];
+    if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);if((t.match(/\./g)||[]).length>1||t===".")throw new Error("Zahl");toks.push({t:"n",v:parseFloat(t)});i=j;continue}
+    if(ch==="x"){toks.push({t:"x"});i++;continue}
+    if("+-*/^()".includes(ch)){toks.push({t:ch});i++;continue}
+    throw new Error("Zeichen "+ch)}
+  let p=0;let usesX=false;
+  const peek=()=>toks[p],eat=t=>{if(!toks[p]||toks[p].t!==t)throw new Error("erwartet "+t);p++};
+  function expr(){let n=term();while(peek()&&(peek().t==="+"||peek().t==="-")){const op=toks[p++].t;const m=term();const a=n;n=op==="+"?x=>a(x)+m(x):x=>a(x)-m(x)}return n}
+  function term(){let n=unary();while(peek()){const t=peek().t;if(t==="*"||t==="/"){p++;const m=unary();const a=n;n=t==="*"?x=>a(x)*m(x):x=>a(x)/m(x)}else if(t==="n"||t==="x"||t==="("){const m=power();const a=n;n=x=>a(x)*m(x)}else break}return n}
+  function unary(){const t=peek();if(t&&t.t==="-"){p++;const m=unary();return x=>-m(x)}if(t&&t.t==="+"){p++;return unary()}return power()}
+  function power(){const b=atom();if(peek()&&peek().t==="^"){p++;const e=unary();return x=>Math.pow(b(x),e(x))}return b}
+  function atom(){const t=peek();if(!t)throw new Error("Ende");p++;
+    if(t.t==="n"){const v=t.v;return ()=>v}
+    if(t.t==="x"){usesX=true;return x=>x}
+    if(t.t==="("){const n=expr();eat(")");return n}
+    throw new Error("unerwartet "+t.t)}
+  const f=expr();if(p<toks.length)throw new Error("Rest");
+  return {f,usesX}}
+function parseNum(s){const r=parseTerm(s);if(r.usesX)throw new Error("x");const v=r.f(0);if(!isFinite(v))throw new Error("nan");return v}
+function sameFn(f,g){const xs=[-2.3,-1.1,-0.4,0,0.7,1.3,2.9,3.7];for(const x of xs){const a=f(x),b=g(x);if(!isFinite(a)||!isFinite(b))return false;if(Math.abs(a-b)>1e-6*Math.max(1,Math.abs(b)))return false}return true}
+function parseList(s){s=String(s).trim();if(/^(keine|-|—)$/i.test(s))return [];return s.split(/;|\bund\b|\|/).map(t=>t.trim()).filter(t=>t).map(parseNum)}
+
+/* ================= Graph (SVG) ================= */
+function plot(o){
+  const {xmin,xmax,ymin,ymax}=o;const W=o.w||420;const xs=o.xstep||1,ys=o.ystep||1;
+  const ux=W/(xmax-xmin);const H=Math.round(o.h||Math.min(420,Math.max(220,ux*(ymax-ymin)*(o.yscale||1))));const uy=H/(ymax-ymin);
+  const X_=x=>(x-xmin)*ux,Y_=y=>H-(y-ymin)*uy;const _ly=o.ylabEvery||o.ystep||1;const PL=Math.max(14,8+6.5*Math.max(...[ymin,ymax].map(v=>fmt(Math.round(v/_ly)*_ly).length)));const PT=o.ylab&&o.ylab.length>2?20:12;let s=`<svg class="plot" viewBox="${-PL} ${-PT} ${W+PL+16} ${H+PT+12}" width="${W+PL+16}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">`;
+  for(let x=Math.ceil(xmin/xs)*xs;x<=xmax+1e-9;x+=xs)s+=`<line x1="${X_(x)}" y1="0" x2="${X_(x)}" y2="${H}" stroke="#e3e8f0"/>`;
+  for(let y=Math.ceil(ymin/ys)*ys;y<=ymax+1e-9;y+=ys)s+=`<line x1="0" y1="${Y_(y)}" x2="${W}" y2="${Y_(y)}" stroke="#e3e8f0"/>`;
+  const x0=X_(0),y0=Y_(0);
+  s+=`<line x1="0" y1="${y0}" x2="${W+8}" y2="${y0}" stroke="#333"/><polygon points="${W+10},${y0} ${W+2},${y0-4} ${W+2},${y0+4}" fill="#333"/><text x="${(o.xlab||"x").length>2?W:W+6}" y="${y0-7}" text-anchor="${(o.xlab||"x").length>2?"end":"start"}" font-style="italic">${o.xlab||"x"}</text>`;
+  s+=`<line x1="${x0}" y1="${H}" x2="${x0}" y2="-8" stroke="#333"/><polygon points="${x0},-10 ${x0-4},-2 ${x0+4},-2" fill="#333"/><text x="${x0+6}" y="-2" font-style="italic">${o.ylab||"y"}</text>`;
+  const lx=o.xlabEvery||xs,ly=o.ylabEvery||ys;
+  for(let x=Math.ceil(xmin/lx)*lx;x<=xmax+1e-9;x+=lx){if(Math.abs(x)<1e-9)continue;s+=`<line x1="${X_(x)}" y1="${y0-3}" x2="${X_(x)}" y2="${y0+3}" stroke="#333"/><text x="${X_(x)}" y="${y0+14}" text-anchor="middle">${fmt(x)}</text>`}
+  for(let y=Math.ceil(ymin/ly)*ly;y<=ymax+1e-9;y+=ly){if(Math.abs(y)<1e-9)continue;s+=`<line x1="${x0-3}" y1="${Y_(y)}" x2="${x0+3}" y2="${Y_(y)}" stroke="#333"/><text x="${x0-5}" y="${Y_(y)+4}" text-anchor="end">${fmt(y)}</text>`}
+  s+=`<text x="${x0-5}" y="${y0+14}" text-anchor="end">0</text>`;
+  s+=`<defs><clipPath id="cp${o.id||""}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+  (o.fns||[]).forEach(fn=>{let d="";let pen=false;const N=400;for(let i=0;i<=N;i++){const x=xmin+(xmax-xmin)*i/N;const y=fn.f(x);if(!isFinite(y)||y>ymax+50||y<ymin-50){pen=false;continue}d+=(pen?"L":"M")+X_(x).toFixed(1)+","+Y_(y).toFixed(1);pen=true}
+    s+=`<path d="${d}" fill="none" stroke="${fn.color||"#1f6fd1"}" stroke-width="2.2" clip-path="url(#cp${o.id||""})"/>`;
+    if(fn.label){const lxp=fn.lx??xmax-0.4;s+=`<text x="${X_(lxp)}" y="${Y_(fn.ly??fn.f(lxp))-6}" fill="${fn.color||"#1f6fd1"}" font-style="italic" font-size="13">${fn.label}</text>`}});
+  (o.lines||[]).forEach(l=>{s+=`<line x1="${X_(l[0])}" y1="${Y_(l[1])}" x2="${X_(l[2])}" y2="${Y_(l[3])}" stroke="${l[4]||"#e07b00"}" stroke-width="1.8" clip-path="url(#cp${o.id||""})"/>`});
+  (o.points||[]).forEach(q=>{s+=`<circle cx="${X_(q.x)}" cy="${Y_(q.y)}" r="3.5" fill="${q.color||"#c0392b"}"/>`;if(q.label)s+=`<text x="${X_(q.x)+(q.dx??6)}" y="${Y_(q.y)+(q.dy??-6)}" fill="${q.color||"#c0392b"}" font-size="12">${q.label}</text>`});
+  return s+"</svg>"}
+let plotId=0;
+
+/* ===== UNTERRICHTSSTAND: hier eintragen, bis zu welchem Checklistenpunkt ihr im Unterricht seid =====
+   bis: id des letzten behandelten Punkts (zeichnen, punkt, ablesen, umf, auf, anw) – oder "" für keine Markierung */
+const STAND={bis:"",datum:"",hinweis:""};
+
+/* ================= Hilfen für quadratische Funktionen (Klasse 9) ================= */
+function aHTML(a){if(a===1)return "";if(a===-1)return MINUS;return fmt(a)}
+/* Scheitelpunktform a · (x − d)² + e */
+function spfHTML(a,d,e,v=X){let s;
+  if(d===0)s=aHTML(a)+v+"<sup>2</sup>";
+  else{const inner=`(${v} ${d>0?MINUS:"+"} ${fmt(Math.abs(d))})<sup>2</sup>`;s=(a===1?"":a===-1?MINUS:fmt(a)+" · ")+inner}
+  if(e>0)s+=" + "+fmt(e);else if(e<0)s+=" "+MINUS+" "+fmt(-e);return s}
+function spfEq(a,d,e,name="f"){return `${f_(name)} = ${spfHTML(a,d,e)}`}
+function normHTML(a,b,c,v=X){return P.html([c,b,a],null,v)}
+function normEq(a,b,c,name="f"){return `${f_(name)} = ${normHTML(a,b,c)}`}
+function spfFn(a,d,e){return x=>a*(x-d)*(x-d)+e}
+function spfToNorm(a,d,e){return [a,rnd(-2*a*d),rnd(a*d*d+e)]}
+function par(x){return x<0?"("+fmt(x)+")":fmt(x)}
+/* Parabeln zeichnen */
+function parPlot(list,opt={}){const w=opt.win||{xmin:-6,xmax:6,ymin:-6,ymax:6};
+  const cols=["#1f6fd1","#c0392b","#2e8b57"];const fns=[];
+  if(opt.normal)fns.push({f:x=>x*x,color:"#a7b1c2"});
+  list.forEach((p,i)=>fns.push({f:spfFn(p.a,p.d,p.e),color:p.color||cols[i],label:p.label,lx:p.lx,ly:p.ly}));
+  return plot({...w,w:opt.w||330,h:opt.h||330,fns,points:opt.points||[],lines:opt.segs||[],id:++plotId})}
+/* Quadratische Ergänzung als Rechenweg (Normalform -> Scheitelpunktform) */
+function qeSteps1(d,e){const [,b,c]=spfToNorm(1,d,e);const h=rnd(b/2);const H=fmt(Math.abs(h)),Q=fmt(h*h);
+  const cTxt=c===0?"":(c>0?" + "+fmt(c):" "+MINUS+" "+fmt(-c));const bx=`${b<0?MINUS:"+"} ${fmt(Math.abs(b))}${X}`;
+  return `${normEq(1,b,c)}<br>`
+   +`= (${X}<sup>2</sup> ${bx} + ${Q}) ${MINUS} ${Q}${cTxt} &nbsp;(halbieren und quadrieren: ${fmt(Math.abs(b))} : 2 = ${H}, ${H}<sup>2</sup> = ${Q}; + ${Q} ${MINUS} ${Q} ist „Null“)<br>`
+   +`= (${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${MINUS} ${Q}${cTxt} &nbsp;(faktorisieren mit der binomischen Formel)<br>`
+   +`= ${spfHTML(1,d,e)}. &nbsp;Scheitelpunkt ${pt("S",d,e)}.`}
+function qeSteps(a,d,e){if(a===1)return qeSteps1(d,e);const [,b,c]=spfToNorm(a,d,e);const p=rnd(b/a);const h=rnd(p/2);const H=fmt(Math.abs(h)),Q=fmt(h*h);
+  const cTxt=c===0?"":(c>0?" + "+fmt(c):" "+MINUS+" "+fmt(-c));const L=`${aHTML(a)}${a===-1?"":" · "}`;
+  const inner=`${X}<sup>2</sup> ${p<0?MINUS:"+"} ${fmt(Math.abs(p))}${X}`;const k=rnd(-a*h*h);
+  return `${normEq(a,b,c)}<br>`
+   +`= ${L}[${inner}]${cTxt} &nbsp;(${fmt(a)} ausklammern)<br>`
+   +`= ${L}[(${inner} + ${Q}) ${MINUS} ${Q}]${cTxt} &nbsp;(halbieren und quadrieren: ${H}<sup>2</sup> = ${Q})<br>`
+   +`= ${L}[(${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${MINUS} ${Q}]${cTxt} &nbsp;(faktorisieren)<br>`
+   +`= ${L}(${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${k<0?MINUS:"+"} ${fmt(Math.abs(k))}${cTxt} &nbsp;(äußere Klammer auflösen: ${fmt(a)} · (${MINUS}${Q}) = ${fmt(k)})<br>`
+   +`= ${spfHTML(a,d,e)}. &nbsp;Scheitelpunkt ${pt("S",d,e)}.`}
+/* Normalform aus Scheitelpunktform: Rechenweg */
+function ausmultSteps(a,d,e){const [,b,c]=spfToNorm(a,d,e);
+  const L=a===1?"":(a===-1?MINUS:fmt(a)+" · ");const eTxt=e===0?"":(e>0?" + "+fmt(e):" "+MINUS+" "+fmt(-e));
+  return `${spfEq(a,d,e)}<br>= ${L}(${X}<sup>2</sup> ${d>0?MINUS:"+"} ${fmt(Math.abs(2*d))}${X} + ${fmt(d*d)})${eTxt} &nbsp;(binomische Formel)<br>= ${normHTML(a,b,rnd(a*d*d))}${eTxt} &nbsp;(ausmultiplizieren)<br>= ${normHTML(a,b,c)}.`}
+const GG="💻 <b>GeoGebra:</b> ";
+function ggNum(x){return String(rnd(x))}
+function ggSPF(a,d,e){let s=(a===1?"":a===-1?"-":ggNum(a))+(d===0?"x^2":`(x${d>0?"-":"+"}${ggNum(Math.abs(d))})^2`);if(e)s+=(e>0?"+":"-")+ggNum(Math.abs(e));return s}
+
+/* ================= Aufgaben: Quadratische Funktionen (Klasse 9) ================= */
+/* ================= Hilfen für die Übungen ================= */
+const FR=(n,d)=>`<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const V=s=>`<i>${s}</i>`;
+const ST=s=>`<span style="text-decoration:overline">${s}</span>`;
+const mc=(label,right,wrongs)=>({type:"choice",label,options:R.shuffle([right,...new Set(wrongs.filter(w=>w!==right))]),ansText:right});
+const sel=(label,options,right)=>({type:"select",label,options,ansText:right});
+const num=(label,ans,unit,tol=1e-6)=>({type:"num",label,ans,unit,tol});
+const pkt=(label,p)=>({type:"point",label,ans:p.map(v=>rnd(v)),tol:1e-6});
+const svg=(w,h,inner)=>`<svg class="plot" viewBox="0 0 ${w} ${h}" width="${w}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13">${inner}</svg>`;
+const T=(x,y,t,a="middle",c="#1d2330")=>`<text x="${rnd(x,1)}" y="${rnd(y,1)}" text-anchor="${a}" fill="${c}">${String(t).replace(/<i>/g,'<tspan font-style="italic">').replace(/<\/i>/g,"</tspan>")}</text>`;
+/* „= Wert“, wenn er genau ist, sonst „≈ gerundet“ */
+const ca=(x,d)=>(Math.abs(x-rnd(x,d))<1e-9?"= ":"≈ ")+fmt(x,d);
+const BL="#1f4e8c",OR="#c2570c";
+/* Punkt P am Zentrum S mit k strecken */
+const streck=(S,k,P)=>[rnd(S[0]+k*(P[0]-S[0])),rnd(S[1]+k*(P[1]-S[1]))];
+/* Koordinatensystem mit Figuren: polys = [{p:[[x,y],…],n:["A",…],c:Farbe,t:Text in der Mitte}], S, strahlen */
+function gitter(o){const alle=[[0,0],...(o.S?[o.S]:[]),...(o.extra||[]),...o.polys.flatMap(q=>q.p)];const f=(g,i)=>g(...alle.map(p=>p[i]));
+  const x0=Math.floor(f(Math.min,0))-1,x1=Math.ceil(f(Math.max,0))+1,y0=Math.floor(f(Math.min,1))-1,y1=Math.ceil(f(Math.max,1))+1;
+  const u=Math.min(30,Math.floor(400/(x1-x0)),Math.floor(380/(y1-y0))),W=(x1-x0)*u,H=(y1-y0)*u;const X_=x=>rnd((x-x0)*u+14,1),Y_=y=>rnd((y1-y)*u+14,1);let s="";
+  const st=u<18?2:1;
+  for(let x=x0;x<=x1;x++){s+=`<line x1="${X_(x)}" y1="14" x2="${X_(x)}" y2="${H+14}" stroke="#dfe4ec"/>`;if(x&&x%st===0&&x<x1)s+=`<text x="${X_(x)}" y="${Y_(0)+13}" text-anchor="middle" font-size="10" fill="#5b6573">${fmt(x)}</text>`}
+  for(let y=y0;y<=y1;y++){s+=`<line x1="14" y1="${Y_(y)}" x2="${W+14}" y2="${Y_(y)}" stroke="#dfe4ec"/>`;if(y&&y%st===0&&y<y1)s+=`<text x="${X_(0)-4}" y="${Y_(y)+4}" text-anchor="end" font-size="10" fill="#5b6573">${fmt(y)}</text>`}
+  s+=`<path d="M14 ${Y_(0)} H${W+20} m-6 -3 l6 3 l-6 3 M${X_(0)} ${H+14} V6 m-3 6 l3 -6 l3 6" fill="none" stroke="#333" stroke-width="1.3"/>${T(W+22,Y_(0)-6,V("x"),"end")}${T(X_(0)+9,13,V("y"),"start")}`;
+  if(o.S&&o.strahlen)o.strahlen.forEach(p=>s+=`<line x1="${X_(o.S[0])}" y1="${Y_(o.S[1])}" x2="${X_(p[0])}" y2="${Y_(p[1])}" stroke="#7a8597" stroke-dasharray="4 3"/>`);
+  o.polys.forEach(q=>{const c=q.c||BL,m=[0,1].map(i=>q.p.reduce((a,p)=>a+p[i],0)/q.p.length);
+    s+=`<path d="M${q.p.map(p=>X_(p[0])+" "+Y_(p[1])).join(" L")} Z" fill="${c}" fill-opacity=".14" stroke="${c}" stroke-width="2"/>`;
+    if(q.t)s+=T(X_(m[0]),Y_(m[1])+5,`${q.t}`,"middle",c);
+    (q.n||[]).forEach((n,i)=>{const dx=X_(q.p[i][0])-X_(m[0]),dy=Y_(q.p[i][1])-Y_(m[1]),l=Math.hypot(dx,dy)||1;s+=T(X_(q.p[i][0])+dx/l*12,Y_(q.p[i][1])+dy/l*12+4,n,"middle",c)})});
+  if(o.S)s+=`<path d="M${X_(o.S[0])-4} ${Y_(o.S[1])-4} l8 8 m0 -8 l-8 8" stroke="#c0392b" stroke-width="2"/>${T(X_(o.S[0])-8,Y_(o.S[1])-7,"S","end","#c0392b")}`;
+  return svg(W+28,H+28,s)}
+const weg=(dx,dy)=>{const a=[];if(dx)a.push(`${fmt(Math.abs(dx))} nach ${dx>0?"rechts":"links"}`);if(dy)a.push(`${fmt(Math.abs(dy))} nach ${dy>0?"oben":"unten"}`);return a.join(", ")||"kein Weg"};
+const ABC=["A","B","C"],ABCs=["A′","B′","C′"];
+/* zufälliges Dreieck, Zentrum und Bild, alles im Fenster mit halben Einheiten */
+function streckBild(ks,lo,hi){for(;;){const k=R.pick(ks),S=[R.int(lo,hi),R.int(lo,hi)],p=[0,1,2].map(()=>[R.int(lo,hi),R.int(lo,hi)]);
+  const fl=Math.abs((p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[2][0]-p[0][0])*(p[1][1]-p[0][1]))/2;if(fl<1.5||fl>9)continue;
+  if(p.some(q=>q[0]===S[0]&&q[1]===S[1]))continue;const b=p.map(q=>streck(S,k,q));
+  if(b.flat().some(v=>v<lo-1||v>hi+1||rnd(v*2)%1!==0))continue;
+  const ec=[...p,...b];if(new Set(ec.map(String)).size<6)continue;return{k,S,p,b,fl}}}
+const streckSol=(S,k,p,b,n=ABC)=>p.map((q,i)=>`Von S nach ${n[i]}: ${weg(q[0]-S[0],q[1]-S[1])}. Mal ${par(k)}: ${weg(b[i][0]-S[0],b[i][1]-S[1])} → ${pt(n[i]+"′",...b[i])}`).join("<br>");
+
+const EX={};
+EX.str={title:"Figuren zentrisch strecken",gen(lv){
+  if(lv==="s"&&Math.random()<.5){const {k,S,p,b,fl}=streckBild([-1.5,-2,-3,1.5,2.5],-6,6);
+    if(Math.random()<.5)return{q:`Bei einer zentrischen Streckung mit dem Zentrum ${pt("S",...S)} und dem Streckfaktor <i>k</i> = ${fmt(k)} ist ${pt("A′",...b[0])} das Bild von A und ${pt("B′",...b[1])} das Bild von B. Bestimme die <b>ursprünglichen</b> Punkte.`,fields:[pkt("A",p[0]),pkt("B",p[1])],
+      tip:"Gehe rückwärts: Teile den Weg von S zum Bildpunkt durch <i>k</i>. Bei negativem <i>k</i> dreht sich die Richtung um.",sol:[0,1].map(i=>`Von S nach ${ABCs[i]}: ${weg(b[i][0]-S[0],b[i][1]-S[1])}. Geteilt durch ${par(k)}: ${weg(p[i][0]-S[0],p[i][1]-S[1])} → ${pt(ABC[i],...p[i])}`).join("<br>")};
+    return{q:`Das Dreieck ABC mit ${p.map((q,i)=>pt(ABC[i],...q)).join(", ")} hat den Flächeninhalt ${fmt(fl)} cm². Es wird am Zentrum ${pt("S",...S)} mit <i>k</i> = ${fmt(k)} gestreckt (1 Einheit = 1 cm).`,fields:[pkt("A′",b[0]),pkt("C′",b[2]),num("Flächeninhalt des Bilddreiecks:",rnd(fl*k*k),"cm²",.051)],
+      tip:"Für den Flächeninhalt gilt <i>A</i>′ = <i>k</i><sup>2</sup> · <i>A</i>. Das Quadrat ist immer positiv.",sol:streckSol(S,k,[p[0],p[2]],[b[0],b[2]],["A","C"])+`<br><i>A</i>′ = ${par(k)}<sup>2</sup> · ${fmt(fl)} = ${fmt(k*k)} · ${fmt(fl)} = ${fmt(fl*k*k)} cm²`}}
+  const {k,S,p,b}=lv==="l"?streckBild([2,3,.5],0,10):lv==="m"?streckBild([1.5,2.5,.5,-1,-2],-5,6):streckBild([-1.5,-.5,-2.5],-7,7);
+  const zeig=lv!=="s";
+  return{q:`Strecke das Dreieck ABC am Zentrum ${pt("S",...S)} mit dem Streckfaktor <i>k</i> = ${fmt(k)}. ${zeig?"Gib die Bildpunkte an.":`Gegeben sind ${p.map((q,i)=>pt(ABC[i],...q)).join(", ")}. Zeichne im Heft und gib die Bildpunkte an.`}${zeig?gitter({S,polys:[{p,n:ABC}]}):""}`,
+    fields:p.map((q,i)=>pkt(ABCs[i],b[i])),
+    tip:k<0?"Bei negativem Streckfaktor liegt das Bild auf der <b>anderen Seite</b> von S. Zähle den Weg von S zum Punkt, nimm ihn mal |<i>k</i>| und geh in die Gegenrichtung.":"Zähle die Kästchen von S zum Punkt (rechts/links und oben/unten). Nimm beide Zahlen mal <i>k</i> und geh wieder <b>von S</b> aus los.",
+    sol:streckSol(S,k,p,b)+gitter({S,polys:[{p,n:ABC},{p:b,n:ABCs,c:OR}],strahlen:[...p,...b]})}}};
+
+EX.zen={title:"Streckzentrum und Streckfaktor bestimmen",gen(lv){
+  const lesen=(S,k,p,b)=>`Die Geraden durch A und A′, B und B′, C und C′ schneiden sich in ${pt("S",...S)}. Von S nach A: ${weg(p[0][0]-S[0],p[0][1]-S[1])}. Von S nach A′: ${weg(b[0][0]-S[0],b[0][1]-S[1])}. Also <i>k</i> = ${fmt(k)}.`;
+  if(lv==="l"){const {k,S,p,b}=streckBild([2,3,.5,1.5,-1,-2],0,11);const art=k<0?"S liegt zwischen Figur und Bild":Math.abs(k)>1?"Das Bild ist vergrößert":"Das Bild ist verkleinert";
+    return{q:`Das orange Dreieck A′B′C′ ist durch eine zentrische Streckung am Zentrum S aus dem blauen Dreieck ABC entstanden.${gitter({S,polys:[{p,n:ABC},{p:b,n:ABCs,c:OR}],strahlen:[...p,...b]})}`,
+      fields:[num("Streckfaktor <i>k</i> =",k,""),mc("Woran erkennst du die Art der Streckung?",k<0?`${art}, also ist k negativ.`:`${art} und liegt auf derselben Seite von S, also ist k ${k>1?"größer als 1":"zwischen 0 und 1"}.`,["S liegt zwischen Figur und Bild, also ist k negativ.","Das Bild ist vergrößert und liegt auf derselben Seite von S, also ist k größer als 1.","Das Bild ist verkleinert und liegt auf derselben Seite von S, also ist k zwischen 0 und 1."])],
+      tip:"Vergleiche den Weg von S nach A′ mit dem Weg von S nach A. Achte darauf, ob beide in dieselbe Richtung gehen.",sol:lesen(S,k,p,b)}}
+  if(lv==="m"||Math.random()<.4){const {k,S,p,b}=lv==="m"?streckBild([2,3,.5,1.5],0,11):streckBild([-1,-2,-.5,-1.5,2.5],-6,6);
+    const bild=lv==="m";return{q:`Das Dreieck A′B′C′ ist durch eine zentrische Streckung aus dem Dreieck ABC entstanden. ${bild?"Bestimme Streckzentrum und Streckfaktor."+gitter({polys:[{p,n:ABC},{p:b,n:ABCs,c:OR}],extra:[S]}):`Gegeben sind ${p.map((q,i)=>pt(ABC[i],...q)).join(", ")} und ${b.map((q,i)=>pt(ABCs[i],...q)).join(", ")}. Zeichne im Heft und bestimme Streckzentrum und Streckfaktor.`}`,
+      fields:[pkt("S",S),num("<i>k</i> =",k,"")],tip:"Zeichne Geraden durch Punkt und Bildpunkt (A und A′, B und B′). Ihr Schnittpunkt ist S. Danach: <i>k</i> = "+ST("SA′")+" : "+ST("SA")+", bei Gegenrichtung mit Minus.",sol:lesen(S,k,p,b)+(bild?"":gitter({S,polys:[{p,n:ABC},{p:b,n:ABCs,c:OR}],strahlen:[...p,...b]}))}}
+  /* Kann es eine zentrische Streckung sein? */
+  const par_="Nein, denn entsprechende Seiten sind nicht parallel.",ver="Nein, denn die Seiten werden unterschiedlich stark gestreckt.";
+  const ja=k=>`Ja, mit k = ${fmt(k)}.`;const fall=R.int(0,2);let p,b,r,w,s,n=["A","B","C","D"];
+  const a=R.int(1,3),h=R.pick([1,2,3].filter(v=>v!==a)),x=R.int(1,3),y=R.int(1,3);
+  if(fall===0){const k=R.pick([2,3]),k2=k===2?3:2,x2=x+a+R.int(1,2),y2=y+R.int(0,2);p=[[x,y],[x+a,y],[x+a,y+h],[x,y+h]];b=[[x2,y2],[x2+k*a,y2],[x2+k*a,y2+k2*h],[x2,y2+k2*h]];r=ver;w=[ja(k),ja(k2),par_];s=`Breite: ${k*a} : ${a} = ${k}, Höhe: ${k2*h} : ${h} = ${k2}. Bei einer zentrischen Streckung müssten beide Verhältnisse gleich sein. Parallel sind die Seiten hier.`}
+  else if(fall===1){const k=2,x2=x+a+h*k+R.int(1,2),y2=y;n=ABC;p=[[x,y],[x+a,y],[x,y+h]];b=[[x2,y2],[x2,y2+k*a],[x2-k*h,y2]];r=par_;w=[ja(2),ja(-2),ver];s=`Alle Seiten sind zwar doppelt so lang, aber die Figur ist zusätzlich gedreht: ${ST("AB")} liegt waagerecht, ${ST("A′B′")} senkrecht. Die Dreiecke sind ähnlich, aber nicht durch eine zentrische Streckung allein entstanden.`}
+  else{const k=R.pick([2,-2,-1]);const q=streckBild([k],0,11);n=ABC;p=q.p;b=q.b;r=ja(k);w=[ja(-k),par_,ver];s=lesen(q.S,k,p,b)}
+  return{q:`Kann das orange Bild durch <b>eine</b> zentrische Streckung aus der blauen Figur entstanden sein? Entsprechende Ecken haben denselben Buchstaben.${gitter({polys:[{p,n},{p:b,n:n.map(v=>v+"′"),c:OR}]})}`,fields:[mc("Entscheide und begründe:",r,w)],
+    tip:"Prüfe zwei Dinge: Sind entsprechende Seiten parallel? Und werden alle Seiten mit demselben Faktor gestreckt?",sol:`${r} ${s}`}}};
+
+const rechtecke=(a,b,c,d)=>{const f=150/Math.max(a,c,b,d);const k=(x,w,h,t1,t2,col)=>`<rect x="${x}" y="${170-h*f}" width="${rnd(w*f,1)}" height="${rnd(h*f,1)}" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="2"/>${T(x+w*f/2,186,t1)}${T(x+w*f+6,170-h*f/2+4,t2,"start")}`;
+  const o=rnd(Math.max(b,d)*f,0),y0=170-o-12;return `<svg class="plot" viewBox="0 ${y0} 400 ${195-y0}" width="400" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13">`+(k(10,a,b,fmt(a)+" cm",fmt(b)+" cm",BL)+k(a*f+85,c,d,fmt(c)+" cm",fmt(d)+" cm",OR))+"</svg>"};
+const AUS=[
+ ["Alle Quadrate sind zueinander ähnlich.","Stimmt, denn alle Winkel sind 90° und alle Seiten eines Quadrats sind gleich lang, also passt immer ein Faktor.",["Stimmt nicht, denn Quadrate können verschieden groß sein.","Stimmt nicht, denn ein Quadrat kann gedreht liegen."],"Größe und Lage spielen bei der Ähnlichkeit keine Rolle."],
+ ["Alle Rechtecke sind zueinander ähnlich.","Stimmt nicht, zum Beispiel sind 2 cm × 4 cm und 3 cm × 4 cm nicht ähnlich.",["Stimmt, denn alle Rechtecke haben vier rechte Winkel.","Stimmt nicht, zum Beispiel sind 2 cm × 4 cm und 3 cm × 6 cm nicht ähnlich."],"3 : 2 = 1,5, aber 4 : 4 = 1. Gleiche Winkel reichen nur bei Dreiecken."],
+ ["Alle gleichseitigen Dreiecke sind zueinander ähnlich.","Stimmt, denn sie haben alle drei Winkel von 60°.",["Stimmt nicht, denn die Seiten sind verschieden lang.","Stimmt, denn alle Dreiecke sind ähnlich."],"Dreiecke mit gleichen Winkeln sind immer ähnlich."],
+ ["Kongruente Figuren sind auch ähnlich.","Stimmt, denn kongruente Figuren passen mit dem Streckfaktor 1 aufeinander.",["Stimmt nicht, denn ähnliche Figuren müssen verschieden groß sein.","Stimmt nicht, denn kongruent und ähnlich sind Gegenteile."],"Kongruenz ist der Sonderfall <i>k</i> = 1."],
+ ["Zwei Vierecke mit gleichen Winkeln sind immer ähnlich.","Stimmt nicht: Quadrat und längliches Rechteck haben gleiche Winkel, aber andere Seitenverhältnisse.",["Stimmt, denn gleiche Winkel genügen bei jeder Figur.","Stimmt nicht, denn Vierecke können nie ähnlich sein."],"Bei Vierecken müssen Winkel <b>und</b> Seitenverhältnisse passen."],
+ ["Verdoppelt man alle Seiten einer Figur, verdoppelt sich auch ihr Flächeninhalt.","Stimmt nicht, denn der Flächeninhalt wird 2² = 4-mal so groß.",["Stimmt, denn alles wird mit demselben Faktor multipliziert.","Stimmt nicht, denn der Flächeninhalt wird 8-mal so groß."],"<i>A</i>′ = <i>k</i><sup>2</sup> · <i>A</i>."],
+ ["Alle rechtwinkligen Dreiecke sind zueinander ähnlich.","Stimmt nicht, denn die beiden anderen Winkel können verschieden sein, z. B. 30° und 60° oder 45° und 45°.",["Stimmt, denn sie haben alle einen Winkel von 90°.","Stimmt nicht, denn dazu müssten sie gleich groß sein."],"Es müssen zwei Winkel übereinstimmen, einer genügt nicht."],
+ ["Bei einer zentrischen Streckung mit k = −3 werden die Winkel dreimal so groß.","Stimmt nicht, denn bei einer zentrischen Streckung bleiben alle Winkel gleich groß.",["Stimmt, denn alle Größen werden mit dem Betrag von k multipliziert.","Stimmt nicht, denn die Winkel werden negativ."],"Nur Längen ändern sich mit |<i>k</i>|, Flächeninhalte mit <i>k</i><sup>2</sup>."]];
+let ausAlt=-1;
+EX.aeh={title:"Figuren auf Ähnlichkeit untersuchen",gen(lv){
+  if(lv==="l"){const a=R.int(2,8),b=R.pick([2,3,4,5,6,7].filter(v=>v!==a)),k=R.pick([1.5,2,2.5,.5]);const gut=Math.random()<.5;const c=k*a,k2=gut?k:R.pick([1.5,2,2.5,.5].filter(v=>v!==k)),d=k2*b;
+    return{q:`Untersuche, ob die beiden Rechtecke ähnlich sind. Vergleiche Länge mit Länge und Höhe mit Höhe.${rechtecke(a,b,c,d)}`,fields:[num("untere Seiten (orange : blau) =",k,""),num("rechte Seiten (orange : blau) =",k2,""),sel("Die Rechtecke sind",["ähnlich","nicht ähnlich"],gut?"ähnlich":"nicht ähnlich")],
+      tip:"Die Winkel sind alle 90°. Es kommt also nur darauf an, ob beide Seitenverhältnisse gleich sind.",sol:`${fmt(c)} : ${fmt(a)} = ${fmt(k)} und ${fmt(d)} : ${fmt(b)} = ${fmt(k2)}. ${gut?"Beide Verhältnisse sind gleich, also sind die Rechtecke ähnlich.":"Die Verhältnisse sind verschieden, also sind die Rechtecke nicht ähnlich."}`}}
+  if(lv==="m"){const art=R.int(0,2);
+    if(art===0){const [a,b]=R.pick([[15,10],[13,9],[18,13],[10,8]]),k=R.pick([2,2.5,3,4,5]);return{q:`Ein Foto ist ${a} cm breit und ${b} cm hoch. Es soll ohne Verzerrung vergrößert werden, sodass es ${fmt(a*k)} cm breit ist.`,fields:[num("Vergrößerungsfaktor <i>k</i> =",k,""),num("neue Höhe:",b*k,"cm"),num("Die Fläche wird",k*k,"-mal so groß.")],tip:"Neue Breite durch alte Breite ergibt den Faktor. Alle Längen werden mit <i>k</i> multipliziert, Flächen mit <i>k</i><sup>2</sup>.",sol:`<i>k</i> = ${fmt(a*k)} : ${a} = ${fmt(k)}. Höhe: ${fmt(k)} · ${b} = ${fmt(b*k)} cm. Fläche: ${fmt(k)}<sup>2</sup> = ${fmt(k*k)}.`}}
+    if(art===1){const m=R.pick([10000,20000,25000,50000]),c=R.int(3,12),w=c*m/100;const c2=R.int(3,9),w2=c2*m/100000;return{q:`Eine Wanderkarte hat den Maßstab 1 : ${m.toLocaleString("de-DE").replace(".","\u202f")}.`,fields:[num(`${c} cm auf der Karte sind in Wirklichkeit`,w,"m"),num(`${fmt(w2)} km in Wirklichkeit sind auf der Karte`,c2,"cm")],tip:"1 cm auf der Karte entspricht der hinteren Zahl in cm. 100 cm = 1 m, 1000 m = 1 km.",sol:`${c} · ${m.toLocaleString("de-DE").replace(".","\u202f")} cm = ${fmt(w)} m. Zurück: ${fmt(w2)} km = ${fmt(w2*1000)} m, geteilt durch ${fmt(m/100)} m je cm = ${c2} cm.`}}
+    const s=R.shuffle([3,4,5,6,7,8]).slice(0,4),k=R.pick([.5,1.5,2.5,1.2]);const i=0;return{q:`Die Vierecke ABCD und A′B′C′D′ sind ähnlich. ABCD hat die Seiten ${ST("AB")} = ${s[0]} cm, ${ST("BC")} = ${s[1]} cm, ${ST("CD")} = ${s[2]} cm und ${ST("DA")} = ${s[3]} cm. Außerdem ist ${ST("A′B′")} = ${fmt(s[0]*k)} cm.`,fields:[num("<i>k</i> =",k,""),num(ST("B′C′")+" =",rnd(s[1]*k),"cm"),num(ST("C′D′")+" =",rnd(s[2]*k),"cm"),num(ST("D′A′")+" =",rnd(s[3]*k),"cm")],tip:"Bestimme zuerst <i>k</i> aus dem Seitenpaar, bei dem beide Längen bekannt sind.",sol:`<i>k</i> = ${fmt(s[0]*k)} : ${s[0]} = ${fmt(k)}. Alle anderen Seiten mal ${fmt(k)}: ${s.slice(1).map(v=>fmt(v*k)+" cm").join(", ")}.`}}
+  if(Math.random()<.35){const k=R.pick([1.5,2,2.5,3,4]),a=R.int(3,9),A=R.int(4,20);return{q:`Zwei Figuren sind ähnlich. Eine Seite der kleinen Figur ist ${a} cm lang, ihr Flächeninhalt ist ${A} cm². Die große Figur hat den Flächeninhalt ${fmt(A*k*k)} cm².`,fields:[num("Streckfaktor <i>k</i> (positiv) =",k,""),num("entsprechende Seite der großen Figur:",a*k,"cm")],tip:"<i>A</i>′ = <i>k</i><sup>2</sup> · <i>A</i>. Berechne zuerst <i>k</i><sup>2</sup> und ziehe dann die Wurzel.",sol:`<i>k</i><sup>2</sup> = ${fmt(A*k*k)} : ${A} = ${fmt(k*k)}, also <i>k</i> = ${fmt(k)}. Seite: ${fmt(k)} · ${a} = ${fmt(a*k)} cm.`}}
+  let i;do i=R.int(0,AUS.length-1);while(i===ausAlt);ausAlt=i;const [q,r,w,s]=AUS[i];
+  return{q:`„${q}“<p class="hint">Überlege dir zuerst selbst eine Begründung oder ein Gegenbeispiel.</p>`,fields:[mc("Welche Antwort ist richtig begründet?",r,w)],tip:"Zum Widerlegen genügt ein einziges Gegenbeispiel. Prüfe Winkel und Seitenverhältnisse.",sol:`${r} ${s}`}}};
+
+/* zwei ähnliche Dreiecke nebeneinander */
+function zweiDreiecke(a,b,c,k,l1,l2){const m=Math.max(1,k),f=Math.min(155/(c*m),130/(m*Math.min(a,b)));const xc=(b*b+c*c-a*a)/(2*c),yc=Math.sqrt(b*b-xc*xc);
+  const d=(x,s,l,n,col)=>{const A=[x,165],B=[x+c*s,165],C=[x+xc*s,165-yc*s];return `<path d="M${A} L${B} L${C} Z" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="2"/>${T((A[0]+B[0])/2,181,l[2])}${T((B[0]+C[0])/2+6,(B[1]+C[1])/2-3,l[0],"start")}${T((A[0]+C[0])/2-6,(A[1]+C[1])/2-3,l[1],"end")}${T(A[0]-7,172,n[0],"end")}${T(B[0]+7,172,n[1],"start")}${T(C[0],C[1]-6,n[2])}`};
+  const w1=c*f;const y0=Math.floor(165-yc*f*m-24);return `<svg class="plot" viewBox="0 ${y0} ${rnd(w1*(1+k)+215,0)} ${190-y0}" width="${rnd(w1*(1+k)+215,0)}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13">`+d(65,f,l1,ABC,BL)+d(65+w1+110,f*k,l2,ABCs,OR)+"</svg>"}
+const TRIP=[[6,8,10],[9,12,15],[12,16,20],[15,20,25],[8,6,10],[12,9,15],[16,12,20],[20,15,25]];
+EX.dre={title:"Ähnliche Dreiecke: prüfen, rechnen, begründen",gen(lv){
+  if(lv==="l"){const a=R.int(30,80),b=R.int(35,170-a-15),g=180-a-b;if(new Set([a,b,g]).size<3)return EX.dre.gen(lv);const gut=Math.random()<.55;const x=gut?g:g+R.pick([-5,5,8,-8]);const g2=180-b-x;
+    if(!gut&&[a,b,g].includes(x))return EX.dre.gen(lv);
+    return{q:`Dreieck 1 hat die Winkel ${a}° und ${b}°. Dreieck 2 hat die Winkel ${x}° und ${b}°. Untersuche, ob die Dreiecke ähnlich sind.`,fields:[num("dritter Winkel in Dreieck 1:",g,"°"),num("dritter Winkel in Dreieck 2:",g2,"°"),sel("Die Dreiecke sind",["ähnlich","nicht ähnlich"],gut?"ähnlich":"nicht ähnlich")],tip:"Die Winkelsumme im Dreieck ist 180°. Stimmen zwei Dreiecke in zwei Winkeln überein (dann auch im dritten), sind sie ähnlich.",
+      sol:`Dreieck 1: 180° ${MINUS} ${a}° ${MINUS} ${b}° = ${g}°. Dreieck 2: 180° ${MINUS} ${x}° ${MINUS} ${b}° = ${g2}°. ${gut?"Beide Dreiecke haben dieselben drei Winkel, also sind sie ähnlich.":"Die Winkel stimmen nicht überein, also sind die Dreiecke nicht ähnlich."}`}}
+  if(lv==="m"){const [a,b,c]=R.pick([[4,5,7],[5,4,6],[6,5,8],[5,6,8],[7,6,10],[8,7,10],[6,8,9]]),k=R.pick([.5,1.5,1.2,2,.8]);const v=R.int(0,2),o=[a,b,c],nm=["a","b","c"];const l2=o.map((s,i)=>i===v?fmt(s*k)+" cm":V(nm[i]+"′"));
+    return{q:`Die Dreiecke ABC und A′B′C′ sind ähnlich. Berechne die fehlenden Seitenlängen.${zweiDreiecke(a,b,c,k,o.map(s=>s+" cm"),l2)}`,fields:[num("<i>k</i> =",k,""),...o.map((s,i)=>i===v?null:num(V(nm[i]+"′")+" =",rnd(s*k),"cm")).filter(Boolean)],tip:"Suche das Seitenpaar, bei dem beide Längen bekannt sind: Bild durch Original ergibt <i>k</i>.",sol:`<i>k</i> = ${fmt(o[v]*k)} : ${o[v]} = ${fmt(k)}. ${o.map((s,i)=>i===v?"":`<i>${nm[i]}</i>′ = ${fmt(k)} · ${s} = ${fmt(s*k)} cm`).filter(Boolean).join(", ")}.`}}
+  if(Math.random()<.45){const [a,b,c]=R.pick([[3,4,6],[4,5,8],[4,6,7],[5,6,10],[2,5,6]]),k=R.pick([1.5,2,2.5,3]);const gut=Math.random()<.5,k3=gut?k:rnd(k+R.pick([.5,-.5]));
+    let t=[a*k,b*k3,c*k];if(!(t[0]<t[1]&&t[1]<t[2]&&t[0]+t[1]>t[2]))return EX.dre.gen(lv);
+    return{q:`Dreieck 1 hat die Seiten ${R.shuffle([a,b,c]).map(v=>fmt(v)+" cm").join(", ")}. Dreieck 2 hat die Seiten ${R.shuffle(t).map(v=>fmt(v)+" cm").join(", ")}. Untersuche, ob sie ähnlich sind. Teile immer die Seite von Dreieck 2 durch die passende Seite von Dreieck 1.`,fields:[num("kürzeste Seiten:",k,""),num("mittlere Seiten:",k3,""),num("längste Seiten:",k,""),sel("Die Dreiecke sind",["ähnlich","nicht ähnlich"],gut?"ähnlich":"nicht ähnlich")],
+      tip:"Ordne zuerst beide Dreiecke der Länge nach. Dann vergleichst du kürzeste mit kürzester, mittlere mit mittlerer und längste mit längster Seite.",sol:`${fmt(t[0])} : ${a} = ${fmt(k)}, ${fmt(t[1])} : ${b} = ${fmt(k3)}, ${fmt(t[2])} : ${c} = ${fmt(k)}. ${gut?"Alle Verhältnisse sind gleich, also sind die Dreiecke ähnlich.":"Die Verhältnisse sind nicht alle gleich, also sind die Dreiecke nicht ähnlich."}`}}
+  const [a,b,c]=R.pick(TRIP),max=a*a/c;const x=R.int(2,Math.floor(max*.9));const de=b*x/a,be=c*x/a;
+  /* rechter Winkel bei C, D auf AB, DE senkrecht zu AB, E auf BC */
+  const f=300/c,A=[25,0],B=[325,0],Cx=25+b*b/c*f,Cy=a*b/c*f,H=Cy+28;const D=[325-x*f,0],E=[325-x*f,de*f];const Y=y=>rnd(H-y,1),P=p=>rnd(p[0],1)+" "+Y(p[1]);
+  const C=[Cx,Cy],ua=[(A[0]-C[0])/(b*f),(A[1]-C[1])/(b*f)],ub=[(B[0]-C[0])/(a*f),(B[1]-C[1])/(a*f)],q=(m,n)=>P([C[0]+ua[0]*m+ub[0]*n,C[1]+ua[1]*m+ub[1]*n]);
+  const bild=svg(350,rnd(H+22,0),`<path d="M${P(A)} L${P(B)} L${P(C)} Z" fill="#eaf1fb" stroke="${BL}" stroke-width="2"/><path d="M${P(D)} L${P(B)} L${P(E)} Z" fill="${OR}" fill-opacity=".18" stroke="${OR}" stroke-width="2"/><path d="M${q(11,0)} L${q(11,11)} L${q(0,11)}" fill="none" stroke="#333"/><path d="M${rnd(D[0]+9,1)} ${Y(0)} V${Y(9)} H${rnd(D[0],1)}" fill="none" stroke="#333"/>${T(17,Y(0)+13,"A")}${T(333,Y(0)+13,"B")}${T(Cx,Y(Cy)-7,"C")}${T(D[0],Y(0)+15,"D")}${T(E[0]+6,Y(E[1])-6,"E","start")}`);
+  return{q:`Das Dreieck ABC hat bei C einen rechten Winkel. ${ST("DE")} steht senkrecht auf ${ST("AB")}. Es gilt ${ST("AC")} = ${b} cm, ${ST("BC")} = ${a} cm, ${ST("AB")} = ${c} cm und ${ST("DB")} = ${x} cm.${bild}Runde auf zwei Nachkommastellen.`,
+    fields:[mc("Warum sind die Dreiecke ABC und DBE (orange) ähnlich?","Beide haben einen rechten Winkel und den gemeinsamen Winkel bei B.",["Beide haben eine gemeinsame Seite.","Beide liegen auf derselben Geraden AB.","Ihre Seiten sind parallel zueinander."]),num(ST("DE")+" =",rnd(de,2),"cm",.011),num(ST("BE")+" =",rnd(be,2),"cm",.011)],
+    tip:"Ordne die Seiten nach den Winkeln zu: Die Seite gegenüber vom rechten Winkel ist "+ST("AB")+" im großen und "+ST("BE")+" im kleinen Dreieck. "+ST("BC")+" gehört zu "+ST("DB")+".",sol:`Beide Dreiecke stimmen in zwei Winkeln überein (90° und der Winkel bei B), also sind sie ähnlich. <i>k</i> = ${ST("DB")} : ${ST("BC")} = ${x} : ${a}. Damit ${ST("DE")} = ${FR(x,a)} · ${b} ${ca(de,2)} cm und ${ST("BE")} = ${FR(x,a)} · ${c} ${ca(be,2)} cm.`}}};
+
+/* Strahlensatzfigur; l = Beschriftungen {SA,AA,SB,BB,AB,CD}; art "V" oder "X" */
+function strahl(art,l,t=.52){let S,A1,B1,A,B;if(art==="V"){S=[28,118];A1=[300,38];B1=[262,205]}else{S=[165,112];A1=[312,52];B1=[280,185];t=-.72}
+  const m=(p,q,s)=>[p[0]+s*(q[0]-p[0]),p[1]+s*(q[1]-p[1])];A=m(S,A1,t);B=m(S,B1,t);
+  const g=(p,q,e)=>{const a=m(p,q,-e),b=m(p,q,1+e);return `M${a.map(v=>v.toFixed(1)).join(" ")} L${b.map(v=>v.toFixed(1)).join(" ")}`};const mid=(p,q)=>m(p,q,.5);const L=(p,q,t,dx,dy,a)=>t?T(mid(p,q)[0]+dx,mid(p,q)[1]+dy,t,a):"";
+  const X=art==="X";
+  return svg(370,240,`<path d="${X?g(A,A1,.05):g(S,A1,.06)} ${X?g(B,B1,.05):g(S,B1,.06)}" stroke="#333" stroke-width="1.5" fill="none"/><path d="${g(A,B,.18)} ${g(A1,B1,.12)}" stroke="${BL}" stroke-width="2" fill="none"/>
+   ${T(S[0]-(X?0:6),S[1]+(X?-11:-12),"S","middle","#c0392b")}${X?T(A[0]-10,A[1]+15,"A","end")+T(B[0]-10,B[1]-6,"B","end"):T(A[0]+9,A[1]-10,"A","start")+T(B[0]+7,B[1]+17,"B","start")}${T(A1[0]+10,A1[1]-9,"A′","start")}${T(B1[0]+10,B1[1]+17,"B′","start")}
+   ${T(X?m(A,B,1.18)[0]-10:m(A,B,1.18)[0]-2,m(A,B,1.18)[1]+(X?-2:14),V("g"),"middle",BL)}${T(m(A1,B1,1.12)[0]-9,m(A1,B1,1.12)[1]+4,V("h"),"end",BL)}
+   ${X?L(S,A,l.SA,2,17,"middle")+L(S,B,l.SB,2,-8,"middle")+L(S,A1,l.SA1,-4,-9)+L(S,B1,l.SB1,-6,17)+L(A,B,l.AB,-7,4,"end"):L(S,A,l.SA,-2,-9)+L(A,A1,l.AA,-2,-9)+L(S,B,l.SB,-3,18)+L(B,B1,l.BB,-5,18)+L(A,B,l.AB,7,4,"start")}${L(A1,B1,l.CD,8,4,"start")}`)}
+EX.sla={title:"Längen mit den Strahlensätzen berechnen",gen(lv){const cm=x=>fmt(x)+" cm";const X=Math.random()<.4;
+  if(lv==="l"){const k=R.pick([1.5,2,2.5,3]),sa=R.int(2,8),sb=R.pick([2,3,4,5,6,7].filter(v=>v!==sa)),ab=R.int(2,sa+sb-1);if(Math.abs(sa-sb)>=ab)return EX.sla.gen(lv);
+    const d=X?{SA:cm(sa),SA1:cm(k*sa),SB:cm(sb),SB1:V("x"),AB:cm(ab),CD:V("y")}:{AB:cm(ab),CD:V("y")};
+    return{q:`Die Geraden <i>g</i> und <i>h</i> sind parallel. ${X?"":`Es gilt ${ST("SA")} = ${cm(sa)}, ${ST("SA′")} = ${cm(k*sa)}, ${ST("SB")} = ${cm(sb)}. Gesucht sind <i>x</i> = ${ST("SB′")} und <i>y</i> = ${ST("A′B′")}. `}(Skizze nicht maßstabsgetreu)${strahl(X?"X":"V",d)}`,fields:[num("<i>x</i> =",rnd(k*sb),"cm"),num("<i>y</i> =",rnd(k*ab),"cm")],tip:"Der Streckfaktor ist "+ST("SA′")+" : "+ST("SA")+". Mit diesem Faktor wird jede Länge gestreckt.",
+      sol:`1. Strahlensatz: ${FR(V("x"),sb)} = ${FR(fmt(k*sa),sa)}, also <i>x</i> = ${fmt(k)} · ${sb} = ${fmt(k*sb)} cm. 2. Strahlensatz: ${FR(V("y"),ab)} = ${FR(fmt(k*sa),sa)}, also <i>y</i> = ${fmt(k)} · ${ab} = ${fmt(k*ab)} cm.`}}
+  if(lv==="m"){const sa=R.int(3,10),aa=R.int(2,8),sb=R.pick([3,4,5,6,7,8,9]),k=(sa+aa)/sa,cd=R.int(4,14);const bb=sb*aa/sa,ab=cd/k;
+    if(!(ab<sa+sb&&ab>Math.abs(sa-sb)))return EX.sla.gen(lv);
+    return{q:`Die Geraden <i>g</i> und <i>h</i> sind parallel. Berechne <i>x</i> und <i>y</i>. Runde auf eine Nachkommastelle. (Skizze nicht maßstabsgetreu)${strahl("V",{SA:cm(sa),AA:cm(aa),SB:cm(sb),BB:V("x"),AB:V("y"),CD:cm(cd)})}`,fields:[num("<i>x</i> =",rnd(bb,1),"cm",.051),num("<i>y</i> =",rnd(ab,1),"cm",.051)],
+      tip:"Achtung: "+ST("SA′")+" ist die <b>ganze</b> Strecke ab S, also beide Abschnitte zusammen. Beim 2. Strahlensatz immer ab S messen!",sol:`<i>x</i>: Die Abschnitte auf beiden Strahlen haben dasselbe Verhältnis: ${FR(V("x"),sb)} = ${FR(aa,sa)}, also <i>x</i> = ${aa} · ${sb} : ${sa} ${ca(bb,1)} cm. <i>y</i>: ${FR(V("y"),cd)} = ${FR(sa,`${sa} + ${aa}`)}, also <i>y</i> = ${sa} · ${cd} : ${sa+aa} ${ca(ab,1)} cm.`}}
+  if(X){const p=R.int(2,6),q=R.int(p+1,10),f=R.pick([1,1.5,2]),L=f*(p+q),sa=f*p;return{q:`Die Geraden <i>g</i> und <i>h</i> sind parallel. Die ganze Strecke ${ST("AA′")} ist ${cm(L)} lang. Wie weit ist S von A und von A′ entfernt? (Skizze nicht maßstabsgetreu)${strahl("X",{SA:V("x"),SA1:V("y"),AB:cm(p),CD:cm(q)})}`,fields:[num("<i>x</i> =",rnd(sa),"cm",.011),num("<i>y</i> =",rnd(L-sa),"cm",.011)],tip:"<i>y</i> = "+fmt(L)+" − <i>x</i>. Setze das in den 2. Strahlensatz ein.",
+      sol:`${FR(V("x"),`${fmt(L)} ${MINUS} <i>x</i>`)} = ${FR(p,q)} ⇒ ${q}<i>x</i> = ${p} · (${fmt(L)} ${MINUS} <i>x</i>) ⇒ ${p+q}<i>x</i> = ${fmt(p*L)} ⇒ <i>x</i> = ${fmt(sa)} cm, <i>y</i> = ${fmt(L-sa)} cm.`}}
+  const ab=R.int(2,7),cd=R.int(ab+1,12),aa=R.int(2,9),x=ab*aa/(cd-ab);if(x>25)return EX.sla.gen(lv);
+  return{q:`Die Geraden <i>g</i> und <i>h</i> sind parallel. Berechne <i>x</i> = ${ST("SA")}. Runde auf zwei Nachkommastellen. (Skizze nicht maßstabsgetreu)${strahl("V",{SA:V("x"),AA:cm(aa),AB:cm(ab),CD:cm(cd)})}`,fields:[num("<i>x</i> =",rnd(x,2),"cm",.011)],tip:`Die ganze Strecke ${ST("SA′")} ist <i>x</i> + ${aa}. Stelle eine Gleichung mit dem 2. Strahlensatz auf und multipliziere über Kreuz.`,
+    sol:`${FR(V("x"),`<i>x</i> + ${aa}`)} = ${FR(ab,cd)} ⇒ ${cd}<i>x</i> = ${ab} · (<i>x</i> + ${aa}) ⇒ ${cd-ab===1?"":cd-ab}<i>x</i> = ${ab*aa}${cd-ab===1?"":` ⇒ <i>x</i> ${ca(x,2)}`} cm.`}}};
+
+const SK='<p class="hint">(Skizze nicht maßstabsgetreu)</p>';
+/* Schatten: kleine Höhe bei xk, große Höhe rechts */
+function schatten(kl,gr,e1,e2,o={}){return svg(380,205,`<line x1="10" y1="160" x2="370" y2="160" stroke="#5b6573" stroke-width="2"/><line x1="25" y1="160" x2="330" y2="25" stroke="#e0a800" stroke-width="1.6" stroke-dasharray="6 4"/><line x1="135" y1="160" x2="135" y2="111.3" stroke="${OR}" stroke-width="4"/><line x1="330" y1="160" x2="330" y2="25" stroke="${BL}" stroke-width="4"/>${T(142,140,kl,"start",OR)}${T(338,95,gr,"start",BL)}${T(80,177,e1)}${o.ges?`<path d="M25 184 H330 M25 180 v8 M330 180 v8" stroke="#5b6573" fill="none"/>`+T(180,200,e2):T(232,177,e2)}`)}
+EX.sac={title:"Strahlensätze in Sachaufgaben anwenden",gen(lv){
+  if(lv==="l"){if(Math.random()<.5){const h=R.pick([1.5,1.6,1.8,2]),s=R.pick([1.2,2,2.4,2.5,3]),S=R.pick([10,12,15,18,20,24]),H=h*S/s,o=R.pick([["Ein Baum","der Baum"],["Ein Fahnenmast","der Fahnenmast"],["Ein Turm","der Turm"]]);
+      return{q:`${o[0]} wirft einen ${fmt(S)} m langen Schatten. Zur gleichen Zeit wirft ein ${fmt(h)} m hoher Stab einen ${fmt(s)} m langen Schatten. Der Stab steht so, dass beide Schatten am selben Punkt enden.${schatten(fmt(h)+" m",V("x"),fmt(s)+" m",fmt(S)+" m",{ges:1})}${SK}Runde auf eine Nachkommastelle.`,fields:[num(`So hoch ist ${o[1]}:`,rnd(H,1),"m",.051)],tip:"Stab und Baum stehen parallel. Vergleiche Höhe mit Höhe und Schatten mit Schatten.".replace("Baum",o[1].slice(4)),sol:`${FR(V("x"),fmt(h))} = ${FR(fmt(S),fmt(s))}, also <i>x</i> = ${fmt(h)} · ${fmt(S)} : ${fmt(s)} ${ca(H,1)} m.`}}
+    const a=R.int(20,60)*10,b=R.int(20,60)*10,h=R.int(4,12)*10,H=h*(a+b)/a;if(h>a*.45)return EX.sac.gen(lv);return{q:`Eine Bergbahn fährt auf gerader, gleichmäßig steiler Strecke. Von der Talstation zur Mittelstation legt sie ${a} m zurück, von dort zur Bergstation ${b} m. Die Mittelstation liegt ${h} m höher als die Talstation. Runde auf ganze Meter.`,fields:[num("Höhenunterschied zwischen Tal und Berg:",Math.round(H),"m",1.01)],tip:"Zeichne eine Strahlensatzfigur mit S an der Talstation. Die Höhen sind parallel. Die ganze Fahrstrecke ist die Summe.",sol:`${FR(V("x"),h)} = ${FR(`${a} + ${b}`,a)}, also <i>x</i> = ${h} · ${a+b} : ${a} ${ca(H,0)} m.`}}
+  if(lv==="m"){if(Math.random()<.5){const H=R.pick([4,4.5,5,6]),L=rnd(H*R.pick([1.2,1.25,1.3,1.4]),2),z=R.pick([2.2,2.3,2.4,2.5]),B=rnd(2*Math.sqrt(L*L-H*H),1);const x=z*L/H,w=B*(H-z)/H;
+      const Yd=170,top=25,yz=Yd-(z/H)*145,half=150*(H-z)/H;return{q:`Ein Dachboden ist ${fmt(H)} m hoch und unten ${fmt(B)} m breit. Die Dachschrägen sind je ${fmt(L)} m lang. In ${fmt(z)} m Höhe wird eine Zwischendecke eingezogen.${svg(370,195,`<path d="M35 ${Yd} L185 ${top} L335 ${Yd} Z" fill="#eaf1fb" stroke="${BL}" stroke-width="2"/><line x1="${rnd(185-half,1)}" y1="${rnd(yz,1)}" x2="${rnd(185+half,1)}" y2="${rnd(yz,1)}" stroke="${OR}" stroke-width="3"/><line x1="185" y1="${top}" x2="185" y2="${Yd}" stroke="#5b6573" stroke-dasharray="4 3"/>${T(191,(yz+Yd)/2+4,fmt(z)+" m","start")}${T(197,yz-7,V("w"),"start",OR)}${T((335+185+half)/2+9,(yz+Yd)/2,V("x"),"start",BL)}${T(185,188,fmt(B)+" m")}`)}${SK}Runde auf zwei Nachkommastellen.`,
+      fields:[num("untere Dachschräge <i>x</i> =",rnd(x,2),"m",.011),num("Breite der Zwischendecke <i>w</i> =",rnd(w,2),"m",.011)],tip:"S ist die Dachspitze. Über der Zwischendecke bleibt eine Höhe von "+`${fmt(H)} ${MINUS} ${fmt(z)}`+" m. Für <i>w</i> brauchst du den 2. Strahlensatz.",sol:`${FR(V("x"),fmt(L))} = ${FR(fmt(z),fmt(H))}, also <i>x</i> = ${fmt(z)} · ${fmt(L)} : ${fmt(H)} ${ca(x,2)} m. ${FR(V("w"),fmt(B))} = ${FR(fmt(H-z),fmt(H))}, also <i>w</i> ${ca(w,2)} m.`}}
+    const h=R.pick([1.5,1.8,2,2.5]),e=R.pick([2,2.5,3,4]),d=R.int(15,50),H=h*(e+d)/e;return{q:`Ein ${fmt(h)} m langer Stab steht so im Schatten eines Turms, dass die Schatten von Stab und Turm am selben Punkt enden. Der Stab ist ${fmt(e)} m vom Schattenende und ${d} m vom Turm entfernt.${schatten(fmt(h)+" m",V("x"),fmt(e)+" m",d+" m")}${SK}Runde auf eine Nachkommastelle.`,fields:[num("Höhe des Turms:",rnd(H,1),"m",.051)],tip:"Der ganze Schatten des Turms ist "+`${fmt(e)} + ${d}`+" m lang. Miss immer vom Schattenende (S) aus.",sol:`${FR(V("x"),fmt(h))} = ${FR(`${fmt(e)} + ${d}`,fmt(e))}, also <i>x</i> = ${fmt(h)} · ${fmt(e+d)} : ${fmt(e)} ${ca(H,1)} m.`}}
+  if(Math.random()<.55){const a=R.int(8,25),b=a+R.int(3,12),d=R.int(4,12),x=a*d/(b-a);if(x>80||x<8)return EX.sac.gen(lv);
+    return{q:`Mila will die Breite <i>x</i> eines Flusses bestimmen. Der Baum B steht direkt am anderen Ufer. Sie steckt P genau gegenüber ab und Q ${d} m weiter hinten in derselben Linie. Dann misst sie parallel zum Ufer ${ST("PR")} = ${a} m und ${ST("QU")} = ${b} m, sodass B, R und U auf einer Linie liegen.${svg(360,235,`<rect x="0" y="35" width="360" height="95" fill="#d6e8fa"/><path d="M60 35 V205 M60 35 L290 205 M60 130 H188.5 M60 205 H290" fill="none" stroke="${BL}" stroke-width="2"/><circle cx="60" cy="30" r="9" fill="#2e8b57"/>${T(78,26,"B","start")}${T(48,135,"P","end")}${T(48,209,"Q","end")}${T(200,128,"R","start")}${T(298,209,"U","start")}${T(50,88,V("x"),"end",OR)}${T(50,172,d+" m","end")}${T(122,146,a+" m")}${T(172,222,b+" m")}`)}${SK}Runde auf eine Nachkommastelle.`,
+      fields:[num("Breite des Flusses <i>x</i> =",rnd(x,1),"m",.051)],tip:`S ist hier der Baum B. Von dort bis Q sind es <i>x</i> + ${d} Meter.`,sol:`${FR(V("x"),`<i>x</i> + ${d}`)} = ${FR(a,b)} ⇒ ${b}<i>x</i> = ${a}<i>x</i> + ${a*d} ⇒ ${b-a}<i>x</i> = ${a*d} ⇒ <i>x</i> ${ca(x,1)} m.`}}
+  const h=R.pick([1.5,1.6,1.7,1.8]),H=R.pick([4,4.5,5,6]),d=R.int(3,10),s=h*d/(H-h);
+  return{q:`Jonas ist ${fmt(h)} m groß und steht ${d} m von einer ${fmt(H)} m hohen Straßenlaterne entfernt. Wie lang ist sein Schatten <i>x</i>?${schatten(fmt(h)+" m",fmt(H)+" m",V("x"),d+" m")}${SK}Runde auf zwei Nachkommastellen.`,fields:[num("Schattenlänge <i>x</i> =",rnd(s,2),"m",.011)],tip:`S ist das Ende des Schattens. Von dort bis zur Laterne sind es <i>x</i> + ${d} Meter.`,
+    sol:`${FR(V("x"),`<i>x</i> + ${d}`)} = ${FR(fmt(h),fmt(H))} ⇒ ${fmt(H)}<i>x</i> = ${fmt(h)}<i>x</i> + ${fmt(h*d)} ⇒ ${fmt(H-h)}<i>x</i> = ${fmt(h*d)} ⇒ <i>x</i> ${ca(s,2)} m.`}}};
+
+/* ================= weitere Aufgabentypen ================= */
+const mehr=(id,lv,p,f)=>{const alt=EX[id].gen;EX[id].gen=l=>l===lv&&Math.random()<p?f():alt(l)};
+mehr("str","s",.25,()=>{let S,A,k1,k2,b1,b2;do{S=[R.int(-3,3),R.int(-3,3)];A=[S[0]+R.int(-2,2),S[1]+R.int(-2,2)];k1=R.pick([2,-2,-1,3,.5]);k2=R.pick([-1.5,-2,2,.5,-.5].filter(v=>v!==k1));b1=streck(S,k1,A);b2=streck(S,k2,b1)}while(String(S)===String(A)||k1*k2===1);const k=k1*k2;
+  return{q:`Der Punkt ${pt("A",...A)} wird am Zentrum ${pt("S",...S)} zuerst mit <i>k</i><sub>1</sub> = ${fmt(k1)} gestreckt. Der Bildpunkt A′ wird danach am selben Zentrum mit <i>k</i><sub>2</sub> = ${fmt(k2)} gestreckt. So entsteht A″.`,fields:[pkt("A′",b1),pkt("A″",b2),num("Mit <b>einer</b> Streckung käme man von A direkt nach A″. Dafür ist <i>k</i> =",k,"")],tip:"Erst den einen, dann den anderen Schritt, beide Male <b>von S aus</b>. Vergleiche am Ende den Weg von S nach A″ mit dem Weg von S nach A.",
+    sol:`Von S nach A: ${weg(A[0]-S[0],A[1]-S[1])}.<br>Mal ${par(k1)}: ${weg(b1[0]-S[0],b1[1]-S[1])} → ${pt("A′",...b1)}<br>Noch einmal mal ${par(k2)}: ${weg(b2[0]-S[0],b2[1]-S[1])} → ${pt("A″",...b2)}<br>Bei gleichem Zentrum multipliziert man die Streckfaktoren: <i>k</i> = ${fmt(k1)} · ${par(k2)} = ${fmt(k)}.`}});
+mehr("zen","m",.35,()=>{const {k,S,p,b}=streckBild([-1,-2,-.5,2,3,1.5],-6,6);
+  return{q:`Das Dreieck ABC wird am Zentrum ${pt("S",...S)} so gestreckt, dass A auf ${pt("A′",...b[0])} abgebildet wird. Bestimme den Streckfaktor und die beiden anderen Bildpunkte.${gitter({S,polys:[{p,n:ABC}],extra:[b[0]]})}`,fields:[num("<i>k</i> =",k,""),pkt("B′",b[1]),pkt("C′",b[2])],tip:"Vergleiche den Weg von S nach A mit dem Weg von S nach A′. Geht es in die Gegenrichtung, ist <i>k</i> negativ. Mit diesem <i>k</i> findest du auch B′ und C′.",
+    sol:`Von S nach A: ${weg(p[0][0]-S[0],p[0][1]-S[1])}. Von S nach A′: ${weg(b[0][0]-S[0],b[0][1]-S[1])}. Also <i>k</i> = ${fmt(k)}.<br>${streckSol(S,k,[p[1],p[2]],[b[1],b[2]],["B","C"])}${gitter({S,polys:[{p,n:ABC},{p:b,n:ABCs,c:OR}],strahlen:[...p,...b]})}`}});
+mehr("aeh","m",.25,()=>{const [v,n,d]=R.pick([["A5","A4",1],["A4","A3",1],["A4","A5",-1],["A3","A4",-1],["A4","A2",2],["A6","A4",2],["A4","A6",-2],["A3","A5",-2],["A6","A3",3],["A3","A6",-3]]),fl=2**d,k=Math.sqrt(fl);
+  return{q:`Alle DIN-Formate sind zueinander ähnlich. Halbiert man ein Blatt, entsteht das nächstkleinere Format: Aus A3 wird zweimal A4. Du willst ein <b>DIN-${v}</b>-Blatt passend auf <b>DIN ${n}</b> kopieren.`,fields:[num("Der Flächeninhalt wird mit dieser Zahl multipliziert:",fl,"",.0051),num("Am Kopierer stellst du ein (auf ganze Prozent gerundet):",Math.round(k*100),"%",.51)],tip:`Von einem Format zum nächstgrößeren verdoppelt sich die Fläche. Der Kopierer fragt aber nach dem Faktor für die <b>Längen</b>: <i>k</i><sup>2</sup> = Flächenfaktor.`,
+    sol:`Von ${v} nach ${n} sind es ${Math.abs(d)===1?"ein Schritt":Math.abs(d)+" Schritte"} zum ${d>0?"größeren":"kleineren"} Format, also Flächenfaktor ${fmt(fl)}. <i>k</i> = √${fmt(fl)} ${ca(k,3)}, also ${Math.round(k*100)} %.`}});
+AUS.push(["Alle Kreise sind zueinander ähnlich.","Stimmt, denn mit k = neuer Radius : alter Radius passt jeder Kreis auf jeden anderen.",["Stimmt nicht, denn Kreise haben keine Winkel zum Vergleichen.","Stimmt nur, wenn die Kreise denselben Mittelpunkt haben."],"Man verschiebt die Mittelpunkte aufeinander und streckt dann."],
+ ["Alle gleichschenkligen Dreiecke sind zueinander ähnlich.","Stimmt nicht, denn die Basiswinkel können verschieden groß sein, z. B. 40° oder 70°.",["Stimmt, denn sie haben alle zwei gleich lange Seiten.","Stimmt nicht, denn dazu müssten alle drei Seiten gleich lang sein."],"Es kommt darauf an: Stimmt ein Basiswinkel überein, sind sie ähnlich."],
+ ["Alle Rauten sind zueinander ähnlich, weil ihre Seiten immer dasselbe Verhältnis haben.","Stimmt nicht, denn die Winkel können verschieden sein, z. B. Quadrat und schmale Raute.",["Stimmt, denn gleiche Seitenverhältnisse genügen bei jeder Figur.","Stimmt nicht, denn die Seitenverhältnisse sind bei Rauten immer verschieden."],"Bei Vierecken müssen Winkel <b>und</b> Seitenverhältnisse passen."]);
+mehr("dre","m",.35,()=>{const s=R.pick([[4,5,7],[3,5,6],[5,6,9],[4,6,8],[5,7,8]]),k=R.pick([1.5,2,2.5,3,.5]),u=s[0]+s[1]+s[2];
+  return{q:`Ein Dreieck hat die Seiten <i>a</i> = ${s[0]} cm, <i>b</i> = ${s[1]} cm und <i>c</i> = ${s[2]} cm. Ein dazu ähnliches Dreieck soll den <b>Umfang</b> ${fmt(k*u)} cm haben.`,fields:[num("<i>k</i> =",k,""),...s.map((v,i)=>num(V("abc"[i]+"′")+" =",rnd(v*k),"cm"))],tip:"Auch der Umfang ist eine Länge. Er wird also mit demselben Faktor <i>k</i> gestreckt wie die Seiten.",
+    sol:`Umfang des ersten Dreiecks: ${s.join(" + ")} = ${u} cm. <i>k</i> = ${fmt(k*u)} : ${u} = ${fmt(k)}. Seiten: ${s.map((v,i)=>`<i>${"abc"[i]}</i>′ = ${fmt(k)} · ${v} = ${fmt(k*v)} cm`).join(", ")}.`}});
+mehr("dre","s",.5,()=>{
+  if(Math.random()<.5){const [p,h,e]=R.pick([[8,6,10],[12,9,15],[16,12,20],[6,8,10],[9,12,15],[12,16,20]]),ae=h*h/p,de=h*e/p,f=290/(p+ae),W=290,H=h*f,x=ae*f,y0=22;const Q=(a,b)=>`${rnd(30+a,1)} ${rnd(y0+H-b,1)}`;
+    const l=Math.hypot(x,H),r=Math.hypot(W-x,H),u=[-x/l*11,H/l*11],v=[(W-x)/r*11,H/r*11];
+    const bild=svg(350,rnd(H+50,0),`<path d="M${Q(0,0)} L${Q(x,0)} L${Q(0,H)} Z" fill="${OR}" fill-opacity=".18"/><path d="M${Q(W,0)} L${Q(x,0)} L${Q(W,H)} Z" fill="${BL}" fill-opacity=".14"/><path d="M${Q(0,0)} L${Q(W,0)} L${Q(W,H)} L${Q(0,H)} Z M${Q(0,H)} L${Q(x,0)} L${Q(W,H)}" fill="none" stroke="${BL}" stroke-width="2"/><path d="M${Q(x+u[0],u[1])} L${Q(x+u[0]+v[0],u[1]+v[1])} L${Q(x+v[0],v[1])}" fill="none" stroke="#333"/>${T(20,y0+H+14,"A")}${T(332,y0+H+14,"B")}${T(332,16,"C")}${T(20,16,"D")}${T(30+x,y0+H+18,"E")}`);
+    return{q:`Im Rechteck ABCD liegt E auf ${ST("AB")}, und der Winkel DEC ist ein rechter Winkel. Es gilt ${ST("EB")} = ${p} cm, ${ST("BC")} = ${h} cm und ${ST("EC")} = ${e} cm.${bild}Runde auf zwei Nachkommastellen.`,fields:[mc("Warum sind die Dreiecke DAE (orange) und EBC (blau) ähnlich?","Beide haben einen rechten Winkel, und die Winkel bei E in beiden Dreiecken ergänzen sich zu 90°.",["Beide haben einen rechten Winkel, das genügt für die Ähnlichkeit.","Beide liegen im selben Rechteck und haben die Ecke E gemeinsam.","Beide haben denselben Winkel bei E."]),num(ST("AE")+" =",rnd(ae,2),"cm",.011),num(ST("DE")+" =",rnd(de,2),"cm",.011)],
+      tip:`${ST("AD")} ist genauso lang wie ${ST("BC")}. Achte auf die Zuordnung: Der Winkel bei D im orangen Dreieck ist so groß wie der Winkel bei E im blauen. Also gehört ${ST("AD")} zu ${ST("EB")} und ${ST("AE")} zu ${ST("BC")}.`,
+      sol:`Bei E liegen drei Winkel auf der Geraden AB, der mittlere ist 90°. Die beiden anderen ergeben zusammen auch 90°. Deshalb stimmen die Dreiecke in allen Winkeln überein. <i>k</i> = ${ST("AD")} : ${ST("EB")} = ${h} : ${p}. ${ST("AE")} = ${FR(h,p)} · ${h} ${ca(ae,2)} cm, ${ST("DE")} = ${FR(h,p)} · ${e} ${ca(de,2)} cm.`}}
+  const [a,b,c]=R.pick(TRIP),h=a*b/c,q=b*b/c,f=300/c,Cx=25+q*f,Cy=h*f,H=Cy+26;
+  return{q:`Das Dreieck ABC hat bei C einen rechten Winkel. Die Höhe ${V("h")} teilt es in zwei kleinere Dreiecke. Es gilt ${ST("BC")} = ${a} cm, ${ST("AC")} = ${b} cm und ${ST("AB")} = ${c} cm.${svg(350,rnd(H+22,0),`<path d="M25 ${rnd(H,1)} L${rnd(Cx,1)} ${rnd(H,1)} L${rnd(Cx,1)} 26 Z" fill="${OR}" fill-opacity=".18"/><path d="M25 ${rnd(H,1)} H325 L${rnd(Cx,1)} 26 Z M${rnd(Cx,1)} 26 V${rnd(H,1)}" fill="none" stroke="${BL}" stroke-width="2"/><path d="M${rnd(Cx-9,1)} ${rnd(H,1)} v-9 h9" fill="none" stroke="#333"/>${T(16,H+13,"A")}${T(334,H+13,"B")}${T(Cx,18,"C")}${T(Cx,H+16,"D")}${T(Cx+7,H-Cy*.35,V("h"),"start")}`)}Runde auf zwei Nachkommastellen.`,
+    fields:[mc("Warum ist das Dreieck ADC (orange) ähnlich zum Dreieck ABC?","Beide haben einen rechten Winkel und den gemeinsamen Winkel bei A.",["Beide haben die gemeinsame Seite AC.","Beide sind rechtwinklig, das genügt.","Beide haben bei C einen rechten Winkel."]),num("<i>h</i> =",rnd(h,2),"cm",.011),num(ST("AD")+" =",rnd(q,2),"cm",.011)],
+    tip:`Der rechte Winkel liegt im großen Dreieck gegenüber von ${ST("AB")}, im orangen gegenüber von ${ST("AC")}. Also ist <i>k</i> = ${ST("AC")} : ${ST("AB")}.`,sol:`Rechter Winkel (bei D und bei C) und gemeinsamer Winkel bei A, also ähnlich. <i>k</i> = ${b} : ${c}. <i>h</i> = ${FR(b,c)} · ${a} ${ca(h,2)} cm, ${ST("AD")} = ${FR(b,c)} · ${b} ${ca(q,2)} cm.`}});
+const GL=[["e|f","a|a + b",["e|f = a|b","e|f = c|d","f|e = a|a + b"],"2. Strahlensatz: immer ab S messen. Zu <i>f</i> gehört die ganze Strecke <i>a</i> + <i>b</i>."],
+ ["a|b","c|d",["a|b = e|f","a|b = d|c","a|c = d|b"],"Die Abschnitte auf dem einen Strahl verhalten sich wie die entsprechenden Abschnitte auf dem anderen."],
+ ["c + d|c","f|e",["d|c = f|e","c + d|c = b|a","c + d|d = f|e"],"2. Strahlensatz: ganze Strecke zu vorderem Abschnitt wie lange Parallele zu kurzer Parallele."],
+ ["a|a + b","c|c + d",["a|a + b = d|c + d","a|a + b = c|d","a|a + b = f|e"],"1. Strahlensatz: Auf beiden Strahlen steht der vordere Abschnitt über der ganzen Strecke."]];
+const bruch=t=>t.split(" = ").map(q=>FR(...q.split("|").map(v=>v.replace(/[a-f]/g,m=>V(m))))).join(" = ");
+mehr("sla","l",.3,()=>{const [l,r,w,s]=R.pick(GL);const ri=bruch(l+" = "+r);
+  return{q:`Die Geraden <i>g</i> und <i>h</i> sind parallel. Die Buchstaben bezeichnen immer nur den Abschnitt, an dem sie stehen.${strahl("V",{SA:V("a"),AA:V("b"),SB:V("c"),BB:V("d"),AB:V("e"),CD:V("f")})}`,fields:[mc("Welche Gleichung ist richtig?",ri,w.map(bruch))],tip:"Kommt eine parallele Strecke (<i>e</i> oder <i>f</i>) vor? Dann brauchst du auf den Strahlen Strecken, die bei <b>S</b> anfangen.",sol:`${ri}. ${s}`}});
+mehr("sac","l",.35,()=>{const rueck=Math.random()<.5,p=R.int(5,18),d=R.int(6,45)/10,h=d*1000*p/100;
+  const b=svg(400,140,`<path d="M20 122 H330 M20 118 v8 M330 118 v8" stroke="#5b6573" fill="none"/><path d="M20 100 H330 V38 Z" fill="#eaf1fb" stroke="${BL}" stroke-width="2"/><path d="M130 100 V78" stroke="${OR}" stroke-width="3"/>${T(75,113,"100 m")}${T(137,94,rueck?V("p")+" m":p+" m","start",OR)}${T(180,137,fmt(d)+" km")}${T(338,74,rueck?fmt(h)+" m":V("x"),"start",BL)}`);
+  return rueck?{q:`Eine Straße überwindet auf ${fmt(d)} km waagerechter Entfernung einen Höhenunterschied von ${fmt(h)} m. ${b}${SK}`,fields:[num("Steigung:",p,"%",.011)],tip:"Die Steigung in Prozent sagt, wie viele Meter es auf 100 m waagerechter Strecke nach oben geht. Rechne die Kilometer zuerst in Meter um.",sol:`${FR(V("p"),"100")} = ${FR(fmt(h),fmt(d*1000))}, also <i>p</i> = ${p}. Die Steigung beträgt ${p} %.`}
+   :{q:`Auf einem Verkehrsschild steht „${p} %“. Das heißt: Auf 100 m waagerechter Strecke geht es ${p} m nach oben. Welchen Höhenunterschied überwindet die Straße auf ${fmt(d)} km waagerechter Entfernung?${b}${SK}`,fields:[num("Höhenunterschied <i>x</i> =",rnd(h),"m",.011)],tip:"Beide Höhen sind parallel, S liegt am Anfang der Steigung. Rechne die Kilometer zuerst in Meter um.",sol:`${FR(V("x"),p)} = ${FR(fmt(d*1000),"100")}, also <i>x</i> = ${p} · ${fmt(d*10)} = ${fmt(h)} m.`}});
+mehr("sac","m",.45,()=>{
+  if(Math.random()<.55){const a=R.pick([1.5,1.55,1.65,1.7,1.75]),[b,c]=R.pick([[15,20],[18,24],[20,25],[12,20],[15,15],[24,20]]),e=R.int(8,30),x=b*e/c;
+    return{q:`Eine Försterin peilt über ein rechtwinkliges Dreieck die Spitze eines Baums an. Das Dreieck ist ${c} cm lang (waagerecht) und ${b} cm hoch (senkrecht). Ihr Auge ist ${fmt(a)} m über dem Boden, der Baum ist ${e} m entfernt.${svg(380,205,`<line x1="10" y1="185" x2="370" y2="185" stroke="#5b6573" stroke-width="2"/><path d="M40 140 L320 28" stroke="#e0a800" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M40 140 H320" stroke="#5b6573" stroke-dasharray="4 3"/><path d="M40 140 H110 V112 Z" fill="${OR}" fill-opacity=".3" stroke="${OR}" stroke-width="2"/><line x1="320" y1="185" x2="320" y2="28" stroke="${BL}" stroke-width="4"/><line x1="40" y1="140" x2="40" y2="185" stroke="#333" stroke-width="2"/>${T(47,176,fmt(a)+" m","start")}${T(75,155,c+" cm")}${T(116,130,b+" cm","start",OR)}${T(220,157,e+" m")}${T(328,90,V("x"),"start",BL)}${T(34,136,"S","end","#c0392b")}`)}${SK}Runde auf eine Nachkommastelle.`,
+      fields:[num("Höhe über dem Auge <i>x</i> =",rnd(x,1),"m",.051),num("Höhe des ganzen Baums:",rnd(x+a,1),"m",.051)],tip:"S ist das Auge. Mit dem 2. Strahlensatz bekommst du nur die Höhe <b>über</b> dem Auge. Was fehlt noch bis zum Boden?",sol:`${FR(V("x"),b+" cm")} = ${FR(e+" m",c+" cm")}, also <i>x</i> = ${b} · ${e} : ${c} ${ca(x,1)} m. Dazu kommt die Augenhöhe: ${fmt(x,2)} + ${fmt(a)} ${ca(x+a,1)} m.`}}
+  const a=R.pick([6,6.5,7]),l=R.pick([56,60,63,65,70]),[was,z]=R.pick([["Eine Scheune ist",30],["Ein Schiff ist",120],["Eine Fabrikhalle ist",80],["Ein Waldstück ist",250],["Ein Hotel ist",60]]),x=z*l/a;
+  return{q:`<b>Daumensprung:</b> Du streckst den Arm aus und peilst über den Daumen, erst mit dem linken, dann mit dem rechten Auge. Der Daumen „springt“ dabei genau vom einen Ende zum anderen. ${was} ${z} m lang. Dein Augenabstand ist ${fmt(a)} cm, dein Daumen ist ${l} cm von den Augen entfernt.${svg(380,150,`<path d="M30 60 L350 125 M30 90 L350 25" stroke="#e0a800" stroke-width="1.6"/><path d="M30 60 V90" stroke="${OR}" stroke-width="4"/><path d="M350 25 V125" stroke="${BL}" stroke-width="4"/><circle cx="103.8" cy="75" r="5" fill="#c0392b"/>${T(112,62,"Daumen","middle","#c0392b")}${T(24,50,fmt(a)+" cm","start",OR)}${T(343,79,z+" m","end",BL)}${T(66,108,l+" cm")}${T(222,79,V("x"))}`)}${SK}Runde auf ganze Meter.`,
+    fields:[num("Entfernung vom Daumen aus <i>x</i> ≈",Math.round(x),"m",1.01)],tip:"Der Daumen ist S, die beiden Geraden kreuzen sich dort. Augenabstand und das Ding in der Ferne sind parallel.",sol:`${FR(V("x"),z+" m")} = ${FR(l+" cm",fmt(a)+" cm")}, also <i>x</i> = ${z} · ${l} : ${fmt(a)} ${ca(x,0)} m. Faustregel: Die Entfernung ist ungefähr zehnmal so groß wie die Länge, um die der Daumen springt.`}});
+mehr("sac","s",.2,()=>{const [n,d]=R.pick([["1-Cent-Münze",16.25],["10-Cent-Münze",19.75],["1-Euro-Münze",23.25],["2-Euro-Münze",25.75]]),x=d*384000/3500/1000;
+  return{q:`Der Mond hat einen Durchmesser von rund 3500 km und ist rund 384 000 km von uns entfernt. Wie weit vor das Auge musst du eine ${n} (Durchmesser ${fmt(d)} mm) halten, damit sie den Vollmond genau verdeckt?${svg(370,120,`<path d="M20 60 L330 20 M20 60 L330 100" stroke="#e0a800" stroke-width="1.6"/><line x1="110" y1="48.4" x2="110" y2="71.6" stroke="${OR}" stroke-width="4"/><circle cx="330" cy="60" r="39.5" fill="#dfe4ec" stroke="#5b6573"/>${T(330,64,"Mond")}${T(110,41,"Münze","middle",OR)}${T(65,64,V("x"))}${T(14,50,"S","middle","#c0392b")}`)}${SK}Runde auf zwei Nachkommastellen.`,
+    fields:[num("Abstand <i>x</i> =",rnd(x,2),"m",.011)],tip:"S ist dein Auge. Die Durchmesser sind parallel. Rechne zuerst in Millimetern und wandle am Ende in Meter um.",sol:`${FR(V("x"),fmt(d)+" mm")} = ${FR("384 000 km","3500 km")}, also <i>x</i> = ${fmt(d)} · 384 000 : 3500 ≈ ${fmt(d*384000/3500,0)} mm ≈ ${fmt(x,2)} m.`}});
+
+const ITEMS=[
+ {id:"str",n:1,themen:{i:["graphen"],t:{aehn:"lms"}},txt:"Ich kann Figuren zentrisch strecken.",buch:"Merkkasten S. 76, Beispiel 1 S. 77",ueb:"S. 77 Nr. 2, S. 78 Nr. 3, 4 und 7, S. 80 Nr. 16 a), S. 92 Nr. 2, S. 97 Runde 1 Nr. 1 und Runde 2 Nr. 1 a)",blatt:"Einstieg III.1 „Zeichnen mit dem Gummiband“ · Trainingsblätter III.1",
+  kurz:`<p>Bei einer <b>zentrischen Streckung</b> mit dem <b>Streckzentrum</b> S und dem <b>Streckfaktor</b> <i>k</i> geht man von S aus in Richtung A, aber <i>k</i>-mal so weit. So bekommt man A′.</p><ol><li>Kästchen von S nach A zählen, z. B. 2 nach rechts, 1 nach oben.</li><li>Beide Zahlen mal <i>k</i>, z. B. bei <i>k</i> = 3: 6 nach rechts, 3 nach oben.</li><li>Diesen Weg <b>von S aus</b> gehen. Dort liegt A′.</li></ol>
+<table class="wt"><tr><th>Streckfaktor</th><th>Bild</th></tr><tr><td><i>k</i> &gt; 1</td><td>vergrößert</td></tr><tr><td>0 &lt; <i>k</i> &lt; 1</td><td>verkleinert, näher an S</td></tr><tr><td><i>k</i> &lt; 0</td><td>auf der anderen Seite von S und um 180° gedreht (<i>k</i> &lt; −1 vergrößert, −1 &lt; <i>k</i> &lt; 0 verkleinert, <i>k</i> = −1 ist eine Punktspiegelung)</td></tr></table>
+<p>Alle Längen werden mit |<i>k</i>| multipliziert, der Flächeninhalt mit <i>k</i><sup>2</sup>. Winkel bleiben gleich, entsprechende Seiten sind parallel.</p>
+<p class="hint">Typischer Fehler: vom Punkt A aus weitergehen statt von S aus.</p>`},
+ {id:"zen",n:2,themen:{i:["graphen"],t:{aehn:"lms"}},txt:"Ich kann das Streckzentrum und den Streckfaktor einer zentrischen Streckung bestimmen.",buch:"Beispiel 2 S. 77",ueb:"S. 77 Nr. 1, S. 78 Nr. 6 und 8, S. 79 Nr. 9 und 13, S. 80 Nr. 16 b) und 17, S. 97 Runde 2 Nr. 1 b)",blatt:"Trainingsblätter III.1 · Tandembogen III.1",
+  kurz:`<p><b>Streckzentrum:</b> Zeichne die Gerade durch A und A′ und die Gerade durch B und B′. Ihr Schnittpunkt ist S. Die dritte Gerade dient zur Kontrolle.</p><p><b>Streckfaktor:</b> |<i>k</i>| = Bildstrecke : Originalstrecke, z. B. ${ST("A′B′")} : ${ST("AB")} oder ${ST("SA′")} : ${ST("SA")}. Liegt S zwischen Figur und Bild, ist <i>k</i> negativ.</p><p><b>Keine zentrische Streckung</b> liegt vor, wenn entsprechende Seiten nicht parallel sind oder verschieden stark gestreckt werden.</p>`},
+ {id:"aeh",n:3,themen:{i:["rechnen", "begr"],t:{aehn:"lms"}},txt:"Ich kann Figuren auf Ähnlichkeit untersuchen und ähnliche Figuren zeichnen.",buch:"Merkkasten S. 81, Beispiel 1 S. 82",ueb:"S. 83 Nr. 1 und 2, S. 84 Nr. 6, S. 85 Nr. 10, 12 und 16, S. 92 Nr. 3, S. 93 Nr. 10",blatt:"Einstieg III.2 „Ähnliche Figuren“ · Trainingsblätter III.2",
+  kurz:`<p>Zwei Figuren F und G heißen <b>ähnlich</b>, wenn man F so zentrisch strecken kann, dass das Bild kongruent (deckungsgleich) zu G ist. Lage und Größe spielen also keine Rolle, nur die Form.</p><p><b>Prüfen:</b></p><ul><li>Entsprechende <b>Winkel</b> sind gleich groß <b>und</b></li><li>entsprechende <b>Seiten</b> haben alle dasselbe Verhältnis <i>k</i>.</li></ul><p>Beispiel: 3 cm × 5 cm und 4,5 cm × 7,5 cm: 4,5 : 3 = 1,5 und 7,5 : 5 = 1,5, also ähnlich.</p><p><b>Zeichnen:</b> alle Seiten mal <i>k</i>, alle Winkel übernehmen.</p>`},
+ {id:"dre",n:4,themen:{i:["rechnen", "begr"],t:{aehn:"lms"}},txt:"Ich kann die Ähnlichkeit von Dreiecken untersuchen, fehlende Seitenlängen berechnen und mit ähnlichen Dreiecken begründen.",buch:"Merkkasten S. 82, Beispiel 2 S. 83",ueb:"S. 84 Nr. 3 bis 5 und 7, S. 85 Nr. 13 bis 15, S. 92 Nr. 4 und 5, S. 93 Nr. 9, S. 97 Runde 1 Nr. 3 und Runde 2 Nr. 3",blatt:"Einstieg III.2 „Ähnliche Dreiecke“ · Trainingsblätter III.2",
+  kurz:`<p>Bei Dreiecken genügt <b>eine</b> der beiden Bedingungen:</p><ul><li>Sie stimmen in <b>zwei Winkeln</b> überein (der dritte passt dann automatisch, Winkelsumme 180°), <b>oder</b></li><li>alle drei <b>Seitenverhältnisse</b> sind gleich.</li></ul><p><b>Fehlende Seiten berechnen:</b> Aus einem Seitenpaar, das ganz bekannt ist, <i>k</i> berechnen. Dann alle anderen Seiten mal <i>k</i>.</p><p><b>Begründen:</b> „Beide Dreiecke haben einen rechten Winkel und den gemeinsamen Winkel β. Sie stimmen in zwei Winkeln überein, also sind sie ähnlich.“</p><p class="hint">Entsprechende Seiten liegen immer gegenüber von gleich großen Winkeln.</p>`},
+ {id:"sla",n:5,themen:{i:["rechnen", "loesen"],t:{aehn:"lms"}},txt:"Ich kann Seitenlängen in Strahlensatzfiguren berechnen.",buch:"Merkkasten und Beispiel 1 S. 88",ueb:"S. 89 Nr. 1 bis 3, S. 90 Nr. 7, 9 und 10, S. 91 Nr. 14, S. 92 Nr. 6, S. 97 Runde 1 Nr. 2 und Runde 2 Nr. 4",blatt:"Einstieg III.3 „Strahlensätze (1)“ · Trainingsblätter III.3",
+  kurz:`<p>Voraussetzung: Die Geraden <i>g</i> und <i>h</i> sind <b>parallel</b>. S ist der Schnittpunkt der beiden Strahlen oder Geraden.</p><div class="formel" style="line-height:2.4">1. Strahlensatz: ${FR(ST("SA′"),ST("SA"))} = ${FR(ST("SB′"),ST("SB"))}<br>2. Strahlensatz: ${FR(ST("A′B′"),ST("AB"))} = ${FR(ST("SA′"),ST("SA"))} = ${FR(ST("SB′"),ST("SB"))}</div><p><b>Erweiterung:</b> Auch die einzelnen Abschnitte passen zusammen: ${FR(ST("AA′"),ST("SA"))} = ${FR(ST("BB′"),ST("SB"))}. Das gilt aber nur auf den Strahlen, nicht für die Parallelen.</p><p><b>1. Strahlensatz:</b> nur Strecken auf den Strahlen. <b>2. Strahlensatz:</b> Hier kommen die parallelen Strecken dazu.</p><p><b>So gehst du vor:</b> S markieren → Gesuchtes als <i>x</i> in den Zähler schreiben → passendes Verhältnis daneben → mit dem Nenner multiplizieren.</p><p class="hint">Typischer Fehler beim 2. Strahlensatz: ${ST("AA′")} statt ${ST("SA′")} einsetzen. Dort immer ab S messen!</p>`},
+ {id:"sac",n:6,themen:{i:["sach"],t:{aehn:"lms"}},txt:"Ich kann mithilfe der Strahlensätze Seitenlängen in Sachsituationen berechnen.",buch:"Beispiel 2 S. 89",ueb:"S. 89 Nr. 4, S. 90 Nr. 5, 6, 8 und 11, S. 91 Nr. 12, S. 93 Nr. 7 und 12, S. 94 Nr. 14 bis 17, S. 97 Runde 1 Nr. 4 und Runde 2 Nr. 2",blatt:"Einstieg III.3 „Strahlensätze (2)“ · Trainingsblätter III.3 · Extra „Sichtfenster in der Natur“",
+  kurz:`<ol><li><b>Skizze</b> zeichnen und die Strahlensatzfigur suchen: Wo ist S? Welche Strecken sind parallel (oft zwei senkrechte Höhen)?</li><li>Bekannte Längen eintragen, die gesuchte heißt <i>x</i>.</li><li>Verhältnisgleichung aufstellen, dabei immer ab S messen.</li><li>Lösen, runden, <b>Antwortsatz mit Einheit</b>. Passt die Größe zur Wirklichkeit?</li></ol><p>Beispiel: Stab 1,5 m hoch, Schatten 2 m. Baumschatten 12 m. ${FR("<i>x</i>","1,5")} = ${FR("12","2")}, also <i>x</i> = 9. Der Baum ist 9 m hoch.</p>`},
+];
+
+/* ================= Arbeitsblätter ================= */
+const SHEETS=[
+ {title:"Einstiegsblätter",hint:"Hake ab, was du bearbeitet hast.",items:[
+  {id:"e1",name:"III.1 Einstieg: Zeichnen mit dem Gummiband",info:"zentrische Streckung entdecken"},
+  {id:"e2a",name:"III.2 Einstieg: Ähnliche Figuren"},{id:"e2b",name:"III.2 Einstieg: Ähnliche Dreiecke"},
+  {id:"e3a",name:"III.3 Einstieg: Strahlensätze (1)",info:"Dachboden"},{id:"e3b",name:"III.3 Einstieg: Strahlensätze (2)",info:"Thales und die Pyramide"}]},
+ {title:"Trainingsblätter und Check-out",hint:"Zum Weiterüben. Die Aufgaben auf dieser Seite sind ähnlich aufgebaut.",items:[
+  {id:"t1",name:"III.1 Trainingsblätter und Tandembogen"},{id:"t2",name:"III.2 Trainingsblätter"},{id:"t3",name:"III.3 Trainingsblätter"},
+  {id:"x3",name:"III.3 Extra: Sichtfenster in der Natur"},{id:"co",name:"Check-out Kapitel III",info:"Gute Klassenarbeitsvorbereitung, mit Lösungen"}]}
+];
+
+/* ================= Streckungs-Labor ================= */
+function initLabor(){const g=id=>document.getElementById(id);const P=[[1,1],[3,1],[1,2]];
+  const upd=()=>{const k=+g("sk").value,S=[+g("sx").value,+g("sy").value];g("vk").textContent=fmt(k);g("vx").textContent=fmt(S[0]);g("vy").textContent=fmt(S[1]);
+    const b=P.map(q=>streck(S,k,q));g("labPlot").innerHTML=gitter({S,polys:[{p:P,n:ABC},...(k===0?[]:[{p:b,n:ABCs,c:OR}])],strahlen:[...P,...b]});
+    g("labInfo").innerHTML=k===0?"<p>Bei <i>k</i> = 0 landen alle Punkte auf S. Deshalb ist <i>k</i> = 0 nicht erlaubt.</p>":`<p>${k===1?"Bei <i>k</i> = 1 passiert nichts: Bild und Figur sind gleich.":k===-1?"Das Bild ist gleich groß und um 180° um S gedreht (Punktspiegelung).":`Das Bild ist <b>${Math.abs(k)>1?"vergrößert":"verkleinert"}</b>${k<0?" und um 180° gedreht, es liegt auf der anderen Seite von S":""}.`}</p><p>${ST("A′B′")} = ${fmt(Math.abs(k))} · 2 = ${fmt(2*Math.abs(k))}<br>Flächeninhalt: 1 → ${fmt(k*k)} (<i>k</i><sup>2</sup>-mal so groß)</p>`};
+  ["sk","sx","sy"].forEach(id=>g(id).addEventListener("input",upd));g("labReset").onclick=()=>{g("sk").value=2;g("sx").value=0;g("sy").value=0;upd()};upd()}
+
+const EMO=["😰","🙁","🙂","😄"];
+
+/* ================= Rendering ================= */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function standIdx(){if(typeof STAND==="undefined"||!STAND.bis)return -1;return ITEMS.findIndex(it=>it.id===STAND.bis)}
+function standHTML(t){return `<div class="stand">📍 Bis hier sind wir im Unterricht${STAND.datum?` (Stand: ${STAND.datum})`:""}<span>${STAND.hinweis?`<b>${STAND.hinweis}</b><br>`:""}${t||"Die Themen darunter kommen noch. Du darfst aber gern schon hineinschauen."}</span></div>`}
+function later(i){const k=standIdx();return k>=0&&i>k}
+function renderChecklist(){const box=document.getElementById("cklist");const st=store.get("ck",{});
+  box.innerHTML=ITEMS.map((it,i)=>`${later(i)&&!later(i-1)?standHTML():""}<div class="ck${later(i)?" spaeter":""}"><div><div class="txt">${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</div><div class="meta">📘 Buch: ${it.buch} · Üben im Buch: ${it.ueb}${it.blatt?`<br>📄 ${it.blatt}`:""}<br>Übung auf dieser Seite: <a href="#blk-${it.id}">${EX[it.id].title}</a></div></div>
+   <div class="rate">${["vorher","nachher"].map(w=>`<div><span class="l">${w}</span>${EMO.map((e,k)=>`<button data-id="${it.id}" data-w="${w}" data-k="${k}" class="${(st[it.id]||{})[w]===k?"on":""}" title="${["unsicher","eher unsicher","eher sicher","sicher"][k]}">${e}</button>`).join("")}</div>`).join("")}</div></div>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=store.get("ck",{});s[b.dataset.id]=s[b.dataset.id]||{};const k=+b.dataset.k;s[b.dataset.id][b.dataset.w]=s[b.dataset.id][b.dataset.w]===k?null:k;store.set("ck",s);renderChecklist();renderLS()})}
+
+function fieldHTML(f,i,pre){const id=pre+"-"+i;
+  if(f.type==="num")return `<div class="field"><span class="lab">${f.label}</span><input class="in" id="${id}" inputmode="decimal" autocomplete="off">${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="point")return `<div class="field"><span class="lab">${f.label} (</span><input class="in" id="${id}-x" inputmode="decimal" autocomplete="off"><span class="lab">|</span><input class="in" id="${id}-y" inputmode="decimal" autocomplete="off"><span class="lab">)</span></div>`;
+  if(f.type==="term")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. 2(x-1)^2+3"><div class="keys">${["x","^2","(",")","/"].map(k=>`<button type="button" data-ins="${k}" data-for="${id}">${k==="^2"?"□<sup>2</sup>":k}</button>`).join("")}</div></div>`;
+  if(f.type==="list")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" placeholder="z. B. -2; 0; 3"><span class="hint">Mehrere Zahlen mit Semikolon ; trennen. Gibt es keine, schreibe „keine“.</span></div>`;
+  if(f.type==="select")return `<div class="field"><span class="lab">${f.label}</span><select id="${id}"><option value="">– wählen –</option>${f.options.map((o,k)=>`<option value="${k}">${o}</option>`).join("")}</select>${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="table")return `<div class="field">${f.label?`<span class="lab" style="width:100%">${f.label}</span>`:""}<div class="tscroll"><table class="wt fill">${f.rows.map((r,ri)=>`<tr><th>${r.h}</th>${r.cells.map((c,ci)=>c.ans===undefined?`<td>${typeof c.v==="number"?fmt(c.v):c.v}</td>`:`<td><input class="in cell" id="${id}-${ri}-${ci}" inputmode="decimal" autocomplete="off"></td>`).join("")}</tr>`).join("")}</table></div></div>`;
+  if(f.type==="choice")return `<div class="field"><span class="lab" style="width:100%">${f.label}</span><div class="radios${f.grid?" grid":""}">${f.options.map((o,k)=>`<label id="${id}-l${k}"><input type="radio" name="${id}" value="${k}"> <span>${o}</span></label>`).join("")}</div></div>`}
+function ansIndex(f){return f.ansText!==undefined?f.options.indexOf(f.ansText):f.ans}
+function mark(el,ok){if(!el)return;el.classList.remove("ok","bad");el.classList.add(ok?"ok":"bad")}
+function checkField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementById(s);
+  try{
+  if(f.type==="num"){const el=$(id);let ok=false;try{ok=Math.abs(parseNum(el.value)-f.ans)<=f.tol+1e-9}catch(e){}mark(el,ok);return ok}
+  if(f.type==="point"){const ex=$(id+"-x"),ey=$(id+"-y");let ox=false,oy=false;try{ox=Math.abs(parseNum(ex.value)-f.ans[0])<=f.tol+1e-9}catch(e){}try{oy=Math.abs(parseNum(ey.value)-f.ans[1])<=f.tol+1e-9}catch(e){}mark(ex,ox);mark(ey,oy);return ox&&oy}
+  if(f.type==="term"){const el=$(id);let ok=false;try{const r=parseTerm(el.value);ok=sameFn(r.f,f.f)}catch(e){}if(ok&&f.needParen)ok=/\)\s*(\^\s*2|²)/.test(el.value);mark(el,ok);if(!ok&&f.needParen&&el.value&&!/\)\s*(\^\s*2|²)/.test(el.value))el._needParen=true;return ok}
+  if(f.type==="list"){const el=$(id);let ok=false;try{const v=parseList(el.value).sort((a,b)=>a-b);const u=v.filter((x,k)=>k===0||Math.abs(x-v[k-1])>f.tol);ok=u.length===f.ans.length&&u.every((x,k)=>Math.abs(x-f.ans[k])<=f.tol+1e-9)}catch(e){}mark(el,ok);return ok}
+  if(f.type==="table"){let all=true;f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans===undefined)return;const el=$(id+"-"+ri+"-"+ci);let ok=false;try{ok=Math.abs(parseNum(el.value)-c.ans)<=(c.tol??1e-6)+1e-9}catch(e){}mark(el,ok);if(!ok)all=false}));return all}
+  if(f.type==="select"){const el=$(id);const ok=el.value!==""&&+el.value===ansIndex(f);mark(el,ok);return ok}
+  if(f.type==="choice"){const sel=document.querySelector(`input[name="${id}"]:checked`);f.options.forEach((o,k)=>$(id+"-l"+k).classList.remove("ok","bad"));if(!sel)return false;const ok=+sel.value===ansIndex(f);$(id+"-l"+sel.value).classList.add(ok?"ok":"bad");return ok}
+  }catch(e){return false}return false}
+function bindKeys(root){root.querySelectorAll("button[data-ins]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.for);const k=b.dataset.ins;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;el.value=el.value.slice(0,s)+k+el.value.slice(e);el.focus();el.setSelectionRange(s+k.length,s+k.length)})}
+function inputHint(f,i,pre){/* prüft, ob Eingabe lesbar ist */const id=pre+"-"+i;const el=document.getElementById(id);if(!el||!el.value)return "";try{if(f.type==="term")parseTerm(el.value);else if(f.type==="num")parseNum(el.value);else if(f.type==="list")parseList(el.value)}catch(e){return "Eine Eingabe konnte nicht gelesen werden. Prüfe Klammern und Zeichen. "}return ""}
+
+/* ================= „Zeig meinen Fehler“: Fehleranalyse ================= */
+const DZ=1e-6;
+function near(a,b,t){return Math.abs(a-b)<=(t??1e-6)+1e-9}
+/* Eingabe so anzeigen, wie das Programm sie gelesen hat */
+function showInput(s){let h=String(s).trim().replace(/[−–]/g,"-").replace(/</g,"&lt;");
+  h=h.replace(/\^\s*\(?\s*(\d+)\s*\)?/g,"<sup>$1</sup>").replace(/²/g,"<sup>2</sup>").replace(/\*/g," · ").replace(/-/g," − ").replace(/\+/g," + ").replace(/x/gi,"<i>x</i>").replace(/\s+/g," ").replace(/^ − /,"−").replace(/\( − /g,"(−");
+  return `<span class="formel" style="font-size:1.05em">${h}</span>`}
+function quadFit(f){const c=f(0),a=(f(1)+f(-1))/2-c,b=(f(1)-f(-1))/2;const ok=[2,-3,4.5].every(x=>Math.abs(f(x)-(a*x*x+b*x+c))<1e-6*Math.max(1,Math.abs(f(x))));return ok?{a,b,c}:null}
+function parenMsg(s){const o=(s.match(/\(/g)||[]).length,c=(s.match(/\)/g)||[]).length;
+  if(o>c)return "Es fehlt eine schließende Klammer ).";if(c>o)return "Es gibt eine schließende Klammer ) zu viel.";return ""}
+function diagTerm(f,val){const out=[];if(!val.trim())return ["Das Feld ist noch leer."];
+  let U;try{U=parseTerm(val).f}catch(e){const pm=parenMsg(val);return ["Deine Eingabe kann ich nicht lesen. "+(pm||"Prüfe Rechenzeichen und Klammern. Quadrat mit ^2 schreiben, z. B. (x-1)^2.")]}
+  out.push("So habe ich deine Eingabe gelesen: "+showInput(val));
+  const F=quadFit(f.f),Q=quadFit(U);
+  if(!Q){out.push("Dein Term ist kein quadratischer Term. Hast du irgendwo eine Hochzahl zu viel?");return out}
+  if(sameFn(U,f.f)){if(f.needParen)out.push("Dein Term ist richtig umgeformt, aber das ist noch keine <b>Scheitelpunktform</b>. Gesucht ist die Form <i>a</i> · (<i>x</i> − <i>d</i>)<sup>2</sup> + <i>e</i>.");return out}
+  if(!F){out.push("Dein Term stimmt nicht.");return out}
+  if(Math.abs(F.a)<DZ){/* lineare Funktion */
+    if(Math.abs(Q.a)>DZ){out.push("Dein Term enthält ein <i>x</i><sup>2</sup>, gesucht ist aber eine lineare Funktion.");return out}
+    if(near(Q.b,-F.b)&&Math.abs(F.b)>DZ)out.push("Die <b>Steigung</b> hat das falsche Vorzeichen. Steigt oder fällt die Gerade?");else if(!near(Q.b,F.b))out.push(`Die <b>Steigung</b> stimmt nicht (bei dir <i>m</i> = ${fmt(rnd(Q.b,3))}).`);
+    if(near(Q.c,-F.c)&&Math.abs(F.c)>DZ)out.push("Der <b>y-Achsenabschnitt</b> hat das falsche Vorzeichen.");else if(!near(Q.c,F.c))out.push(`Der <b>y-Achsenabschnitt</b> stimmt nicht (bei dir <i>b</i> = ${fmt(rnd(Q.c,3))}).`);
+    return out}
+  if(Math.abs(Q.a)<DZ){out.push("Dein Term ist linear, das <i>x</i><sup>2</sup> fehlt."+(/\d\s*\^/.test(val)?" Achtung: Bei 3^2 wird nur die 3 quadriert. Setze Klammern: (x+3)^2.":""));return out}
+  const dF=-F.b/(2*F.a),eF=F.c-F.b*F.b/(4*F.a),dU=-Q.b/(2*Q.a),eU=Q.c-Q.b*Q.b/(4*Q.a);
+  if(near(Q.a,-F.a))out.push("Das <b>Vorzeichen vor der Klammer</b> stimmt nicht: Ist die Parabel nach oben oder nach unten geöffnet?");
+  else if(!near(Q.a,F.a))out.push(`Der <b>Streckfaktor</b> stimmt nicht (bei dir <i>a</i> = ${fmt(rnd(Q.a,3))}).`);
+  if(!near(dU,dF,1e-5)){if(near(dU,-dF,1e-5))out.push("Die <b>Verschiebung nach links/rechts</b> hat das falsche Vorzeichen. Merke: (<i>x</i> − 2)<sup>2</sup> verschiebt nach <b>rechts</b>, (<i>x</i> + 2)<sup>2</sup> nach <b>links</b>. Setzt du die x-Koordinate des Scheitelpunkts ein, muss die Klammer 0 ergeben.");
+    else out.push(`Die <b>x-Koordinate des Scheitelpunkts</b> stimmt nicht (bei dir ${fmt(rnd(dU,3))}).`)}
+  if(!near(eU,eF,1e-5)){if(near(eU,-eF,1e-5))out.push("Die <b>Zahl am Ende</b> (Verschiebung nach oben/unten) hat das falsche Vorzeichen.");
+    else if(near(dU,dF,1e-5)&&near(Q.a,F.a))out.push(`Die <b>Verschiebung nach oben/unten</b> stimmt nicht (bei dir ${fmt(rnd(eU,3))}). Bei der quadratischen Ergänzung: Hast du die ergänzte Zahl wieder abgezogen${Math.abs(F.a-1)>DZ?" und mit dem ausgeklammerten Faktor malgenommen":""}?`);
+    else if(near(dU,dF,1e-5))out.push(`Die <b>y-Koordinate des Scheitelpunkts</b> stimmt nicht (bei dir ${fmt(rnd(eU,3))}).`)}
+  if(out.length===1)out.push("Dein Term stimmt nicht.");return out}
+function diagNum(ans,tol,val,what){if(!String(val).trim())return `${what}: Das Feld ist noch leer.`;let v;try{v=parseNum(val)}catch(e){return `${what}: Diese Eingabe kann ich nicht lesen. Schreibe Dezimalzahlen mit Komma, z. B. 2,5.`}
+  if(near(v,ans,tol))return "";
+  if(Math.abs(ans)>DZ&&near(v,-ans,tol))return `${what}: Das <b>Vorzeichen</b> ist falsch.`;
+  if(Math.abs(v-ans)<=Math.max(0.06,Math.abs(ans)*0.02))return `${what}: Knapp daneben. Prüfe das <b>Runden</b> oder einen kleinen Rechenfehler.`;
+  if(Math.abs(ans)>DZ&&(near(v,2*ans,tol)||near(2*v,ans,tol)))return `${what}: Dein Wert ist ${near(v,2*ans,tol)?"doppelt so groß":"halb so groß"} wie richtig. Hast du das Halbieren oder Verdoppeln vergessen?`;
+  if(ans>0&&(near(v*v,ans,tol)||near(v,ans*ans,tol)))return `${what}: Hast du das Quadrieren oder Wurzelziehen vergessen?`;
+  return `${what}: Dieser Wert stimmt nicht.`}
+function diagList(f,val){if(!String(val).trim())return ["Das Feld ist noch leer."];let v;try{v=parseList(val).sort((a,b)=>a-b)}catch(e){return ["Diese Eingabe kann ich nicht lesen. Trenne mehrere Zahlen mit Semikolon ;"]}
+  const out=[];if(v.length<f.ans.length)out.push(`Du hast ${v.length} Wert${v.length===1?"":"e"} angegeben, es gibt aber mehr Lösungen. Denk z. B. beim Wurzelziehen an <b>+ und −</b>.`);
+  else if(v.length>f.ans.length)out.push("Du hast zu viele Werte angegeben.");
+  const wrong=v.filter(x=>!f.ans.some(a=>near(x,a,f.tol)));if(wrong.length)out.push(`Diese Werte stimmen nicht: ${wrong.map(x=>fmt(x)).join("; ")}.`);
+  if(!out.length)out.push("Prüfe deine Werte noch einmal.");return out}
+function diagSelect(f,chosen){if(chosen===""||chosen==null)return ["Du hast noch nichts ausgewählt."];const a=f.options[ansIndex(f)],c=f.options[+chosen];
+  if(typeof a==="string"&&typeof c==="string"&&a.includes(" und ")&&c.includes(" und ")){const pa=a.split(" und "),pc=c.split(" und ");const bad=pc.filter((p,k)=>p!==pa[k]);if(bad.length<pc.length)return [`Teilweise richtig. Dieser Teil stimmt nicht: „${bad.join(" und ")}“.`]}
+  return ["Deine Auswahl stimmt nicht. Lies dir den Tipp durch."]}
+function diagnose(t,pre){const $=s=>document.getElementById(s);const msgs=[];
+  t.fields.forEach((f,i)=>{const id=pre+"-"+i;let m=[];
+    try{
+    if(f.type==="term"){if(!checkField(f,i,pre))m=diagTerm(f,$(id).value)}
+    else if(f.type==="num"){const r=diagNum(f.ans,f.tol,$(id).value,"Dein Wert");if(r)m=[r]}
+    else if(f.type==="point"){const vx=$(id+"-x").value,vy=$(id+"-y").value;let x,y;try{x=parseNum(vx);y=parseNum(vy)}catch(e){}
+      if(x!==undefined&&y!==undefined&&!near(x,f.ans[0],f.tol)&&near(x,f.ans[1],f.tol)&&near(y,f.ans[0],f.tol))m=["Du hast <b>x- und y-Koordinate vertauscht</b>. Erst kommt x, dann y."];
+      else{const rx=diagNum(f.ans[0],f.tol,vx,"x-Koordinate"),ry=diagNum(f.ans[1],f.tol,vy,"y-Koordinate");if(rx)m.push(rx+(rx.includes("Vorzeichen")&&f.label.includes("Scheitel")?" Bei (<i>x</i> − <i>d</i>)<sup>2</sup> ist die x-Koordinate +<i>d</i>, bei (<i>x</i> + <i>d</i>)<sup>2</sup> ist sie −<i>d</i>.":""));if(ry)m.push(ry)}}
+    else if(f.type==="list"){if(!checkField(f,i,pre))m=diagList(f,$(id).value)}
+    else if(f.type==="table"){const xs=f.rows[0].cells.map(c=>c.v);f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans===undefined)return;const r2=diagNum(c.ans,c.tol??1e-6,$(id+"-"+ri+"-"+ci).value,`Bei ${typeof xs[ci]==="number"?"<i>x</i> = "+fmt(xs[ci]):"Spalte "+(ci+1)}`);if(r2)m.push(r2+(r2.includes("Vorzeichen")?" Achtung: Eine negative Zahl zum Quadrat ist positiv.":""))}))}
+    else if(f.type==="select"){if(!checkField(f,i,pre))m=diagSelect(f,$(id).value)}
+    else if(f.type==="choice"){const sel=document.querySelector(`input[name="${id}"]:checked`);if(!checkField(f,i,pre))m=sel?["Das ist noch nicht die richtige Antwort. Prüfe jede Antwort Schritt für Schritt."]:["Du hast noch nichts ausgewählt."]}
+    }catch(e){m=["Diese Eingabe stimmt noch nicht."]}
+    if(m.length){const lab=String(f.label||"").replace(/<[^>]+>/g,"").replace(/[:=(]\s*$/,"").trim();msgs.push(`<li>${lab?`<b>${lab}</b><br>`:""}${m.join("<br>")}</li>`)}});
+  return msgs.length?`<b>🔍 Das ist mir aufgefallen:</b><ul>${msgs.join("")}</ul><span class="hint">Die Lösung verrate ich hier nicht. Korrigiere deine Eingabe und drücke noch einmal „Prüfen“.</span>`:"Ich finde keinen Fehler mehr. Drücke noch einmal „Prüfen“."}
+
+let uid=0;
+function renderTaskInto(box,exId,lv,opts={}){
+  const t=EX[exId].gen(lv);const pre="t"+(++uid);box._task=t;box._pre=pre;
+  box.innerHTML=`<div class="q">${t.q}</div>${t.fields.map((f,i)=>fieldHTML(f,i,pre)).join("")}
+   <div class="btns"><button class="btn pri" data-a="check">Prüfen</button>${opts.test?"":`<button class="btn diagbtn" data-a="diag" hidden>🔍 Zeig meinen Fehler</button><button class="btn" data-a="tip">Tipp</button><button class="btn" data-a="sol">Lösung zeigen</button><button class="btn" data-a="new">Neue Aufgabe</button>`}</div>
+   <div class="fb"></div><div class="diag"></div><div class="tip">💡 ${t.tip}</div><div class="sol"><b>Lösung:</b> ${t.sol}</div>`;
+  bindKeys(box);
+  const fb=box.querySelector(".fb");
+  t.fields.forEach((f,i)=>{if(f.type==="table")f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans!==undefined)c.id=pre+"-"+i+"-"+ri+"-"+ci}))});
+  box.querySelector('[data-a="check"]').onclick=e=>{
+    if(opts.test&&box._done)return;
+    let hint="";t.fields.forEach((f,i)=>hint+=inputHint(f,i,pre));
+    const res=t.fields.map((f,i)=>checkField(f,i,pre));const all=res.every(Boolean);const n=res.filter(Boolean).length;
+    fb.className="fb "+(all?"ok":"bad");
+    fb.innerHTML=all?"✔ Richtig, sehr gut!":(hint||"")+(n?`Teilweise richtig (${n} von ${res.length}). Die rot markierten Eingaben stimmen noch nicht.`:"Das stimmt leider noch nicht. Schau dir den Tipp an oder versuche es noch einmal.");
+    if(!opts.test){const db=box.querySelector('[data-a="diag"]'),dg=box.querySelector(".diag");db.hidden=all;dg.classList.remove("show");dg.innerHTML=""}
+    if(opts.onResult)opts.onResult(all,box);
+    if(all&&!opts.test&&!box._counted){box._counted=true;const s=store.get("solved",{});s[exId]=s[exId]||{l:0,m:0,s:0};s[exId][lv]++;store.set("solved",s);updateCounts();renderLS()}
+    if(opts.test){box._done=true;e.target.disabled=true;box.querySelector(".sol").classList.add("show")}
+  };
+  if(!opts.test){box.querySelector('[data-a="diag"]').onclick=()=>{const dg=box.querySelector(".diag");dg.innerHTML=diagnose(t,pre);dg.classList.add("show")};
+    box.querySelector('[data-a="tip"]').onclick=()=>box.querySelector(".tip").classList.toggle("show");
+    box.querySelector('[data-a="sol"]').onclick=()=>box.querySelector(".sol").classList.toggle("show");
+    box.querySelector('[data-a="new"]').onclick=()=>renderTaskInto(box,exId,lv,opts)}
+}
+function renderBlocks(){const wrap=document.getElementById("bloecke");
+  wrap.innerHTML=ITEMS.map((it,i)=>`${later(i)&&!later(i-1)?standHTML():""}<section class="card block${later(i)?" spaeter":""}" id="blk-${it.id}"><h3><span class="num">${it.n??i+1}</span><span>${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</span></h3>
+   <details class="kurz"><summary>📖 Kurz erklärt</summary><div class="inner">${it.kurz}</div></details>
+   <div class="ex" data-ex="${it.id}"><div class="head"><span class="badge">ÜBUNG</span><span>${EX[it.id].title}</span><span class="count"></span></div><div class="body" hidden>
+     <div class="levels">Schwierigkeit: <button data-lv="l" class="on"><span class="dot l"></span>leicht</button><button data-lv="m" class="m"><span class="dot m"></span>mittel</button><button data-lv="s" class="s"><span class="dot s"></span>schwierig</button></div>
+     <div class="task"></div></div></div></section>`).join("");
+  wrap.querySelectorAll(".ex").forEach(ex=>{const id=ex.dataset.ex,body=ex.querySelector(".body"),task=ex.querySelector(".task");let lv="l";
+    const open=()=>{if(body.hidden){body.hidden=false;if(!task._task)renderTaskInto(task,id,lv)}else body.hidden=true};
+    ex.querySelector(".head").onclick=open;
+    ex.querySelectorAll(".levels button").forEach(b=>b.onclick=()=>{lv=b.dataset.lv;ex.querySelectorAll(".levels button").forEach(x=>x.classList.toggle("on",x===b));renderTaskInto(task,id,lv)})});
+  updateCounts()}
+function updateCounts(){const s=store.get("solved",{});document.querySelectorAll(".ex").forEach(ex=>{const c=s[ex.dataset.ex];const n=c?c.l+c.m+c.s:0;ex.querySelector(".count").textContent=n?`✔ ${n}× richtig`:""})}
+
+/* Arbeitsblätter */
+function renderSheets(){const box=document.getElementById("sheets");if(!box||typeof SHEETS==="undefined")return;const st=store.get("sheets",{});
+  box.innerHTML=SHEETS.map(g=>`<h3 class="sh">${g.title}</h3><p class="hint" style="margin:.2em 0 .5em">${g.hint}</p>${g.items.map(s=>`<label class="sheet"><input type="checkbox" data-s="${s.id}" ${st[s.id]?"checked":""}><span><b>${s.name}</b>${s.info?`<br><span class="hint">${s.info}</span>`:""}</span></label>`).join("")}`).join("");
+  box.querySelectorAll("input[data-s]").forEach(c=>c.onchange=()=>{const s=store.get("sheets",{});s[c.dataset.s]=c.checked;store.set("sheets",s)})}
+/* Abschlusstest */
+function startTest(){const box=document.getElementById("testBox");box.innerHTML="";const res={};store.set("test",{});
+  ITEMS.forEach((it,i)=>{if(later(i)&&!later(i-1)){const m=document.createElement("div");m.innerHTML=standHTML("Die Aufgaben darunter kannst du überspringen oder schon ausprobieren.");box.appendChild(m.firstChild)}const d=document.createElement("div");d.className="testitem"+(later(i)?" spaeter":"");d.innerHTML=`<h4>Aufgabe ${it.n??i+1} <span style="font-weight:400;color:var(--grau)">(${EX[it.id].title})</span></h4><div></div>`;box.appendChild(d);
+    renderTaskInto(d.lastChild,it.id,"m",{test:true,onResult:(ok)=>{const t=store.get("test",{});t[it.id]=ok;store.set("test",t);showTestSum();renderLS()}})});
+  showTestSum()}
+function showTestSum(){const t=store.get("test",{});const done=Object.keys(t).length;const ok=Object.values(t).filter(Boolean).length;const el=document.getElementById("testSum");
+  if(!done){el.textContent="";return}
+  const wrong=ITEMS.filter(it=>t[it.id]===false);
+  el.innerHTML=`Bisher: ${ok} von ${done} bearbeiteten Aufgaben richtig${done===ITEMS.length?" (Test vollständig)":""}.`+(wrong.length?`<br><span style="font-weight:400">Übe noch einmal: ${wrong.map(it=>`<a href="#blk-${it.id}">${EX[it.id].title}</a>`).join(", ")}</span>`:"")}
+
+/* Lernstand */
+function renderLS(){const ck=store.get("ck",{}),s=store.get("solved",{}),t=store.get("test",{});
+  document.getElementById("lsDate").textContent=new Date().toLocaleDateString("de-DE");
+  document.getElementById("lsTable").innerHTML=`<table class="ls"><tr><th>Das muss ich können</th><th>vorher</th><th>nachher</th><th>Übungen richtig</th><th>Test</th></tr>${ITEMS.map(it=>{const c=ck[it.id]||{};const so=s[it.id];const n=so?`${so.l+so.m+so.s} <span class="hint">(${so.l}/${so.m}/${so.s})</span>`:"–";
+    return `<tr><td>${it.txt}</td><td class="c">${c.vorher!=null?EMO[c.vorher]:"–"}</td><td class="c">${c.nachher!=null?EMO[c.nachher]:"–"}</td><td>${n}</td><td class="c">${t[it.id]===true?"✔":t[it.id]===false?"✘":"–"}</td></tr>`}).join("")}</table><p class="hint">Übungen richtig: gesamt (leicht/mittel/schwierig)</p>`}
+
+document.getElementById("testStart").onclick=()=>{document.getElementById("testStart").textContent="Neuen Test starten";startTest()};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Wirklich alle Einschätzungen, Zähler und Testergebnisse auf diesem Gerät löschen?")){store.clear();renderChecklist();renderSheets();updateCounts();renderLS();document.getElementById("testBox").innerHTML="";showTestSum()}};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#blk-"]');if(!a)return;const ex=document.querySelector(a.getAttribute("href")+" .ex");if(ex&&ex.querySelector(".body").hidden)ex.querySelector(".head").click()});
+renderChecklist();renderSheets();renderBlocks();renderLS();showTestSum();initLabor();
+
+</script>
+</body>
+</html>
