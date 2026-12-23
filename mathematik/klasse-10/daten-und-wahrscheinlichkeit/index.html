@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kapitel I: Daten und Wahrscheinlichkeit (Klasse 10) – Übungsmaterial</title>
+<style>
+:root{--blau:#1f4e8c;--blau-hell:#eaf1fb;--gelb:#fff8e1;--gelb-rand:#f2d98a;--gruen:#2e8b57;--rot:#c0392b;--orange:#e0a100;--grau:#5b6573;--rand:#d8dee8;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#1d2330;line-height:1.5;font-size:16px}
+main{max-width:920px;margin:0 auto;padding:16px}
+a{color:var(--blau)}
+.crumb{font-size:.85rem;color:var(--grau)}
+h1{color:var(--blau);margin:.2em 0 .1em;font-size:1.9rem}
+.sub{color:var(--grau);margin:0 0 1em}
+.card{background:#fff;border:1px solid var(--rand);border-radius:10px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{margin:0 0 .6em;font-size:1.3rem}
+.hinweis{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.intro ol{padding-left:1.3em}.intro li{margin:.35em 0}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:.2em}
+.dot.l{background:var(--gruen)}.dot.m{background:var(--orange)}.dot.s{background:var(--rot)}
+/* Checkliste */
+.ck{border-top:1px solid var(--rand);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:start}
+.ck:first-of-type{border-top:none}
+.ck .txt{font-weight:500}
+.ck .meta{font-size:.85rem;color:var(--grau);margin-top:4px}
+.ck .meta a{font-weight:500}
+.rate{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--grau)}
+.rate div{display:flex;align-items:center;gap:3px}
+.rate span.l{width:52px;text-align:right;margin-right:4px}
+.rate button{border:1px solid var(--rand);background:#fff;border-radius:6px;font-size:1.15rem;padding:1px 5px;cursor:pointer;filter:grayscale(1);opacity:.55}
+.rate button.on{filter:none;opacity:1;border-color:var(--blau);background:var(--blau-hell)}
+@media (max-width:640px){.ck{grid-template-columns:1fr}.rate span.l{text-align:left}}
+/* Übungsblöcke */
+.block h3{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:1.05rem}
+.num{flex:none;background:var(--blau);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+details.kurz{background:var(--gelb);border:1px solid var(--gelb-rand);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+details.kurz summary{cursor:pointer;font-weight:600}
+details.kurz .inner{padding-top:6px}
+.ex{border:1px solid var(--rand);border-radius:8px}
+.ex>.head{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;font-weight:600}
+.badge{background:var(--blau);color:#fff;font-size:.7rem;border-radius:4px;padding:2px 6px;letter-spacing:.05em}
+.ex .count{margin-left:auto;font-size:.8rem;color:var(--gruen);font-weight:500}
+.ex .body{border-top:1px solid var(--rand);padding:12px}
+.levels{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--grau);margin-bottom:10px}
+.levels button{border:1px solid var(--rand);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.levels button.on{background:#e8f5ee;border-color:var(--gruen)}
+.levels button.on.m{background:#fff6dc;border-color:var(--orange)}
+.levels button.on.s{background:#fdecea;border-color:var(--rot)}
+.q{margin:6px 0 10px}
+.formel{text-align:center;font-size:1.2rem;margin:10px 0;font-family:"Times New Roman",Georgia,serif}
+span.m,.formel{font-family:"Times New Roman",Georgia,serif}
+span.m i,.formel i{font-style:italic}
+.field{margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.field .lab{font-size:1rem}
+input.in{font-size:1rem;padding:6px 8px;border:1px solid #b9c2d0;border-radius:6px;width:90px}
+input.in.wide{width:min(340px,100%)}
+input.in.ok,select.ok{border-color:var(--gruen);background:#eef9f2}
+input.in.bad,select.bad{border-color:var(--rot);background:#fdf0ee}
+select{font-size:1rem;padding:5px;border:1px solid #b9c2d0;border-radius:6px}
+.radios{display:flex;flex-direction:column;gap:4px;width:100%}
+.radios label{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:1px solid transparent;border-radius:6px;cursor:pointer}
+.radios label.ok{border-color:var(--gruen);background:#eef9f2}
+.radios label.bad{border-color:var(--rot);background:#fdf0ee}
+.keys{display:flex;gap:4px;flex-wrap:wrap;width:100%}
+.keys button{min-width:36px;padding:4px 8px;border:1px solid var(--rand);background:#f7f8fb;border-radius:6px;cursor:pointer;font-size:.95rem}
+.hint{font-size:.8rem;color:var(--grau);width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--rand);background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:.95rem}
+.btn.pri{background:var(--blau);color:#fff;border-color:var(--blau)}
+.fb{margin-top:10px;padding:8px 12px;border-radius:6px;display:none}
+.fb.ok{display:block;background:#eef9f2;border:1px solid #9fd8b6}
+.fb.bad{display:block;background:#fdf0ee;border:1px solid #efb3ab}
+.tip,.sol{margin-top:10px;padding:8px 12px;border-radius:6px;background:var(--blau-hell);border:1px solid #c5d6ef;display:none}
+.tip.show,.sol.show{display:block}
+svg.plot{display:block;margin:8px auto;max-width:100%;height:auto;background:#fff}
+table.wt{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+table.wt td,table.wt th{border:1px solid #b9c2d0;padding:4px 9px;text-align:center}
+table.wt th{background:#f1f4f9;font-weight:600;text-align:left}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+.tscroll{overflow-x:auto;max-width:100%}
+table.fill td{min-width:46px}
+input.in.cell{width:64px;padding:4px 5px;text-align:center}
+.radios.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.radios.grid label{flex-direction:column;align-items:center;border-color:var(--rand)}
+.radios.grid svg.plot{margin:2px auto}
+h3.sh{font-size:1.02rem;margin:14px 0 2px}
+label.sheet{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-top:1px solid var(--rand);cursor:pointer}
+label.sheet input{margin-top:4px;transform:scale(1.25)}
+/* Test & Lernstand */
+.testitem{border:1px solid var(--rand);border-radius:8px;padding:12px;margin:12px 0}
+.testitem h4{margin:0 0 6px;font-size:1rem}
+.testres{font-weight:600;margin-top:8px}
+table.ls{width:100%;border-collapse:collapse;font-size:.92rem}
+table.ls td,table.ls th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.ls td.c{text-align:center;font-size:1.15rem}
+.printhead{display:none}
+footer{text-align:center;font-size:.8rem;color:var(--grau);margin:30px 0}
+@media print{
+  body{background:#fff}
+  main>*:not(#lernstand){display:none!important}
+  #lernstand{border:none;box-shadow:none}
+  #lernstand .btns{display:none}
+  .printhead{display:block}
+}
+/* Parabel-Labor & GeoGebra */
+.labgrid{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:start}
+@media (max-width:700px){.labgrid{grid-template-columns:1fr}}
+.labctrl label{display:block;margin:6px 0 10px;font-size:.95rem}
+.labctrl input[type=range]{width:100%;max-width:320px;display:block}
+table.gg{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+table.gg td,table.gg th{border-bottom:1px solid var(--rand);padding:6px;text-align:left;vertical-align:top}
+table.gg code{background:#f1f4f9;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+code{font-size:.92em}
+/* Unterrichtsstand */
+.stand{margin:18px 0;padding:10px 14px;border:2px dashed var(--orange);border-radius:10px;background:#fff6dc;font-weight:600;color:#7a5a00}
+.stand span{font-weight:400;display:block;font-size:.88rem;color:#6b5a2a}
+.spaeter{opacity:.6;transition:opacity .2s}.spaeter:hover,.spaeter:focus-within{opacity:1}
+.spaeter-tag{display:inline-block;font-size:.72rem;font-weight:600;background:#eef1f6;color:var(--grau);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.backlink{font-size:.95rem}
+.diag{display:none;margin-top:10px;padding:10px 14px;border-radius:6px;background:#fff8e6;border:1px solid #f0cf7a}.diag.show{display:block}.diag ul{margin:6px 0 6px 18px;padding:0}.diag li{margin:6px 0}.btn.diagbtn{border-color:#e0a800;background:#fff8e6}
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../../../">Übersicht</a> › Mathematik › <a href="../">Klasse 10</a></div>
+  <h1>Kapitel I: Daten und Wahrscheinlichkeit</h1>
+  <p class="sub">Statistiken beurteilen, Vierfeldertafel, bedingte Wahrscheinlichkeit und stochastische Unabhängigkeit</p>
+  <noscript><div class="hinweis">Für die Übungen muss JavaScript eingeschaltet sein.</div></noscript>
+  <section class="card intro">
+    <h2>So übst du mit dieser Seite</h2>
+    <div class="hinweis">🔒 Diese Seite ist nur für dich zum Üben. <b>Nichts von dem, was du hier eingibst, löst oder einschätzt, wird übertragen</b> – weder an deine Lehrkraft noch an jemand anderen. Es wird nichts benotet. Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert.</div>
+    <ol>
+      <li><b>Vorher einschätzen:</b> Geh die Checkliste durch und schätze dich bei jeder Zeile ehrlich ein (Zeile „vorher“). Dort steht auch, wo du im Buch nachlesen kannst.</li>
+      <li><b>Üben:</b> Übe vor allem die Punkte, bei denen du unsicher bist. Die Aufgaben werden jedes Mal neu erzeugt, du kannst also beliebig oft üben.</li>
+      <li><b>Testen:</b> Mach den Abschlusstest. Er zeigt dir, was du noch einmal üben solltest.</li>
+      <li><b>Nachher einschätzen und sichern:</b> Schätze dich noch einmal ein (Zeile „nachher“). Unter „Mein Lernstand“ siehst du alles auf einen Blick und kannst es als PDF speichern.</li>
+    </ol>
+    <p>Jede Übung gibt es in drei Stufen: <span class="dot l"></span>leicht, <span class="dot m"></span>mittel, <span class="dot s"></span>schwierig. Fang mit Grün an und steigere dich.</p>
+    <p>✏️ Schreib Nebenrechnungen ins Heft oder aufs iPad, so wie in der Klassenarbeit.</p>
+    <p class="hint">Eingabe-Tipps: Dezimalzahlen mit Komma (<code>0,5</code>), Brüche mit <b>/</b> (<code>3/8</code>). Prozentangaben gibst du bei Wahrscheinlichkeiten als Dezimalzahl ein: 45 % ist <code>0,45</code>.</p>
+  </section>
+  <section class="card">
+    <h2>Erst wiederholen?</h2>
+    <p>Du brauchst relative Häufigkeiten, Baumdiagramme und die Pfadregel. Teste dich im Buch mit dem Check-in auf S. 5 (Lösungen S. 215). Erklärungen stehen im Grundwissen auf S. 214.</p>
+  </section>
+
+  <section class="card" id="checkliste">
+    <h2>Checkliste: Das muss ich können</h2>
+    <div class="hinweis">🔒 Deine Einschätzung ist nur für dich. Sie wird nicht übertragen, deine Lehrkraft sieht sie nicht. Sei also ruhig ehrlich zu dir selbst.</div>
+    <div id="cklist"></div>
+  </section>
+
+  <section class="card" id="arbeitsblaetter">
+    <h2>Meine Arbeitsblätter</h2>
+    <div id="sheets"></div>
+  </section>
+
+  <section class="card" id="labor">
+    <h2>🔬 Labor: Baumdiagramm und Vierfeldertafel</h2>
+    <p>Stelle die drei Wahrscheinlichkeiten im Baumdiagramm ein. Beobachte, wie sich die Vierfeldertafel ändert und warum <i>P</i><sub>A</sub>(B) und <i>P</i><sub>B</sub>(A) fast immer verschieden sind. Wann sind A und B unabhängig?</p>
+    <div class="labgrid">
+      <div id="labPlot"></div>
+      <div class="labctrl">
+        <label><i>P</i>(A) = <b id="v1"></b><input type="range" id="s1" min="0.1" max="0.9" step="0.1" value="0.4"></label>
+        <label><i>P</i><sub>A</sub>(B) = <b id="v2"></b><input type="range" id="s2" min="0" max="1" step="0.1" value="0.7"></label>
+        <label><i>P</i><sub><span style="text-decoration:overline">A</span></sub>(B) = <b id="v3"></b><input type="range" id="s3" min="0" max="1" step="0.1" value="0.5"></label>
+        <div id="labInfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="geogebra">
+    <h2>💻 Mit GeoGebra arbeiten</h2>
+    <p>In diesem Kapitel brauchst du GeoGebra vor allem als Taschenrechner. Gib Brüche direkt ein:</p>
+    <table class="gg"><tr><th>Was?</th><th>So geht es</th></tr>
+      <tr><td>Bedingte Wahrscheinlichkeit</td><td><code>12/40</code> (inneres Feld geteilt durch die Summe der Zeile oder Spalte)</td></tr>
+      <tr><td>Unabhängigkeit prüfen</td><td><code>0.4*0.45</code> und mit dem inneren Feld vergleichen</td></tr></table>
+    <p class="hint">Achtung: In GeoGebra schreibst du Dezimalzahlen mit <b>Punkt</b> (<code>0.5</code>). Auf dieser Seite gibst du dagegen Kommas ein (<code>0,5</code>).</p>
+  </section>
+
+  <div id="bloecke"></div>
+
+  <section class="card" id="test">
+    <h2>Abschlusstest</h2>
+    <p>Vier Aufgaben auf mittlerem Niveau, zu jedem Punkt der Checkliste eine. Du hast bei jeder Aufgabe <b>einen</b> Prüfversuch. Danach siehst du die Lösung.</p>
+    <div class="btns"><button class="btn pri" id="testStart">Test starten</button></div>
+    <div id="testBox"></div>
+    <div id="testSum" class="testres"></div>
+  </section>
+
+  <section class="card" id="lernstand">
+    <div class="printhead"><b>Mein Lernstand</b> – Kapitel I: Daten und Wahrscheinlichkeit (Klasse 10), Stand: <span id="lsDate"></span></div>
+    <h2>Mein Lernstand</h2>
+    <div id="lsTable" class="tscroll"></div>
+    <div class="btns">
+      <button class="btn pri" onclick="window.print()">Als PDF speichern / drucken</button>
+      <button class="btn" id="resetAll">Alles zurücksetzen</button>
+    </div>
+    <p class="hint">Tipp: Im Druckdialog „Als PDF speichern“ wählen und die Datei in deinem Notizbuch ablegen.</p>
+  </section>
+
+  <footer>Übungsmaterial für den eigenen Unterricht · Aufgaben werden zufällig erzeugt · Buchseiten beziehen sich auf Lambacher Schweizer 10 (NRW, G9)</footer>
+</main>
+
+<script>
+"use strict";
+const PREFIX="k10-daten-";
+/* ================= Speicher ================= */
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}},
+  clear(){try{Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+
+/* ================= Zufall & Zahlen ================= */
+const R={int:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+  pick:a=>a[Math.floor(Math.random()*a.length)],
+  nz(a,b){let v;do{v=R.int(a,b)}while(v===0);return v},
+  sign:()=>Math.random()<.5?-1:1,
+  shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+  distinct(n,a,b,ex=[]){const s=new Set(ex),r=[];let g=0;while(r.length<n&&g++<500){const v=R.int(a,b);if(!s.has(v)){s.add(v);r.push(v)}}return r}};
+const MINUS="−";
+function rnd(x,d=6){const f=10**d;return Math.round(x*f)/f}
+function fmt(x,d=4){x=rnd(x,d);if(Object.is(x,-0))x=0;let s=String(Math.abs(x));if(s.includes("e"))s=Math.abs(x).toFixed(d);return (x<0?MINUS:"")+s.replace(".",",")}
+function toFrac(x){for(let den=1;den<=40;den++){const n=x*den;if(Math.abs(n-Math.round(n))<1e-9)return [Math.round(n),den]}return null}
+function fracHTML(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);const [n,d]=fr;return (n<0?MINUS:"")+`<span class="frac"><span>${Math.abs(n)}</span><span>${d}</span></span>`}
+function fracText(x){const fr=toFrac(x);if(!fr||fr[1]===1)return fmt(x);return (fr[0]<0?MINUS:"")+Math.abs(fr[0])+"/"+fr[1]}
+function numBoth(x){const fr=toFrac(x);if(fr&&fr[1]!==1&&fr[1]<=12){const dec=fmt(x,3);return fracHTML(x)+(String(dec).length<8?" = "+dec:" ≈ "+fmt(x,2))}return Math.abs(x-rnd(x,2))<1e-9?fmt(x):"≈ "+fmt(x,2)}
+const X="<i>x</i>";
+function f_(name="f",arg=X){return `<i>${name}</i>(${arg})`}
+function pt(name,x,y){return `${name}(${fmt(x)}&nbsp;|&nbsp;${fmt(y)})`}
+
+/* ================= Polynome ================= */
+const P={
+  trim(c){c=c.map(v=>Math.abs(v)<1e-12?0:v);while(c.length>1&&c[c.length-1]===0)c.pop();return c},
+  add(a,b){const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r[i]=(a[i]||0)+(b[i]||0);return P.trim(r)},
+  scale(a,k){return P.trim(a.map(v=>v*k))},
+  mul(a,b){const r=new Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return P.trim(r)},
+  pow(a,n){let r=[1];for(let i=0;i<n;i++)r=P.mul(r,a);return r},
+  eval(c,x){let s=0;for(let i=c.length-1;i>=0;i--)s=s*x+c[i];return s},
+  deriv(c){return P.trim(c.slice(1).map((v,i)=>v*(i+1)))},
+  mono(k,n){const c=new Array(n+1).fill(0);c[n]=k;return c},
+  neg(c){return P.scale(c,-1)},
+  compNeg(c){return P.trim(c.map((v,i)=>i%2?-v:v))},
+  shift(c,h){/* c(x-h) */let r=[0];c.forEach((v,i)=>{r=P.add(r,P.scale(P.pow([-h,1],i),v))});return r},
+  deg(c){c=P.trim(c);return c.length-1},
+  parity(c){c=P.trim(c);let ev=true,od=true;c.forEach((v,i)=>{if(v!==0){if(i%2)ev=false;else od=false}});if(ev)return "gerade";if(od)return "ungerade";return "keine"},
+  /* HTML eines Polynoms; order: Array von Exponenten (für ungeordnete Darstellung) */
+  html(c,order,v=X){c=P.trim(c);let ex=order||[...c.keys()].reverse();ex=ex.filter(i=>(c[i]||0)!==0);if(!ex.length)return "0";
+    return ex.map((i,j)=>termHTML(c[i],i,j===0,v)).join("")}
+};
+function termHTML(k,n,first,v=X){const s=k<0?(first?MINUS:" "+MINUS+" "):(first?"":" + ");const a=Math.abs(k);
+  let co=(a===1&&n>0)?"":fmt(a);let xs=n===0?"":(n===1?v:`${v}<sup>${n}</sup>`);return s+co+xs}
+/* Faktor-Darstellung */
+function linHTML(r,v=X){/* (x - r) */if(r===0)return v;return `(${v} ${r>0?MINUS:"+"} ${fmt(Math.abs(r))})`}
+
+/* ================= Term-Parser ================= */
+function parseTerm(src){
+  let s=String(src).trim().replace(/[−–]/g,"-").replace(/[·⋅×]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4").replace(/⁵/g,"^5").replace(/,/g,".").replace(/\s+/g,"").replace(/X/g,"x").replace(/:/g,"/");
+  if(!s)throw new Error("leer");
+  const toks=[];let i=0;
+  while(i<s.length){const ch=s[i];
+    if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);if((t.match(/\./g)||[]).length>1||t===".")throw new Error("Zahl");toks.push({t:"n",v:parseFloat(t)});i=j;continue}
+    if(ch==="x"){toks.push({t:"x"});i++;continue}
+    if("+-*/^()".includes(ch)){toks.push({t:ch});i++;continue}
+    throw new Error("Zeichen "+ch)}
+  let p=0;let usesX=false;
+  const peek=()=>toks[p],eat=t=>{if(!toks[p]||toks[p].t!==t)throw new Error("erwartet "+t);p++};
+  function expr(){let n=term();while(peek()&&(peek().t==="+"||peek().t==="-")){const op=toks[p++].t;const m=term();const a=n;n=op==="+"?x=>a(x)+m(x):x=>a(x)-m(x)}return n}
+  function term(){let n=unary();while(peek()){const t=peek().t;if(t==="*"||t==="/"){p++;const m=unary();const a=n;n=t==="*"?x=>a(x)*m(x):x=>a(x)/m(x)}else if(t==="n"||t==="x"||t==="("){const m=power();const a=n;n=x=>a(x)*m(x)}else break}return n}
+  function unary(){const t=peek();if(t&&t.t==="-"){p++;const m=unary();return x=>-m(x)}if(t&&t.t==="+"){p++;return unary()}return power()}
+  function power(){const b=atom();if(peek()&&peek().t==="^"){p++;const e=unary();return x=>Math.pow(b(x),e(x))}return b}
+  function atom(){const t=peek();if(!t)throw new Error("Ende");p++;
+    if(t.t==="n"){const v=t.v;return ()=>v}
+    if(t.t==="x"){usesX=true;return x=>x}
+    if(t.t==="("){const n=expr();eat(")");return n}
+    throw new Error("unerwartet "+t.t)}
+  const f=expr();if(p<toks.length)throw new Error("Rest");
+  return {f,usesX}}
+function parseNum(s){const r=parseTerm(s);if(r.usesX)throw new Error("x");const v=r.f(0);if(!isFinite(v))throw new Error("nan");return v}
+function sameFn(f,g){const xs=[-2.3,-1.1,-0.4,0,0.7,1.3,2.9,3.7];for(const x of xs){const a=f(x),b=g(x);if(!isFinite(a)||!isFinite(b))return false;if(Math.abs(a-b)>1e-6*Math.max(1,Math.abs(b)))return false}return true}
+function parseList(s){s=String(s).trim();if(/^(keine|-|—)$/i.test(s))return [];return s.split(/;|\bund\b|\|/).map(t=>t.trim()).filter(t=>t).map(parseNum)}
+
+/* ================= Graph (SVG) ================= */
+function plot(o){
+  const {xmin,xmax,ymin,ymax}=o;const W=o.w||420;const xs=o.xstep||1,ys=o.ystep||1;
+  const ux=W/(xmax-xmin);const H=Math.round(o.h||Math.min(420,Math.max(220,ux*(ymax-ymin)*(o.yscale||1))));const uy=H/(ymax-ymin);
+  const X_=x=>(x-xmin)*ux,Y_=y=>H-(y-ymin)*uy;const _ly=o.ylabEvery||o.ystep||1;const PL=Math.max(14,8+6.5*Math.max(...[ymin,ymax].map(v=>fmt(Math.round(v/_ly)*_ly).length)));const PT=o.ylab&&o.ylab.length>2?20:12;let s=`<svg class="plot" viewBox="${-PL} ${-PT} ${W+PL+16} ${H+PT+12}" width="${W+PL+16}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">`;
+  for(let x=Math.ceil(xmin/xs)*xs;x<=xmax+1e-9;x+=xs)s+=`<line x1="${X_(x)}" y1="0" x2="${X_(x)}" y2="${H}" stroke="#e3e8f0"/>`;
+  for(let y=Math.ceil(ymin/ys)*ys;y<=ymax+1e-9;y+=ys)s+=`<line x1="0" y1="${Y_(y)}" x2="${W}" y2="${Y_(y)}" stroke="#e3e8f0"/>`;
+  const x0=X_(0),y0=Y_(0);
+  s+=`<line x1="0" y1="${y0}" x2="${W+8}" y2="${y0}" stroke="#333"/><polygon points="${W+10},${y0} ${W+2},${y0-4} ${W+2},${y0+4}" fill="#333"/><text x="${(o.xlab||"x").length>2?W:W+6}" y="${y0-7}" text-anchor="${(o.xlab||"x").length>2?"end":"start"}" font-style="italic">${o.xlab||"x"}</text>`;
+  s+=`<line x1="${x0}" y1="${H}" x2="${x0}" y2="-8" stroke="#333"/><polygon points="${x0},-10 ${x0-4},-2 ${x0+4},-2" fill="#333"/><text x="${x0+6}" y="-2" font-style="italic">${o.ylab||"y"}</text>`;
+  const lx=o.xlabEvery||xs,ly=o.ylabEvery||ys;
+  for(let x=Math.ceil(xmin/lx)*lx;x<=xmax+1e-9;x+=lx){if(Math.abs(x)<1e-9)continue;s+=`<line x1="${X_(x)}" y1="${y0-3}" x2="${X_(x)}" y2="${y0+3}" stroke="#333"/><text x="${X_(x)}" y="${y0+14}" text-anchor="middle">${fmt(x)}</text>`}
+  for(let y=Math.ceil(ymin/ly)*ly;y<=ymax+1e-9;y+=ly){if(Math.abs(y)<1e-9)continue;s+=`<line x1="${x0-3}" y1="${Y_(y)}" x2="${x0+3}" y2="${Y_(y)}" stroke="#333"/><text x="${x0-5}" y="${Y_(y)+4}" text-anchor="end">${fmt(y)}</text>`}
+  s+=`<text x="${x0-5}" y="${y0+14}" text-anchor="end">0</text>`;
+  s+=`<defs><clipPath id="cp${o.id||""}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+  (o.fns||[]).forEach(fn=>{let d="";let pen=false;const N=400;for(let i=0;i<=N;i++){const x=xmin+(xmax-xmin)*i/N;const y=fn.f(x);if(!isFinite(y)||y>ymax+50||y<ymin-50){pen=false;continue}d+=(pen?"L":"M")+X_(x).toFixed(1)+","+Y_(y).toFixed(1);pen=true}
+    s+=`<path d="${d}" fill="none" stroke="${fn.color||"#1f6fd1"}" stroke-width="2.2" clip-path="url(#cp${o.id||""})"/>`;
+    if(fn.label){const lxp=fn.lx??xmax-0.4;s+=`<text x="${X_(lxp)}" y="${Y_(fn.ly??fn.f(lxp))-6}" fill="${fn.color||"#1f6fd1"}" font-style="italic" font-size="13">${fn.label}</text>`}});
+  (o.lines||[]).forEach(l=>{s+=`<line x1="${X_(l[0])}" y1="${Y_(l[1])}" x2="${X_(l[2])}" y2="${Y_(l[3])}" stroke="${l[4]||"#e07b00"}" stroke-width="1.8" clip-path="url(#cp${o.id||""})"/>`});
+  (o.points||[]).forEach(q=>{s+=`<circle cx="${X_(q.x)}" cy="${Y_(q.y)}" r="3.5" fill="${q.color||"#c0392b"}"/>`;if(q.label)s+=`<text x="${X_(q.x)+(q.dx??6)}" y="${Y_(q.y)+(q.dy??-6)}" fill="${q.color||"#c0392b"}" font-size="12">${q.label}</text>`});
+  return s+"</svg>"}
+let plotId=0;
+
+/* ===== UNTERRICHTSSTAND: hier eintragen, bis zu welchem Checklistenpunkt ihr im Unterricht seid =====
+   bis: id des letzten behandelten Punkts (sta, vft, bed, una) – oder "" für keine Markierung */
+const STAND={bis:"",datum:"",hinweis:""};
+
+/* ================= Hilfen für quadratische Funktionen (Klasse 9) ================= */
+function aHTML(a){if(a===1)return "";if(a===-1)return MINUS;return fmt(a)}
+/* Scheitelpunktform a · (x − d)² + e */
+function spfHTML(a,d,e,v=X){let s;
+  if(d===0)s=aHTML(a)+v+"<sup>2</sup>";
+  else{const inner=`(${v} ${d>0?MINUS:"+"} ${fmt(Math.abs(d))})<sup>2</sup>`;s=(a===1?"":a===-1?MINUS:fmt(a)+" · ")+inner}
+  if(e>0)s+=" + "+fmt(e);else if(e<0)s+=" "+MINUS+" "+fmt(-e);return s}
+function spfEq(a,d,e,name="f"){return `${f_(name)} = ${spfHTML(a,d,e)}`}
+function normHTML(a,b,c,v=X){return P.html([c,b,a],null,v)}
+function normEq(a,b,c,name="f"){return `${f_(name)} = ${normHTML(a,b,c)}`}
+function spfFn(a,d,e){return x=>a*(x-d)*(x-d)+e}
+function spfToNorm(a,d,e){return [a,rnd(-2*a*d),rnd(a*d*d+e)]}
+function par(x){return x<0?"("+fmt(x)+")":fmt(x)}
+/* Parabeln zeichnen */
+function parPlot(list,opt={}){const w=opt.win||{xmin:-6,xmax:6,ymin:-6,ymax:6};
+  const cols=["#1f6fd1","#c0392b","#2e8b57"];const fns=[];
+  if(opt.normal)fns.push({f:x=>x*x,color:"#a7b1c2"});
+  list.forEach((p,i)=>fns.push({f:spfFn(p.a,p.d,p.e),color:p.color||cols[i],label:p.label,lx:p.lx,ly:p.ly}));
+  return plot({...w,w:opt.w||330,h:opt.h||330,fns,points:opt.points||[],lines:opt.segs||[],id:++plotId})}
+/* Quadratische Ergänzung als Rechenweg (Normalform -> Scheitelpunktform) */
+function qeSteps1(d,e){const [,b,c]=spfToNorm(1,d,e);const h=rnd(b/2);const H=fmt(Math.abs(h)),Q=fmt(h*h);
+  const cTxt=c===0?"":(c>0?" + "+fmt(c):" "+MINUS+" "+fmt(-c));const bx=`${b<0?MINUS:"+"} ${fmt(Math.abs(b))}${X}`;
+  return `${normEq(1,b,c)}<br>`
+   +`= (${X}<sup>2</sup> ${bx} + ${Q}) ${MINUS} ${Q}${cTxt} &nbsp;(halbieren und quadrieren: ${fmt(Math.abs(b))} : 2 = ${H}, ${H}<sup>2</sup> = ${Q}; + ${Q} ${MINUS} ${Q} ist „Null“)<br>`
+   +`= (${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${MINUS} ${Q}${cTxt} &nbsp;(faktorisieren mit der binomischen Formel)<br>`
+   +`= ${spfHTML(1,d,e)}. &nbsp;Scheitelpunkt ${pt("S",d,e)}.`}
+function qeSteps(a,d,e){if(a===1)return qeSteps1(d,e);const [,b,c]=spfToNorm(a,d,e);const p=rnd(b/a);const h=rnd(p/2);const H=fmt(Math.abs(h)),Q=fmt(h*h);
+  const cTxt=c===0?"":(c>0?" + "+fmt(c):" "+MINUS+" "+fmt(-c));const L=`${aHTML(a)}${a===-1?"":" · "}`;
+  const inner=`${X}<sup>2</sup> ${p<0?MINUS:"+"} ${fmt(Math.abs(p))}${X}`;const k=rnd(-a*h*h);
+  return `${normEq(a,b,c)}<br>`
+   +`= ${L}[${inner}]${cTxt} &nbsp;(${fmt(a)} ausklammern)<br>`
+   +`= ${L}[(${inner} + ${Q}) ${MINUS} ${Q}]${cTxt} &nbsp;(halbieren und quadrieren: ${H}<sup>2</sup> = ${Q})<br>`
+   +`= ${L}[(${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${MINUS} ${Q}]${cTxt} &nbsp;(faktorisieren)<br>`
+   +`= ${L}(${X} ${h<0?MINUS:"+"} ${H})<sup>2</sup> ${k<0?MINUS:"+"} ${fmt(Math.abs(k))}${cTxt} &nbsp;(äußere Klammer auflösen: ${fmt(a)} · (${MINUS}${Q}) = ${fmt(k)})<br>`
+   +`= ${spfHTML(a,d,e)}. &nbsp;Scheitelpunkt ${pt("S",d,e)}.`}
+/* Normalform aus Scheitelpunktform: Rechenweg */
+function ausmultSteps(a,d,e){const [,b,c]=spfToNorm(a,d,e);
+  const L=a===1?"":(a===-1?MINUS:fmt(a)+" · ");const eTxt=e===0?"":(e>0?" + "+fmt(e):" "+MINUS+" "+fmt(-e));
+  return `${spfEq(a,d,e)}<br>= ${L}(${X}<sup>2</sup> ${d>0?MINUS:"+"} ${fmt(Math.abs(2*d))}${X} + ${fmt(d*d)})${eTxt} &nbsp;(binomische Formel)<br>= ${normHTML(a,b,rnd(a*d*d))}${eTxt} &nbsp;(ausmultiplizieren)<br>= ${normHTML(a,b,c)}.`}
+const GG="💻 <b>GeoGebra:</b> ";
+function ggNum(x){return String(rnd(x))}
+function ggSPF(a,d,e){let s=(a===1?"":a===-1?"-":ggNum(a))+(d===0?"x^2":`(x${d>0?"-":"+"}${ggNum(Math.abs(d))})^2`);if(e)s+=(e>0?"+":"-")+ggNum(Math.abs(e));return s}
+
+/* ================= Aufgaben: Quadratische Funktionen (Klasse 9) ================= */
+/* ================= Hilfen für Kapitel I ================= */
+const FR=(n,d)=>`<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const V=s=>`<i>${s}</i>`;
+const N=s=>`<span style="text-decoration:overline">${s}</span>`;
+const PB=(a,b)=>`<i>P</i><sub>${a}</sub>(${b})`,PW=a=>`<i>P</i>(${a})`;
+const mc=(label,right,wrongs)=>({type:"choice",label,options:R.shuffle([right,...new Set(wrongs.filter(w=>w!==right))]),ansText:right});
+const sel=(label,options,right)=>({type:"select",label,options,ansText:right});
+const num=(label,ans,unit,tol=1e-6)=>({type:"num",label,ans,unit,tol});
+const svg=(w,h,inner)=>`<svg class="plot" viewBox="0 0 ${w} ${h}" width="${w}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13">${inner}</svg>`;
+const T=(x,y,t,a="middle",c="#1d2330")=>`<text x="${rnd(x,1)}" y="${rnd(y,1)}" text-anchor="${a}" fill="${c}">${t}</text>`;
+const ca=(x,d=2)=>(Math.abs(x-rnd(x,d))<1e-9?"= ":"≈ ")+fmt(x,d);
+const HINW='<p class="hint">Gib einen Bruch (<code>3/8</code>) oder eine Dezimalzahl ein, gerundet auf zwei Nachkommastellen.</p>';
+/* Vierfeldertafel: t=[[a,b],[c,d]] Anzahlen, Zeilen A / nicht A, Spalten B / nicht B; fest = sichtbare Felder „zs“ */
+const summen=t=>[[t[0][0],t[0][1],t[0][0]+t[0][1]],[t[1][0],t[1][1],t[1][0]+t[1][1]],[t[0][0]+t[1][0],t[0][1]+t[1][1],t[0][0]+t[0][1]+t[1][0]+t[1][1]]];
+const kopfZ=(z,s)=>[["",[s,N(s),"Summe"]],[z],[N(z)],["Summe"]];
+function tafel(t,z,s){const q=summen(t).map(r=>r.map(v=>rnd(v)));return `<div class="tscroll"><table class="wt"><tr><th></th><th>${s}</th><th>${N(s)}</th><th>Summe</th></tr>${q.map((r,i)=>`<tr><th>${[z,N(z),"Summe"][i]}</th>${r.map(v=>`<td>${fmt(v)}</td>`).join("")}</tr>`).join("")}</table></div>`}
+function tafelFeld(t,z,s,sicht,label=""){const q=summen(t);return {type:"table",label,rows:[{h:"",cells:[{v:`<b>${s}</b>`},{v:`<b>${N(s)}</b>`},{v:"<b>Summe</b>"}]},...q.map((r,i)=>({h:[z,N(z),"Summe"][i],cells:r.map((v,j)=>sicht.includes(""+i+j)?{v:rnd(v)}:{ans:rnd(v),tol:1e-6})}))]}}
+/* Baumdiagramm: Knoten A, nicht A, dann B, nicht B; p = 6 Astbeschriftungen, e = 4 Pfadprodukte */
+function baum(a,b,p,e){const ov=t=>`<tspan text-decoration="overline">${t}</tspan>`;const k=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="15" fill="#eaf1fb" stroke="#1f4e8c"/>`+T(x,y+5,t);
+  const l=(x1,y1,x2,y2,t,o)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#333"/>`+T((x1+x2)/2+o,(y1+y2)/2+2,t,o<0?"end":"start","#b35f00");
+  return svg(400,e?232:205,l(200,8,105,65,p[0],-10)+l(200,8,295,65,p[1],10)+l(105,95,58,160,p[2],-8)+l(105,95,152,160,p[3],8)+l(295,95,248,160,p[4],-8)+l(295,95,342,160,p[5],8)+k(105,80,a)+k(295,80,ov(a))+k(58,175,b)+k(152,175,ov(b))+k(248,175,b)+k(342,175,ov(b))+(e?[58,152,248,342].map((x,i)=>T(x,215,e[i],"middle","#1f4e8c")).join(""):""))}
+/* Sachzusammenhänge: Gruppe, A, Text A, Text nicht A, B, Text B, Text nicht B */
+const KON=[
+ ["Jugendliche","V","ist im Sportverein","ist nicht im Sportverein","R","fährt mit dem Rad zur Schule","fährt nicht mit dem Rad zur Schule"],
+ ["Gäste eines Freizeitparks","K","ist jünger als 14 Jahre","ist mindestens 14 Jahre alt","A","fährt gern Achterbahn","fährt nicht gern Achterbahn"],
+ ["Personen","H","hat ein Haustier","hat kein Haustier","G","hat einen Garten","hat keinen Garten"],
+ ["Kinobesucher","S","hat die Karte online gekauft","hat die Karte an der Kasse gekauft","E","isst Eis","isst kein Eis"],
+ ["Schülerinnen und Schüler","M","spielt ein Musikinstrument","spielt kein Musikinstrument","C","singt im Chor","singt nicht im Chor"]];
+const erkl=k=>`${V(k[1])}: „Die Person ${k[2]}“ und ${V(k[4])}: „Die Person ${k[5]}“`;
+function zahlen(lo=6,hi=60,f=1){for(;;){const t=[[R.int(lo,hi)*f,R.int(lo,hi)*f],[R.int(lo,hi)*f,R.int(lo,hi)*f]];if(new Set(t.flat()).size===4)return t}}
+
+/* Säulendiagramm */
+function saeulen(w,namen,y0,y1,st,ein=""){const H=150,Y=v=>20+H-(v-y0)/(y1-y0)*H,b=Math.min(46,230/w.length);let s="";for(let v=y0;v<=y1+1e-9;v+=st)s+=`<line x1="48" y1="${rnd(Y(v),1)}" x2="330" y2="${rnd(Y(v),1)}" stroke="#dfe4ec"/>`+T(42,Y(v)+4,fmt(v)+ein,"end");
+  w.forEach((v,i)=>{const x=48+282*(i+.5)/w.length;s+=`<rect x="${rnd(x-b/2,1)}" y="${rnd(Y(v),1)}" width="${rnd(b,1)}" height="${rnd(20+H-Y(v),1)}" fill="#1f4e8c" fill-opacity=".75"/>`+T(x,Y(v)-4,fmt(v)+ein)+T(x,188,namen[i])});
+  return svg(345,198,s+`<path d="M48 14 V170 H335" fill="none" stroke="#333"/>`)}
+const MANI=[
+ ["Die Hochachse eines Säulendiagramms beginnt bei 95 statt bei 0.","Kleine Unterschiede wirken sehr groß.",["Große Unterschiede wirken sehr klein.","Die Zahl der Befragten wird verheimlicht.","Die Daten werden dadurch falsch."],"Man sieht nur das obere Stück der Säulen. Die Zahlen stimmen, der Eindruck nicht."],
+ ["Auf der Rechtsachse stehen die Jahre 1990, 2000, 2010, 2018 und 2020 mit jeweils gleichem Abstand.","Die letzte Entwicklung wirkt langsamer, als sie wirklich ist, weil dort weniger Zeit vergeht.",["Das Diagramm ist in Ordnung, weil die Jahre angegeben sind.","Alle Säulen wirken zu hoch.","Es fehlen Prozentangaben, deshalb ist das Diagramm falsch."],"Gleiche Abstände müssen gleichen Zeitspannen entsprechen. Zwischen 2018 und 2020 liegen nur 2 Jahre, zwischen den ersten Werten 10."],
+ ["„80 % unserer Kunden sind begeistert!“ Klein darunter steht: 5 Personen befragt.","Die Stichprobe ist zu klein, das Ergebnis kann Zufall sein.",["Die Aussage ist zuverlässig, denn 80 % ist deutlich mehr als die Hälfte.","80 % von 5 kann man nicht berechnen.","Die Aussage ist falsch, weil nicht alle begeistert sind."],"4 von 5 sind zwar 80 %, aber schon eine einzige andere Antwort ändert das Ergebnis um 20 Prozentpunkte."],
+ ["Ein Geldsack soll zeigen, dass sich die Einnahmen verdoppelt haben. Er ist doppelt so hoch und doppelt so breit gezeichnet.","Der Zuwachs wirkt zu groß, weil die Fläche viermal so groß ist.",["Die Darstellung ist richtig, denn die Höhe ist verdoppelt.","Der Zuwachs wirkt zu klein, weil die Breite nicht zählt.","Die Darstellung ist falsch, weil Bilder nie erlaubt sind."],"Unser Auge vergleicht Flächen: 2 · 2 = 4."],
+ ["Eine Umfrage zum Thema „Sollen Handys im Unterricht erlaubt sein?“ wurde nur in einem Handyladen durchgeführt.","Die Befragten sind nicht repräsentativ ausgewählt.",["Das ist in Ordnung, wenn genug Personen befragt wurden.","Die Hochachse ist abgeschnitten.","Das Ergebnis ist falsch, weil Kunden immer lügen."],"Auch eine große Stichprobe hilft nicht, wenn sie einseitig ausgewählt ist."],
+ ["Ein Säulendiagramm mit gleich hohen Säulen ist schräg nach hinten gezeichnet. Die hinteren Säulen ragen auf dem Papier höher hinauf.","Durch die räumliche Darstellung wirkt es, als würden die Werte wachsen.",["Die Werte wachsen wirklich, denn die Säulen werden höher.","Die Stichprobe ist zu klein.","Die Werte wirken kleiner, als sie sind."],"Die Perspektive wird ausgenutzt. Entscheidend sind die Zahlen, nicht die Lage auf dem Papier."],
+ ["Ein Liniendiagramm zeigt nur die Monate September bis Dezember, in denen der Verkauf sinkt. Über das ganze Jahr ist er gestiegen.","Es wurde nur ein passender Ausschnitt der Daten gezeigt.",["Das Diagramm ist ehrlich, denn alle gezeigten Werte stimmen.","Die Stichprobe ist zu klein.","Es fehlen die Prozentangaben."],"Richtige Werte können durch Auswahl trotzdem täuschen."]];
+let maniAlt=-1;
+const EX={};
+EX.sta={title:"Statistische Grafiken beurteilen",gen(lv){
+  if(lv==="l"){const y0=R.pick([80,90,40]),d=R.pick([2,3,4]),a=y0+d,b=y0+d*R.int(2,4);const f=(b-y0)/d,p=rnd((b-a)/a*100,1);
+    return{q:`Eine Firma wirbt mit diesem Diagramm (verkaufte Geräte in Tausend): „Unser Verkauf ist explodiert!“${saeulen([a,b],["2025","2026"],y0,y0+(b-y0>8?16:10),2)}`,fields:[num("Die rechte Säule ist",f,"-mal so hoch gezeichnet wie die linke."),num("In Wirklichkeit ist der Verkauf um",p,"% gestiegen (eine Nachkommastelle).",.051),mc("Woran liegt der falsche Eindruck?",`Die Hochachse beginnt bei ${y0} statt bei 0.`,["Die Säulen sind verschieden breit.","Die Zahlen sind falsch angegeben.","Es fehlt die Angabe der Jahre."])],
+      tip:`Vergleiche die gezeichneten Höhen ab der unteren Linie (${y0}). Für die Steigerung in Prozent: Zunahme durch alten Wert.`,sol:`Gezeichnete Höhen: ${a} ${MINUS} ${y0} = ${d} und ${b} ${MINUS} ${y0} = ${b-y0}, also Faktor ${f}. Wirklich: (${b} ${MINUS} ${a}) : ${a} ${ca((b-a)/a,3)}, also etwa ${fmt(p,1)} %.`}}
+  if(lv==="m"){const art=R.int(0,2);
+    if(art===0){const k=R.pick([2,3]),W=Math.random()<.5;return{q:`In einer Zeitschrift soll ein ${W?"Würfel":"Quadrat"} zeigen, dass ein Wert ${k===2?"doppelt":"dreimal"} so groß geworden ist. Dazu wurde die Kantenlänge mit ${k} multipliziert.`,fields:[num(W?"Das Volumen ist":"Der Flächeninhalt ist",W?k**3:k*k,"-mal so groß."),mc("Wie wirkt die Grafik?","Der Zuwachs wirkt größer, als er ist.",["Der Zuwachs wirkt kleiner, als er ist.","Die Grafik stellt den Zuwachs richtig dar."])],tip:W?"Beim Würfel wachsen Länge, Breite und Höhe.":"Beim Quadrat wachsen Länge und Breite.",sol:`${W?`${k}<sup>3</sup> = ${k**3}`:`${k}<sup>2</sup> = ${k*k}`}. Das Auge vergleicht ${W?"Volumen":"Flächen"}, deshalb wirkt der Zuwachs viel größer als ${k}-fach.`}}
+    if(art===1){const p=R.pick([[35,65],[40,60],[45,55],[30,70],[55,45]]),w=R.pick([90,100,120,200,240].filter(v=>v!==p[0]*3.6));return{q:`In einer Umfrage haben ${p[0]} % mit „Ja“ und ${p[1]} % mit „Nein“ geantwortet. Im abgedruckten Kreisdiagramm hat der Sektor für „Ja“ einen Mittelpunktswinkel von ${w}°.`,fields:[num("richtiger Winkel für „Ja“:",rnd(p[0]*3.6),"°"),num(`Der gezeichnete Winkel ${w}° entspricht`,rnd(w/3.6,1),"% (eine Nachkommastelle)",.051),sel("Der Anteil für „Ja“ wirkt",["zu groß","zu klein"],w>p[0]*3.6?"zu groß":"zu klein")],tip:"100 % sind 360°, also ist 1 % ein Winkel von 3,6°.",sol:`${p[0]} · 3,6° = ${fmt(p[0]*3.6)}°. ${w}° : 3,6° ${ca(w/3.6,1)}, also ${fmt(w/3.6,1)} % statt ${p[0]} %.`}}}
+  let i;do i=R.int(0,MANI.length-1);while(i===maniAlt);maniAlt=i;const [q,r,w,s]=MANI[i];
+  if(lv==="s"&&Math.random()<.5){const a=R.pick([20,25,40,50]),b=a+R.pick([5,10]);return{q:`Eine Partei schreibt: „Unser Stimmenanteil ist von ${a} % auf ${b} % gestiegen, also um ${b-a} %.“`,fields:[num("Der Anteil ist um",b-a,"Prozent<b>punkte</b> gestiegen."),num("Bezogen auf den alten Anteil ist das eine Steigerung um",rnd((b-a)/a*100),"%.")],tip:"Prozentpunkte: einfach die Differenz. Prozentuale Steigerung: Differenz geteilt durch den alten Wert.",sol:`${b} ${MINUS} ${a} = ${b-a} Prozentpunkte. ${b-a} : ${a} = ${fmt((b-a)/a)}, also ${fmt((b-a)/a*100)} %. Die Formulierung ist ungenau.`}}
+  return{q,fields:[mc("Beurteile die Darstellung:",r,w)],tip:"Prüfe: Beginnt die Achse bei 0? Sind die Abstände gleichmäßig? Passen Flächen zu den Zahlen? Wie viele und welche Personen wurden befragt?",sol:`${r} ${s}`}}};
+
+EX.vft={title:"Daten in Vierfeldertafeln darstellen",gen(lv){const k=R.pick(KON);
+  if(lv==="l"){const t=zahlen(4,40),sicht=R.pick([["00","02","20","22"],["00","11","02","22"],["01","02","20","22"],["10","12","21","22"],["00","01","10","22"]]);
+    return{q:`Befragt wurden ${k[0]}. Es ist ${erkl(k)}. Vervollständige die Vierfeldertafel.`,fields:[tafelFeld(t,k[1],k[4],sicht)],tip:"Suche eine Zeile oder Spalte, in der schon zwei Zahlen stehen. Die dritte ergibt sich durch Addieren oder Subtrahieren.",sol:`Zeile plus Zeile und Spalte plus Spalte ergeben immer die Summe:${tafel(t,k[1],k[4])}`}}
+  if(lv==="m"){const n=R.pick([200,400,500,600,800]),pa=R.pick([25,40,45,60,70]),A=n*pa/100,pb=R.pick([10,20,30,40,80]),ab=A*pb/100,nb=R.int(3,(n-A)/10-2)*10;if(ab%1)return EX.vft.gen(lv);const t=[[ab,A-ab],[nb,n-A-nb]];
+    return{q:`Befragt wurden ${n} ${k[0]}. Davon gehören ${pa} % zur Gruppe „${k[2]}“ (${V(k[1])}). Von diesen gehören ${pb} % zur Gruppe „${k[5]}“ (${V(k[4])}). Insgesamt gehören ${ab+nb} Personen zu ${V(k[4])}. Trage die Anzahlen ein.`,fields:[tafelFeld(t,k[1],k[4],[])],tip:`Trage zuerst ${n} unten rechts ein. Achtung: Die ${pb} % beziehen sich nur auf die Gruppe ${V(k[1])}, nicht auf alle.`,
+      sol:`${k[1]}: ${pa} % von ${n} = ${A}. Davon ${pb} %: ${fmt(ab)}. Summe ${k[4]}: ${ab+nb}. Der Rest ergibt sich durch Subtrahieren.${tafel(t,k[1],k[4])}`}}
+  const pa=R.pick([.2,.3,.4,.6,.7,.8]),p1=R.pick([.1,.2,.3,.6,.7,.9]),p2=R.pick([.2,.4,.5,.8].filter(v=>v!==p1)),t=[[pa*p1,pa*(1-p1)],[(1-pa)*p2,(1-pa)*(1-p2)]];
+  return{q:`Befragt wurden ${k[0]}. Es ist ${erkl(k)}. Übertrage das Baumdiagramm in eine Vierfeldertafel mit <b>relativen</b> Häufigkeiten.${baum(k[1],k[4],[pa,1-pa,p1,1-p1,p2,1-p2].map(v=>fmt(v)))}`,fields:[tafelFeld(t,k[1],k[4],["22"])],tip:"In die vier inneren Felder gehören die Pfadwahrscheinlichkeiten: entlang des Pfades multiplizieren. An den zweiten Ästen stehen Anteile, die sich nur auf die Teilgruppe beziehen.",
+    sol:`${fmt(pa)} · ${fmt(p1)} = ${fmt(pa*p1)}; ${fmt(pa)} · ${fmt(1-p1)} = ${fmt(pa*(1-p1))}; ${fmt(1-pa)} · ${fmt(p2)} = ${fmt((1-pa)*p2)}; ${fmt(1-pa)} · ${fmt(1-p2)} = ${fmt((1-pa)*(1-p2))}.${tafel(t,k[1],k[4])}`}}};
+
+EX.bed={title:"Bedingte Wahrscheinlichkeiten berechnen",gen(lv){const k=R.pick(KON),[A,B]=[k[1],k[4]];
+  if(lv==="l"){const t=zahlen(3,30,R.pick([1,2,5])),s=summen(t);
+    const f=[[`Die Person ${k[5]}, <b>wenn</b> man schon weiß: Sie ${k[2]}.`,PB(A,B),t[0][0],s[0][2]],[`Die Person ${k[2]}, <b>wenn</b> man schon weiß: Sie ${k[5]}.`,PB(B,A),t[0][0],s[2][0]],[`Die Person ${k[5]}, <b>wenn</b> man schon weiß: Sie ${k[3]}.`,PB(N(A),B),t[1][0],s[1][2]],[`Die Person ${k[2]} <b>und</b> ${k[5]}.`,PW(A+" ∩ "+B),t[0][0],s[2][2]]];
+    const [txt,sy,z,n]=R.pick(f);
+    return{q:`Befragt wurden ${k[0]}. Eine Person wird zufällig ausgewählt. Es ist ${erkl(k)}.${tafel(t,A,B)}Gesucht ist die Wahrscheinlichkeit: ${txt}${HINW}`,fields:[mc("Welches Symbol passt?",sy,f.map(x=>x[1])),num("Durch welche Zahl musst du teilen?",n),num("Wahrscheinlichkeit:",z/n,"",.0051)],
+      tip:"Bei „wenn man schon weiß“ zählt nur noch diese Gruppe. Du teilst durch die Summe dieser Zeile oder Spalte, nicht durch die Gesamtzahl.",sol:`${sy} = ${FR(z,n)} ${ca(z/n)}. ${n===s[2][2]?"„Und“ bezieht sich auf alle Personen, deshalb steht unten die Gesamtzahl.":"Die Bedingung steht unten am <i>P</i>. Ihre Summe steht im Nenner."}`}}
+  if(lv==="m"){const pa=R.pick([.2,.3,.4,.6,.7]),p1=R.pick([.2,.3,.6,.7,.8]),p2=R.pick([.1,.25,.4,.5].filter(v=>v!==p1)),t=[[pa*p1,pa*(1-p1)],[(1-pa)*p2,(1-pa)*(1-p2)]],pb=t[0][0]+t[1][0];
+    return{q:`Es ist ${erkl(k)}. Das Baumdiagramm zeigt die Wahrscheinlichkeiten.${baum(A,B,[pa,1-pa,p1,1-p1,p2,1-p2].map(v=>fmt(v)))}${HINW}`,fields:[num(PB(A,B)+" =",p1),num(PW(A+" ∩ "+B)+" =",rnd(t[0][0]),"",.0051),num(PW(B)+" =",rnd(pb),"",.0051),num(PB(B,A)+" =",t[0][0]/pb,"",.0051)],
+      tip:`${PB(A,B)} steht direkt am Ast. Für ${PB(B,A)} brauchst du ${PW(A+" ∩ "+B)} und ${PW(B)}. Für ${PW(B)} addierst du zwei Pfade.`,sol:`${PB(A,B)} = ${fmt(p1)} (zweiter Ast). ${PW(A+" ∩ "+B)} = ${fmt(pa)} · ${fmt(p1)} = ${fmt(t[0][0])}. ${PW(B)} = ${fmt(t[0][0])} + ${fmt(t[1][0])} = ${fmt(pb)}. ${PB(B,A)} = ${FR(PW(A+" ∩ "+B),PW(B))} = ${FR(fmt(t[0][0]),fmt(pb))} ${ca(t[0][0]/pb)}.`}}
+  if(Math.random()<.35){const t=zahlen(5,30,2),s=summen(t);return{q:`Finde den Fehler. Zu dieser Vierfeldertafel wurde gerechnet: ${PB(A,B)} = ${FR(t[0][0],s[2][2])} ${ca(t[0][0]/s[2][2])}.${tafel(t,A,B)}${HINW}`,fields:[mc("Was wurde hier berechnet?",PW(A+" ∩ "+B),[PB(B,A),PW(A),PB(A,N(B))]),num("Richtig ist "+PB(A,B)+" =",t[0][0]/s[0][2],"",.0051)],tip:`Bei ${PB(A,B)} weiß man schon, dass ${A} eingetreten ist. Welche Personen bleiben dann übrig?`,sol:`Durch die Gesamtzahl geteilt erhält man ${PW(A+" ∩ "+B)}. Richtig: ${PB(A,B)} = ${FR(t[0][0],s[0][2])} ${ca(t[0][0]/s[0][2])}. Kontrolle: Eine Wahrscheinlichkeit ist nie größer als 1.`}}
+  if(Math.random()<.45){const n=10,a=R.int(1,5),b=R.int(a+1,9),f=R.shuffle(["blaue","grüne","rote","gelbe"]);return{q:`Zwei gleich aussehende Behälter enthalten je ${n} Kugeln. In Behälter A sind ${a} ${f[0]} und ${n-a} ${f[1]}, in Behälter B sind ${b} ${f[0]} und ${n-b} ${f[1]} Kugeln. Ein Behälter wird zufällig gewählt und eine Kugel gezogen. ${V("F")}: „Die Kugel ist ${f[0].slice(0,-1)}“.${HINW}`,fields:[num(PB("A","F")+" =",a/n),num(PW("F")+" =",(a+b)/(2*n),"",.0051),num(PB("F","B")+" =",b/(a+b),"",.0051)],
+    tip:`Zeichne ein Baumdiagramm: erst der Behälter (je ${FR(1,2)}), dann die Farbe. Für ${PW("F")} addierst du zwei Pfade.`,sol:`${PB("A","F")} = ${FR(a,n)}. ${PW("F")} = ${FR(1,2)} · ${FR(a,n)} + ${FR(1,2)} · ${FR(b,n)} = ${FR(a+b,2*n)}. ${PB("F","B")} = ${FR(PW("B ∩ F"),PW("F"))} = ${FR(b,a+b)} ${ca(b/(a+b))}. Weil in B mehr ${f[0]} Kugeln liegen, ist B wahrscheinlicher.`}}
+  const x=R.pick([["einer Krankheit","krank","Personen"],["einem Materialfehler","fehlerhaft","Bauteile"]]),n=10000,p=R.pick([.01,.02,.05]),se=R.pick([.9,.95,.98]),fp=R.pick([.02,.04,.05,.1]),t=[[n*p*se,n*p*(1-se)],[n*(1-p)*fp,n*(1-p)*(1-fp)]].map(r=>r.map(v=>rnd(v))),s=summen(t);
+  return{q:`Ein Test soll erkennen, ob ${x[2]} von ${x[0]} betroffen sind (${V("K")}). ${fmt(p*100)} % der ${x[2]} sind wirklich ${x[1]}. Die Sensitivität ${PB("K","+")} beträgt ${fmt(se*100)} %, die Spezifität ${PB(N("K"),"−")} beträgt ${fmt((1-fp)*100)} %. Rechne mit ${n.toLocaleString("de-DE").replace(".","\u202f")} ${x[2]}n.`.replace("Personenn","Personen").replace("Bauteilen","Bauteilen"),
+    fields:[num("betroffen und positiv:",t[0][0]),num("nicht betroffen, aber positiv:",t[1][0]),num(PB("+","K")+" =",t[0][0]/s[2][0],"(zwei Nachkommastellen)",.0051)],tip:"Sensitivität: So viele Betroffene erkennt der Test richtig. Spezifität: So viele nicht Betroffene werden richtig negativ getestet, der Rest wird fälschlich positiv. Bei der letzten Frage weiß man schon, dass der Test positiv ist: Teile durch <b>alle</b> positiven Ergebnisse.",
+    sol:`Betroffen: ${fmt(n*p)}, davon positiv ${fmt(se)} · ${fmt(n*p)} = ${fmt(t[0][0])}. Nicht betroffen: ${fmt(n*(1-p))}, davon fälschlich positiv: 1 ${MINUS} ${fmt(1-fp)} = ${fmt(fp)}, also ${fmt(fp)} · ${fmt(n*(1-p))} = ${fmt(t[1][0])}. ${PB("+","K")} = ${FR(fmt(t[0][0]),`${fmt(t[0][0])} + ${fmt(t[1][0])}`)} ${ca(t[0][0]/s[2][0])}. Ein positiver Test bedeutet also noch lange nicht „sicher betroffen“.`}}};
+
+EX.una={title:"Ereignisse auf stochastische Unabhängigkeit untersuchen",gen(lv){const k=R.pick(KON),[A,B]=[k[1],k[4]],U="stochastisch unabhängig",AB="stochastisch abhängig";
+  if(lv==="l"){const pa=R.pick([.2,.3,.4,.5,.6,.7]),pb=R.pick([.2,.4,.5,.6,.8]),gut=Math.random()<.5;let ab=pa*pb;if(!gut){ab=rnd(ab+R.pick([.05,-.05,.1]));if(ab<=0||ab>=Math.min(pa,pb)||pa+pb-ab>=1)return EX.una.gen(lv)}
+    const t=[[ab,pa-ab],[pb-ab,1-pa-pb+ab]];if(t.flat().some(v=>v<.005))return EX.una.gen(lv);
+    return{q:`Untersuche, ob die Ereignisse ${A} und ${B} stochastisch unabhängig sind.${tafel(t,A,B)}`,fields:[num(PW(A)+" · "+PW(B)+" =",rnd(pa*pb)),num(PW(A+" ∩ "+B)+" =",rnd(ab)),sel(`${A} und ${B} sind`,[U,AB],gut?U:AB)],tip:`${PW(A)} und ${PW(B)} stehen am Rand (Summe). ${PW(A+" ∩ "+B)} steht im inneren Feld. Unabhängig nur, wenn ${PW(A)} · ${PW(B)} = ${PW(A+" ∩ "+B)}.`,
+      sol:`${PW(A)} · ${PW(B)} = ${fmt(pa)} · ${fmt(pb)} = ${fmt(pa*pb)}. ${PW(A+" ∩ "+B)} = ${fmt(ab)}. ${gut?"Beide Werte sind gleich":"Die Werte sind verschieden"}, also sind ${A} und ${B} ${gut?U:AB}.`}}
+  if(lv==="m"){if(Math.random()<.4){const p=R.pick([.6,.7,.75,.8,.9]),g=R.pick([["Eine Basketballspielerin trifft Freiwürfe","Treffer"],["Ein Torwart hält Siebenmeter","gehaltene Bälle"]]);return{q:`${g[0]} mit einer Wahrscheinlichkeit von ${fmt(p*100)} %. Die Versuche sind stochastisch unabhängig. Betrachtet werden zwei Versuche.`,fields:[num(`<i>P</i>(zwei ${g[1]}) =`,rnd(p*p),"",.00051),num("<i>P</i>(genau ein Erfolg) =",rnd(2*p*(1-p)),"",.00051),mc("Was spricht im echten Spiel gegen die Unabhängigkeit?","Nach einem Fehlversuch kann die Person nervöser werden.",["Die Wahrscheinlichkeit ist größer als 50 %.","Es werden nur zwei Versuche betrachtet."])],tip:"Bei Unabhängigkeit darfst du die Wahrscheinlichkeiten multiplizieren. „Genau ein Erfolg“ hat zwei Pfade.",sol:`${fmt(p)} · ${fmt(p)} = ${fmt(p*p)}. Genau einer: 2 · ${fmt(p)} · ${fmt(1-p)} = ${fmt(2*p*(1-p))}. Unabhängig heißt, dass der erste Versuch den zweiten nicht beeinflusst.`}}
+    if(Math.random()<.5){const n=R.int(5,10),r=R.int(2,n-2),mit=Math.random()<.5,pc=mit?r/n:(r-1)/(n-1);return{q:`In einem Gefäß sind ${r} rote und ${n-r} blaue Kugeln. Es werden nacheinander zwei Kugeln <b>${mit?"mit":"ohne"} Zurücklegen</b> gezogen. ${V("E")}: „Im ersten Zug rot“, ${V("F")}: „Im zweiten Zug rot“.${HINW}`,fields:[num(PB("E","F")+" =",pc,"",.0051),num(PW("F")+" =",r/n,"",.0051),sel("E und F sind",[U,AB],mit?U:AB)],tip:`${PB("E","F")} steht im Baumdiagramm am zweiten Ast. Für ${PW("F")} addierst du die Pfade „rot, rot“ und „blau, rot“.`,
+      sol:`${PB("E","F")} = ${mit?FR(r,n):FR(r-1,n-1)} ${ca(pc)}. ${PW("F")} = ${mit?`${FR(r,n)} · ${FR(r,n)} + ${FR(n-r,n)} · ${FR(r,n)}`:`${FR(r,n)} · ${FR(r-1,n-1)} + ${FR(n-r,n)} · ${FR(r,n-1)}`} = ${FR(r,n)} ${ca(r/n)}. ${mit?"Gleich: Der erste Zug beeinflusst den zweiten nicht.":"Verschieden: Der erste Zug beeinflusst den zweiten."}`}}
+    const pa=R.pick([.2,.3,.4,.6,.7,.8]),pb=R.pick([.1,.25,.5,.6,.9]),t=[[pa*pb,pa*(1-pb)],[(1-pa)*pb,(1-pa)*(1-pb)]];return{q:`Ergänze die Vierfeldertafel so, dass ${A} und ${B} <b>stochastisch unabhängig</b> sind.`,fields:[tafelFeld(t,A,B,["02","20","22"])],tip:`Bei Unabhängigkeit gilt ${PW(A+" ∩ "+B)} = ${PW(A)} · ${PW(B)}. Beginne mit diesem Feld.`,sol:`${PW(A+" ∩ "+B)} = ${fmt(pa)} · ${fmt(pb)} = ${fmt(pa*pb)}. Den Rest ergänzt du über die Summen.${tafel(t,A,B)}`}}
+  if(Math.random()<.5){const ER=[["gerade Zahl",[2,4,6]],["ungerade Zahl",[1,3,5]],["Zahl kleiner als 3",[1,2]],["Zahl größer als 3",[4,5,6]],["Zahl größer als 4",[5,6]],["Primzahl",[2,3,5]],["Zahl kleiner als 5",[1,2,3,4]]];const [a,b]=R.shuffle(ER).slice(0,2),c=a[1].filter(x=>b[1].includes(x));const pa=a[1].length/6,pb=b[1].length/6,pc=c.length/6,gut=Math.abs(pa*pb-pc)<1e-9;
+    return{q:`Ein Würfel wird einmal geworfen. ${V("E")}: „${a[0]}“, ${V("F")}: „${b[0]}“. Untersuche auf stochastische Unabhängigkeit. <span class="hint">Brüche sind erlaubt, z. B. <code>1/6</code>.</span>`,fields:[num(PW("E")+" · "+PW("F")+" =",pa*pb,"",.0051),num(PW("E ∩ F")+" =",pc,"",.0051),sel("E und F sind",[U,AB],gut?U:AB)],tip:"Schreibe zu jedem Ereignis die passenden Augenzahlen auf. E ∩ F enthält nur die Zahlen, die in beiden vorkommen.",sol:`E = {${a[1].join("; ")}}, F = {${b[1].join("; ")}}, E ∩ F = {${c.join("; ")}}. ${PW("E")} · ${PW("F")} = ${FR(a[1].length,6)} · ${FR(b[1].length,6)} = ${FR(a[1].length*b[1].length,36)}, ${PW("E ∩ F")} = ${FR(c.length,6)} = ${FR(c.length*6,36)}. Also ${gut?U:AB}.`}}
+  let t;const gut=Math.random()<.5;if(gut){const u=R.int(2,5),v=R.int(2,6),x=R.int(2,5),y=R.int(3,7);t=[[u*v,u*y],[x*v,x*y]].map(r=>r.map(z=>z*2));if(u===x||v===y)return EX.una.gen(lv)}else{t=zahlen(8,40);const s=summen(t);if(Math.abs(t[0][0]/s[0][2]-t[1][0]/s[1][2])<.08)return EX.una.gen(lv)}const s=summen(t);
+  return{q:`Befragt wurden ${k[0]}. Es ist ${erkl(k)}. Untersuche mit bedingten Wahrscheinlichkeiten, ob ${A} und ${B} stochastisch unabhängig sind.${tafel(t,A,B)}${HINW}`,fields:[num(PB(A,B)+" =",t[0][0]/s[0][2],"",.0051),num(PW(B)+" =",s[2][0]/s[2][2],"",.0051),sel(`${A} und ${B} sind`,[U,AB],gut?U:AB)],tip:`Bei Unabhängigkeit ändert das Wissen über ${A} nichts: ${PB(A,B)} = ${PW(B)}.`,sol:`${PB(A,B)} = ${FR(t[0][0],s[0][2])} ${ca(t[0][0]/s[0][2],3)}, ${PW(B)} = ${FR(s[2][0],s[2][2])} ${ca(s[2][0]/s[2][2],3)}. ${gut?"Gleich, also unabhängig: In beiden Gruppen ist der Anteil gleich groß.":"Verschieden, also abhängig."}`}}};
+
+const ITEMS=[
+ {id:"sta",n:1,themen:{i:["begr"],t:{daten:"lms"}},txt:"Ich kann statistische Grafiken verstehen und beurteilen.",buch:"Leitfragen und Beispiel S. 9",ueb:"S. 10 Nr. 4, S. 12 Nr. 11, S. 26 Nr. 1, S. 31 Runde 1 Nr. 1",blatt:"Einstieg I.1 · Trainingsblätter I.1",
+  kurz:`<p>Prüfe bei jeder Grafik:</p><ul><li><b>Achsen:</b> Beginnt die Hochachse bei 0? Sind die Abstände auf beiden Achsen gleichmäßig?</li><li><b>Flächen und Körper:</b> Doppelte Kantenlänge heißt 4-fache Fläche und 8-faches Volumen.</li><li><b>Stichprobe:</b> Wie viele Personen wurden befragt und wie wurden sie ausgewählt?</li><li><b>Perspektive:</b> Wirken hintere Säulen durch die räumliche Darstellung größer?</li><li><b>Interesse und Quelle:</b> Wer hat die Grafik gemacht und was will er erreichen?</li><li><b>Ausschnitt:</b> Fehlen Daten, die nicht zur Aussage passen?</li></ul><p><b>Kreisdiagramm:</b> 1 % entspricht 3,6°.</p><p class="hint">Prozentpunkte: Von 20 % auf 25 % sind es 5 Prozentpunkte, aber eine Steigerung um 25 %.</p>`},
+ {id:"vft",n:2,themen:{i:["rechnen"],t:{daten:"lms"}},txt:"Ich kann Erhebungen von Daten mit zwei Merkmalen mithilfe von Vierfeldertafeln darstellen.",buch:"Merkkasten S. 13, Beispiel S. 14",ueb:"S. 15 Nr. 6, S. 16 Nr. 9, S. 26 Nr. 2 und 3, S. 31 Runde 1 Nr. 2 und 3",blatt:"Einstieg I.2 · Trainingsblätter I.2",
+  kurz:`<p>Eine <b>Vierfeldertafel</b> zeigt zwei Merkmale mit je zwei Ausprägungen. ${N("A")} bedeutet „nicht A“ (Gegenereignis).</p>${tafel([[12,28],[18,42]],"A","B")}<ul><li><b>Innere Felder:</b> beides zugleich, z. B. A ∩ B = „A und B“: 12.</li><li><b>Ränder:</b> Summe der Zeile oder Spalte.</li><li><b>Unten rechts:</b> alle Personen, bei relativen Häufigkeiten 1.</li></ul><p>Relative Häufigkeit = Feld : Gesamtzahl.</p><p class="hint">Typischer Fehler: „30 % <b>davon</b>“ bezieht sich nur auf die Teilgruppe, nicht auf alle.</p>`},
+ {id:"bed",n:3,themen:{i:["rechnen", "sach"],t:{daten:"lms"}},txt:"Ich kann eine Vierfeldertafel vervollständigen und damit (bedingte) Wahrscheinlichkeiten berechnen.",buch:"Merkkasten und Beispiel S. 18",ueb:"S. 19 Nr. 5, S. 20 Nr. 11, S. 27 Nr. 5 und 6, S. 26 Nr. 4, S. 31 Runde 2 Nr. 2",blatt:"Einstieg I.3 · Trainingsblätter I.3",
+  kurz:`<p>${PB("A","B")} ist die Wahrscheinlichkeit für B, <b>wenn man schon weiß</b>, dass A eingetreten ist.</p><div class="formel" style="line-height:2.4">${PB("A","B")} = ${FR(PW("A ∩ B"),PW("A"))}</div><p>In der Vierfeldertafel: <b>inneres Feld geteilt durch die Summe der Bedingung</b>. Im Baumdiagramm steht ${PB("A","B")} am Pfad der zweiten Stufe. Zu jeder Tafel gehören zwei Baumdiagramme, je nachdem, welches Merkmal zuerst kommt.</p><p>Beispiel: 12 Personen haben A und B, 40 haben A, 100 sind es insgesamt. ${PB("A","B")} = 12 : 40 = 0,3. Aber ${PW("A ∩ B")} = 12 : 100 = 0,12.</p><p class="hint">Typische Fehler: durch die Gesamtzahl teilen. Oder den Bruch umdrehen. Kommt mehr als 1 heraus, stimmt etwas nicht!</p>`},
+ {id:"una",n:4,themen:{i:["begr", "rechnen"],t:{daten:"lms"}},txt:"Ich kann zwei Ereignisse A und B auf stochastische Unabhängigkeit untersuchen.",buch:"Merkkasten S. 22, Beispiele S. 23",ueb:"S. 24 Nr. 5, S. 25 Nr. 13, S. 27 Nr. 8, S. 31 Runde 2 Nr. 3 und 4",blatt:"Einstieg I.4 · Trainingsblätter I.4",
+  kurz:`<p>A und B heißen <b>stochastisch unabhängig</b>, wenn das Eintreten von A die Wahrscheinlichkeit von B nicht verändert.</p><div class="formel">${PW("A")} · ${PW("B")} = ${PW("A ∩ B")}</div><ol><li>${PW("A")} und ${PW("B")} am Rand ablesen und multiplizieren.</li><li>${PW("A ∩ B")} im inneren Feld ablesen.</li><li>Vergleichen: gleich → unabhängig, verschieden → abhängig.</li></ol><p>Gleichwertig: ${PB("A","B")} = ${PW("B")}.</p><p class="hint">Unabhängig heißt nicht „kann nicht gleichzeitig eintreten“.</p>`},
+];
+
+/* ================= Arbeitsblätter ================= */
+const SHEETS=[
+ {title:"Einstiegsblätter",hint:"Hake ab, was du bearbeitet hast.",items:[{id:"e1",name:"I.1 Einstieg: Statistiken verstehen und beurteilen"},{id:"e2",name:"I.2 Einstieg: Vierfeldertafel – mit Anteilen argumentieren"},{id:"e3",name:"I.3 Einstieg: Bedingte Wahrscheinlichkeiten"},{id:"e4",name:"I.4 Einstieg: Stochastische Unabhängigkeit"}]},
+ {title:"Trainingsblätter und Check-out",hint:"Zum Weiterüben. Die Aufgaben auf dieser Seite sind ähnlich aufgebaut.",items:[{id:"t1",name:"I.1 Trainingsblätter"},{id:"t2",name:"I.2 Trainingsblätter"},{id:"t3",name:"I.3 Trainingsblätter"},{id:"t4",name:"I.4 Trainingsblätter"},{id:"um",name:"Übungsmaterial Kapitel I (mit Lösungen)"},{id:"co",name:"Check-out Kapitel I"}]}
+];
+
+/* ================= Labor ================= */
+function initLabor(){const g=id=>document.getElementById(id);
+  const upd=()=>{const [a,b,c]=["s1","s2","s3"].map(i=>rnd(+g(i).value));["v1","v2","v3"].forEach((i,k)=>g(i).textContent=fmt([a,b,c][k]));
+    const t=[[a*b,a*(1-b)],[(1-a)*c,(1-a)*(1-c)]],pb=rnd(t[0][0]+t[1][0]);
+    g("labPlot").innerHTML=baum("A","B",[a,1-a,b,1-b,c,1-c].map(v=>fmt(v)),t.flat().map(v=>fmt(v)))+tafel(t,"A","B");
+    g("labInfo").innerHTML=`<p>${PW("B")} = ${fmt(t[0][0])} + ${fmt(t[1][0])} = ${fmt(pb)}<br>${PB("A","B")} = ${fmt(b)}${pb>0?`<br>${PB("B","A")} = ${FR(fmt(t[0][0]),fmt(pb))} ${ca(t[0][0]/pb)}`:""}</p><p>${Math.abs(b-c)<1e-9?"A und B sind <b>stochastisch unabhängig</b>: Ob A eintritt oder nicht, die Wahrscheinlichkeit für B bleibt gleich.":"A und B sind <b>stochastisch abhängig</b>: "+PW("A")+" · "+PW("B")+" = "+fmt(a*pb)+", aber "+PW("A ∩ B")+" = "+fmt(t[0][0])+"."}</p>`};
+  ["s1","s2","s3"].forEach(i=>g(i).addEventListener("input",upd));upd()}
+
+const EMO=["😰","🙁","🙂","😄"];
+
+/* ================= Rendering ================= */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function standIdx(){if(typeof STAND==="undefined"||!STAND.bis)return -1;return ITEMS.findIndex(it=>it.id===STAND.bis)}
+function standHTML(t){return `<div class="stand">📍 Bis hier sind wir im Unterricht${STAND.datum?` (Stand: ${STAND.datum})`:""}<span>${STAND.hinweis?`<b>${STAND.hinweis}</b><br>`:""}${t||"Die Themen darunter kommen noch. Du darfst aber gern schon hineinschauen."}</span></div>`}
+function later(i){const k=standIdx();return k>=0&&i>k}
+function renderChecklist(){const box=document.getElementById("cklist");const st=store.get("ck",{});
+  box.innerHTML=ITEMS.map((it,i)=>`${later(i)&&!later(i-1)?standHTML():""}<div class="ck${later(i)?" spaeter":""}"><div><div class="txt">${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</div><div class="meta">📘 Buch: ${it.buch} · Üben im Buch: ${it.ueb}${it.blatt?`<br>📄 ${it.blatt}`:""}<br>Übung auf dieser Seite: <a href="#blk-${it.id}">${EX[it.id].title}</a></div></div>
+   <div class="rate">${["vorher","nachher"].map(w=>`<div><span class="l">${w}</span>${EMO.map((e,k)=>`<button data-id="${it.id}" data-w="${w}" data-k="${k}" class="${(st[it.id]||{})[w]===k?"on":""}" title="${["unsicher","eher unsicher","eher sicher","sicher"][k]}">${e}</button>`).join("")}</div>`).join("")}</div></div>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=store.get("ck",{});s[b.dataset.id]=s[b.dataset.id]||{};const k=+b.dataset.k;s[b.dataset.id][b.dataset.w]=s[b.dataset.id][b.dataset.w]===k?null:k;store.set("ck",s);renderChecklist();renderLS()})}
+
+function fieldHTML(f,i,pre){const id=pre+"-"+i;
+  if(f.type==="num")return `<div class="field"><span class="lab">${f.label}</span><input class="in" id="${id}" inputmode="decimal" autocomplete="off">${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="point")return `<div class="field"><span class="lab">${f.label} (</span><input class="in" id="${id}-x" inputmode="decimal" autocomplete="off"><span class="lab">|</span><input class="in" id="${id}-y" inputmode="decimal" autocomplete="off"><span class="lab">)</span></div>`;
+  if(f.type==="term")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. 2(x-1)^2+3"><div class="keys">${["x","^2","(",")","/"].map(k=>`<button type="button" data-ins="${k}" data-for="${id}">${k==="^2"?"□<sup>2</sup>":k}</button>`).join("")}</div></div>`;
+  if(f.type==="list")return `<div class="field"><span class="lab">${f.label}</span><input class="in wide" id="${id}" autocomplete="off" placeholder="z. B. -2; 0; 3"><span class="hint">Mehrere Zahlen mit Semikolon ; trennen. Gibt es keine, schreibe „keine“.</span></div>`;
+  if(f.type==="select")return `<div class="field"><span class="lab">${f.label}</span><select id="${id}"><option value="">– wählen –</option>${f.options.map((o,k)=>`<option value="${k}">${o}</option>`).join("")}</select>${f.unit?`<span>${f.unit}</span>`:""}</div>`;
+  if(f.type==="table")return `<div class="field">${f.label?`<span class="lab" style="width:100%">${f.label}</span>`:""}<div class="tscroll"><table class="wt fill">${f.rows.map((r,ri)=>`<tr><th>${r.h}</th>${r.cells.map((c,ci)=>c.ans===undefined?`<td>${typeof c.v==="number"?fmt(c.v):c.v}</td>`:`<td><input class="in cell" id="${id}-${ri}-${ci}" inputmode="decimal" autocomplete="off"></td>`).join("")}</tr>`).join("")}</table></div></div>`;
+  if(f.type==="choice")return `<div class="field"><span class="lab" style="width:100%">${f.label}</span><div class="radios${f.grid?" grid":""}">${f.options.map((o,k)=>`<label id="${id}-l${k}"><input type="radio" name="${id}" value="${k}"> <span>${o}</span></label>`).join("")}</div></div>`}
+function ansIndex(f){return f.ansText!==undefined?f.options.indexOf(f.ansText):f.ans}
+function mark(el,ok){if(!el)return;el.classList.remove("ok","bad");el.classList.add(ok?"ok":"bad")}
+function checkField(f,i,pre){const id=pre+"-"+i;const $=s=>document.getElementById(s);
+  try{
+  if(f.type==="num"){const el=$(id);let ok=false;try{ok=Math.abs(parseNum(el.value)-f.ans)<=f.tol+1e-9}catch(e){}mark(el,ok);return ok}
+  if(f.type==="point"){const ex=$(id+"-x"),ey=$(id+"-y");let ox=false,oy=false;try{ox=Math.abs(parseNum(ex.value)-f.ans[0])<=f.tol+1e-9}catch(e){}try{oy=Math.abs(parseNum(ey.value)-f.ans[1])<=f.tol+1e-9}catch(e){}mark(ex,ox);mark(ey,oy);return ox&&oy}
+  if(f.type==="term"){const el=$(id);let ok=false;try{const r=parseTerm(el.value);ok=sameFn(r.f,f.f)}catch(e){}if(ok&&f.needParen)ok=/\)\s*(\^\s*2|²)/.test(el.value);mark(el,ok);if(!ok&&f.needParen&&el.value&&!/\)\s*(\^\s*2|²)/.test(el.value))el._needParen=true;return ok}
+  if(f.type==="list"){const el=$(id);let ok=false;try{const v=parseList(el.value).sort((a,b)=>a-b);const u=v.filter((x,k)=>k===0||Math.abs(x-v[k-1])>f.tol);ok=u.length===f.ans.length&&u.every((x,k)=>Math.abs(x-f.ans[k])<=f.tol+1e-9)}catch(e){}mark(el,ok);return ok}
+  if(f.type==="table"){let all=true;f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans===undefined)return;const el=$(id+"-"+ri+"-"+ci);let ok=false;try{ok=Math.abs(parseNum(el.value)-c.ans)<=(c.tol??1e-6)+1e-9}catch(e){}mark(el,ok);if(!ok)all=false}));return all}
+  if(f.type==="select"){const el=$(id);const ok=el.value!==""&&+el.value===ansIndex(f);mark(el,ok);return ok}
+  if(f.type==="choice"){const sel=document.querySelector(`input[name="${id}"]:checked`);f.options.forEach((o,k)=>$(id+"-l"+k).classList.remove("ok","bad"));if(!sel)return false;const ok=+sel.value===ansIndex(f);$(id+"-l"+sel.value).classList.add(ok?"ok":"bad");return ok}
+  }catch(e){return false}return false}
+function bindKeys(root){root.querySelectorAll("button[data-ins]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.for);const k=b.dataset.ins;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;el.value=el.value.slice(0,s)+k+el.value.slice(e);el.focus();el.setSelectionRange(s+k.length,s+k.length)})}
+function inputHint(f,i,pre){/* prüft, ob Eingabe lesbar ist */const id=pre+"-"+i;const el=document.getElementById(id);if(!el||!el.value)return "";try{if(f.type==="term")parseTerm(el.value);else if(f.type==="num")parseNum(el.value);else if(f.type==="list")parseList(el.value)}catch(e){return "Eine Eingabe konnte nicht gelesen werden. Prüfe Klammern und Zeichen. "}return ""}
+
+/* ================= „Zeig meinen Fehler“: Fehleranalyse ================= */
+const DZ=1e-6;
+function near(a,b,t){return Math.abs(a-b)<=(t??1e-6)+1e-9}
+/* Eingabe so anzeigen, wie das Programm sie gelesen hat */
+function showInput(s){let h=String(s).trim().replace(/[−–]/g,"-").replace(/</g,"&lt;");
+  h=h.replace(/\^\s*\(?\s*(\d+)\s*\)?/g,"<sup>$1</sup>").replace(/²/g,"<sup>2</sup>").replace(/\*/g," · ").replace(/-/g," − ").replace(/\+/g," + ").replace(/x/gi,"<i>x</i>").replace(/\s+/g," ").replace(/^ − /,"−").replace(/\( − /g,"(−");
+  return `<span class="formel" style="font-size:1.05em">${h}</span>`}
+function quadFit(f){const c=f(0),a=(f(1)+f(-1))/2-c,b=(f(1)-f(-1))/2;const ok=[2,-3,4.5].every(x=>Math.abs(f(x)-(a*x*x+b*x+c))<1e-6*Math.max(1,Math.abs(f(x))));return ok?{a,b,c}:null}
+function parenMsg(s){const o=(s.match(/\(/g)||[]).length,c=(s.match(/\)/g)||[]).length;
+  if(o>c)return "Es fehlt eine schließende Klammer ).";if(c>o)return "Es gibt eine schließende Klammer ) zu viel.";return ""}
+function diagTerm(f,val){const out=[];if(!val.trim())return ["Das Feld ist noch leer."];
+  let U;try{U=parseTerm(val).f}catch(e){const pm=parenMsg(val);return ["Deine Eingabe kann ich nicht lesen. "+(pm||"Prüfe Rechenzeichen und Klammern. Quadrat mit ^2 schreiben, z. B. (x-1)^2.")]}
+  out.push("So habe ich deine Eingabe gelesen: "+showInput(val));
+  const F=quadFit(f.f),Q=quadFit(U);
+  if(!Q){out.push("Dein Term ist kein quadratischer Term. Hast du irgendwo eine Hochzahl zu viel?");return out}
+  if(sameFn(U,f.f)){if(f.needParen)out.push("Dein Term ist richtig umgeformt, aber das ist noch keine <b>Scheitelpunktform</b>. Gesucht ist die Form <i>a</i> · (<i>x</i> − <i>d</i>)<sup>2</sup> + <i>e</i>.");return out}
+  if(!F){out.push("Dein Term stimmt nicht.");return out}
+  if(Math.abs(F.a)<DZ){/* lineare Funktion */
+    if(Math.abs(Q.a)>DZ){out.push("Dein Term enthält ein <i>x</i><sup>2</sup>, gesucht ist aber eine lineare Funktion.");return out}
+    if(near(Q.b,-F.b)&&Math.abs(F.b)>DZ)out.push("Die <b>Steigung</b> hat das falsche Vorzeichen. Steigt oder fällt die Gerade?");else if(!near(Q.b,F.b))out.push(`Die <b>Steigung</b> stimmt nicht (bei dir <i>m</i> = ${fmt(rnd(Q.b,3))}).`);
+    if(near(Q.c,-F.c)&&Math.abs(F.c)>DZ)out.push("Der <b>y-Achsenabschnitt</b> hat das falsche Vorzeichen.");else if(!near(Q.c,F.c))out.push(`Der <b>y-Achsenabschnitt</b> stimmt nicht (bei dir <i>b</i> = ${fmt(rnd(Q.c,3))}).`);
+    return out}
+  if(Math.abs(Q.a)<DZ){out.push("Dein Term ist linear, das <i>x</i><sup>2</sup> fehlt."+(/\d\s*\^/.test(val)?" Achtung: Bei 3^2 wird nur die 3 quadriert. Setze Klammern: (x+3)^2.":""));return out}
+  const dF=-F.b/(2*F.a),eF=F.c-F.b*F.b/(4*F.a),dU=-Q.b/(2*Q.a),eU=Q.c-Q.b*Q.b/(4*Q.a);
+  if(near(Q.a,-F.a))out.push("Das <b>Vorzeichen vor der Klammer</b> stimmt nicht: Ist die Parabel nach oben oder nach unten geöffnet?");
+  else if(!near(Q.a,F.a))out.push(`Der <b>Streckfaktor</b> stimmt nicht (bei dir <i>a</i> = ${fmt(rnd(Q.a,3))}).`);
+  if(!near(dU,dF,1e-5)){if(near(dU,-dF,1e-5))out.push("Die <b>Verschiebung nach links/rechts</b> hat das falsche Vorzeichen. Merke: (<i>x</i> − 2)<sup>2</sup> verschiebt nach <b>rechts</b>, (<i>x</i> + 2)<sup>2</sup> nach <b>links</b>. Setzt du die x-Koordinate des Scheitelpunkts ein, muss die Klammer 0 ergeben.");
+    else out.push(`Die <b>x-Koordinate des Scheitelpunkts</b> stimmt nicht (bei dir ${fmt(rnd(dU,3))}).`)}
+  if(!near(eU,eF,1e-5)){if(near(eU,-eF,1e-5))out.push("Die <b>Zahl am Ende</b> (Verschiebung nach oben/unten) hat das falsche Vorzeichen.");
+    else if(near(dU,dF,1e-5)&&near(Q.a,F.a))out.push(`Die <b>Verschiebung nach oben/unten</b> stimmt nicht (bei dir ${fmt(rnd(eU,3))}). Bei der quadratischen Ergänzung: Hast du die ergänzte Zahl wieder abgezogen${Math.abs(F.a-1)>DZ?" und mit dem ausgeklammerten Faktor malgenommen":""}?`);
+    else if(near(dU,dF,1e-5))out.push(`Die <b>y-Koordinate des Scheitelpunkts</b> stimmt nicht (bei dir ${fmt(rnd(eU,3))}).`)}
+  if(out.length===1)out.push("Dein Term stimmt nicht.");return out}
+function diagNum(ans,tol,val,what){if(!String(val).trim())return `${what}: Das Feld ist noch leer.`;let v;try{v=parseNum(val)}catch(e){return `${what}: Diese Eingabe kann ich nicht lesen. Schreibe Dezimalzahlen mit Komma, z. B. 2,5.`}
+  if(near(v,ans,tol))return "";
+  if(Math.abs(ans)>DZ&&near(v,-ans,tol))return `${what}: Das <b>Vorzeichen</b> ist falsch.`;
+  if(Math.abs(v-ans)<=Math.max(0.06,Math.abs(ans)*0.02))return `${what}: Knapp daneben. Prüfe das <b>Runden</b> oder einen kleinen Rechenfehler.`;
+  if(Math.abs(ans)>DZ&&(near(v,2*ans,tol)||near(2*v,ans,tol)))return `${what}: Dein Wert ist ${near(v,2*ans,tol)?"doppelt so groß":"halb so groß"} wie richtig. Hast du das Halbieren oder Verdoppeln vergessen?`;
+  if(ans>0&&(near(v*v,ans,tol)||near(v,ans*ans,tol)))return `${what}: Hast du das Quadrieren oder Wurzelziehen vergessen?`;
+  return `${what}: Dieser Wert stimmt nicht.`}
+function diagList(f,val){if(!String(val).trim())return ["Das Feld ist noch leer."];let v;try{v=parseList(val).sort((a,b)=>a-b)}catch(e){return ["Diese Eingabe kann ich nicht lesen. Trenne mehrere Zahlen mit Semikolon ;"]}
+  const out=[];if(v.length<f.ans.length)out.push(`Du hast ${v.length} Wert${v.length===1?"":"e"} angegeben, es gibt aber mehr Lösungen. Denk z. B. beim Wurzelziehen an <b>+ und −</b>.`);
+  else if(v.length>f.ans.length)out.push("Du hast zu viele Werte angegeben.");
+  const wrong=v.filter(x=>!f.ans.some(a=>near(x,a,f.tol)));if(wrong.length)out.push(`Diese Werte stimmen nicht: ${wrong.map(x=>fmt(x)).join("; ")}.`);
+  if(!out.length)out.push("Prüfe deine Werte noch einmal.");return out}
+function diagSelect(f,chosen){if(chosen===""||chosen==null)return ["Du hast noch nichts ausgewählt."];const a=f.options[ansIndex(f)],c=f.options[+chosen];
+  if(typeof a==="string"&&typeof c==="string"&&a.includes(" und ")&&c.includes(" und ")){const pa=a.split(" und "),pc=c.split(" und ");const bad=pc.filter((p,k)=>p!==pa[k]);if(bad.length<pc.length)return [`Teilweise richtig. Dieser Teil stimmt nicht: „${bad.join(" und ")}“.`]}
+  return ["Deine Auswahl stimmt nicht. Lies dir den Tipp durch."]}
+function diagnose(t,pre){const $=s=>document.getElementById(s);const msgs=[];
+  t.fields.forEach((f,i)=>{const id=pre+"-"+i;let m=[];
+    try{
+    if(f.type==="term"){if(!checkField(f,i,pre))m=diagTerm(f,$(id).value)}
+    else if(f.type==="num"){const r=diagNum(f.ans,f.tol,$(id).value,"Dein Wert");if(r)m=[r]}
+    else if(f.type==="point"){const vx=$(id+"-x").value,vy=$(id+"-y").value;let x,y;try{x=parseNum(vx);y=parseNum(vy)}catch(e){}
+      if(x!==undefined&&y!==undefined&&!near(x,f.ans[0],f.tol)&&near(x,f.ans[1],f.tol)&&near(y,f.ans[0],f.tol))m=["Du hast <b>x- und y-Koordinate vertauscht</b>. Erst kommt x, dann y."];
+      else{const rx=diagNum(f.ans[0],f.tol,vx,"x-Koordinate"),ry=diagNum(f.ans[1],f.tol,vy,"y-Koordinate");if(rx)m.push(rx+(rx.includes("Vorzeichen")&&f.label.includes("Scheitel")?" Bei (<i>x</i> − <i>d</i>)<sup>2</sup> ist die x-Koordinate +<i>d</i>, bei (<i>x</i> + <i>d</i>)<sup>2</sup> ist sie −<i>d</i>.":""));if(ry)m.push(ry)}}
+    else if(f.type==="list"){if(!checkField(f,i,pre))m=diagList(f,$(id).value)}
+    else if(f.type==="table"){const xs=f.rows[0].cells.map(c=>c.v);f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans===undefined)return;const r2=diagNum(c.ans,c.tol??1e-6,$(id+"-"+ri+"-"+ci).value,`Bei ${typeof xs[ci]==="number"?"<i>x</i> = "+fmt(xs[ci]):"Spalte "+(ci+1)}`);if(r2)m.push(r2+(r2.includes("Vorzeichen")?" Achtung: Eine negative Zahl zum Quadrat ist positiv.":""))}))}
+    else if(f.type==="select"){if(!checkField(f,i,pre))m=diagSelect(f,$(id).value)}
+    else if(f.type==="choice"){const sel=document.querySelector(`input[name="${id}"]:checked`);if(!checkField(f,i,pre))m=sel?["Das ist noch nicht die richtige Antwort. Prüfe jede Antwort Schritt für Schritt."]:["Du hast noch nichts ausgewählt."]}
+    }catch(e){m=["Diese Eingabe stimmt noch nicht."]}
+    if(m.length){const lab=String(f.label||"").replace(/<[^>]+>/g,"").replace(/[:=(]\s*$/,"").trim();msgs.push(`<li>${lab?`<b>${lab}</b><br>`:""}${m.join("<br>")}</li>`)}});
+  return msgs.length?`<b>🔍 Das ist mir aufgefallen:</b><ul>${msgs.join("")}</ul><span class="hint">Die Lösung verrate ich hier nicht. Korrigiere deine Eingabe und drücke noch einmal „Prüfen“.</span>`:"Ich finde keinen Fehler mehr. Drücke noch einmal „Prüfen“."}
+
+let uid=0;
+function renderTaskInto(box,exId,lv,opts={}){
+  const t=EX[exId].gen(lv);const pre="t"+(++uid);box._task=t;box._pre=pre;
+  box.innerHTML=`<div class="q">${t.q}</div>${t.fields.map((f,i)=>fieldHTML(f,i,pre)).join("")}
+   <div class="btns"><button class="btn pri" data-a="check">Prüfen</button>${opts.test?"":`<button class="btn diagbtn" data-a="diag" hidden>🔍 Zeig meinen Fehler</button><button class="btn" data-a="tip">Tipp</button><button class="btn" data-a="sol">Lösung zeigen</button><button class="btn" data-a="new">Neue Aufgabe</button>`}</div>
+   <div class="fb"></div><div class="diag"></div><div class="tip">💡 ${t.tip}</div><div class="sol"><b>Lösung:</b> ${t.sol}</div>`;
+  bindKeys(box);
+  const fb=box.querySelector(".fb");
+  t.fields.forEach((f,i)=>{if(f.type==="table")f.rows.forEach((r,ri)=>r.cells.forEach((c,ci)=>{if(c.ans!==undefined)c.id=pre+"-"+i+"-"+ri+"-"+ci}))});
+  box.querySelector('[data-a="check"]').onclick=e=>{
+    if(opts.test&&box._done)return;
+    let hint="";t.fields.forEach((f,i)=>hint+=inputHint(f,i,pre));
+    const res=t.fields.map((f,i)=>checkField(f,i,pre));const all=res.every(Boolean);const n=res.filter(Boolean).length;
+    fb.className="fb "+(all?"ok":"bad");
+    fb.innerHTML=all?"✔ Richtig, sehr gut!":(hint||"")+(n?`Teilweise richtig (${n} von ${res.length}). Die rot markierten Eingaben stimmen noch nicht.`:"Das stimmt leider noch nicht. Schau dir den Tipp an oder versuche es noch einmal.");
+    if(!opts.test){const db=box.querySelector('[data-a="diag"]'),dg=box.querySelector(".diag");db.hidden=all;dg.classList.remove("show");dg.innerHTML=""}
+    if(opts.onResult)opts.onResult(all,box);
+    if(all&&!opts.test&&!box._counted){box._counted=true;const s=store.get("solved",{});s[exId]=s[exId]||{l:0,m:0,s:0};s[exId][lv]++;store.set("solved",s);updateCounts();renderLS()}
+    if(opts.test){box._done=true;e.target.disabled=true;box.querySelector(".sol").classList.add("show")}
+  };
+  if(!opts.test){box.querySelector('[data-a="diag"]').onclick=()=>{const dg=box.querySelector(".diag");dg.innerHTML=diagnose(t,pre);dg.classList.add("show")};
+    box.querySelector('[data-a="tip"]').onclick=()=>box.querySelector(".tip").classList.toggle("show");
+    box.querySelector('[data-a="sol"]').onclick=()=>box.querySelector(".sol").classList.toggle("show");
+    box.querySelector('[data-a="new"]').onclick=()=>renderTaskInto(box,exId,lv,opts)}
+}
+function renderBlocks(){const wrap=document.getElementById("bloecke");
+  wrap.innerHTML=ITEMS.map((it,i)=>`${later(i)&&!later(i-1)?standHTML():""}<section class="card block${later(i)?" spaeter":""}" id="blk-${it.id}"><h3><span class="num">${it.n??i+1}</span><span>${it.txt}${later(i)?'<span class="spaeter-tag">kommt noch</span>':""}</span></h3>
+   <details class="kurz"><summary>📖 Kurz erklärt</summary><div class="inner">${it.kurz}</div></details>
+   <div class="ex" data-ex="${it.id}"><div class="head"><span class="badge">ÜBUNG</span><span>${EX[it.id].title}</span><span class="count"></span></div><div class="body" hidden>
+     <div class="levels">Schwierigkeit: <button data-lv="l" class="on"><span class="dot l"></span>leicht</button><button data-lv="m" class="m"><span class="dot m"></span>mittel</button><button data-lv="s" class="s"><span class="dot s"></span>schwierig</button></div>
+     <div class="task"></div></div></div></section>`).join("");
+  wrap.querySelectorAll(".ex").forEach(ex=>{const id=ex.dataset.ex,body=ex.querySelector(".body"),task=ex.querySelector(".task");let lv="l";
+    const open=()=>{if(body.hidden){body.hidden=false;if(!task._task)renderTaskInto(task,id,lv)}else body.hidden=true};
+    ex.querySelector(".head").onclick=open;
+    ex.querySelectorAll(".levels button").forEach(b=>b.onclick=()=>{lv=b.dataset.lv;ex.querySelectorAll(".levels button").forEach(x=>x.classList.toggle("on",x===b));renderTaskInto(task,id,lv)})});
+  updateCounts()}
+function updateCounts(){const s=store.get("solved",{});document.querySelectorAll(".ex").forEach(ex=>{const c=s[ex.dataset.ex];const n=c?c.l+c.m+c.s:0;ex.querySelector(".count").textContent=n?`✔ ${n}× richtig`:""})}
+
+/* Arbeitsblätter */
+function renderSheets(){const box=document.getElementById("sheets");if(!box||typeof SHEETS==="undefined")return;const st=store.get("sheets",{});
+  box.innerHTML=SHEETS.map(g=>`<h3 class="sh">${g.title}</h3><p class="hint" style="margin:.2em 0 .5em">${g.hint}</p>${g.items.map(s=>`<label class="sheet"><input type="checkbox" data-s="${s.id}" ${st[s.id]?"checked":""}><span><b>${s.name}</b>${s.info?`<br><span class="hint">${s.info}</span>`:""}</span></label>`).join("")}`).join("");
+  box.querySelectorAll("input[data-s]").forEach(c=>c.onchange=()=>{const s=store.get("sheets",{});s[c.dataset.s]=c.checked;store.set("sheets",s)})}
+/* Abschlusstest */
+function startTest(){const box=document.getElementById("testBox");box.innerHTML="";const res={};store.set("test",{});
+  ITEMS.forEach((it,i)=>{if(later(i)&&!later(i-1)){const m=document.createElement("div");m.innerHTML=standHTML("Die Aufgaben darunter kannst du überspringen oder schon ausprobieren.");box.appendChild(m.firstChild)}const d=document.createElement("div");d.className="testitem"+(later(i)?" spaeter":"");d.innerHTML=`<h4>Aufgabe ${it.n??i+1} <span style="font-weight:400;color:var(--grau)">(${EX[it.id].title})</span></h4><div></div>`;box.appendChild(d);
+    renderTaskInto(d.lastChild,it.id,"m",{test:true,onResult:(ok)=>{const t=store.get("test",{});t[it.id]=ok;store.set("test",t);showTestSum();renderLS()}})});
+  showTestSum()}
+function showTestSum(){const t=store.get("test",{});const done=Object.keys(t).length;const ok=Object.values(t).filter(Boolean).length;const el=document.getElementById("testSum");
+  if(!done){el.textContent="";return}
+  const wrong=ITEMS.filter(it=>t[it.id]===false);
+  el.innerHTML=`Bisher: ${ok} von ${done} bearbeiteten Aufgaben richtig${done===ITEMS.length?" (Test vollständig)":""}.`+(wrong.length?`<br><span style="font-weight:400">Übe noch einmal: ${wrong.map(it=>`<a href="#blk-${it.id}">${EX[it.id].title}</a>`).join(", ")}</span>`:"")}
+
+/* Lernstand */
+function renderLS(){const ck=store.get("ck",{}),s=store.get("solved",{}),t=store.get("test",{});
+  document.getElementById("lsDate").textContent=new Date().toLocaleDateString("de-DE");
+  document.getElementById("lsTable").innerHTML=`<table class="ls"><tr><th>Das muss ich können</th><th>vorher</th><th>nachher</th><th>Übungen richtig</th><th>Test</th></tr>${ITEMS.map(it=>{const c=ck[it.id]||{};const so=s[it.id];const n=so?`${so.l+so.m+so.s} <span class="hint">(${so.l}/${so.m}/${so.s})</span>`:"–";
+    return `<tr><td>${it.txt}</td><td class="c">${c.vorher!=null?EMO[c.vorher]:"–"}</td><td class="c">${c.nachher!=null?EMO[c.nachher]:"–"}</td><td>${n}</td><td class="c">${t[it.id]===true?"✔":t[it.id]===false?"✘":"–"}</td></tr>`}).join("")}</table><p class="hint">Übungen richtig: gesamt (leicht/mittel/schwierig)</p>`}
+
+document.getElementById("testStart").onclick=()=>{document.getElementById("testStart").textContent="Neuen Test starten";startTest()};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Wirklich alle Einschätzungen, Zähler und Testergebnisse auf diesem Gerät löschen?")){store.clear();renderChecklist();renderSheets();updateCounts();renderLS();document.getElementById("testBox").innerHTML="";showTestSum()}};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#blk-"]');if(!a)return;const ex=document.querySelector(a.getAttribute("href")+" .ex");if(ex&&ex.querySelector(".body").hidden)ex.querySelector(".head").click()});
+renderChecklist();renderSheets();renderBlocks();renderLS();showTestSum();initLabor();
+
+</script>
+</body>
+</html>
